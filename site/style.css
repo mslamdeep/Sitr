@@ -107,29 +107,26 @@ h1 em { font-style: normal; color: var(--green); display: block; }
   color: #574119;
   font-size: .88rem;
 }
-.notice .ico { width: 32px; height: 32px; color: #975a00; stroke-width: 1.6; }
-.notice strong { font-size: .96rem; color: #543400; font-weight: 650; }
-.notice strong, .notice p { text-wrap: balance; }
-.buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.notice .ico { width: 32px; height: 32px; color: #975a00; stroke-width: 1.6; align-self: flex-start; }
+.notice strong { display: block; text-wrap: balance; font-size: .96rem; color: #543400; font-weight: 650; }
+.notice p { margin-top: 4px; text-wrap: pretty; }
 .get {
-  padding: 12px 18px;
+  padding: 12px 22px;
   border: 1.5px solid var(--green);
   border-radius: 13px;
   min-height: 75px;
-  gap: 12px;
+  gap: 15px;
   font-weight: 600;
   line-height: 1.55;
   transition: transform .17s, background .17s, box-shadow .17s;
 }
 .get .ico:first-child { width: 29px; height: 29px; }
-.get .down { margin-inline-start: auto; width: 19px; }
+.get .down { margin-inline-start: auto; width: 22px; height: 22px; }
 .download-label { display: grid; gap: 3px; }
 .download-label bdi { font-size: .71rem; font-weight: 400; opacity: .93; justify-self: start; }
 .windows { background: var(--green); color: white; box-shadow: 0 5px 12px #00685020; }
-.get.android { background: white; color: var(--green); }
 .get:hover { transform: translateY(-2px); box-shadow: 0 6px 14px #00685020; }
 .windows:hover { background: var(--deep); }
-.get.android:hover { background: var(--mint); }
 .get:active { transform: translateY(0); }
 .included { margin-block: 12px 7px; font-size: .84rem; color: var(--body); gap: 7px; }
 .included .check { color: var(--green); stroke-width: 2.5; }
@@ -138,8 +135,6 @@ h1 em { font-style: normal; color: var(--green); display: block; }
 .links > * { gap: 7px; min-height: 36px; }
 .links a { color: var(--body); }
 .links > :hover span, .info a:hover span { text-decoration: underline; text-underline-offset: 4px; }
-:root:not(:lang(ar)) .get { font-size: .88rem; padding-inline: 14px; }
-:root:not(:lang(ar)) .down { display: none; }
 
 .setup { padding-block: 58px 75px; text-align: center; }
 h2 { font-size: clamp(1.75rem, 2.5vw, 2.15rem); font-weight: 700; line-height: 1.5; }
@@ -211,8 +206,6 @@ dialog input { margin-block: 15px; padding: 8px; border: 1px solid var(--line); 
 dialog button { background: var(--green); color: white; padding: 8px 24px; border-radius: 8px; }
 
 @media (max-width: 1150px) {
-  .get { padding-inline: 12px; gap: 9px; font-size: .92rem; }
-  .get .down { display: none; }
   .hero-grid { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); column-gap: 2%; }
   nav { margin-inline-start: 1%; }
   .steps li + li::before { width: 38%; inset-inline-end: 89%; }
@@ -240,7 +233,6 @@ dialog button { background: var(--green); color: white; padding: 8px 24px; borde
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .88fr); grid-template-areas: "lead art" "choices choices"; }
   .lead { align-self: center; }
   .choices { width: min(100%, 640px); margin-inline: auto; }
-  .get { justify-content: center; font-size: 1rem; gap: 14px; }
   .notice { margin-block-start: 18px; }
   .links, .included { justify-content: center; }
   .qa { grid-template-columns: 1fr 1.8fr; gap: 4%; }
@@ -256,11 +248,10 @@ dialog button { background: var(--green); color: white; padding: 8px 24px; borde
   h1, :root[dir=ltr] h1, :root:lang(ur) h1 { font-size: clamp(1.85rem, 7.9vw, 2.5rem); margin-block: 6px; }
   .intro { font-size: .92rem; max-width: 32em; margin-inline: auto; text-wrap: balance; }
   .art img { height: clamp(145px, 42vw, 215px); object-fit: contain; margin-block: 8px 3px; }
-  .notice { margin-block: 9px 13px; gap: 10px; padding: 10px 12px; font-size: .82rem; line-height: 1.75; }
-  .notice strong { font-size: .87rem; }
-  .notice .ico { width: 27px; height: 27px; }
-  .buttons { gap: 9px; }
-  .get, :root:not(:lang(ar)) .get { font-size: .85rem; padding: 11px 6px; gap: 8px; }
+  .notice { display: block; margin-block: 9px 13px; padding: 10px 12px; font-size: .82rem; line-height: 1.75; }
+  .notice strong { font-size: .87rem; margin-inline-start: 32px; }
+  .notice .ico { position: absolute; width: 24px; height: 24px; }
+  .get { font-size: .92rem; padding: 10px 16px; gap: 12px; min-height: 66px; }
   .get .ico:first-child { width: 23px; height: 23px; }
   .download-label bdi { font-size: .64rem; }
   .setup { padding-block: 38px 46px; }
@@ -289,9 +280,7 @@ dialog button { background: var(--green); color: white; padding: 8px 24px; borde
   .locale { padding: 6px 8px; gap: 6px; font-size: .76rem; }
   #locale-name { max-width: 23vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .menu-toggle { width: 25px; }
-  .get { flex-direction: column; text-align: center; gap: 3px; }
   .download-label { gap: 2px; }
-  .download-label bdi { justify-self: center; }
   .included { font-size: .78rem; }
   .links { font-size: .8rem; column-gap: 18px; }
   .links > * { min-height: 40px; }
@@ -299,7 +288,6 @@ dialog button { background: var(--green); color: white; padding: 8px 24px; borde
 }
 @media (max-width: 365px) {
   .actions { gap: 8px; }
-  .notice .ico { display: none; }
   .toggle button { padding-inline: 8px; }
   .links { column-gap: 12px; }
 }

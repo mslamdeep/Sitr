@@ -18,7 +18,7 @@
     const id = ++request;
     try {
       if (!translations.has(lang)) {
-        const response = await fetch("site/i18n/" + lang + ".json");
+        const response = await fetch("site/i18n/" + lang + ".json?v=2");
         if (!response.ok) throw new Error("Translation unavailable");
         const data = await response.json();
         if (!Object.keys(arabic).every(key => typeof data[key] === "string" && data[key].trim())) {
@@ -34,7 +34,7 @@
       $("#locale-name").textContent = languages.get(lang);
       texts.forEach(node => { node.textContent = current[node.dataset.t]; });
       labels.forEach(node => node.setAttribute("aria-label", current[node.dataset.label]));
-      $('meta[name="description"]').content = [current.intro, current.notice, current.note].join(" ");
+      $('meta[name="description"]').content = [current.intro, current.notice, current.included].join(" ");
     } catch {
       if (id === request) picker.value = root.lang;
       return;
