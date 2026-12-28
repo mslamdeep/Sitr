@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">سِتر</string>
+    <string name="search_shortcut">بحث عبر سِتر</string>
+    <string name="public_apk_link">استخدم رابط \u2066HTTPS\u2069 مباشرًا لملف \u2066.apk\u2069 على نطاق عام، من دون معلمات أو بيانات دخول.</string>
+    <string name="route_age" translatable="false">%1$s%2$s</string>
+    <string name="triple_status">الفحص الثلاثي • %1$s</string>
+    <string name="admin_description">يستخدم سِتر إدارة الجهاز الكاملة لقفل إعدادات الشبكة وحماية التطبيق. لا تكفي صلاحية المسؤول العادي.</string>
+    <style name="SitrTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#F5F6F2</item>
+        <item name="android:colorAccent">#006A56</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">#F5F6F2</item>
+        <item name="android:navigationBarColor">#F5F6F2</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>

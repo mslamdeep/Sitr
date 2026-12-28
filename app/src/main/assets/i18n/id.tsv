@@ -1,0 +1,1388 @@
+1	Perangkat tidak dapat dikenali. Putuskan sambungan perangkat lain dan periksa lagi.
+2	Gagal terhubung. Tutup aplikasi pengelola ponsel lain dan periksa alat dari Google.
+3	Sambungan ponsel belum selesai. Cabut kabel, sambungkan kembali, lalu periksa lagi.
+4	Perangkat berubah atau terputus. Sambungkan kembali dan periksa lagi.
+5	Alat dari Google tidak dapat diverifikasi. Pilih alat Android versi resmi.
+6	Ponsel terlalu lama merespons. Tinjau permintaan izin dan periksa lagi.
+7	Waktu tunggu alat koneksi habis. Periksa lagi status ponsel.
+8	Sitr memerlukan Android 10 atau yang lebih baru.
+9	Beralihlah ke pengguna utama, lalu periksa lagi.
+10	Dukungan pengelolaan perangkat belum dapat dipastikan. Hubungi produsen atau administrator di tempat kerja.
+11	Versi Sitr belum diperiksa. Periksa lagi.
+12	Versi di ponsel lebih baru daripada versi di asisten. Perbarui asisten di komputer. Kami tidak akan memasang versi lama.
+13	File aplikasi tidak dapat diverifikasi. Gunakan asisten resmi terbaru dan biarkan aplikasi tetap terpasang di ponsel.
+14	Administrator saat ini tidak dapat diverifikasi. Periksa lagi.
+15	Hubungi administrator perangkat. Jangan nonaktifkan pengelolaan saat ini.
+16	Sitr mengelola perangkat ini, tetapi tidak tersedia bagi pengguna ini. Periksa setelan pengelolaan.
+17	Profil tambahan mungkin merupakan Folder Aman. Jika dihapus, isinya bisa hilang.
+18	Tampaknya ada profil kerja. Hubungi organisasi yang mengelolanya sebelum melakukan perubahan.
+19	Ada pengguna atau profil tambahan. Jangan hapus datanya.
+20	Jumlah pengguna tidak dapat dihitung. Beralihlah ke pengguna utama dan periksa lagi.
+21	Jumlah akun tidak dapat dipastikan. Aktivasi dihentikan.
+22	Akun yang ada mungkin menghalangi penetapan Sitr sebagai administrator. Periksa sinkronisasi dan pemulihan tanpa menghapus akun atau data.
+23	Status perangkat berubah. Tinjau dan periksa lagi.
+24	Status ponsel tidak dapat dibaca. Buka kunci layar dan periksa izin proses debug.
+25	Sesi saat ini tidak dapat diverifikasi. Buka kunci ponsel dan periksa lagi.
+26	Ponsel ini menggunakan VPN selalu aktif yang mungkin melewati pemblokiran. Sitr tidak akan mengubah setelan aplikasi lain.
+27	VPN saat ini mungkin melewati pemblokiran. Putuskan sambungannya untuk menguji jaringan biasa.
+28	Koneksi VPN tidak dapat diperiksa. VPN yang aktif mungkin melewati pemblokiran.
+29	Tunggu hingga ponsel selesai menyala, lalu buka kunci layar.
+30	Versi Android tidak dapat ditentukan.
+31	Buka Setelan di ponsel dan cari “Kelola akun” hanya untuk melihat daftar akun.
+32	File Sitr bawaan tidak ditemukan.
+33	Keutuhan file Sitr tidak dapat diverifikasi. Pemasangan dihentikan.
+34	Versi di ponsel lebih baru. Perbarui asisten di komputer dan biarkan aplikasi tetap terpasang di ponsel.
+35	Tanda tangan atau versi berbeda. Biarkan aplikasi tetap terpasang dan gunakan asisten yang kompatibel.
+36	Ruang penyimpanan ponsel tidak cukup untuk memasang Sitr.
+37	Ponsel menolak pemasangan. Tinjau permintaan izin tanpa menonaktifkan fitur keamanan.
+38	Pemasangan belum dapat dipastikan. Periksa ponsel dan coba lagi. Kami tidak meminta perubahan pengelolaan.
+39	Akun yang ada menghalangi aktivasi. Jangan hapus akun atau data aplikasi.
+40	Tinjau pengguna dan profil kerja tanpa menghapus data.
+41	Perangkat ini sudah memiliki administrator. Periksa lagi untuk melihat opsi pengalihan pengelolaan.
+42	Android memblokir aktivasi setelah penyiapan perangkat. Jangan setel ulang ponsel.
+43	Android belum mengonfirmasi Sitr sebagai pemilik perangkat. Periksa lagi sebelum mencoba kembali.
+44	Memverifikasi perangkat yang dipilih…
+45	Memperbarui Sitr ke
+46	Memasang Sitr
+47	Status perangkat berubah atau aplikasi tidak dapat diverifikasi. Kami tidak meminta perubahan pengelolaan.
+48	Meminta Android menetapkan Sitr sebagai pemilik perangkat…
+49	Memeriksa catatan pengelolaan perangkat di Android…
+50	Membuka Sitr di ponsel…
+51	Asisten Sitr sudah terbuka. Pilih ikonnya di bilah tugas untuk kembali ke jendelanya.
+52	Sitr
+53	Siapkan ponsel Android
+54	1
+55	Ketuk “Nomor bentukan” 7 kali
+56	Di menu “Tentang ponsel”
+57	2
+58	Aktifkan proses debug USB
+59	Di menu “Opsi developer”
+60	3
+61	Sambungkan kabel data
+62	Buka kunci ponsel dan ketuk “Izinkan”.
+63	Gunakan kabel yang mendukung transfer file. Jika permintaan izin tidak muncul, buka notifikasi USB, pilih “Transfer file”, lalu sambungkan kembali.
+64	Siap dipasang atau diperbarui.
+65	Bantuan
+66	Bantuan koneksi
+67	Opsi developer tidak terlihat?
+68	Tampilkan dari “Tentang ponsel”
+69	Ponsel hanya mengisi daya?
+70	Pilih “Transfer file” di notifikasi USB.
+71	Jika opsi tidak muncul, coba kabel data atau port USB lain.
+72	Permintaan izin tidak muncul?
+73	Buka kunci ponsel dan sambungkan kembali kabel.
+74	Pastikan proses debug USB aktif. Biarkan opsi “Buka kunci OEM” seperti semula.
+75	Di Samsung, tinjau peringatan “Pemblokir Otomatis” jika muncul. Jangan langsung menonaktifkan perlindungan.
+76	Driver USB dari produsen perangkat
+77	Alihkan pengelolaan dari Andoff
+78	Daftarkan perangkat baru dengan kode QR
+79	Jika ini perangkat kerja, hubungi administrator. Jangan hapus akun atau Folder Aman.
+80	Periksa koneksi
+81	Mulai
+82	Daftarkan perangkat baru
+83	Untuk perangkat yang memenuhi syarat di layar sambutan awal, tanpa proses debug USB.
+84	Jangan setel ulang ponsel saat ini. Jika pendaftaran gagal, Android mungkin meminta Anda menghapus data perangkat baru.
+85	Siapkan tautan aplikasi
+86	Tautan HTTPS langsung ke file Sitr yang ditandatangani.
+87	Versi APK harus sama dengan versi yang terpasang di ponsel lain.
+88	Buat kode di ponsel lain
+89	Di Sitr, buka “Pengelolaan perangkat”, lalu pilih “Siapkan kode QR untuk perangkat baru”.
+90	Masukkan tautan dan tunggu konfirmasi bahwa file aplikasi cocok sebelum menampilkan kode.
+91	Pindai kode dengan perangkat baru
+92	Ketuk titik yang sama di layar sambutan 6 kali.
+93	Hubungkan ke Wi-Fi jika diminta. Perangkat mungkin menolak administrator yang belum disetujui. Periksa kepemilikan di Sitr setelah pendaftaran.
+94	Tinjau nama dan izin Sitr sebelum menyetujui.
+95	Kembali
+96	Siapkan alat koneksi
+97	Anda hanya perlu menyiapkan alat dari Google sekali di komputer ini.
+98	Unduh alat untuk Windows
+99	Pilih SDK Platform-Tools untuk Windows.
+100	Buka situs Google, pilih “Download SDK Platform-Tools for Windows”, lalu tinjau persyaratannya.
+101	Pilih file
+102	Pilih file ZIP tanpa mengekstraknya atau pilih adb.exe.
+103	Cari file ZIP di folder Unduhan. Jika alat Android sudah terpasang, pilih adb.exe di folder platform-tools.
+104	Cari lagi di komputer ini
+105	Buka situs Google
+106	Pilih file
+107	Pilih alat Android dari Google
+108	Memverifikasi alat dari Google
+109	Mencari alat koneksi
+110	Mencari perangkat yang terhubung
+111	Koneksi tidak dapat diperiksa
+112	Periksa proses debug nirkabel dan pastikan ponsel serta komputer berada di jaringan yang sama. Jika penyambungan terputus, ketuk “Lupakan” di ponsel dan sambungkan lagi.
+113	Buka kunci ponsel dan periksa izin proses debug.
+114	Periksa lagi
+115	Sambungkan lagi
+116	Pilih alat
+117	Menunggu ponsel terhubung
+118	Koneksi diperiksa otomatis setiap 3 detik.
+119	Sambungkan kabel data
+120	Buka kunci ponsel dan pilih “Transfer file” jika tersedia.
+121	Aktifkan proses debug USB dan ketuk “Izinkan”
+122	Jika ponsel tidak muncul, periksa kabel dan izin atau gunakan koneksi nirkabel.
+123	Hubungkan secara nirkabel
+124	Pilih perangkat Anda
+125	Kami memeriksa sistem, pengelolaan perangkat serta jumlah akun dan pengguna tanpa menampilkan nama akun.
+126	Emulator uji
+127	Ponsel
+128	Ada perangkat lain dengan nama dan akhiran nomor seri yang sama. Putuskan sambungan perangkat lain dan periksa lagi.
+129	Hanya pemeriksaan emulator.
+130	Cocokkan model dan 4 karakter terakhir nomor seri.
+131	Di ponsel  →  Izinkan proses debug USB  →  Izinkan. Menunggu persetujuan Anda.
+132	Perbarui alat dari Google dan periksa lagi.
+133	Buka kunci ponsel dan sambungkan kembali kabel.
+134	Periksa emulator
+135	Periksa ponsel ini
+136	Periksa ponsel
+137	Perbarui alat dari Google
+138	Jika ragu memilih perangkat, putuskan sambungan ponsel lain dan periksa lagi.
+139	Memeriksa kesiapan perangkat
+140	Ponsel yang dipilih
+141	•   Android
+142	Tidak ada
+143	Administrator lain atau profil kerja
+144	Tidak dapat diverifikasi
+145	Belum diperiksa
+146	Versi terbaru ·
+147	Terpasang
+148	· Tersedia
+149	Versi ponsel lebih baru dari versi asisten
+150	Belum terpasang
+151	Siap dipasang ·
+152	Versi tidak cocok atau tidak dapat diverifikasi
+153	Aktivasi gagal
+154	Tinjau permintaan pengelolaan
+155	Tinjau pengalihan pengelolaan
+156	Pembaruan Sitr tersedia
+157	Sitr sudah versi terbaru
+158	Anda akan memberi Sitr kendali penuh atas perangkat. Setelah Anda mengonfirmasi di ponsel, Sitr akan menyiapkan filter keluarga, mengunci setelannya, dan mencegah penghapusan Sitr hingga Anda mencabut pembatasan dengan kode.
+159	Sitr akan memverifikasi identitas Andoff. Pengalihan dimulai di Andoff dan pembatasan mungkin ikut dialihkan. Jangan ketuk Revoke.
+160	Sitr tetap menjadi administrator perangkat. Periksa perlindungan setelah pembaruan.
+161	Periksa penjelajahan dan pemblokiran di ponsel.
+162	VPN pihak ketiga mungkin melewati pemblokiran.
+163	Tinjau VPN di ponsel
+164	Aplikasi Sitr
+165	Versi belum diperiksa
+166	Pilih perangkat lain
+167	Pengelolaan perangkat
+168	Tersedia
+169	Belum dikonfirmasi
+170	Kami memeriksa dukungan pengelolaan perangkat di ponsel, lalu memverifikasi pemilik saat ini.
+171	Administrator saat ini
+172	Akun
+173	Tidak ada
+174	di perangkat
+175	Pengguna
+176	Hanya pengguna utama
+177	Profil tambahan
+178	Belum dikonfirmasi
+179	Versi tersedia
+180	. Setelah pemasangan atau pembaruan, Anda dapat memilih pemeriksaan tiga penyedia dan filter kata kunci dengan kode di ponsel.
+181	Kami tidak mengubah ponsel Anda. Jangan setel ulang ponsel.
+182	Lihat akun
+183	Tinjau profil dan pengguna
+184	Pasang Sitr
+185	Perbarui Sitr
+186	Buka Sitr
+187	dan tetapkan sebagai pemilik perangkat
+188	Tetapkan Sitr sebagai pemilik perangkat
+189	dan pantau penyiapan selama 15 menit tanpa mengirim kode
+190	dan nonaktifkan proses debug USB secara otomatis setelah penyiapan berhasil
+191	Saya pemilik ponsel ini atau berwenang mengelolanya. Saya menyetujui tindakan berikut
+192	Aktifkan pengelolaan Sitr
+193	dan buka aplikasi
+194	Selesaikan penyiapan perlindungan di ponsel setelah memberi persetujuan.
+195	Memeriksa ulang perangkat
+196	Verifikasi belum selesai
+197	Sitr mungkin sudah terpasang. Periksa lagi dan jangan hapus administrator atau datanya.
+198	Periksa ulang perangkat
+199	Pemilik belum diverifikasi.
+200	Hanya administrator saat ini yang dapat memulai pengalihan.
+201	Jika Andoff adalah pemilik perangkat dan mendukung pengalihan, cukup pasang Sitr tanpa proses debug USB.
+202	Buka Sitr
+203	Mulai aktivasi, tulis kode di kertas, lalu konfirmasi untuk membuka Andoff.
+204	Setelah Andoff terverifikasi, pilih “Konfirmasi dengan kode dan buka Andoff”.
+205	Tinjau pengalihan di Andoff
+206	Buka Transfer ownership dan tempel nama komponen di Component-Name.
+207	Dalam mode lanjutan, pilih Protection Features, lalu General, lalu Transfer ownership.
+208	Berhenti jika Sitr tidak dapat diverifikasi atau opsi pengalihan tidak tersedia. Pembatasan mungkin ikut beralih dan pengalihan belum tentu dapat dibatalkan. Jangan ketuk Revoke atau hapus Andoff.
+209	Verifikasi kepemilikan
+210	Di Sitr, ketuk “Periksa ulang kepemilikan” sebelum aktivasi.
+211	Jika ada pembatasan dari administrator sebelumnya, buka “Tinjau pengelolaan perangkat” di Sitr dan konfirmasi pencabutannya dengan kode Anda.
+212	Untuk memasang Sitr dari komputer, kembali ke awal.
+213	Selesai
+214	Biarkan ponsel tetap terbuka dan terhubung. Tinjau setiap permintaan izin.
+215	Langkah ini gagal diselesaikan. Periksa koneksi dan alat dari Google, lalu coba lagi.
+216	Di “Proses debug nirkabel”, pilih komputer ini, ketuk “Lupakan”, lalu nonaktifkan proses debug.
+217	Nonaktifkan proses debug USB di Opsi developer, lalu cabut kabel.
+218	Menghentikan pemantauan penyiapan…
+219	Pemutusan koneksi belum dapat dipastikan. Ketuk “Lupakan” untuk komputer ini dan nonaktifkan proses debug nirkabel di ponsel.
+220	Selesaikan penyiapan di ponsel
+221	Saya sudah menghapus komputer dari perangkat tersambung dan menonaktifkan proses debug nirkabel.
+222	Saya sudah menonaktifkan proses debug USB di ponsel.
+223	Pulihkan perlindungan
+224	Membuka permintaan konfirmasi di Sitr untuk menyiapkan ulang filter. Masukkan kode hanya di ponsel.
+225	Opsi developer
+226	Membuka setelan di ponsel agar Anda dapat menonaktifkan proses debug secara manual setelah selesai.
+227	Sesi baru
+228	Kami akan memeriksa ulang ponsel dan meminta persetujuan Anda lagi.
+229	Periksa perangkat lain
+230	Koneksi ponsel
+231	Pemantauan berakhir
+232	Terhubung
+233	Memeriksa
+234	Versi terbaru ·
+235	Pemilik perangkat
+236	Kode perlindungan
+237	Siap
+238	Perlu diperbarui
+239	Menunggu pembuatan kode
+240	Gagal memverifikasi
+241	Filter keluarga
+242	Memverifikasi
+243	Setelan dari versi sebelumnya
+244	Koneksi Sitr yang selalu aktif sebelumnya
+245	Perlu dipulihkan
+246	Pembatasan dari administrator sebelumnya
+247	Pembatasan belum lengkap
+248	Koneksi VPN pihak ketiga
+249	Setelan terkunci
+250	Terkunci, koneksi belum dikonfirmasi
+251	Menunggu aktivasi
+252	Sitr mengunci setelan filter di ponsel. Tinjau hasil uji situs untuk memastikan pemblokiran berfungsi di jaringan Anda.
+253	Pemfilteran situs
+254	Pemblokiran berhasil dilewati
+255	Pengujian gagal
+256	Berhasil di jaringan saat ini
+257	Belum ada hasil pasti
+258	Filter kata kunci
+259	Nonaktif
+260	Aturan tersimpan
+261	Perbarui aturan dengan kode Anda
+262	Tinjau aturan di ponsel
+263	Kebijakan pemblokiran lain
+264	Pemeriksaan gagal
+265	Opsional. Buka “Filter kata kunci pencarian” di Sitr pada ponsel untuk mengaktifkannya dengan kode atau meninjau browser. Aturan yang tersimpan di Android belum tentu diterapkan di semua browser.
+266	Proses debug nirkabel
+267	Proses debug USB
+268	Dinonaktifkan
+269	Memeriksa dan menonaktifkan
+270	Anda konfirmasi di ponsel
+271	Periksa di ponsel
+272	Nonaktifkan otomatis setelah berhasil
+273	Nonaktifkan manual setelah selesai
+274	Biarkan kabel terhubung hingga kami memverifikasi perlindungan dan menonaktifkan proses debug USB.
+275	Android mengonfirmasi proses debug USB sudah nonaktif. Cabut kabel sekarang.
+276	Penonaktifan belum dapat dipastikan. Pastikan proses debug USB nonaktif di Opsi developer sebelum mencabut kabel.
+277	Memeriksa ponsel dan versi Sitr…
+278	Memeriksa status Sitr di ponsel…
+279	Mulai sesi baru untuk meninjau status ponsel.
+280	Pemeriksaan terakhir berhasil sebelum koneksi terputus.
+281	Status saat ini belum pasti. Koneksi terputus belum berarti proses debug sudah nonaktif.
+282	Versi Sitr dan kepemilikan perangkat tidak dapat diverifikasi. Periksa ulang ponsel.
+283	Mulai sesi baru untuk memeriksa dan memberi persetujuan lagi.
+284	Menunggu hasil pasti dari Sitr.
+285	Konfirmasi di ponsel jika diminta, lalu tunggu hasilnya.
+286	Konfirmasi di ponsel dengan kode yang Anda catat, lalu tunggu uji penjelajahan dan pemblokiran.
+287	Permintaan konfirmasi belum tentu terbuka. Buka Sitr di ponsel dan pilih “Pulihkan perlindungan”.
+288	Perbarui filter kata kunci dengan kode di ponsel.
+289	Buka “Filter kata kunci pencarian” di Sitr pada ponsel dan tinjau statusnya.
+290	Bersiap menonaktifkan proses debug USB.
+291	Buka Setelan dan cari “Opsi developer”.
+292	Selesaikan panduan awal jika muncul, lalu
+293	Buka Sitr, lalu
+294	pilih “Buat kode perlindungan”. Tulis di kertas dan konfirmasi. Jangan foto atau bagikan kode.
+295	Kode perlindungan tidak dapat diverifikasi. Periksa Sitr di ponsel. Komputer tidak akan meminta kode Anda.
+296	Ketuk “Pulihkan perlindungan”. Tulis kode baru di kertas, lalu masukkan kode lama dan baru di ponsel.
+297	Ketuk “Pulihkan perlindungan” untuk menyiapkan filter keluarga, lalu konfirmasi di ponsel dengan kode yang Anda catat. Data Anda tetap tersimpan.
+298	Pilih “Ubah kode perlindungan” di Sitr. Tulis kode baru di kertas, lalu masukkan kode lama dan baru di ponsel.
+299	Buka “Tinjau pengelolaan perangkat” di Sitr dan konfirmasi pencabutan pembatasan administrator sebelumnya dengan kode Anda.
+300	VPN pihak ketiga mungkin melewati pemblokiran. Putuskan sambungannya dan periksa lagi di Sitr pada jaringan biasa.
+301	Tinjau penyebab masalah di Sitr. Jangan mengandalkan pemblokiran hingga pengujian berhasil.
+302	Pilih “Aktifkan pemblokiran situs” di ponsel dan tunggu uji penjelajahan dan pemblokiran.
+303	Koneksi filter belum dapat dipastikan. Periksa koneksi internet dan coba lagi. Jika tidak bisa menjelajah, pilih “Tinjau pengelolaan perangkat”, lalu “Cabut pembatasan Sitr dengan kode”.
+304	Sitr sedang memeriksa jaringan. Tunggu hasilnya.
+305	Buka Sitr dan ketuk “Periksa perlindungan” di jaringan saat ini.
+306	Konfirmasi Anda dicatat hanya untuk sesi ini. Periksa status pemblokiran di Sitr setelah memutuskan koneksi.
+307	Menyelesaikan penyiapan ponsel
+308	Penyiapan ponsel selesai
+309	Periksa proses debug USB
+310	Membuka konfirmasi di ponsel
+311	Tinjau filter kata kunci
+312	Pemeriksaan perlindungan berhasil
+313	Sesi pemantauan berakhir
+314	Memverifikasi di ponsel
+315	Pemantauan langsung dihentikan
+316	Tinjau setelan perlindungan
+317	Status proses debug dikonfirmasi oleh Anda tanpa pemeriksaan otomatis.
+318	Koneksi terputus saja belum memastikan proses debug sudah nonaktif.
+319	Masukkan kode hanya di ponsel.
+320	Sitr akan mencoba menonaktifkan proses debug USB setelah penyiapan selesai.
+321	Alat dari Google tidak dapat diverifikasi. Pilih paket Platform-Tools resmi untuk Windows.
+322	Paket alat tidak lengkap atau tidak aman. Pilih file ZIP asli dari Google.
+323	Pilih file adb.exe atau paket ZIP Platform-Tools.
+324	Alat tidak dapat dibuka. Pilih file lokal yang valid dari Google.
+325	Pilih file di drive lokal.
+326	Folder penyimpanan alat tidak aman. Pilih salinan lain dari Google.
+327	Siapkan ponsel
+328	Tinjau permintaan
+329	Verifikasi perlindungan
+330	4
+331	Gulir untuk membaca detail perangkat dan peringatan sebelum menyetujui.
+332	Penjelasan
+333	Asisten perlindungan
+334	Perlindungan ponsel
+335	Perlindungan komputer
+336	Pasang atau perbarui Sitr di Android
+337	Aktifkan filter Sitr di Windows
+338	4 langkah
+339	3 langkah
+340	Hubungkan ponsel lewat kabel atau Wi-Fi, lalu tinjau permintaan pemasangan atau pembaruan.
+341	Periksa setelan Windows, pilih perlindungan yang ingin ditambahkan, lalu uji pemblokiran.
+342	Versi asisten
+343	Perangkat mana yang ingin Anda lindungi?
+344	Anda akan meninjau dan menyetujui setelan sebelum pemasangan.
+345	Penyiapan selesai
+346	Ponsel   •
+347	/4
+348	, langkah saat ini
+349	, sudah ditinjau
+350	Pilih koneksi kabel atau nirkabel dan ikuti langkah-langkah di ponsel.
+351	Kami mengenali ponsel, lalu memeriksa versi Sitr dan izin pengelolaan perangkat.
+352	Pastikan ponsel dan tindakan yang diminta sudah benar sebelum menyetujui.
+353	Selesaikan penyiapan perlindungan di ponsel dan pastikan hasilnya sebelum memutuskan koneksi.
+354	Kami menampilkan status pemblokiran saat ini di Windows dan browser.
+355	Pilih yang ingin Anda tambahkan dan tinjau dampak setelan sebelum pemasangan.
+356	Uji pemblokiran situs dan SafeSearch, lalu coba browser Anda.
+357	Sitr   |   Perlindungan ponsel dan komputer
+358	Pilih perangkat
+359	Pencarian gambar dengan Sitr
+360	Tunggu hingga proses selesai sebelum menutup jendela.
+361	Tinjau detail perangkat dan peringatan di atas sebelum menyetujui.
+362	Tinjau detailnya dan setujui jika perangkat sudah benar.
+363	Gulir untuk meninjau detail lainnya sebelum menyetujui.
+364	Ulangi
+365	Kembali
+366	Driver
+367	Tampilkan kode penyambungan
+368	Kode 6 digit
+369	Ponsel saya sudah disambungkan
+370	Browser tidak dapat dibuka. Periksa setelan browser default di Windows.
+371	Daftar sumber gambar tidak tersedia.
+372	Daftar sumber gambar tidak valid.
+373	Daftar sumber gambar kosong.
+374	Daftar pencarian tidak ditemukan di Asisten Sitr.
+375	Daftar pencarian tidak lengkap.
+376	Daftar pemeriksaan gambar tidak lengkap.
+377	Kueri pencarian kosong.
+378	Jumlah kueri pencarian tidak valid. Kebijakan browser belum disiapkan.
+379	Pemulihan DNS belum dapat dipastikan. Layanan tetap berjalan agar koneksi tidak terputus.
+380	Setelan layanan berubah. Periksa lagi terlebih dahulu.
+381	Layanan lokal Sitr gagal dimulai.
+382	Uji pemblokiran dan SafeSearch gagal. Perubahan pemeriksaan tiga penyedia dibatalkan.
+383	Ada kebijakan DNS sebelumnya. Periksa lagi.
+384	Uji DNS dan SafeSearch gagal. Aturan baru Sitr dihapus.
+385	Perlindungan tetap aktif setelah asisten ditutup. Perlindungan tidak dapat dinonaktifkan dari aplikasi Sitr.
+386	Pasang SitrFamilyDNS, jalankan saat Windows dimulai, dan arahkan DNS publik ke layanan ini. Nama domain dikirim dalam bentuk terenkripsi ke CleanBrowsing, Cloudflare Family, dan AdGuard Family. Iklan dan pelacak mungkin diblokir. Penjelajahan bisa terhenti jika layanan berhenti. Pengecualian DNS pribadi tetap berlaku.
+387	Sitr akan memasang perlindungan yang dipilih untuk semua pengguna komputer ini dan mempertahankan kebijakan administrator lainnya.
+388	• Arahkan DNS publik ke CleanBrowsing Family. Nama domain mungkin dikirim tanpa enkripsi.
+389	• Wajibkan SafeSearch di Google dan Bing jika tersedia serta gunakan DNS sistem di Brave, Chrome, dan Edge.
+390	• Tambahkan aturan kata kunci yang kurang di Brave, Chrome, dan Edge serta perbarui aturan Sitr sebelumnya.
+391	• Aktifkan Mode Terbatas tingkat sedang untuk YouTube di Brave, Chrome, dan Edge.
+392	Sitr  •  Perlindungan komputer
+393	Lanjutkan?
+394	Perubahan tidak dapat diselesaikan. Tinjau status layanan dan kebijakan di halaman Perlindungan komputer.
+395	Gambar Sitr
+396	Galeri Sitr tidak dapat dibuka. Pastikan Microsoft Edge WebView2 Runtime sudah terpasang dan diperbarui.
+397	Buka Sitr tanpa hak administrator untuk menggunakan galeri gambar.
+398	Tutup
+399	Menyiapkan pemeriksaan gambar di komputer…
+400	Penerapan filter Sitr di Windows belum dapat dipastikan. Tinjau status perlindungan.
+401	Aturan Sitr gagal dihapus. Tinjau status perlindungan.
+402	Filter tiga penyedia belum dipastikan aktif di Windows.
+403	Setelan filter tiga penyedia belum sepenuhnya pulih. Biarkan layanan Sitr tetap berjalan.
+404	Kebijakan nama domain Windows tidak dapat dibaca.
+405	Kecocokan aturan lokal Sitr belum dapat dipastikan.
+406	Tunggu hingga kebijakan nama domain selesai diubah, lalu coba lagi.
+407	Windows terlalu lama merespons. Periksa ulang status perlindungan.
+408	Kebijakan nama domain Windows tidak dapat diverifikasi atau permintaan tidak dapat dijalankan dengan aman.
+409	Periksa komputer
+410	Pilih perlindungan
+411	Memproses di komputer ini
+412	Dengan persetujuan administrator Windows
+413	Komputer   •
+414	dari 3   •
+415	Memeriksa komputer Anda
+416	Meninjau status perlindungan
+417	Memeriksa setelan Windows dan aturan pencarian di Brave, Chrome, dan Edge.
+418	Komputer tidak dapat diperiksa
+419	Setelan tidak dapat dibaca. Periksa izin Windows dan coba lagi.
+420	Konfirmasi pemasangan
+421	Tinjau permintaan Windows dan detail perlindungan di jendela Sitr sebelum menyetujui.
+422	Pemasangan belum dimulai. Setelan perlindungan tidak berubah.
+423	Gagal memperoleh izin administrator Windows. Pemasangan belum dimulai.
+424	Permintaan perlindungan lain sedang diproses. Tunggu hingga selesai.
+425	Pemasangan belum selesai. Tinjau status di bawah sebelum mencoba lagi.
+426	Uji pemblokiran dan SafeSearch berhasil dengan pemeriksaan tiga penyedia.
+427	Buka ulang semua browser untuk menerapkan aturan baru, lalu uji browser Anda.
+428	Uji pemblokiran situs dan SafeSearch berhasil.
+429	Menguji pemblokiran situs
+430	Memeriksa penjelajahan, SafeSearch, dan pemblokiran domain uji tanpa membuka halaman.
+431	Uji pemblokiran situs dan Google SafeSearch lewat DNS berhasil.
+432	Pemblokiran dan SafeSearch belum dapat dipastikan berfungsi bersamaan. Periksa koneksi dan uji lagi.
+433	Kata kunci
+434	1.000 aturan
+435	Pembaruan tersedia
+436	Belum disetel
+437	Daftar tidak lengkap
+438	Uji
+439	Gagal membuka
+440	untuk pengujian.
+441	Kami akan membuka kueri uji yang aman. Pesan pemblokiran oleh administrator menandakan keberhasilan. Jika hasil muncul, buka ulang browser dan coba lagi.
+442	Cari dengan Sitr
+443	Pemeriksaan kata kunci
+444	Sitr memeriksa kueri di komputer sebelum mengirimnya ke mesin telusur pilihan Anda.
+445	Kueri pencarian
+446	Sitr hanya memeriksa gambar di galeri. Hasil pemeriksaan bisa keliru.
+447	Membuka Google di browser. Mesin telusur mungkin menyimpan kueri Anda.
+448	Masukkan kueri pencarian.
+449	Sitr memblokir kueri ini sebelum dikirim. Coba pencarian lain.
+450	Gambar Bing yang diperiksa
+451	Pemeriksaan gambar
+452	Sitr meninjau sumber dan deskripsi gambar, lalu memeriksa gambar di komputer. Jika pemeriksaan gagal, gambar tetap tersembunyi.
+453	Google Penelusuran
+454	Sitr memeriksa kueri, lalu membuka hasil di browser eksternal.
+455	Tekan Enter untuk mencari gambar dengan pemeriksaan.
+456	Hasil pemeriksaan komputer
+457	Semua pengguna Windows
+458	Filter situs
+459	DNS tidak dapat diperiksa
+460	Pemeriksaan tiga penyedia aktif
+461	Pemeriksaan tiga penyedia perlu ditinjau
+462	Kebijakan DNS sebelumnya
+463	Filter keluarga Sitr
+464	Tersedia untuk dipasang
+465	Layanan pemeriksaan tiga penyedia berjalan saat Windows dimulai dan memeriksa nama domain lewat HTTPS.
+466	DNS memeriksa nama situs. Uji pemblokiran untuk memastikan filter merespons di jaringan Anda.
+467	SafeSearch
+468	Tersimpan
+469	Kebijakan sebelumnya berbeda
+470	Browser menerapkan SafeSearch di Google dan Bing jika tersedia.
+471	Beberapa aturan belum ada
+472	Aturan mencakup tautan pencarian langsung di Brave, Chrome, dan Edge. Hasil yang berubah di dalam halaman mungkin lolos.
+473	Pembatasan YouTube
+474	Opsional
+475	Mewajibkan Mode Terbatas tingkat sedang di browser meskipun YouTube dikecualikan dari filter situs.
+476	Kebijakan browser lain tetap dipertahankan. Beberapa situs mungkin masih dapat diakses.
+477	DNS tidak dapat diperiksa. Anda tetap dapat menyetel browser saja.
+478	Pemeriksaan tiga penyedia belum dipastikan berfungsi. Periksa lagi. Jika masalah berlanjut, hubungi administrator Windows.
+479	Kami tidak akan mengganti aturan DNS atau layanan yang kepemilikannya tidak dapat diverifikasi.
+480	Beberapa situs mungkin lolos dari pemeriksaan karena pengecualian DNS (
+481	Nama domain dikirim dalam bentuk terenkripsi ke CleanBrowsing, Cloudflare Family, dan AdGuard Family.
+482	Lengkapi perlindungan
+483	Tinjau pembaruan
+484	Uji pemblokiran situs
+485	Uji situs
+486	Kami memeriksa pemblokiran domain uji dan SafeSearch lewat DNS tanpa membuka halaman. Gunakan tombol browser untuk menguji kata kunci.
+487	Opsi lainnya
+488	Periksa ulang setelan
+489	Pilih browser untuk menguji kata kunci. Pesan pemblokiran menandakan keberhasilan.
+490	Uji situs tidak mencakup kata kunci pencarian.
+491	Kami tidak mengubah setelan komputer.
+492	Penambahan berlaku bagi semua pengguna Windows.
+493	Filter keluarga lewat CleanBrowsing Family
+494	Mengarahkan DNS ke filter keluarga di Windows. Nama domain mungkin dikirim tanpa enkripsi.
+495	Pasang filter keluarga
+496	Nama domain mungkin dikirim tanpa enkripsi.
+497	Perbarui filter kata kunci pencarian
+498	Filter kata kunci pencarian
+499	Memblokir 321 frasa di tautan pencarian Google dan Bing. Pemeriksaan gambar hanya tersedia di Sitr.
+500	Perbarui filter kata kunci
+501	Pasang filter kata kunci
+502	SafeSearch lewat DNS Windows
+503	Mengaktifkan SafeSearch di Brave, Chrome, dan Edge serta menggunakan setelan DNS Windows.
+504	Pasang SafeSearch
+505	Pembatasan YouTube  •  Opsional
+506	Mewajibkan Mode Terbatas tingkat sedang di browser meskipun YouTube dikecualikan dari DNS.
+507	Pasang pembatasan YouTube
+508	Pasang yang dipilih
+509	Pemeriksaan tiga penyedia bersifat opsional dan terpisah
+510	Layanan ini berjalan saat Windows dimulai dan mengirim nama domain terenkripsi ke CleanBrowsing, Cloudflare Family, dan AdGuard Family. Iklan juga mungkin diblokir.
+511	Pasang pemeriksaan tiga penyedia
+512	Beberapa aturan mungkin tidak berlaku pada profil Edge yang ditautkan ke akun Microsoft.
+513	Perlu izin administrator. Perlindungan tidak dapat dinonaktifkan dari asisten.
+514	Ada layanan atau file lain dengan nama yang sama. Kami tidak mengubahnya.
+515	Jalur layanan Sitr tidak valid.
+516	Versi layanan berbeda. Minta administrator Windows memverifikasi layanan Sitr.
+517	Koneksi ketiga penyedia atau pengoperasian layanan belum dapat dipastikan. DNS tidak diarahkan ke layanan ini.
+518	Layanan belum dapat dipastikan akan berjalan kembali.
+519	Layanan pemeriksaan berubah. Kami tidak menghapusnya.
+520	Layanan lain bergantung pada Sitr. Kami tidak menghentikannya.
+521	Pemasangan yang belum selesai gagal dibatalkan. Periksa ulang perlindungan.
+522	Kebijakan browser berubah. Periksa lagi.
+523	Aturan Sitr belum dihapus.
+524	Setelan browser belum dipastikan tersimpan.
+525	Pembaruan aturan belum selesai. Periksa ulang perlindungan untuk memastikan setelan.
+526	Tentang ponsel
+527	Proses debug USB
+528	Di Setelan, buka “Tentang ponsel”. Di Samsung, buka “Informasi perangkat lunak”. Ketuk “Nomor bentukan” 7 kali. Jika Opsi developer sudah terlihat, lanjutkan ke langkah berikutnya.
+529	Kembali ke Setelan dan buka “Opsi developer” di bagian bawah daftar atau di “Sistem”. Aktifkan proses debug USB sementara dan izinkan hanya komputer ini.
+530	Di Setelan, buka “Opsi developer”. Aktifkan proses debug nirkabel, lalu ketuk namanya untuk melihat kedua metode penyambungan. Gunakan jaringan pribadi tepercaya.
+531	Di mana letaknya?
+532	Tampilkan langkah untuk
+533	Lihat langkah di sini atau pilih ponsel yang terhubung dan sudah diberi izin untuk membuka setelannya.
+534	Memeriksa koneksi ponsel
+535	Pilih ponsel
+536	Kami hanya akan membuka halaman setelan. Anda sendiri yang mengaktifkan proses debug.
+537	Buka “
+538	Buka setelan di
+539	Lihat langkah di setelan ponsel
+540	Membuka Setelan di ponsel
+541	Informasi perangkat lunak
+542	Lanjutkan di ponsel
+543	Sudah membuka “
+544	” di ponsel yang dipilih.
+545	Di Samsung, buka “Informasi perangkat lunak”.
+546	Ketuk “Nomor bentukan” 7 kali dan masukkan kode kunci ponsel jika diminta.
+547	Aktifkan “Proses debug USB”, sambungkan kabel data, lalu beri izin ke komputer tepercaya.
+548	Aktifkan “Proses debug nirkabel” dan ketuk namanya.
+549	Pilih metode penyambungan yang sama di ponsel dan komputer.
+550	Kembali ke koneksi
+551	Opsi developer belum muncul?
+552	Sitr tidak akan mengubah Opsi developer untuk Anda.
+553	Setelan tidak dapat dibuka otomatis. Ikuti langkah di ponsel.
+554	Buka Setelan
+555	Pilih “Tentang ponsel” di bagian bawah daftar.
+556	Anda juga dapat mencari “Tentang ponsel” di Setelan.
+557	Cari “Nomor bentukan”
+558	Di Samsung, buka “Informasi perangkat lunak” dahulu.
+559	Dalam bahasa Inggris, cari Build number di Software information.
+560	Ketuk 7 kali
+561	Masukkan kode kunci ponsel jika diminta.
+562	Ketuk Nomor bentukan hingga ponsel mengonfirmasi mode developer aktif, lalu kembali ke Setelan.
+563	Berikutnya · Proses debug nirkabel
+564	Berikutnya · Proses debug USB
+565	Opsi developer sudah terlihat? Langsung lanjut ke langkah berikutnya.
+566	Buka “Opsi developer”
+567	Di bagian bawah Setelan atau di “Sistem”.
+568	Jika belum muncul, pilih “Opsi developer belum muncul?” di bagian bawah jendela.
+569	Aktifkan “Proses debug USB”
+570	Cari di bagian “Proses debug”.
+571	Buka kunci layar dan ketuk “Izinkan”, lalu pilih “Periksa ponsel” di sini.
+572	Jika permintaan izin tidak muncul, coba kabel data lain dan pilih “Transfer file” di notifikasi USB.
+573	Aktifkan proses debug nirkabel
+574	Hubungkan kedua perangkat ke Wi-Fi yang sama dan ketuk nama setelan.
+575	Pilih metode penyambungan
+576	Gunakan pemindai di Setelan atau kode 6 digit.
+577	Pilih “Sambungkan perangkat dengan kode QR” di Proses debug nirkabel. Jika memakai angka, biarkan jendela di ponsel tetap terbuka.
+578	Aktifkan proses debug sementara hanya dengan komputer tepercaya.
+579	Proses debug memberi akses luas. Hanya izinkan komputer tepercaya.
+580	Langkah terakhir “
+581	”. Arahkan kursor ke ikon untuk melihat penjelasan.
+582	Mulai dari Setelan ponsel. Arahkan kursor ke ikon atau klik ikon untuk melihat penjelasan.
+583	Tersisa 3 langkah
+584	Tersisa 2 langkah
+585	Tersisa 1 langkah
+586	Langkah terakhir
+587	Pemeriksaan otomatis berhenti. Pilih “Periksa lagi” untuk melanjutkan.
+588	Pemantauan berhenti. Periksa koneksi perangkat yang sama dan coba lagi. Persetujuan Anda tidak akan dialihkan ke perangkat lain.
+589	Memeriksa koneksi nirkabel
+590	Koneksi ponsel belum dapat dipastikan. Sambungkan lagi.
+591	Memutuskan koneksi ponsel ini
+592	Pastikan koneksi terputus
+593	Pemutusan koneksi belum dapat dipastikan. Di “Proses debug nirkabel”, pilih komputer ini, ketuk “Lupakan”, lalu nonaktifkan proses debug.
+594	Coba lagi
+595	Kelola akun
+596	Setelan  →  Akun dan pencadangan  →  Kelola akun
+597	Setelan  →  Sandi dan akun
+598	Folder Aman
+599	Profil kerja
+600	Cari di Setelan “
+601	”. Hubungi administrator profil sebelum melakukan perubahan.
+602	Jaringan pribadi virtual (VPN)
+603	Koneksi  →  Pengaturan koneksi lainnya  →  VPN
+604	Jaringan & internet  →  VPN
+605	Periksa ponsel
+606	Buka Setelan secara manual.
+607	Memeriksa kesiapan secara otomatis
+608	Kami akan kembali ke hasil saat status berubah. Tidak ada yang dipasang tanpa persetujuan Anda.
+609	Jangan hapus akun atau profil. Pendaftaran di perangkat baru mungkin lebih sesuai.
+610	Jangan ubah setelan yang diwajibkan administrator lain.
+611	Pemeriksaan diulang setiap 8 detik hingga 10 menit.
+612	Sesi ponsel berubah. Pastikan perangkat benar dan periksa lagi.
+613	Nirkabel
+614	Kabel USB
+615	Untuk Android 11 atau yang lebih baru. Gunakan pemindai proses debug nirkabel atau kode penyambungan 6 digit.
+616	Hubungkan ponsel dengan kabel data dan beri izin ke komputer tepercaya.
+617	Komputer ini
+618	Buka Proses debug nirkabel
+619	Ketuk namanya di Opsi developer.
+620	Pilih “Sambungkan perangkat dengan kode QR”
+621	Pindai kode hanya dengan pemindai di Setelan.
+622	Ponsel Android
+623	Sudah terhubung  ·
+624	Sudah terhubung lewat Wi-Fi
+625	Cocokkan alamat  ·
+626	Cocokkan port penyambungan  ·
+627	Masukkan kode
+628	Ponsel yang disambungkan
+629	Pastikan kedua perangkat tetap di jaringan Wi-Fi yang sama.
+630	Kode penyambungan komputer ini dengan ponsel, juga tersedia dalam bentuk kode 6 digit
+631	Kode tidak dapat ditampilkan. Coba sambungkan dengan angka.
+632	Pilih ponsel Anda dari daftar.
+633	Jika tidak muncul, periksa jaringan dan sambungkan ulang dengan kode QR atau angka.
+634	Pilih “Sambungkan perangkat dengan kode penyambungan”
+635	Biarkan angka tetap terlihat dan pilih ponsel Anda di sini.
+636	Masukkan 6 digit di asisten. Jika waktu habis, buka ulang jendela penyambungan di ponsel.
+637	Mencari ponsel yang pernah terhubung…
+638	Menunggu kode dipindai…
+639	Menunggu jendela penyambungan dibuka di ponsel…
+640	Pastikan nama ponsel benar sebelum memeriksa.
+641	Penyambungan memberi komputer ini akses proses debug.
+642	Masukkan kode hanya di komputer tepercaya.
+643	Kode penyambungan kedaluwarsa. Tampilkan kode baru saat ponsel siap.
+644	Pencarian ponsel berhenti. Buka jendela penyambungan dan cari lagi.
+645	Tersisa
+646	Ponsel tidak dapat ditemukan. Periksa Wi-Fi dan alat Android.
+647	Memeriksa ulang koneksi jaringan…
+648	Lebih dari satu ponsel muncul untuk kode yang sama. Tampilkan kode baru untuk satu ponsel saja.
+649	Memverifikasi ponsel yang dipilih
+650	Menyambungkan ponsel ke komputer ini
+651	Masukkan kode penyambungan
+652	Biarkan jendela penyambungan tetap terbuka di ponsel.
+653	Alamat penyambungan  ·
+654	Enam digit yang terlihat di ponsel
+655	Kode sekali pakai. Jangan bagikan kepada siapa pun.
+656	Sambungkan dan periksa ponsel
+657	Masukkan 6 digit penyambungan sesuai yang terlihat di ponsel.
+658	Hubungkan kembali secara nirkabel
+659	Buka “Proses debug nirkabel” di ponsel. Jika sudah terhubung, ponsel akan muncul di daftar.
+660	Kode QR baru
+661	Cari lagi
+662	Ponsel tidak muncul?
+663	Periksa Wi-Fi
+664	Gunakan jaringan pribadi yang sama untuk kedua perangkat.
+665	Jaringan tamu mungkin mencegah perangkat saling menemukan.
+666	Tampilkan Opsi developer
+667	Dari “Tentang ponsel”
+668	Buka pemindai penyambungan
+669	Tampilkan 6 digit
+670	Proses debug nirkabel, lalu “Sambungkan perangkat dengan kode QR”
+671	Proses debug nirkabel, lalu “Sambungkan perangkat dengan kode penyambungan”
+672	Tidak ada jaringan bersama?
+673	Coba hotspot Windows yang dilindungi sandi.
+674	Jika komputer mendukung hotspot, hubungkan ponsel ke hotspot, lalu kembali ke Sitr dan coba lagi.
+675	Setelan hotspot Windows
+676	Buka Setelan Windows, pilih Jaringan & internet, lalu Hotspot seluler jika tersedia.
+677	Masukkan alamat ponsel secara manual
+678	Jika jaringan menghalangi penemuan perangkat, gunakan kabel data.
+679	Gunakan kabel
+680	Beberapa alamat muncul untuk kode penyambungan yang sama. Tampilkan kode baru dan pindai dengan satu ponsel.
+681	Detail penyambungan berubah. Pilih ulang ponsel atau pindai kode baru.
+682	Koneksi tidak cocok dengan ponsel yang dipilih. Nonaktifkan proses debug nirkabel dan sambungkan lagi, atau gunakan kabel.
+683	Alamat koneksi aman tidak dikenali. Periksa alamat dan pastikan jaringan mengizinkan penemuan perangkat, atau gunakan kabel.
+684	Ponsel sudah terhubung. Jika pekerjaan sebelumnya selesai, pilih komputer ini di ponsel, ketuk “Lupakan”, lalu coba lagi.
+685	Penyambungan belum dapat dipastikan. Pindai kode QR baru dengan ponsel.
+686	Penyambungan belum dapat dipastikan. Buka jendela penyambungan di ponsel dan gunakan kode baru.
+687	Pindai kode QR baru.
+688	Tutup koneksi sebelumnya dahulu.
+689	Siapkan koneksi nirkabel
+690	Android 11 atau lebih baru  •  Hubungkan kedua perangkat ke Wi-Fi pribadi yang sama.
+691	Ketuk nama “Proses debug nirkabel”
+692	Pilih penyambungan dengan kode QR atau angka.
+693	Pilih metode yang sama di sini dan di ponsel. Jika menggunakan angka, biarkan jendela kode 6 digit tetap terbuka di ponsel.
+694	Gunakan pemindai proses debug nirkabel. Kamera biasa tidak mendukung penyambungan.
+695	Menyiapkan koneksi nirkabel
+696	Contoh port
+697	Contoh alamat lengkap
+698	Penyambungan manual
+699	Masukkan alamat untuk memilih ponsel tertentu. Jaringan harus mengizinkan penemuan perangkat.
+700	Buka “Proses debug nirkabel”
+701	Masukkan “Alamat IP & port” dari halaman ini
+702	Gunakan komputer tepercaya. Proses debug memberi akses ke ponsel.
+703	Lanjutkan
+704	Masukkan alamat jaringan pribadi lengkap dengan port seperti pada contoh, atau gunakan kabel.
+705	Memverifikasi alamat ponsel
+706	Sambungkan komputer ini
+707	Ketuk “Sambungkan perangkat dengan kode penyambungan”
+708	Biarkan jendela tetap terbuka. Masukkan angka setelah
+709	: lalu kode penyambungan.
+710	Port penyambungan
+711	Kode penyambungan 6 digit
+712	Setelah selesai, pilih komputer ini, ketuk “Lupakan”, lalu nonaktifkan proses debug nirkabel.
+713	Masukkan hanya port penyambungan baru dari jendela kode. Port ini berbeda dari port koneksi.
+714	Masukkan kode penyambungan sementara 6 digit dari ponsel.
+715	Mencocokkan ponsel dan memverifikasi izin
+716	5
+717	Tersisa 4 langkah
+718	Tersisa satu langkah
+719	Tidak dapat mengaktifkan dari sini
+720	Tinjau metode aktivasi
+721	Sebelumnya
+722	Bagaimana Anda akan menghubungkan ponsel ke komputer?
+723	Samsung
+724	Hubungkan dengan kabel
+725	Metode aktivasi lainnya
+726	Nomor bentukan
+727	Buka “Tentang ponsel”
+728	Opsi developer sudah terlihat
+729	Izinkan koneksi kabel
+730	Proses debug USB
+731	Buka setelan Wi-Fi
+732	Buka Opsi developer
+733	Saya sudah mengaktifkan proses debug nirkabel
+734	Saya sudah mengaktifkan proses debug
+735	Sambungkan komputer dengan ponsel
+736	Beri izin ke komputer tepercaya
+737	Sambungkan perangkat dengan kode QR
+738	Izinkan
+739	Ponsel saya muncul di asisten
+740	Menunggu hasil pemeriksaan
+741	Belum ada hasil terbaru. Periksa koneksi ponsel, lalu periksa lagi dari asisten di komputer.
+742	Aktivasi dijeda
+743	Asisten terhubung. Tinjau hasil pemeriksaan di komputer.
+744	Periksa ulang kepemilikan
+745	Android belum mengonfirmasi pemberian hak pengelolaan. Tinjau hasil di asisten.
+746	Setelah menonaktifkan administrator perangkat, Anda dapat menghapus Sitr dari Setelan.
+747	Menghapus aplikasi akan menghentikan filter lokalnya.
+748	Langkah 2 dari 2  ·  Hasil penetapan
+749	Setelah penyiapan Android
+750	Permintaan Android, tanda tangan Sitr, atau hak pemilik perangkat tidak dapat diverifikasi. Sitr tidak menyetujui penyelesaian penyiapan.
+751	Sitr kini menjadi pemilik perangkat
+752	Sitr telah memastikan Android menetapkannya sebagai pemilik perangkat. Melanjutkan hanya mengonfirmasi penetapan ini.
+753	Buka Sitr, buat kode perlindungan, dan simpan di tempat aman. Aktifkan pemblokiran dan uji jaringan sebelum mengunci setelan sistem.
+754	Melanjutkan tidak akan mengubah setelan DNS, menjalankan VPN, atau otomatis membuat kode perlindungan.
+755	Saya mengerti, lanjutkan penyiapan Android
+756	Gunakan hanya komputer tepercaya. Anda sendiri yang mengaktifkan proses debug di setelan ponsel.
+757	Tampilkan Opsi developer
+758	Koneksi nirkabel memerlukan Android 11 atau lebih baru dan dukungan Wi-Fi. Coba kabel.
+759	Tampilkan semua langkah koneksi
+760	Pastikan proses debug nonaktif setelah selesai. Jika menggunakan koneksi nirkabel, ketuk “Lupakan” untuk komputer.
+761	Halaman tidak dapat dibuka. Buka Setelan dan ikuti langkah secara manual.
+762	Memeriksa filter
+763	• Cadangan 443
+764	• Terenkripsi 853
+765	Menunggu koneksi pemeriksaan tiga penyedia
+766	Menunggu konfirmasi koneksi ke filter keluarga. Penjelajahan mungkin terhenti sementara.
+767	• Pemeriksaan tiga penyedia
+768	• Filter keluarga CleanBrowsing
+769	Sitr • Perlindungan lokal
+770	Koneksi Sitr
+771	Permintaan pengalihan belum dapat dipastikan. Pastikan Anda memiliki kode perlindungan, lalu pilih “Periksa ulang kepemilikan”.
+772	Persetujuan Anda tidak dapat disimpan di perangkat ini. Coba lagi.
+773	Sitr menerima notifikasi pengalihan pengelolaan saat persetujuan Anda masih berlaku.
+774	Android mengonfirmasi pengalihan pengelolaan, tetapi pengalihan ini tidak dapat dicocokkan dengan permintaan sebelumnya di perangkat. Tinjau pembatasan sebelum mengubahnya.
+775	Sitr didaftarkan sebagai administrator perangkat saat penyiapan awal.
+776	Asisten Sitr di Windows memverifikasi kepemilikan perangkat.
+777	Pengelolaan dikonfirmasi. Periksa perlindungan di Sitr untuk memastikan pemblokiran berfungsi.
+778	Langkah 1 dari 2  ·  Pilih pengelolaan
+779	Apa arti pengelolaan penuh?
+780	Versi Sitr atau identitas administrator perangkat tidak dapat diverifikasi. Sitr tidak mengirim pilihan apa pun ke Android.
+781	Android tidak menyediakan opsi pengelolaan penuh perangkat ini. Sitr tidak akan membuat profil kerja sebagai gantinya.
+782	Pengelolaan perangkat sepenuhnya
+783	Lanjutkan hanya jika Anda pemilik perangkat atau mendapat izin pemilik untuk mengelolanya sepenuhnya.
+784	Pengelolaan memungkinkan Sitr mengunci setelan jaringan dan mencegah penghapusan aplikasi dengan cara biasa. Untuk mengakhiri pengelolaan nanti, Anda mungkin perlu menghapus data perangkat.
+785	Setelah Anda menyetujui, Sitr akan memverifikasi status administratornya. Setelah penyiapan selesai, buka Sitr untuk membuat kode perlindungan, mengaktifkan pemblokiran, dan mengujinya.
+786	Saya setuju Sitr mengelola perangkat sepenuhnya
+787	Penyiapan tidak dapat diselesaikan
+788	Sitr tidak mengaktifkan pemblokiran atau mengunci jaringan pada langkah ini. Jika Android memblokir pendaftaran, hubungi administrator organisasi.
+789	Sitr  ·  Penyiapan Android
+790	Status perlindungan
+791	Jika penyiapan yang sudah dimulai dibatalkan, Android mungkin meminta Anda menghapus data perangkat. Baca pesan sistem sebelum memutuskan.
+792	Kembali ke panduan penyiapan tanpa menyetujui
+793	Pemeriksaan gambar gagal dimulai. Gambar tetap tersembunyi.
+794	Detail perlindungan
+795	Setelan DNS
+796	Perlindungan aplikasi
+797	Pemeriksaan jaringan
+798	Periksa perlindungan
+799	Cari dengan Sitr • Pemeriksaan gambar
+800	Pemeriksaan tiga penyedia
+801	Koneksi cadangan
+802	Tinjau pengelolaan perangkat
+803	Kode perlindungan diubah.
+804	Uji kemungkinan melewati pemblokiran
+805	Aktifkan notifikasi jaringan
+806	Panduan awal
+807	Privasi dan batas perlindungan
+808	Akhiri pengelolaan Sitr
+809	Sitr  •  Versi
+810	Bagaimana cara kerja pemblokiran?
+811	Dalam mode biasa, Android mengirim nama situs terenkripsi ke CleanBrowsing lewat DNS Pribadi. Sitr tidak menyimpan riwayat penjelajahan.
+812	Saat diaktifkan, koneksi aplikasi melewati VPN lokal. Kueri DNS terenkripsi dikirim ke filter keluarga lewat port 853 atau HTTPS di port 443. Sitr tidak mengirim isi koneksi Anda ke server VPN. Android mungkin menggunakan data seluler jika Wi-Fi tidak tersedia.
+813	Pemeriksaan tiga penyedia opsional
+814	Sitr juga menanyakan nama domain ke Cloudflare Family dan AdGuard Family lewat HTTPS. Keputusan disimpan di memori selama 30 detik tanpa mencatat riwayat penjelajahan. Sitr tidak membaca teks pencarian dari koneksi terenkripsi.
+815	Filter kata kunci opsional
+816	Pilih browser yang menerima aturan di antara Brave, Chrome, dan Edge. Sitr tidak memantau layar atau keyboard. “Cari dengan Sitr” memeriksa kueri di ponsel terlebih dahulu.
+817	Jika Anda memilih gambar Bing, Bing menerima kueri yang diizinkan dan mungkin menyimpannya. Sitr mencocokkan sumber gambar dengan daftar domain lokal serta memeriksa deskripsi dan gambar mini di ponsel. Klasifikasi bisa keliru dan hanya berlaku untuk Gambar Sitr.
+818	Apa yang dipastikan lewat pemeriksaan?
+819	Kami menguji pemblokiran domain aman, Google SafeSearch, dan Mode Terbatas tingkat sedang di YouTube, lalu meminta file kecil dari Google dan Mozilla untuk memastikan penjelajahan berfungsi. Uji dasar tidak memastikan respons setiap penyedia tambahan atau penerapan aturan kata kunci. Uji setiap browser di “Filter kata kunci pencarian”.
+820	Apa batas pemblokiran?
+821	Beberapa aplikasi dapat memakai DNS sendiri atau VPN untuk melewati pemblokiran.
+822	Jika koneksi internet terputus
+823	Buka Pemeriksaan jaringan. Sitr memeriksa Wi-Fi meski Anda menggunakan data seluler. Jika filter tidak dapat diverifikasi pada kedua koneksi, coba jaringan tepercaya.
+824	Bagaimana cara menonaktifkan perlindungan?
+825	Pilih “Tinjau pengelolaan perangkat”, lalu “Cabut pembatasan Sitr dengan kode”. Untuk mengakhiri kepemilikan, pilih “Akhiri pengelolaan Sitr”. Tidak ada kode utama atau pemulihan jarak jauh.
+826	Administrator biasa
+827	Tidak dikelola
+828	Sekarang
+829	1 menit lalu
+830	2 menit lalu
+831	Sekitar
+832	menit lalu
+833	Koneksi lokal Sitr
+834	Terdeteksi cara melewati pemblokiran
+835	Memverifikasi…
+836	Identitas Sitr tidak dapat diverifikasi
+837	Perlindungan nonaktif
+838	Tinjau pembatasan sebelumnya
+839	Buat kode perlindungan Anda
+840	Selesaikan pembaruan perlindungan
+841	Tinjau perlindungan perangkat
+842	Selesaikan penyiapan Sitr
+843	Memeriksa perlindungan setelah pembaruan
+844	Memeriksa perlindungan
+845	Pemblokiran situs aktif
+846	Pemeriksaan menemukan masalah
+847	Perlindungan belum dikonfirmasi
+848	Permintaan terenkripsi mencapai server lain dan memperoleh alamat domain uji. Beberapa aplikasi mungkin melewati filter.
+849	Biarkan Sitr tetap terbuka selama kami memverifikasi setelan.
+850	Periksa versi yang ditandatangani sebelum melanjutkan aktivasi.
+851	Sitr perlu mengelola perangkat sepenuhnya untuk memblokir situs pornografi dan mengunci setelan. Lihat metode aktivasi.
+852	Anda memerlukan kode untuk mengubah atau menonaktifkan perlindungan. Simpan di tempat aman sebelum melanjutkan.
+853	Administrator sebelumnya masih membatasi setelan DNS. Tinjau pembatasan sebelum menjalankan Sitr.
+854	Catatan kode tidak dapat diverifikasi. Tinjau pengelolaan perangkat tanpa menghapus data.
+855	Android masih memilih koneksi Sitr sebelumnya. Konfirmasi dengan kode untuk menghapusnya dan mengaktifkan pemblokiran di jaringan biasa.
+856	Ditemukan setelan yang tersimpan dari versi sebelumnya. Konfirmasi dengan kode untuk menyiapkan pemblokiran situs di jaringan biasa.
+857	Filter sebelumnya masih terpasang. Pilih “Pulihkan perlindungan” dan konfirmasi dengan kode untuk mengaktifkan filter keluarga dan pembatasan YouTube.
+858	Koneksi cadangan belum selesai diverifikasi. Verifikasi ulang dengan kode atau tinjau pengelolaan perangkat.
+859	Tinjau setelan Sitr dan pulihkan pembatasan yang hilang dengan kode yang Anda catat. Pengelolaan perangkat dan data Anda tetap sama.
+860	Sitr akan menyiapkan filter keluarga dan menguji penjelajahan serta pemblokiran sebelum mengunci setelan DNS.
+861	Hubungkan ke Wi-Fi atau aktifkan data seluler, lalu periksa lagi.
+862	Koneksi filter lokal belum dapat dipastikan. Penjelajahan mungkin terhenti hingga Sitr terhubung ke server filter keluarga. Periksa jaringan.
+863	VPN pihak ketiga mungkin melewati filter. Putuskan sambungannya dan periksa lagi.
+864	Selesaikan proses login ke jaringan dan periksa lagi.
+865	Android belum mengonfirmasi koneksi terenkripsi. Tinjau hasil pemeriksaan Wi-Fi atau coba jaringan lain.
+866	Periksa kode perlindungan di ponsel sebelum mengandalkan pemblokiran.
+867	Perubahan jaringan tidak dapat dilacak. Buka ulang Sitr dan periksa lagi perlindungan.
+868	Memeriksa pemblokiran, SafeSearch, dan koneksi internet tanpa membuka konten yang diblokir.
+869	Pemeriksaan pembaruan selesai. Anda dapat memulihkan perlindungan bila perlu.
+870	Hanya hasil pemeriksaan jaringan
+871	Memeriksa jaringan tanpa mengaktifkan perlindungan…
+872	Tidak ada koneksi internet.
+873	Di Android 10, Sitr mencegah penghapusan aplikasi, tetapi belum tentu mencegah penghentian paksa atau penghapusan data.
+874	Status perangkat
+875	Identitas belum dikonfirmasi
+876	Akses terbatas
+877	Belum diaktifkan
+878	Pemblokiran mungkin bisa dilewati
+879	Pemeriksaan berhasil
+880	Tinjau pemeriksaan
+881	Setelan DNS terkunci
+882	Nonaktif
+883	Filter sebelumnya
+884	Filter lokal terkunci
+885	Terkunci
+886	Setelan sebelumnya
+887	Pembatasan sebelumnya
+888	Tidak terkunci
+889	Cegah penghapusan dan penghentian paksa
+890	Hanya cegah penghapusan
+891	Belum lengkap
+892	Di latar belakang
+893	Saat Sitr dibuka
+894	Sesuai permintaan
+895	Mulai aktivasi perlindungan
+896	Buat kode perlindungan
+897	Aktifkan pemblokiran situs
+898	Memeriksa…
+899	Konfirmasi kode   •   Atur pemblokiran   •   Periksa koneksi
+900	1 dari 4   •   Pengelolaan perangkat   •   Tersisa 3 langkah
+901	2 dari 4   •   Kode perlindungan   •   Tersisa 2 langkah
+902	3 dari 4   •   Aktifkan perlindungan   •   Tersisa 1 langkah
+903	4 dari 4   •   Verifikasi perlindungan
+904	Ubah kode perlindungan
+905	Memeriksa jaringan…
+906	Periksa jaringan saja
+907	Kelola koneksi cadangan
+908	Kelola pemeriksaan tiga penyedia
+909	Aktifkan pemeriksaan tiga penyedia
+910	Kelola filter kata kunci pencarian
+911	Aktifkan filter kata kunci pencarian
+912	Oke
+913	Batal
+914	Bisakah aplikasi melewati pemblokiran?
+915	Sitr mengirim satu permintaan ke server DNS terenkripsi Google untuk mengetahui alamat domain uji aman badexample.com. Penyedia mungkin melihat alamat IP Anda jika menerima permintaan. Kami tidak akan membuka situs atau mengubah setelan.
+916	Jalankan pengujian
+917	Tidak ada jaringan aktif.
+918	Jaringan berubah. Periksa lagi.
+919	Terdeteksi cara melewati pemblokiran
+920	Alamat domain uji tidak diterima
+921	Koneksi HTTPS terpisah memperoleh alamat domain uji. Beberapa aplikasi dapat melewati filter.
+922	Server Google mungkin diblokir atau tidak tersedia. Hasil ini belum membuktikan semua cara melewati filter telah diblokir.
+923	Konfirmasi persetujuan pengalihan
+924	Persetujuan Anda disimpan secara lokal selama 15 menit. Anda belum tentu dapat kembali ke administrator sebelumnya.
+925	Waktu habis atau status pengelolaan berubah. Periksa ulang kepemilikan.
+926	Andoff tidak dapat dibuka. Buka ulang panduan aktivasi untuk meninjau komponen dan melanjutkan secara manual.
+927	Cabut pembatasan Sitr
+928	Kunci jaringan dan aplikasi akan dibuka dan pemeriksaan jaringan akan berhenti. Sitr tetap menjadi administrator perangkat hingga Anda memilih “Akhiri pengelolaan Sitr”.
+929	Pembatasan dicabut. Sitr tetap menjadi pemilik perangkat.
+930	Setelan koneksi tetap dalam mode otomatis setelah kunci dibuka.
+931	Filter kata kunci nonaktif
+932	Aturan Sitr tidak ditemukan di Android
+933	Aturan perlu diperbarui
+934	Aturan cocok di Android
+935	Ada kebijakan pemblokiran lain
+936	Aturan tidak dapat diperiksa
+937	Filter kata kunci di
+938	Filter situs saja tidak memblokir kata kunci pencarian. Pilih browser, aktifkan aturannya dengan kode Anda, lalu uji pemblokiran.
+939	•  Tidak terpasang atau dinonaktifkan
+940	Aturan tersimpan, browser tidak tersedia
+941	Aturan tidak mencakup aplikasi Google, Samsung Internet, atau browser lain. Untuk memeriksa kueri di ponsel, pilih “Cari dengan Sitr”.
+942	Aturan memblokir frasa tertentu di tautan pencarian Google dan Bing. Hasil yang berubah di dalam halaman mungkin tetap muncul. Sitr tidak memeriksa gambar itu sendiri.
+943	Perbarui aturan dengan kode untuk memblokir pencarian kata hot saja. Frasa seperti hot weather tetap diizinkan.
+944	Aturan yang disimpan Sitr tidak ditemukan. Terapkan ulang dengan kode Anda.
+945	Sitr tidak akan mengubah daftar blokir yang ada. Tinjau kebijakan browser.
+946	Buka ulang layar ini untuk mencoba lagi.
+947	Sitr memverifikasi 1.000 aturan di Android. Uji respons browser di tab baru.
+948	Uji pemblokiran kata kunci
+949	Aktifkan aturan
+950	Perbarui aturan
+951	Terapkan ulang aturan
+952	dengan kode
+953	Browser tidak tersedia. Pasang atau aktifkan, lalu periksa lagi.
+954	Nonaktifkan filter dengan kode
+955	Nonaktifkan filter
+956	Sitr akan menyimpan aturan pemblokiran frasa pencarian hanya untuk browser ini. Beberapa frasa yang aman mungkin ikut diblokir.
+957	Sitr hanya akan menghapus aturannya dari browser ini. Aturan browser lain dan pemfilteran situs tidak berubah.
+958	di
+959	Status aturan pencarian berubah. Tinjau lagi.
+960	Filter kata kunci dinonaktifkan di
+961	saja.
+962	Sitr mengirim nama domain terenkripsi ke CleanBrowsing, Cloudflare Family, dan AdGuard Family. Jika salah satu penyedia secara tegas memblokir domain, Sitr akan memblokirnya. Iklan dan pelacak juga mungkin diblokir.
+963	CleanBrowsing tetap menyediakan jawaban DNS dan SafeSearch. Jika penyedia tambahan lambat, filter utama tetap bekerja. Jika filter utama tidak tersedia, penjelajahan bisa terhenti. Opsi ini tidak memeriksa gambar di halaman.
+964	Nonaktifkan pemeriksaan tiga penyedia
+965	Privasi koneksi
+966	Jika koneksi gagal
+967	Nonaktifkan dengan kode
+968	Jika pemeriksaan tiga penyedia dinonaktifkan, koneksi lokal dan filter CleanBrowsing tetap aktif.
+969	Nonaktifkan dengan kode
+970	Aktifkan dengan kode
+971	Server Anda tidak diubah. Mode ini memerlukan DNS otomatis atau server CleanBrowsing Family.
+972	Pemeriksaan tiga penyedia dan koneksi cadangan
+973	Koneksi cadangan terenkripsi
+974	Pemeriksaan domain
+975	Filter keluarga yang sama
+976	Sitr memeriksa pemblokiran, SafeSearch, dan pembatasan YouTube. Jika koneksi lewat port 853 gagal, Sitr beralih ke HTTPS lewat port 443 dan mencoba lagi jalur pertama nanti.
+977	Persetujuan untuk VPN lokal yang selalu aktif
+978	Koneksi aplikasi melewati Sitr di dalam ponsel.
+979	Nama situs dikirim secara terenkripsi ke CleanBrowsing.
+980	Kami tidak mengirim aktivitas penjelajahan ke server VPN atau menyimpan riwayat.
+981	Kunci koneksi
+982	Sitr mengunci setelan VPN dan DNS serta mencegah penghapusan dan penghentian paksa aplikasi. Setelah kunci dikonfirmasi, DNS Pribadi disetel ke “Otomatis” agar Android memakai resolver lokal. Jika filter berhenti, internet mungkin terputus hingga koneksi pulih atau Anda membuka kunci ponsel setelah memulai ulang.
+983	Sebelum melanjutkan
+984	VPN lain tidak dapat berjalan bersamaan. Beberapa layanan sistem dikecualikan dari kunci Android dan aplikasi mungkin memakai server sendiri. Biaya mungkin berlaku jika ponsel beralih ke data seluler.
+985	Kendalikan dengan kode Anda
+986	Untuk menonaktifkan mode ini dan mencabut pembatasan, pilih “Tinjau pengelolaan perangkat”, lalu “Cabut pembatasan Sitr dengan kode”. Simpan kode di luar ponsel.
+987	Verifikasi ulang dengan kode
+988	Setuju dan lanjutkan dengan kode
+989	Konfirmasi pemeriksaan tiga penyedia dan koneksi cadangan
+990	Konfirmasi koneksi cadangan
+991	Memeriksa kedua jalur filter dan kunci koneksi. Pemeriksaan mungkin memakan waktu sekitar satu menit.
+992	Sitr tidak dapat membaca setelan koneksi dengan aman. Tidak ada perubahan. Coba lagi.
+993	Sitr akan mengganti filter sebelumnya dengan CleanBrowsing Family dan menyimpan setelan koneksi asli untuk dipulihkan saat kunci dibuka.
+994	Sitr akan menghapus koneksi versi lama jika masih ada dan menyiapkan CleanBrowsing Family di jaringan biasa. VPN tidak akan dijalankan lagi.
+995	Sitr memeriksa server CleanBrowsing Family, kunci setelan DNS, dan perlindungan aplikasi. Pembatasan yang hilang dipulihkan dan setelan yang sudah benar dibiarkan.
+996	Apa yang akan berubah?
+997	Apa yang tetap sama?
+998	Pengelolaan Sitr, akun, dan data Anda tetap tersimpan. Masukkan kode yang Anda catat hanya di ponsel.
+999	Sebelum memastikan keberhasilan
+1000	Kami menguji penjelajahan dan pemblokiran. Jika server tidak dapat dijangkau, penjelajahan mungkin terhenti. Coba jaringan lain atau cabut pembatasan dengan kode Anda.
+1001	Lanjutkan dengan kode
+1002	Server sebelumnya akan disimpan di ponsel dan dipulihkan saat kunci dibuka.
+1003	Saat kunci dibuka atau penyiapan gagal diselesaikan, mode Otomatis akan digunakan sebagai pengganti mode Nonaktif.
+1004	Sebelum mengaktifkan pemblokiran situs
+1005	Jaringan biasa Anda
+1006	Ponsel akan menggunakan Wi-Fi atau data seluler secara langsung tanpa terowongan atau perubahan alamat IP.
+1007	Pemblokiran situs
+1008	Sitr menyetel DNS Pribadi ke filter CleanBrowsing Family. Nama situs diterima filter dalam bentuk terenkripsi.
+1009	Aplikasi yang memakai VPN atau DNS sendiri mungkin melewatinya.
+1010	Kunci setelan
+1011	Setelah pengujian berhasil, Sitr mengunci setelan DNS dan mencegah penghapusan aplikasi. Android 10 mungkin masih mengizinkan penghentian paksa atau penghapusan data.
+1012	Setelah pengujian berhasil, Sitr mengunci setelan DNS dan mencegah penghapusan aplikasi, penghentian paksa, serta penghapusan data.
+1013	Kode yang Anda catat
+1014	Penjelajahan bisa terhenti jika jaringan baru memblokir koneksi ke server. Ganti jaringan atau cabut pembatasan dengan kode Anda. Sitr dapat memberi peringatan jika Anda mengizinkan notifikasi.
+1015	Setuju dan lanjutkan
+1016	Konfirmasi pemulihan perlindungan
+1017	Konfirmasi pemblokiran situs
+1018	Status aktivasi berubah. Coba lagi.
+1019	Izin kedaluwarsa. Aktifkan lagi dengan kode Anda.
+1020	Meninjau pembatasan dan menguji penjelajahan serta pemblokiran. Biarkan Sitr tetap terbuka.
+1021	Menguji penjelajahan dan pemblokiran sebelum mengunci setelan DNS. Biarkan Sitr tetap terbuka.
+1022	Cabut pembatasan DNS sebelumnya
+1023	DNS dapat diubah kecuali diwajibkan administrator lain. Alamat server saat ini dan pembatasan lain tetap sama.
+1024	Buka setelan notifikasi Sitr di Setelan Android.
+1025	Pemantauan belum dimulai. Periksa izin notifikasi.
+1026	Perlindungan akan berhenti dan pembatasan dari administrator sebelumnya mungkin dicabut. Administrator sebelumnya tidak akan kembali otomatis. Pendaftaran ulang mungkin memerlukan perangkat baru.\n\nSitr tidak akan menghapus data Anda. Android mengkhususkan tindakan ini untuk pengujian dan perangkat Anda mungkin menolaknya.
+1027	Konfirmasi pengakhiran pengelolaan
+1028	Masukkan kode perlindungan untuk mengakhiri pengelolaan Sitr serta menghentikan pemblokiran situs dan pemeriksaan jaringan.
+1029	Pengelolaan Sitr belum dapat dipastikan.
+1030	Sitr tidak lagi mengelola perangkat.
+1031	Permintaan gagal diselesaikan. Periksa status pengelolaan dan koneksi.
+1032	Kedua penyedia tambahan merespons dalam satu menit terakhir
+1033	Dari penyedia tambahan, hanya Cloudflare yang merespons
+1034	Dari penyedia tambahan, hanya AdGuard yang merespons
+1035	Koneksi ke penyedia tambahan belum dikonfirmasi baru-baru ini
+1036	Jaringan berubah selama pengujian. Periksa lagi.
+1037	Sebagian jawaban DNS belum diterima. Periksa koneksi internet dan coba lagi.
+1038	Ada VPN yang mungkin memakai server lain. Pemblokiran tidak dapat dipastikan selama VPN aktif.
+1039	Respons pemblokiran diterima, tetapi kedua halaman uji tidak dapat dimuat lewat koneksi aman. Periksa penjelajahan dan coba lagi.
+1040	Ponsel tidak terhubung ke server filter terenkripsi di jaringan ini. Periksa koneksi atau coba jaringan lain.
+1041	Android belum mengonfirmasi akses internet di jaringan ini. Periksa koneksi dan coba lagi.
+1042	Selesaikan login ke Wi-Fi dan periksa lagi.
+1043	Tidak ada jaringan aktif untuk diperiksa.
+1044	Domain uji tidak diblokir di jaringan saat ini. Periksa lagi.
+1045	Domain uji diblokir, tetapi Google SafeSearch belum dapat diverifikasi.
+1046	Domain uji diblokir, tetapi Mode Terbatas tingkat sedang di YouTube belum dapat diverifikasi pada filter keluarga.
+1047	Domain uji diblokir. Pemeriksaan DNS mengonfirmasi Google SafeSearch dan Mode Terbatas tingkat sedang di YouTube.
+1048	Nama komponen Sitr
+1049	Sidik jari sertifikat Sitr (SHA-256)
+1050	Android mengonfirmasi Sitr sebagai pemilik perangkat
+1051	Tinjau pembatasan jaringan dan aplikasi. Pembatasan administrator sebelumnya mungkin tetap berlaku dan tidak dihapus otomatis oleh Sitr.
+1052	Buat kode perlindungan dan simpan di tempat aman. Anda memerlukannya untuk mencabut pembatasan.
+1053	Kunci setelan DNS sebelumnya
+1054	Untuk mengaktifkan pemblokiran situs, tinjau dahulu server DNS, lalu cabut pembatasan sebelumnya dengan kode Anda. Alamat server tetap sama.
+1055	Cabut pembatasan DNS sebelumnya dengan kode
+1056	Setelan terkunci. Periksa perlindungan untuk memastikan pemblokiran berfungsi di jaringan Anda.
+1057	Pulihkan perlindungan dengan kode yang Anda catat untuk melengkapi setelan. Pengelolaan Sitr dan data ponsel tetap tersimpan.
+1058	Sitr menguji pemblokiran situs di jaringan Anda, lalu mengunci setelan DNS dengan kode Anda.
+1059	Cabut pembatasan Sitr dengan kode
+1060	Alihkan pengelolaan dari Andoff ke Sitr
+1061	Sitr telah memverifikasi tanda tangan kedua aplikasi. Andoff mengelola perangkat dan hanya Andoff yang dapat memulai pengalihan.
+1062	Jangan hapus Andoff atau ketuk “Revoke”.
+1063	1. Tinjau perubahan
+1064	Andoff mungkin membuka kunci setelan dan mengizinkan reset ke setelan pabrik. Pembatasan mungkin ikut beralih ke Sitr dan Anda belum tentu dapat kembali ke Andoff.
+1065	Lanjutkan hanya jika Anda pemilik perangkat dan berwenang mengalihkan pengelolaan. Berhenti jika Anda bergantung pada pembatasan lain.
+1066	2. Verifikasi identitas Sitr
+1067	Periksa sumber file Sitr dan cocokkan sidik jari tanda tangannya sebelum pengalihan. Andoff mungkin tidak menampilkan sidik jari.
+1068	3. Selesaikan pengalihan di Andoff
+1069	Pada versi yang kami uji, aktifkan “Turn on advanced mode” di setelan jika perlu. Buka “Protection Features”, lalu “General”, lalu “Transfer ownership”.
+1070	Baca peringatan dan tempel nama komponen di “Component-Name”. Pastikan nama aplikasi adalah “Sitr”, lalu setujui dan kembali ke Sitr.
+1071	Berhenti jika opsi pengalihan tidak ada atau identitas tidak dapat dicocokkan. Hak administrator biasa tidak cukup.
+1072	Buat kode perlindungan dahulu
+1073	Android belum mengonfirmasi pengalihan. Persetujuan di Sitr berlaku selama 15 menit setelah konfirmasi kode. Membatalkan atau membiarkannya kedaluwarsa tidak menghentikan pengalihan yang sudah dimulai Andoff.
+1074	Salin komponen dan buka Andoff
+1075	Batalkan persetujuan lokal
+1076	Setelah Anda mengonfirmasi dengan kode, Sitr akan menyalin nama komponen dan membuka Andoff. Anda memutuskan pengalihan di sana.
+1077	Konfirmasi dengan kode dan buka Andoff
+1078	Versi Andoff tidak dapat diverifikasi
+1079	Perangkat dikelola aplikasi bernama Andoff. Sitr tidak dapat memverifikasi tanda tangan atau komponen pengelolaannya sehingga tidak akan membuka permintaan pengalihan. Pertahankan pengelolaan saat ini.
+1080	Sitr hanya mengelola profil kerja
+1081	Perlindungan setelan pemblokiran memerlukan pengelolaan penuh perangkat. Izin Sitr saat ini terbatas pada profil kerja.
+1082	Siapkan ponsel ini
+1083	Tidak ditemukan administrator yang dapat mengalihkan pengelolaan dari ponsel. Asisten Sitr di Windows dapat memeriksa apakah aktivasi bisa dilakukan tanpa menghapus data.
+1084	Jika administrator ponsel tidak terlihat di sini, minta administrator memulai pengalihan jika didukung.
+1085	Perangkat dikelola aplikasi lain
+1086	Hanya administrator saat ini yang dapat memulai pengalihan jika mendukungnya dan memverifikasi tanda tangan Sitr. Cocokkan nama komponen dan sidik jari sertifikat dengan administrator perangkat sebelum menyetujui.
+1087	Sitr atau pengelolaan perangkat tidak dapat diverifikasi
+1088	Pastikan versi asli yang ditandatangani sudah terpasang dan layanan pengelolaan perangkat tersedia, lalu coba lagi.
+1089	Menyiapkan perangkat lain?
+1090	Buat kode di sini dan pindai dengan kamera perangkat baru saat penyiapan awal. Anda memerlukan tautan langsung ke versi yang ditandatangani dan Android harus menerima Sitr sebagai administrator perangkat. Pengelolaan ponsel ini tidak berubah.
+1091	Siapkan kode QR untuk perangkat baru
+1092	Kode acak dalam tiga kelompok. Tulis huruf dan angka dari kiri ke kanan.
+1093	Kiat untuk melindungi diri
+1094	Tulis kode perlindungan di kertas dan simpan di tempat aman yang tidak mudah dijangkau sehari-hari. Jangan simpan di ponsel agar Anda tidak mudah menonaktifkan perlindungan saat tergoda, tetapi tetap bisa mengaksesnya bila perlu.
+1095	Saya sudah menyimpan kode perlindungan di tempat aman
+1096	Konfirmasi kode perlindungan
+1097	Anda sudah memiliki kode tersimpan. Pilih “Ubah kode perlindungan”.
+1098	Masukkan dahulu kode saat ini dari kertas. Kode baru hanya muncul setelah verifikasi.
+1099	Luangkan waktu untuk menulis kode di kertas. Jangan ambil tangkapan layar.
+1100	Tulis 12 karakter dari kiri ke kanan. Kode akan hilang saat Anda melanjutkan atau keluar dari aplikasi.
+1101	Anda punya 3 menit untuk mengonfirmasi kode baru. Kode saat ini tetap berlaku hingga kode baru disimpan.
+1102	Kode hanya disimpan setelah Anda memasukkannya dari kertas. Tidak ada kode pemulihan.
+1103	Masukkan kode yang Anda catat
+1104	Masukkan 12 karakter tanpa spasi. Huruf kecil Latin otomatis menjadi huruf besar.
+1105	Kode saat ini
+1106	Kode baru dari kertas
+1107	Kode perlindungan dari kertas
+1108	Verifikasi kode
+1109	Sembunyikan kode dan lanjutkan
+1110	Konfirmasi dan lanjutkan
+1111	Konfirmasi
+1112	Tulis kode di kertas dahulu, lalu konfirmasi bahwa Anda sudah menyimpannya di tempat aman.
+1113	Simpan kode
+1114	Masukkan kode saat ini tanpa spasi. Kode angka lama masih berlaku.
+1115	Kode tidak cocok dengan yang ditampilkan Sitr. Periksa catatan Anda dan coba lagi.
+1116	Konfirmasi bahwa Anda sudah menyimpan kode di tempat aman.
+1117	Perbarui kode perlindungan dahulu.
+1118	Kode tidak dapat diverifikasi.
+1119	Kode tidak dapat diverifikasi di perangkat ini.
+1120	Kode perlindungan baru
+1121	Izin perubahan kedaluwarsa. Masukkan kembali kode saat ini.
+1122	Kode ini tidak dapat diterima. Batalkan dan minta kode acak baru.
+1123	Anda sudah memiliki kode tersimpan. Pilih “Ubah kode perlindungan” untuk mengubahnya.
+1124	Kedua kode sama. Batalkan dan minta kode baru.
+1125	Jumlah percobaan gagal diperbarui. Coba lagi.
+1126	Kode gagal disimpan. Coba lagi.
+1127	Waktu tunggu gagal diperbarui. Coba lagi nanti.
+1128	Kode perlindungan tidak dapat dibaca.
+1129	Buat kode perlindungan dahulu.
+1130	Coba lagi dalam
+1131	detik.
+1132	Jumlah percobaan gagal disimpan.
+1133	Kode salah.
+1134	Periksa kode dan coba lagi.
+1135	Selesaikan penyiapan koneksi cadangan dan pastikan kuncinya aktif dahulu.
+1136	Opsi pemeriksaan tiga penyedia gagal disimpan.
+1137	Selesaikan penyiapan perlindungan sebelum mengubah filter pencarian.
+1138	Koneksi cadangan memerlukan Android 11, pengelolaan Sitr, dan kode perlindungan.
+1139	Status perlindungan berubah. Periksa dan ajukan permintaan lagi.
+1140	Kunci koneksi belum dapat dipastikan. Tinjau pengelolaan Sitr sebelum mengaktifkan ulang.
+1141	Server perangkat berubah. Sitr tidak akan menggantinya.
+1142	Selesaikan dahulu penyiapan perlindungan Sitr saat ini.
+1143	Opsi ini memerlukan DNS otomatis atau server keluarga saat ini. Penyedia Anda tidak diubah.
+1144	Sudah ada VPN atau pembatasan. Sitr tidak akan menggantinya.
+1145	Filter tidak dapat diverifikasi lewat port 853 dan 443 pada koneksi stabil. Perlindungan tidak diubah.
+1146	Jaringan atau setelan berubah. Coba lagi.
+1147	Android belum mengonfirmasi kunci perlindungan.
+1148	Status koneksi gagal disimpan.
+1149	Setelan koneksi berubah sebelum aktivasi.
+1150	Mode DNS sebelumnya gagal dipulihkan. Tinjau pengelolaan Sitr.
+1151	VPN selalu aktif dan pemblokiran koneksi di luar VPN belum dapat dipastikan.
+1152	Koneksi filter keluarga lokal belum siap. Periksa jaringan dan coba lagi.
+1153	Resolver lokal Sitr tidak dapat digunakan. Periksa setelan koneksi.
+1154	Perlindungan koneksi belum dapat dipastikan. Coba lagi dengan kode Anda.
+1155	Uji penjelajahan dan pemblokiran belum sama-sama berhasil. Periksa ulang koneksi cadangan atau tinjau pengelolaan perangkat dengan kode Anda.
+1156	Permintaan gagal diproses di latar belakang. Coba lagi.
+1157	Aktifkan pengelolaan perangkat dahulu. Opsi ini mengharuskan Sitr menjadi pemilik perangkat.
+1158	Perubahan pengelolaan perangkat gagal disimpan. Coba lagi.
+1159	Pencabutan pembatasan gagal dicatat. Periksa status pengelolaan dan coba lagi.
+1160	Gagal mengizinkan penghentian paksa Sitr dan penghapusan datanya. Tinjau pembatasan pengelolaan perangkat.
+1161	Setelan ini sudah terkunci. Sitr tidak akan mengubah pembatasan saat ini.
+1162	Cabut pembatasan Sitr sebelumnya dengan kode Anda sebelum mengaktifkan ulang.
+1163	Tinjau pengelolaan Sitr untuk menyelesaikan pemulihan setelan jaringan.
+1164	Proses sebelumnya belum selesai. Tinjau pengelolaan perangkat sebelum melanjutkan.
+1165	Sitr tidak menemukan pembatasan DNS sebelumnya yang sesuai dengan setelan pemblokiran.
+1166	Kunci setelan DNS berubah. Tinjau setelan sebelum melanjutkan.
+1167	Android belum mengonfirmasi perlindungan aplikasi.
+1168	Setelan kunci DNS sebelumnya gagal disimpan.
+1169	Sitr tidak menemukan pembatasan DNS sebelumnya yang dapat dicabut.
+1170	Pembatasan DNS sebelumnya gagal dicabut. Tinjau pengelolaan perangkat.
+1171	Aktifkan ulang dan setujui penyiapan server filter.
+1172	Android belum mengonfirmasi pembukaan kunci koneksi sebelumnya. Coba lagi dengan kode Anda.
+1173	Pembatasan sebelumnya gagal dicabut. Coba lagi dengan kode Anda.
+1174	Peralihan ke perlindungan DNS gagal dicatat.
+1175	Setelan koneksi berubah saat aktivasi. Coba lagi.
+1176	Setelan koneksi sebelumnya gagal disimpan.
+1177	Gagal terhubung ke server filter terenkripsi. Jaringan ini mungkin memblokirnya. Coba jaringan lain.
+1178	Android belum mengonfirmasi penyiapan server filter. Kunci tidak diaktifkan.
+1179	Uji penjelajahan dan pemblokiran belum sama-sama berhasil. Periksa jaringan dan coba lagi.
+1180	Android belum mengonfirmasi kunci DNS dan perlindungan aplikasi.
+1181	Setelan perangkat berubah saat pemeriksaan. Coba lagi.
+1182	Penyelesaian penyiapan filter keluarga gagal dicatat. Coba lagi.
+1183	Status pengelolaan berubah. Aktifkan ulang dari Sitr.
+1184	Setelan koneksi berubah. Aktifkan ulang.
+1185	Putuskan sementara koneksi VPN pihak ketiga untuk menguji jaringan biasa ponsel.
+1186	Setelan DNS sudah dibatasi. Tinjau pengelolaan perangkat.
+1187	Ada VPN lain. Setelannya tidak diubah.
+1188	Periksa ulang koneksi cadangan dari layar Sitr.
+1189	Setelan Sitr sebelumnya sudah tidak ada. Tinjau pengelolaan perangkat.
+1190	Setelan koneksi berubah. Konfirmasi ulang pemulihan perlindungan.
+1191	Ada koneksi VPN lain atau kunci yang belum dikonfirmasi. Periksa koneksi dan coba lagi.
+1192	Ada pembatasan DNS sebelumnya yang tidak dikelola Sitr. Tinjau pengelolaan perangkat.
+1193	Server DNS berubah di luar Sitr. Tinjau pengelolaan perangkat sebelum mengaktifkan ulang.
+1194	Pastikan ponsel terhubung ke jaringan biasa, lalu pulihkan perlindungan.
+1195	Pembatasan DNS berubah saat pemulihan. Tinjau pengelolaan perangkat.
+1196	Pemulihan koneksi belum selesai. Tinjau pengelolaan perangkat dan coba lagi dengan kode Anda.
+1197	Aktivasi belum selesai dan sebagian pembatasan mungkin masih berlaku. Buka “Tinjau pengelolaan perangkat” dan pilih “Cabut pembatasan Sitr dengan kode”.
+1198	Permintaan pencabutan pembatasan gagal disimpan. Coba lagi.
+1199	Pembatasan setelan jaringan gagal dicabut. Coba lagi.
+1200	Gagal mengizinkan penghapusan Sitr. Tinjau pembatasan pengelolaan perangkat.
+1201	Hasil pencabutan pembatasan gagal disimpan. Coba lagi.
+1202	DNS Pribadi gagal dikembalikan ke mode “Otomatis”. Coba lagi.
+1203	Server jaringan sebelumnya gagal dipulihkan. Periksa koneksi internet dan coba lagi.
+1204	Tinjau dan cabut pembatasan DNS sebelumnya dengan kode Anda dalam langkah terpisah sebelum mengakhiri pengelolaan Sitr.
+1205	Android tidak mengizinkan pengelolaan Sitr diakhiri. Sitr tetap menjadi pemilik perangkat.
+1206	Tautan mengalihkan ke alamat lain. Masukkan langsung alamat akhir file APK.
+1207	Server memerlukan izin unduh. Panduan penyiapan Android memerlukan tautan publik tanpa login.
+1208	File tidak ditemukan di server. Periksa nama dan jalur file.
+1209	Server tidak mengirim file lengkap. Periksa setelan hosting.
+1210	Tautan mengarah ke halaman web. Gunakan tautan unduhan langsung file APK.
+1211	Ukuran file berbeda. Gunakan file APK yang sama dengan yang digunakan untuk memasang Sitr di sini.
+1212	Server mengompresi ulang file. Atur server agar langsung mengirim file APK asli.
+1213	Tanda tangan Sitr atau identitas administrator perangkat tidak dapat diverifikasi. Versi ini tidak dapat membuat kode.
+1214	Tautan belum diperiksa. Pengunduhan hanya dimulai setelah Anda menyetujuinya.
+1215	Kode QR untuk perangkat baru
+1216	Tampilkan kode di sini dan pindai dengan ponsel baru saat penyiapan awal. Setelan ponsel ini tidak berubah.
+1217	Pastikan perangkat memenuhi syarat pendaftaran
+1218	Gunakan perangkat uji tanpa data dengan persetujuan pemilik untuk pengelolaan penuh. Jangan setel ulang ponsel pribadi.
+1219	Google memblokir pendaftaran perusahaan dengan administrator yang belum disetujui. Persetujuan Sitr belum dapat dipastikan. Periksa sebelum memindai kode.
+1220	Di Samsung, gunakan panduan penyiapan Android. Knox Mobile Enrollment memerlukan kode terpisah dari organisasi.
+1221	Siapkan tautan pemasangan
+1222	Tempel tautan HTTPS ke versi Sitr bertanda tangan yang terpasang di sini. Tautan harus berakhiran .apk dan langsung mengunduh file yang sama tanpa login atau pengalihan.
+1223	Sitr tidak mengunggah file apa pun. Siapa pun yang memindai kode dapat melihat tautan. Jangan sertakan data pribadi atau token akses.
+1224	Tautan unduhan langsung
+1225	Tinjau tautan
+1226	Hentikan verifikasi
+1227	Verifikasi dihentikan. Kode tidak dibuat.
+1228	Tempel ulang tautan untuk memverifikasinya. Tautan dan kode tidak disimpan.
+1229	Pindai kode dengan ponsel baru
+1230	Di layar sambutan, ketuk titik yang sama 6 kali. Hubungkan ke Wi-Fi jika diminta dan arahkan kamera ke kode.
+1231	Selamat datang  ·  6 ketukan
+1232	Kode meminta agar aplikasi sistem tetap aktif. Dukungan bergantung pada perangkat.
+1233	Jangan ganti file di server. Jika berubah, Android mungkin meminta Anda menghapus data perangkat uji.
+1234	Pastikan permintaan pengelolaan penuh atas nama Sitr. Jika Android memblokir pemasangan, berhenti dan hubungi administrator organisasi.
+1235	Setelah penyiapan, buka Sitr dan buat kode perlindungan, lalu aktifkan dan uji pemblokiran.
+1236	Langkah
+1237	dari 3,
+1238	Versi terpasang
+1239	File pemasangan harus sama persis
+1240	Izinkan pengunduhan file untuk verifikasi?
+1241	Sitr akan terhubung ke server
+1242	. Server akan melihat alamat IP Anda dan jalur file.
+1243	Sitr membandingkan sidik jari SHA-256 kedua file di memori tanpa menyimpan atau memasang file. Sitr menolak pengalihan.
+1244	File yang cocok tidak menjamin persetujuan Google atau keberhasilan pendaftaran.
+1245	Unduh dan periksa
+1246	Memeriksa tanda tangan dan mencocokkan file…
+1247	Waktu verifikasi habis. Kode tidak dibuat.
+1248	Versi ini terbagi dalam beberapa file. Pembuatan kode memerlukan satu file APK.
+1249	File APK terpasang tidak dapat dibaca. Diperlukan satu file berukuran maksimal 64 MB.
+1250	File gagal diunduh sepenuhnya. Periksa jaringan dan tautan, lalu coba lagi.
+1251	File tidak cocok dengan versi Sitr yang terpasang di sini. Kode tidak dibuat.
+1252	Kode gagal dibuat. Periksa tautan dan coba lagi.
+1253	Sidik jari kedua file cocok. Kode siap. Pendaftaran perangkat belum dimulai.
+1254	Koneksi aman ke server gagal dibuat. Periksa sertifikat situs.
+1255	Server tidak merespons tepat waktu. Kode tidak dibuat.
+1256	Verifikasi berhenti saat Anda meninggalkan halaman. Ulangi bila perlu.
+1257	Kode disembunyikan saat Anda meninggalkan halaman. Verifikasi ulang untuk menampilkannya.
+1258	Kode QR untuk menyiapkan Sitr di perangkat uji baru
+1259	Tidak ada jaringan tersedia
+1260	Wi-Fi
+1261	Data seluler
+1262	Jaringan saat ini
+1263	Pemeriksaan menemukan masalah pemblokiran
+1264	Uji pemblokiran berhasil
+1265	Pemblokiran belum dapat dipastikan
+1266	Daftar pencarian tidak dapat disiapkan sesuai batas browser.
+1267	Permintaan browser gagal diproses di latar belakang.
+1268	Pengelolaan perangkat oleh Sitr tidak dapat diverifikasi.
+1269	Penyiapan pencarian mengharuskan Sitr menjadi pemilik perangkat tepercaya.
+1270	Status filter pencarian gagal disimpan. Coba lagi.
+1271	Gagal membaca setelan
+1272	. Coba lagi.
+1273	Gagal menyimpan setelan
+1274	. Tinjau pengelolaan perangkat.
+1275	Pasang
+1276	dan aktifkan dahulu.
+1277	Ada kebijakan pemblokiran lain di
+1278	. Sitr tidak mengubahnya.
+1279	Android belum mengonfirmasi penyimpanan aturan pencarian di
+1280	Beberapa aturan mungkin masih ada di
+1281	. Periksa lagi dengan kode Anda.
+1282	Android belum mengonfirmasi pencabutan filter
+1283	. Coba lagi dengan kode Anda.
+1284	Kami akan membuka pencarian gambar dengan kueri uji yang aman di
+1285	. Pesan “Diblokir oleh administrator” memastikan tautan diblokir. Untuk menguji mode samaran, salin dan tempel tautan di tab samaran baru. Jika hasil muncul, mulai ulang browser dan uji lagi.
+1286	Uji filter
+1287	Salin tautan
+1288	Buka pengujian
+1289	Sitr memeriksa kueri dahulu. Pilih gambar Bing untuk memeriksa setiap gambar di ponsel sebelum ditampilkan, atau buka Google Penelusuran di browser.
+1290	Masukkan kueri pencarian
+1291	Mesin telusur pilihan Anda menerima kueri dan mungkin menyimpannya. Pemeriksaan gambar hanya berlaku di Sitr dan klasifikasi bisa keliru.
+1292	Browser tidak dapat dibuka. Pastikan browser tersedia, lalu coba lagi.
+1293	Notifikasi pemblokiran
+1294	Sitr • Pemeriksaan jaringan
+1295	Memeriksa pemblokiran di jaringan ini.
+1296	Memeriksa pemblokiran
+1297	Koneksi lokal Sitr belum dikonfirmasi
+1298	Beberapa aplikasi mungkin melewati pemblokiran.
+1299	Beberapa perubahan tidak dapat dipantau.
+1300	Sitr •
+1301	Sitr • Periksa koneksi Wi-Fi
+1302	Peringatan terakhir •
+1303	Saat ini Anda memakai data seluler dan mungkin dikenai biaya.
+1304	Wi-Fi gagal terhubung ke filter Sitr lewat port 853. Uji terenkripsi berhasil lewat port 443.
+1305	Aktifkan “Koneksi cadangan” agar aplikasi dapat menggunakannya.
+1306	Minta administrator jaringan mengizinkan filter keluarga lewat TCP port 853.
+1307	Filter keluarga belum dapat diverifikasi di Wi-Fi lewat port 853 atau 443. Coba jaringan tepercaya dan periksa lagi.
+1308	Server filter merespons lewat port 853. Android belum mengonfirmasi akses internet lewat Wi-Fi.
+1309	Gunakan tautan HTTPS langsung ke file .apk di domain publik tanpa parameter atau data login.
+1310	Pemeriksaan tiga penyedia • %1$s
+1311	Sitr menggunakan pengelolaan penuh perangkat untuk mengunci setelan jaringan dan melindungi aplikasi. Hak administrator biasa tidak cukup.
+1312	Lewati panduan
+1313	Berikutnya
+1314	Lihat metode aktivasi
+1315	Lanjutkan penyiapan
+1316	Langkah %1$s dari 4
+1317	Selamat datang di Sitr
+1318	Filter keluarga Sitr memblokir situs pornografi dan berbahaya serta mewajibkan SafeSearch. Tidak ada jaminan semua konten pornografi di aplikasi media sosial akan diblokir.
+1319	Filter keluarga CleanBrowsing
+1320	Memblokir situs pornografi dan berbahaya serta situs phishing dan proxy yang dikenal. Seluruh situs yang mencampur konten umum dan dewasa mungkin ikut diblokir.
+1321	Mewajibkan SafeSearch di Google dan Bing serta Mode Terbatas tingkat sedang di YouTube. Beberapa video dan komentar mungkin disembunyikan.
+1322	Pemblokiran berlaku di tingkat situs. Tidak ada jaminan semua konten pornografi di aplikasi media sosial akan diblokir. Gambar dan postingan tidak diperiksa satu per satu.
+1323	Panduan DNS Pribadi
+1324	Sitr menyetel filter secara otomatis saat aktivasi. Jika “Pulihkan perlindungan” muncul setelah pembaruan, konfirmasi dengan kode yang Anda catat.
+1325	Penyiapan manual di Android
+1326	1. Salin nama server di bawah.
+1327	2. Cari “DNS Pribadi” di Setelan. Di Samsung, buka “Koneksi”, lalu “Pengaturan koneksi lainnya”.
+1328	3. Pilih “Nama host penyedia DNS pribadi”, tempel nama, lalu ketuk “Simpan”.
+1329	Penyiapan manual tidak mengunci setelan. Jika Sitr mengunci opsi ini, gunakan “Pulihkan perlindungan” di layar utama.
+1330	Salin alamat DNS
+1331	Nama server disalin
+1332	Gagal menyalin. Pilih nama server dan salin secara manual.
+1333	Memasang aplikasi saja tidak mengaktifkan perlindungan. Kami akan menjelaskan kebutuhan Anda sebelum memulai.
+1334	Anda dapat membuka “Panduan awal” di layar utama kapan saja tanpa mengubah setelan.
+1335	Siapa yang mengelola perangkat Anda?
+1336	Sitr perlu mengelola ponsel sepenuhnya untuk mengunci pemblokiran. Layar izin biasa tidak memberikan hak ini.
+1337	Di ponsel saat ini, gunakan asisten Windows atau alihkan pengelolaan dari administrator saat ini jika didukung. Untuk perangkat baru, Anda dapat menyiapkan kode QR.
+1338	Aplikasi lain mengelola ponsel ini. Setelah panduan, periksa apakah pengelolaan bisa dialihkan dari ponsel sebelum memakai komputer. Jangan hapus administrator saat ini.
+1339	Siapkan koneksi
+1340	Aktifkan dari Windows
+1341	Buka Sitr-Activator.exe di komputer tepercaya. Pilih cara menghubungkan ponsel ini.
+1342	Akun atau profil kerja mungkin menghalangi aktivasi. Jangan hapus data atau setel ulang ponsel.
+1343	Profil tambahan di ponsel mungkin menghalangi aktivasi. Biarkan profil tersebut agar asisten dapat memeriksa kesiapan.
+1344	Dari “Tentang ponsel”, buka “Informasi perangkat lunak”. Ketuk “Nomor bentukan” 7 kali berturut-turut. Konfirmasi kunci layar jika diminta, lalu kembali ke Sitr.
+1345	Di “Tentang ponsel”, ketuk “Nomor bentukan” 7 kali berturut-turut. Opsi ini mungkin ada di “Informasi perangkat lunak”. Konfirmasi kunci layar jika diminta, lalu kembali ke Sitr.
+1346	Di “Opsi developer”, aktifkan sementara “Proses debug USB”, lalu kembali ke Sitr. Biarkan opsi lain seperti semula.
+1347	Di komputer, pilih “Perlindungan ponsel”, lalu “Kabel USB”. Sambungkan kabel data dan buka kunci ponsel. Cocokkan sidik jari komputer jika muncul, lalu ketuk “Izinkan” tanpa memilih “Selalu izinkan”. Pilih “Periksa ponsel” di komputer.
+1348	Hubungkan ponsel dan komputer ke Wi-Fi pribadi yang sama. Di “Opsi developer”, aktifkan sementara “Proses debug nirkabel”, lalu ketuk namanya.
+1349	Di komputer, pilih “Perlindungan ponsel”, lalu “Nirkabel”. Jika ponsel muncul di daftar perangkat terhubung, langsung pilih ponsel itu.
+1350	Di “Proses debug nirkabel”, pilih “Sambungkan perangkat dengan kode QR”, lalu pindai kode penyambungan di Asisten Sitr pada komputer.
+1351	Atau pilih “Kode 6 digit” di komputer, lalu “Sambungkan perangkat dengan kode penyambungan” di ponsel. Cocokkan port, pilih ponsel, dan masukkan 6 digit hanya di asisten.
+1352	Tinjau penyebabnya di asisten. Jangan hapus akun atau profil. Setelah masalah teratasi, pilih “Periksa lagi” di komputer jika hasil tidak diperbarui otomatis.
+1353	Pastikan ponsel benar dan tinjau hasil pemeriksaan. Jika aktivasi tersedia dan Anda berwenang mengelola ponsel, baca persetujuan, centang kotak, lalu pilih “Aktifkan pengelolaan Sitr”.
+1354	Setelah asisten selesai, nonaktifkan proses debug dan cabut kabel. Jika memakai Wi-Fi, pilih “Lupakan” untuk komputer di daftar perangkat tersambung sebelum menonaktifkan proses debug nirkabel.
+1355	Setelah asisten selesai, ketuk nama komputer di “Perangkat tersambung”, pilih “Lupakan”, lalu nonaktifkan proses debug nirkabel. Selesaikan penyiapan perlindungan dan uji pemblokiran.
+1356	Langkah %1$s dari 5
+1357	%1$s · Android %2$s
+1358	Kebijakan ponsel ini memblokir proses debug. Tanyakan kepada administrator perangkat apakah pengalihan pengelolaan tersedia. Jangan hapus akun atau profil kerja.
+1359	Anda berada di profil kerja. Buka Sitr dari profil pribadi pemilik ponsel. Jangan ubah profil kerja atau datanya.
+1360	“Pemblokir Otomatis” Samsung mungkin menghalangi koneksi kabel. Jangan ubah setelan keamanan jika koneksi gagal.
+1361	Android mengonfirmasi Sitr sebagai pemilik perangkat ini. Hak ini memungkinkan Sitr mengunci setelan jaringan dan melindungi aplikasi dari penghapusan.
+1362	Tinjau status pemblokiran di layar utama. Hak pengelolaan saja tidak membuktikan filter berfungsi.
+1363	Simpan kode perlindungan
+1364	Sitr membuat kode acak 12 karakter berisi angka dan huruf besar Latin. Tulis di kertas dan jangan ambil tangkapan layar. Masukkan kode dari kertas untuk konfirmasi. Huruf kecil otomatis menjadi huruf besar. Simpan kertas jauh dari ponsel.
+1365	Sitr menyetel DNS Pribadi ke filter keluarga tanpa menjalankan VPN. Setelah kode dikonfirmasi, Sitr menguji penjelajahan dan pemblokiran sebelum mengunci setelan.
+1366	Pastikan pemblokiran berfungsi
+1367	Ketuk “Periksa perlindungan” untuk memeriksa penjelajahan, pemblokiran, SafeSearch, dan Mode Terbatas tingkat sedang di YouTube pada jaringan Anda.
+1368	Beberapa aplikasi mungkin melewati filter. Gunakan “Uji kemungkinan melewati pemblokiran” untuk memeriksa satu jalur terenkripsi. Pengujian tidak menjamin semua jalur diblokir.
+1369	Progres pemeriksaan
+1370	Hasil gambar
+1371	Pemeriksaan gambar di ponsel
+1372	Menyiapkan pemeriksaan. Gambar tetap tersembunyi hingga selesai diperiksa.
+1373	Gambar mini dari Bing. Kami hanya menampilkan versi yang diperiksa Sitr. Pemeriksaan otomatis bisa keliru.
+1374	Perbesar gambar yang diperiksa
+1375	Tidak ada gambar yang dapat diperiksa. Coba kueri lain.
+1376	Menunggu pemeriksaan
+1377	Diblokir Sitr
+1378	Diperiksa
+1379	dari
+1380	Gambar tidak dapat diperiksa dan tetap tersembunyi. Coba lagi.
+1381	Ditampilkan
+1382	·  Diblokir
+1383	·  Gagal diperiksa
+1384	Hasil tidak dapat dimuat dengan aman. Periksa koneksi dan coba lagi.
+1385	Pemeriksaan gambar di komputer
+1386	Bahasa
+1387	Bahasa aplikasi
+1388	Bahasa asisten

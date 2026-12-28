@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <queries>
+        <package android:name="app.plucky.dpc"/>
+        <package android:name="com.android.chrome"/>
+        <package android:name="com.brave.browser"/>
+        <package android:name="com.microsoft.emmx"/>
+    </queries>
+
+    <application
+        android:name=".SitrApplication"
+        android:localeConfig="@xml/locales_config"
+        android:label="@string/app_name"
+        android:allowBackup="false" android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/extraction"
+        android:icon="@drawable/ic_sitr"
+        android:theme="@style/SitrTheme"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false">
+        <provider android:name=".SetupStatus"
+            android:authorities="app.sitr.local.setup"
+            android:permission="android.permission.DUMP"
+            android:exported="true" android:grantUriPermissions="false"/>
+        <activity android:name=".MainActivity" android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/search_shortcuts"/>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".SearchActivity" android:exported="false" android:taskAffinity="app.sitr.local.search"
+            android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".ImageSearchActivity" android:exported="false"
+            android:noHistory="true" android:excludeFromRecents="true"/>
+        <!-- WelcomeActivity handles Back directly on Android 10–12. -->
+        <activity android:name=".WelcomeActivity" android:exported="false" tools:targetApi="33"
+            android:enableOnBackInvokedCallback="true"/>
+        <activity android:name=".ActivationGuideActivity" android:exported="false" tools:targetApi="33"
+            android:enableOnBackInvokedCallback="true"/>
+        <activity android:name=".ConnectionActivity" android:exported="true"
+            android:label="@string/connection_shortcut">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="sitr" android:host="setup" android:path="/about"/>
+                <data android:path="/usb"/>
+                <data android:path="/wifi"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".QrSetupActivity" android:exported="false"/>
+        <activity android:name=".GetModeActivity" android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <intent-filter>
+                <action android:name="android.app.action.GET_PROVISIONING_MODE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".ComplianceActivity" android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <intent-filter>
+                <action android:name="android.app.action.ADMIN_POLICY_COMPLIANCE"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".DnsVpnService" android:exported="true"
+            android:permission="android.permission.BIND_VPN_SERVICE"
+            android:foregroundServiceType="specialUse">
+            <intent-filter>
+                <action android:name="android.net.VpnService"/>
+            </intent-filter>
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Opt-in local Android VPN for the same family filter over authenticated DoT or DoH"/>
+        </service>
+        <service android:name=".WatchService" android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Opt-in visible Private DNS and web connectivity checks with network change alerts"/>
+        </service>
+        <receiver android:name=".WatchBoot" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".AdminReceiver" android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true" android:description="@string/admin_description">
+            <meta-data android:name="android.app.device_admin" android:resource="@xml/admin"/>
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

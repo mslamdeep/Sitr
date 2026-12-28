@@ -1,0 +1,330 @@
+package app.sitr.local;
+
+import android.app.admin.DevicePolicyManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.os.Bundle;
+
+import org.json.JSONArray;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
+import org.robolectric.annotation.Config;
+import org.robolectric.annotation.Implementation;
+import org.robolectric.annotation.Implements;
+import org.robolectric.shadow.api.Shadow;
+
+import java.net.URLEncoder;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.FutureTask;
+import java.util.concurrent.TimeUnit;
+
+import static org.junit.Assert.*;
+import static org.robolectric.Shadows.shadowOf;
+
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = {29, 36}, shadows = {SearchPolicyTest.ChromeDpm.class, SearchPolicyTest.Signer.class},
+        instrumentedPackages = {"app.sitr.local.EnrollmentIdentity"})
+public class SearchPolicyTest {
+    private static final String CHROME = "com.android.chrome";
+    private static final String BLOCK = "URLBlocklist";
+    private static final String SAFE = "ForceGoogleSafeSearch";
+    private Context app;
+    private ChromeDpm dpm;
+
+    @Implements(className = "app.sitr.local.EnrollmentIdentity", isInAndroidSdk = false)
+    public static class Signer {
+        static boolean trusted;
+        @Implementation protected static boolean trustedSelf(Context c) { return trusted; }
+    }
+
+    @Implements(DevicePolicyManager.class)
+    public static class ChromeDpm {
+        Bundle value = new Bundle();
+        Bundle brave = new Bundle(), edge = new Bundle();
+        Bundle forPackage(String name) {
+            if(name.equals("com.brave.browser"))return brave;
+            if(name.equals("com.microsoft.emmx"))return edge;
+            assertEquals(CHROME,name);
+            return value;
+        }
+        boolean owner = true, ignore, failAfterWrite, interrupt;
+        int writes;
+        @Implementation protected boolean isAdminActive(ComponentName admin) { return true; }
+        @Implementation protected boolean isDeviceOwnerApp(String name) { return owner; }
+        @Implementation protected Bundle getApplicationRestrictions(ComponentName admin, String name) {
+            assertEquals(AdminReceiver.class.getName(), admin.getClassName());
+            return new Bundle(forPackage(name));
+        }
+        @Implementation protected void setApplicationRestrictions(ComponentName admin, String name, Bundle b) {
+            writes++;
+            if (ignore) return;
+            Bundle target=forPackage(name);
+            target.clear();target.putAll(b);
+            if (interrupt) throw new SimulatedExit();
+            if (failAfterWrite) {
+                failAfterWrite = false;
+                throw new SecurityException();
+            }
+        }
+    }
+
+    private static class SimulatedExit extends Error {}
+
+    @Before public void setUp() {
+        app = RuntimeEnvironment.getApplication();
+        dpm = Shadow.extract(app.getSystemService(DevicePolicyManager.class));
+        Signer.trusted = true;
+        assertTrue(app.getSharedPreferences("sitr_search_policy", Context.MODE_PRIVATE).edit().clear().commit());
+        for(SearchPolicy.Browser browser:SearchPolicy.Browser.values()) {
+            if(browser!=SearchPolicy.Browser.CHROME)
+                assertTrue(app.getSharedPreferences("sitr_search_policy_"+browser.pkg,Context.MODE_PRIVATE).edit().clear().commit());
+            PackageInfo info=new PackageInfo();
+            info.packageName=browser.pkg;
+            info.applicationInfo=new ApplicationInfo();
+            info.applicationInfo.packageName=browser.pkg;
+            info.applicationInfo.enabled=true;
+            shadowOf(app.getPackageManager()).installPackage(info);
+        }
+        assertTrue(SearchPolicy.available(app));
+    }
+
+    private void change(boolean enable) throws Exception {
+        change(enable,null);
+    }
+
+    private void change(boolean enable,SearchPolicy.Browser browser) throws Exception {
+        FutureTask<Void> task = new FutureTask<>(() -> {
+            if(browser!=null) {
+                if(enable)SearchPolicy.enable(app,browser);
+                else SearchPolicy.disable(app,browser);
+            }
+            else if (enable) SearchPolicy.enable(app);
+            else SearchPolicy.disable(app);
+            return null;
+        });
+        new Thread(task, "search-policy-test").start();
+        try {
+            task.get(10, TimeUnit.SECONDS);
+        } catch (ExecutionException e) {
+            if (e.getCause() instanceof Error error) throw error;
+            if (e.getCause() instanceof Exception cause) throw cause;
+            throw e;
+        }
+    }
+
+    private static Set<String> decode(String text) throws Exception {
+        JSONArray array = new JSONArray(text);
+        assertTrue(array.length() > 0 && array.length() <= 1000);
+        Set<String> result = new HashSet<>();
+        for (int i = 0; i < array.length(); i++) assertTrue(result.add(array.getString(i)));
+        return result;
+    }
+
+    @Test public void exactEncodedValuesNeverInjectQueryOrWildcard() throws Exception {
+        Set<String> rules = decode(SearchPolicy.patterns(List.of("أ ب", "a+b&#*", "א", "أ ب", " ")));
+        assertEquals(12, rules.size());
+        assertTrue(rules.contains("google.com?q=%D8%A3+%D8%A8"));
+        assertTrue(rules.contains("google.co.il?q=%D7%90"));
+        assertTrue(rules.contains("bing.com?q=%D8%A3%20%D8%A8"));
+        assertTrue(rules.contains("google.com?q=a%2Bb%26%23%2A"));
+        assertThrows(IllegalStateException.class, () -> SearchPolicy.patterns(List.of(" ")));
+    }
+
+    @Test public void everyTermHasAnExactRuleOnEachEngineAndReleasePreservesPeers() throws Exception {
+        dpm.value.putInt("OtherPolicy", 4);
+        change(true);
+        assertTrue(SearchPolicy.enabled(app));
+        assertTrue(dpm.value.getBoolean(SAFE));
+        Set<String> rules = decode(dpm.value.getString(BLOCK));
+        for (String prefix : List.of("google.com?q=", "google.co.il?q=", "bing.com?q=")) {
+            for (String term : SearchTerms.phrases())
+                assertTrue(rules.contains(prefix + URLEncoder.encode(term, "UTF-8")));
+            for (String term : SearchTerms.exactOnly())
+                assertTrue(rules.contains(prefix + URLEncoder.encode(term, "UTF-8")));
+            assertFalse(rules.contains(prefix + "porn+addiction"));
+            assertTrue(rules.contains(prefix + "Porno"));
+            assertTrue(rules.contains(prefix + "PORNO"));
+            for(String term:List.of("hot","Hot","HOT"))
+                assertTrue(prefix+term,rules.contains(prefix+term));
+            assertFalse(rules.contains(prefix+"hot+chocolate"));
+            assertFalse(rules.contains(prefix+"hot+weather"));
+            assertFalse(rules.contains(prefix+"hot*"));
+        }
+        for (String rule : rules) assertFalse(rule.contains("*"));
+        change(true);
+        assertEquals(1, dpm.writes);
+        dpm.value.putString("OtherNewPolicy", "keep");
+        change(false);
+        assertFalse(SearchPolicy.enabled(app));
+        assertEquals(2, dpm.value.size());
+        assertEquals(4, dpm.value.getInt("OtherPolicy"));
+        assertEquals("keep", dpm.value.getString("OtherNewPolicy"));
+        change(false);
+        assertEquals(2, dpm.writes);
+    }
+
+    private SearchPolicy.Status inspect() throws Exception {
+        FutureTask<SearchPolicy.Status> task=new FutureTask<>(()->SearchPolicy.inspect(app,SearchPolicy.Browser.CHROME));
+        new Thread(task,"inspect-policy-test").start();
+        return task.get(10,TimeUnit.SECONDS);
+    }
+
+    @Test public void liveStateDetectsRemovedRulesAndExplicitRepublishReallyWrites() throws Exception {
+        assertEquals(SearchPolicy.Status.OFF,inspect());
+        change(true);
+        assertEquals(SearchPolicy.Status.CURRENT,inspect());
+        FutureTask<Void> task=new FutureTask<>(()->{SearchPolicy.enable(app,SearchPolicy.Browser.CHROME,true);return null;});
+        new Thread(task,"republish-policy-test").start();
+        task.get(10,TimeUnit.SECONDS);
+        assertEquals(2,dpm.writes);
+        dpm.value.remove(BLOCK);
+        assertEquals(SearchPolicy.Status.MISSING,inspect());
+        change(true);
+        assertEquals(SearchPolicy.Status.CURRENT,inspect());
+        dpm.value.putString(BLOCK,"[\"other.example\"]");
+        assertEquals(SearchPolicy.Status.CONFLICT,inspect());
+        change(false);
+        assertEquals("[\"other.example\"]",dpm.value.getString(BLOCK));
+        dpm.owner=false;
+        assertEquals(SearchPolicy.Status.UNKNOWN,inspect());
+    }
+
+    @Test public void foreignPoliciesAreNeverAdoptedOrErased() throws Exception {
+        dpm.value.putString(BLOCK, "[\"existing.example\"]");
+        assertThrows(IllegalStateException.class, () -> change(true));
+        change(false);
+        assertEquals(0, dpm.writes);
+        dpm.value.remove(BLOCK);
+        dpm.value.putBoolean(SAFE, false);
+        change(true);
+        assertFalse(dpm.value.getBoolean(SAFE));
+        dpm.value.putString(BLOCK, "[\"changed.example\"]");
+        change(false);
+        assertTrue(dpm.value.containsKey(SAFE));
+        assertEquals("[\"changed.example\"]", dpm.value.getString(BLOCK));
+        assertEquals(1, dpm.writes);
+    }
+
+    @Test public void browsersUseSeparateJournalsAndGlobalReleaseCleansAll() throws Exception {
+        dpm.brave.putInt("Other",7);
+        change(true,SearchPolicy.Browser.BRAVE);
+        assertTrue(dpm.value.isEmpty());
+        assertTrue(dpm.edge.isEmpty());
+        assertTrue(SearchPolicy.enabled(app,SearchPolicy.Browser.BRAVE));
+        assertFalse(SearchPolicy.enabled(app,SearchPolicy.Browser.CHROME));
+        var rules=decode(dpm.brave.getString(BLOCK));
+        assertEquals(1000,rules.size());
+        assertTrue(rules.contains("google.com?q=porno"));
+        assertTrue(rules.contains("google.com?q="+SitrSearch.control().getQueryParameter("q")));
+        assertTrue(rules.contains("bing.com?q=porno"));
+        change(true,SearchPolicy.Browser.EDGE);
+        change(true);
+        change(false,SearchPolicy.Browser.BRAVE);
+        assertEquals(7,dpm.brave.getInt("Other"));
+        assertFalse(dpm.brave.containsKey(BLOCK));
+        assertTrue(dpm.value.containsKey(BLOCK) && dpm.edge.containsKey(BLOCK));
+        change(false);
+        assertTrue(dpm.edge.isEmpty() && dpm.value.isEmpty());
+        assertFalse(SearchPolicy.enabled(app));
+    }
+
+    @Test public void upgrade072DoesNotTreatAnOldFilterAsCurrent() throws Exception {
+        String old=new JSONArray(List.of("google.com?q=porno","google.com?q=hot+girls")).toString();
+        dpm.value.putString(BLOCK,old);
+        dpm.value.putString("other","keep");
+        assertTrue(app.getSharedPreferences("sitr_search_policy",Context.MODE_PRIVATE).edit()
+                .putBoolean("confirmed",true).putString("published_rules",old).putInt("rules_format",2).commit());
+        assertEquals(SearchPolicy.Status.UPDATE,inspect());
+        assertEquals(0,dpm.writes);
+        change(true);
+        assertEquals(SearchPolicy.Status.CURRENT,inspect());
+        Set<String> rules=decode(dpm.value.getString(BLOCK));
+        assertEquals(1000,rules.size());
+        assertTrue(rules.containsAll(List.of("google.com?q=hot","google.com?q=hot+girls",
+                "google.com?q=porno","google.com?q=HOT","google.com?q=Hot")));
+        change(false);
+        assertEquals("keep",dpm.value.getString("other"));
+    }
+
+    @Test public void upgrade070KeepsProtectionAndCanRecoverAfterInterruption() throws Exception {
+        String old=new JSONArray(List.of("google.com/search?q=porno")).toString();
+        dpm.value.putString(BLOCK,old);
+        dpm.value.putBoolean(SAFE,true);
+        dpm.value.putString("other","keep");
+        assertTrue(app.getSharedPreferences("sitr_search_policy",Context.MODE_PRIVATE).edit()
+                .putBoolean("confirmed",true).putString("published_rules",old).putBoolean("added_safe_search",true).commit());
+        assertTrue(SearchPolicy.needsUpdate(app,SearchPolicy.Browser.CHROME));
+        assertEquals(SearchPolicy.Status.UPDATE,inspect());
+        dpm.ignore=true;
+        assertThrows(IllegalStateException.class,()->change(true));
+        assertEquals(old,dpm.value.getString(BLOCK));
+        dpm.ignore=false;
+        dpm.interrupt=true;
+        assertThrows(SimulatedExit.class,()->change(true));
+        assertTrue(SearchPolicy.needsUpdate(app,SearchPolicy.Browser.CHROME));
+        dpm.interrupt=false;
+        change(true);
+        assertTrue(decode(dpm.value.getString(BLOCK)).contains("google.com?q=porno"));
+        assertFalse(SearchPolicy.needsUpdate(app,SearchPolicy.Browser.CHROME));
+        change(false);
+        assertEquals(1,dpm.value.size());
+        assertEquals("keep",dpm.value.getString("other"));
+    }
+
+    @Test public void unconfirmedOrFailedWriteCannotMasqueradeAsActive() throws Exception {
+        dpm.ignore = true;
+        assertThrows(IllegalStateException.class, () -> change(true));
+        assertFalse(SearchPolicy.enabled(app));
+        dpm.ignore = false;
+        dpm.failAfterWrite = true;
+        assertThrows(IllegalStateException.class, () -> change(true));
+        assertTrue(dpm.value.isEmpty());
+        assertFalse(SearchPolicy.enabled(app));
+    }
+
+    @Test public void interruptedApplyCanBeRetriedOrUndoneBeforeAcknowledgement() throws Exception {
+        dpm.interrupt = true;
+        assertThrows(SimulatedExit.class, () -> change(true));
+        assertFalse(SearchPolicy.enabled(app));
+        assertTrue(dpm.value.containsKey(BLOCK));
+        dpm.interrupt = false;
+        change(false);
+        assertTrue(dpm.value.isEmpty());
+        dpm.interrupt = true;
+        assertThrows(SimulatedExit.class, () -> change(true));
+        dpm.interrupt = false;
+        change(true);
+        assertTrue(SearchPolicy.enabled(app));
+        dpm.ignore = true;
+        assertThrows(IllegalStateException.class, () -> change(false));
+        assertTrue(SearchPolicy.enabled(app));
+        dpm.ignore = false;
+        change(false);
+        assertTrue(dpm.value.isEmpty());
+    }
+
+    @Test public void onlyTrustedOwnerWithChromeCanPublishAndUninstallCannotStrandRelease() throws Exception {
+        assertThrows(IllegalStateException.class, () -> SearchPolicy.enable(app));
+        dpm.owner = false;
+        assertThrows(IllegalStateException.class, () -> change(true));
+        dpm.owner = true;
+        Signer.trusted = false;
+        assertThrows(IllegalStateException.class, () -> change(true));
+        assertEquals(0, dpm.writes);
+        Signer.trusted = true;
+        change(true);
+        shadowOf(app.getPackageManager()).removePackage(CHROME);
+        assertFalse(SearchPolicy.available(app));
+        change(false);
+        assertTrue(dpm.value.isEmpty());
+        assertThrows(IllegalStateException.class, () -> change(true));
+    }
+}

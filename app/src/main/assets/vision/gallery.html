@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>صور سِتر</title>
+<link rel="stylesheet" href="/gallery.css">
+<script defer src="/vision.js"></script>
+<script defer src="/gallery.js"></script>
+</head>
+<body>
+<header>
+  <h1><span class="mark" aria-hidden="true">✓</span> فحص الصور على الهاتف</h1>
+  <p id="status" role="status">نجهّز الفحص. تظلّ الصور مخفية حتى يكتمل فحصها.</p>
+  <progress id="bar" aria-label="تقدّم الفحص"></progress>
+</header>
+<main id="grid" aria-label="نتائج الصور"></main>
+<footer>صور مصغّرة من Bing. نعرض فقط النسخة التي فحصها سِتر. قد يخطئ الفحص الآلي.</footer>
+<dialog id="zoom"><button id="close" type="button">إغلاق</button></dialog>
+</body>
+</html>

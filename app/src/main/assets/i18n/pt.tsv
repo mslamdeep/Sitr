@@ -1,0 +1,1388 @@
+1	Não foi possível identificar o dispositivo. Desconecte os outros e verifique novamente.
+2	Falha na conexão. Feche os outros programas de gerenciamento do celular e confira as ferramentas do Google.
+3	A conexão com o celular ficou incompleta. Desconecte-o, conecte-o de novo e repita a verificação.
+4	O dispositivo mudou ou a conexão caiu. Reconecte e verifique novamente.
+5	Não foi possível verificar as ferramentas do Google. Escolha uma versão oficial das ferramentas do Android.
+6	O celular está demorando para responder. Confira a solicitação de permissão e verifique novamente.
+7	A ferramenta de conexão está demorando para responder. Verifique o estado do celular de novo.
+8	O Sitr requer o Android 10 ou mais recente.
+9	Mude para o usuário principal e verifique novamente.
+10	Não foi possível confirmar o suporte ao gerenciamento. Consulte o fabricante ou o administrador da sua empresa.
+11	A versão do Sitr não foi verificada. Repita a verificação.
+12	A versão do celular é mais recente que a do assistente. Atualize o assistente no computador. Não instalaremos uma versão anterior.
+13	Não foi possível verificar o arquivo do app. Use o assistente oficial mais recente e mantenha o app no celular.
+14	Não foi possível verificar o administrador atual. Verifique novamente.
+15	Consulte o administrador do dispositivo e mantenha o gerenciamento atual.
+16	O Sitr gerencia o dispositivo, mas não está disponível para este usuário. Confira as configurações de gerenciamento.
+17	O perfil extra pode ser a Pasta Segura. Não o exclua, pois você pode perder o conteúdo.
+18	Parece que há um perfil de trabalho. Consulte a organização que o gerencia antes de fazer alterações.
+19	Há outro usuário ou perfil. Não exclua os dados dele.
+20	Não foi possível contar os usuários. Verifique novamente com o usuário principal.
+21	Não foi possível confirmar o número de contas. Interrompemos a ativação.
+22	As contas podem impedir que o Sitr se torne administrador. Confira a sincronização e a recuperação sem excluir contas nem dados.
+23	O estado do dispositivo mudou. Confira e repita a verificação.
+24	Não foi possível ler o estado do celular. Desbloqueie-o e confira a permissão de depuração.
+25	Não foi possível confirmar a sessão atual. Desbloqueie o celular e verifique novamente.
+26	O celular tem uma VPN sempre ativa que pode contornar o bloqueio. O Sitr não vai alterar as configurações de outro app.
+27	A VPN atual pode contornar o bloqueio. Desconecte-a para verificar a rede habitual.
+28	Não foi possível verificar a VPN. Se estiver ativa, ela pode contornar o bloqueio.
+29	Espere o celular terminar de iniciar e desbloqueie-o.
+30	Não foi possível identificar a versão do Android.
+31	Abra as Configurações do celular e procure “Gerenciar contas” apenas para consultá-las.
+32	Falta o arquivo do Sitr incluído no assistente.
+33	Não foi possível verificar a integridade do arquivo do Sitr. A instalação foi interrompida.
+34	A versão do celular é mais recente. Atualize o assistente no computador e mantenha o app no celular.
+35	A assinatura ou a versão não confere. Mantenha o app e use um assistente compatível.
+36	Não há espaço suficiente no celular para instalar o Sitr.
+37	O celular recusou a instalação. Confira a solicitação de permissão sem desativar os recursos de segurança.
+38	A instalação não foi confirmada. Confira o celular e verifique novamente. Não solicitamos alterações no gerenciamento.
+39	As contas impediram a ativação. Não as remova nem apague os dados dos apps.
+40	Confira os usuários e os perfis de trabalho sem apagar dados.
+41	O dispositivo já tem um administrador. Verifique novamente para ver as opções de transferência.
+42	O Android impediu a ativação após a configuração do dispositivo. Não restaure o celular para os padrões de fábrica.
+43	O Android não confirmou que o Sitr é o proprietário do dispositivo. Verifique novamente antes de tentar de novo.
+44	Verificando o dispositivo selecionado…
+45	Atualizando o Sitr para
+46	Instalando o Sitr
+47	O estado do dispositivo mudou ou não foi possível verificar o app. Não solicitamos alterações no gerenciamento.
+48	Solicitando ao Android que defina o Sitr como proprietário do dispositivo…
+49	Conferindo o registro de gerenciamento do Android…
+50	Abrindo o Sitr no celular…
+51	O assistente do Sitr já está aberto. Volte à janela dele pela barra de tarefas.
+52	Sitr
+53	Prepare seu celular Android
+54	1
+55	Toque 7 vezes em “Número da versão”
+56	Fica em “Sobre o telefone”
+57	2
+58	Ative a depuração USB
+59	Fica em “Opções do desenvolvedor”
+60	3
+61	Conecte o cabo de dados
+62	Desbloqueie o celular e toque em “Permitir”.
+63	Use um cabo que permita transferir arquivos. Se a solicitação de permissão não aparecer, abra a notificação USB, selecione “Transferência de arquivos” e reconecte o cabo.
+64	Tudo pronto para instalar ou atualizar.
+65	Ajuda
+66	Ajuda com a conexão
+67	Não vê as opções do desenvolvedor?
+68	Ative-as em “Sobre o telefone”
+69	O celular só carrega?
+70	Selecione “Transferência de arquivos” na notificação USB.
+71	Se a opção não aparecer, tente outro cabo de dados ou outra porta USB.
+72	A solicitação de permissão não apareceu?
+73	Desbloqueie o celular e reconecte o cabo.
+74	Confira se a depuração USB está ativa. Não altere a opção “Desbloqueio de OEM”.
+75	Em celulares Samsung, confira o aviso do “Bloqueador automático” se aparecer. Não desative a proteção automaticamente.
+76	Drivers USB dos fabricantes
+77	Transferir o gerenciamento do Andoff
+78	Registrar um novo dispositivo com código QR
+79	Se o dispositivo for da empresa, consulte o administrador. Não remova suas contas nem a Pasta Segura.
+80	Verificar conexão
+81	Início
+82	Registrar novo dispositivo
+83	Para dispositivos compatíveis na tela inicial de boas-vindas, sem depuração USB.
+84	Não restaure o celular atual para os padrões de fábrica. Se o registro falhar, o Android pode pedir que você apague os dados do novo dispositivo.
+85	Prepare o link do app
+86	Link HTTPS direto para o arquivo assinado do Sitr.
+87	A versão do APK deve ser a mesma instalada no outro celular.
+88	Gere o código no outro celular
+89	No Sitr, abra “Gerenciamento do dispositivo” e depois “Criar código QR para novo dispositivo”.
+90	Insira o link e aguarde a confirmação de que o arquivo do app é o mesmo antes de exibir o código.
+91	Escaneie o código com o novo dispositivo
+92	Toque 6 vezes no mesmo ponto da tela de boas-vindas.
+93	Conecte-se ao Wi-Fi se solicitado. O dispositivo pode recusar um administrador não aprovado. Confira a propriedade do dispositivo no Sitr após o registro.
+94	Confira o nome e as permissões do Sitr antes de aceitar.
+95	Voltar
+96	Prepare a ferramenta de conexão
+97	Você só precisa configurar as ferramentas do Google uma vez neste computador.
+98	Baixe as ferramentas para Windows
+99	Selecione SDK Platform-Tools para Windows.
+100	Abra o site do Google, selecione “Download SDK Platform-Tools for Windows” e confira os termos.
+101	Escolha o arquivo
+102	Selecione o ZIP sem descompactar ou escolha adb.exe.
+103	O ZIP fica em Downloads. Se já instalou as ferramentas do Android, selecione adb.exe na pasta platform-tools.
+104	Buscar novamente no computador
+105	Abrir site do Google
+106	Escolher arquivo
+107	Escolha as ferramentas do Android do Google
+108	Verificando as ferramentas do Google
+109	Buscando a ferramenta de conexão
+110	Buscando dispositivos conectados
+111	Não foi possível verificar a conexão
+112	Confira a depuração sem fio e se o celular e o computador estão na mesma rede. Se o pareamento for perdido, selecione “Esquecer” no celular e refaça o pareamento.
+113	Desbloqueie o celular e confira a permissão de depuração.
+114	Verificar novamente
+115	Parear novamente
+116	Escolher ferramentas
+117	Aguardando a conexão do celular
+118	Verificamos a conexão automaticamente a cada 3 segundos.
+119	Conecte um cabo de dados
+120	Desbloqueie o celular e selecione “Transferência de arquivos” se a opção aparecer.
+121	Ative a depuração USB e toque em “Permitir”
+122	Se o celular não aparecer, confira o cabo e a permissão ou escolha a conexão sem fio.
+123	Conectar sem fio
+124	Escolha seu dispositivo
+125	Verificamos o sistema, o gerenciamento e o número de contas e usuários sem mostrar os nomes das contas.
+126	Emulador de teste
+127	Celular
+128	Há outro dispositivo com o mesmo nome e os mesmos caracteres finais. Desconecte os demais e verifique novamente.
+129	Só o emulador será verificado.
+130	Confira o modelo e os 4 últimos caracteres do número de série.
+131	No celular  →  Permitir depuração USB  →  Permitir. Aguardando sua autorização.
+132	Atualize as ferramentas do Google e verifique novamente.
+133	Desbloqueie o celular e reconecte o cabo.
+134	Verificar emulador
+135	Verificar este celular
+136	Verificar celular
+137	Atualizar ferramentas do Google
+138	Se tiver dúvidas sobre o dispositivo, desconecte os outros celulares e verifique novamente.
+139	Verificando se o dispositivo está pronto
+140	Celular selecionado
+141	•   Android
+142	Nenhum
+143	Outro administrador ou perfil de trabalho
+144	Não foi possível verificar
+145	Não verificada
+146	Versão mais recente ·
+147	Versão instalada
+148	· Disponível
+149	A versão do celular é mais recente que a do assistente
+150	Não instalado
+151	Pronto para instalar ·
+152	A versão não confere ou não pode ser verificada
+153	Não foi possível ativar
+154	Confira a solicitação de gerenciamento
+155	Confira a transferência do gerenciamento
+156	Há uma atualização do Sitr
+157	O Sitr está atualizado
+158	Você dará ao Sitr o controle total do dispositivo. Após a confirmação no celular, o Sitr configurará o filtro familiar, bloqueará as configurações e impedirá a desinstalação do app até você remover as restrições com seu código.
+159	O Sitr verificará a identidade do Andoff. A transferência começa no Andoff e pode incluir as restrições. Não toque em Revoke.
+160	O Sitr continuará como administrador do dispositivo. Verifique a proteção após atualizar.
+161	Teste a navegação e o bloqueio no celular.
+162	Uma VPN externa pode contornar o bloqueio.
+163	Conferir a VPN no celular
+164	App Sitr
+165	Versão ainda não verificada
+166	Escolher outro dispositivo
+167	Gerenciamento do dispositivo
+168	Disponível
+169	Sem confirmação
+170	Verificamos se o celular aceita o gerenciamento de dispositivos e quem é o proprietário atual.
+171	Administrador atual
+172	Contas
+173	Nenhuma
+174	no dispositivo
+175	Usuários
+176	Apenas o principal
+177	Perfis extras
+178	Sem confirmação
+179	Versão disponível
+180	. Após instalar ou atualizar, você pode escolher a verificação tripla e o filtro de palavras com seu código no celular.
+181	Não alteramos seu celular. Não restaure os padrões de fábrica.
+182	Ver contas
+183	Conferir perfis e usuários
+184	Instalar o Sitr
+185	Atualizar o Sitr
+186	Abrir o Sitr
+187	e defini-lo como proprietário do dispositivo
+188	Definir o Sitr como proprietário do dispositivo
+189	e acompanhar a configuração por 15 minutos sem enviar o código
+190	e desativar automaticamente a depuração USB após concluir a configuração com sucesso
+191	Sou o proprietário do celular ou tenho autorização para gerenciá-lo. Concordo em
+192	Ativar o gerenciamento do Sitr
+193	e abri-lo
+194	Após aceitar, termine de configurar a proteção no celular.
+195	Verificando o dispositivo novamente
+196	Verificação incompleta
+197	O Sitr já pode estar instalado. Verifique novamente e não remova o administrador nem apague os dados dele.
+198	Verificar dispositivo novamente
+199	Proprietário não verificado.
+200	Só o administrador atual pode iniciar a transferência.
+201	Se o Andoff for o proprietário e aceitar a transferência, basta instalar o Sitr sem depuração USB.
+202	Abra o Sitr
+203	Inicie a ativação, anote o código em um papel e confirme que deseja abrir o Andoff.
+204	Após verificar o Andoff, selecione “Confirmar com o código e abrir o Andoff”.
+205	Confira a transferência no Andoff
+206	Abra Transfer ownership e cole o componente em Component-Name.
+207	No modo avançado, selecione Protection Features, depois General e, em seguida, Transfer ownership.
+208	Pare se não puder verificar o Sitr ou não encontrar a opção de transferência. As restrições podem ser transferidas e talvez não seja possível desfazer a mudança. Não toque em Revoke nem desinstale o Andoff.
+209	Confira a propriedade do dispositivo
+210	No Sitr, toque em “Verificar propriedade novamente” antes de ativar a proteção.
+211	Se uma restrição do administrador anterior foi transferida, abra “Revisar gerenciamento do dispositivo” no Sitr e confirme a remoção com seu código.
+212	Para instalar o Sitr pelo computador, volte ao início.
+213	Concluir
+214	Mantenha o celular desbloqueado e conectado. Confira as solicitações de permissão.
+215	Não foi possível concluir a etapa. Confira a conexão e as ferramentas do Google e verifique novamente.
+216	Em “Depuração sem fio”, selecione este computador, toque em “Esquecer” e desative a depuração.
+217	Desative a depuração USB nas opções do desenvolvedor e desconecte o cabo.
+218	Encerrando o acompanhamento da configuração…
+219	Não foi possível confirmar a desconexão. Selecione “Esquecer” para este computador e desative a depuração sem fio no celular.
+220	Conclua a configuração no celular
+221	Removi o computador dos dispositivos pareados e desativei a depuração sem fio.
+222	Desativei a depuração USB no celular.
+223	Restaurar proteção
+224	Abre uma solicitação de confirmação no Sitr para reconfigurar o filtro. Digite o código somente no celular.
+225	Opções do desenvolvedor
+226	Abre as configurações do celular para você desativar a depuração manualmente ao terminar.
+227	Nova sessão
+228	Vamos verificar o celular e pedir sua autorização de novo.
+229	Verificar outro dispositivo
+230	Conexão do celular
+231	Acompanhamento encerrado
+232	Conectado
+233	Verificando
+234	Atualizado ·
+235	Proprietário do dispositivo
+236	Código de proteção
+237	Pronto
+238	Requer atualização
+239	Aguardando criação
+240	Não foi possível verificar
+241	Filtro familiar
+242	Verificando
+243	Configurações de uma versão anterior
+244	Conexão permanente anterior do Sitr
+245	Precisa ser restaurado
+246	Restrição do administrador anterior
+247	Restrições incompletas
+248	Conexão VPN externa
+249	Configurações bloqueadas
+250	Bloqueado sem conexão confirmada
+251	Aguardando ativação
+252	O Sitr bloqueia as configurações do filtro no celular. Confira o teste de sites para saber se o bloqueio funciona na sua rede.
+253	Filtragem de sites
+254	Detectamos que o bloqueio foi contornado
+255	Falha no teste
+256	Teste aprovado na rede atual
+257	Sem resultado confirmado
+258	Filtro de palavras
+259	Desativado
+260	Regras salvas
+261	Atualize as regras com seu código
+262	Confira as regras no celular
+263	Outra política de bloqueio
+264	Não foi possível verificar
+265	Recurso opcional. Abra “Filtro de termos de pesquisa” no Sitr no celular para ativá-lo com seu código ou conferir os navegadores. Salvar as regras no Android não garante que sejam aplicadas em todos os navegadores.
+266	Depuração sem fio
+267	Depuração USB
+268	Desativada
+269	Verificando e desativando
+270	Com sua confirmação no celular
+271	Confira no celular
+272	Desativar automaticamente após concluir com sucesso
+273	Desativar manualmente ao terminar
+274	Mantenha o cabo conectado até verificarmos a proteção e desativarmos a depuração USB.
+275	O Android confirmou que a depuração USB está desativada. Já pode desconectar o cabo.
+276	Não foi possível confirmar a desativação. Confira se a depuração USB está desativada nas opções do desenvolvedor antes de desconectar o cabo.
+277	Verificando o celular e a versão do Sitr…
+278	Conferindo o estado do Sitr no celular…
+279	Inicie uma nova sessão para conferir o estado do celular.
+280	A última verificação foi bem-sucedida antes da perda de conexão.
+281	O estado atual é incerto. A desconexão não comprova que a depuração foi desativada.
+282	Não foi possível confirmar a versão do Sitr nem a propriedade do dispositivo. Verifique o celular novamente.
+283	Inicie uma nova sessão para repetir a verificação e dar sua autorização de novo.
+284	Aguardamos um resultado confirmado do Sitr.
+285	Confirme no celular se solicitado e aguarde o resultado.
+286	Confirme no celular com o código que anotou e aguarde a verificação da navegação e do bloqueio.
+287	Não foi possível confirmar a abertura desta etapa. Abra o Sitr no celular e selecione “Restaurar proteção”.
+288	Atualize o filtro de palavras com seu código no celular.
+289	Abra “Filtro de termos de pesquisa” no Sitr no celular e confira o estado do filtro.
+290	Preparando a desativação da depuração USB.
+291	Abra as Configurações e procure “Opções do desenvolvedor”.
+292	Siga o guia inicial se aparecer e depois
+293	Abra o Sitr e depois
+294	selecione “Criar código de proteção”. Anote o código em um papel e confirme sem tirar fotos nem compartilhá-lo.
+295	Não foi possível verificar o código de proteção. Confira o Sitr no celular. O computador não pedirá o código.
+296	Toque em “Restaurar proteção”. Anote o novo código em um papel e digite o anterior e o novo no celular.
+297	Toque em “Restaurar proteção” para configurar o filtro familiar e confirme no celular com o código que anotou. Seus dados serão mantidos.
+298	Selecione “Alterar código de proteção” no Sitr. Anote o novo código em um papel e digite o anterior e o novo no celular.
+299	Abra “Revisar gerenciamento do dispositivo” no Sitr e confirme com seu código a remoção da restrição do administrador anterior.
+300	A VPN externa pode contornar o bloqueio. Desconecte-a e repita a verificação pelo Sitr na sua rede habitual.
+301	Confira a causa do erro no Sitr. Não conte com o bloqueio até que o teste seja bem-sucedido.
+302	Selecione “Ativar bloqueio de sites” no celular e aguarde a verificação da navegação e do bloqueio.
+303	A conexão do filtro não foi confirmada. Confira a internet e verifique novamente. Se não conseguir navegar, selecione “Revisar gerenciamento do dispositivo” e depois “Remover restrições do Sitr com o código”.
+304	O Sitr está verificando a rede. Aguarde o resultado.
+305	Abra o Sitr e toque em “Verificar proteção” na rede atual.
+306	Registramos sua confirmação só para esta sessão. Confira o estado do bloqueio no Sitr após se desconectar.
+307	Concluindo a configuração do celular
+308	Configuração do celular concluída
+309	Confira a depuração USB
+310	Abrindo a confirmação no celular
+311	Confira o filtro de palavras
+312	Proteção verificada com sucesso
+313	Sessão de acompanhamento encerrada
+314	Verificando no celular
+315	Acompanhamento em tempo real interrompido
+316	Confira as configurações de proteção
+317	Estado da depuração confirmado por você, sem verificação automática.
+318	A desconexão por si só não confirma que a depuração foi desativada.
+319	Digite o código somente no celular.
+320	O Sitr tentará desativar a depuração USB ao concluir a configuração.
+321	Não foi possível verificar as ferramentas do Google. Escolha o pacote oficial Platform Tools para Windows.
+322	O pacote de ferramentas está incompleto ou não é seguro. Escolha o ZIP original do Google.
+323	Escolha o arquivo adb.exe ou o pacote Platform Tools em formato ZIP.
+324	Não foi possível abrir as ferramentas. Escolha um arquivo local válido do Google.
+325	Escolha um arquivo em um disco local.
+326	A pasta de ferramentas salvas não é segura. Escolha outra cópia do Google.
+327	Preparar celular
+328	Revisar solicitação
+329	Verificar proteção
+330	4
+331	Role a tela para ler os detalhes do dispositivo e os avisos antes de aceitar.
+332	Saiba mais
+333	Assistente de proteção
+334	Proteção do celular
+335	Proteção do computador
+336	Instalar ou atualizar o Sitr no Android
+337	Ativar o filtro do Sitr no Windows
+338	4 etapas
+339	3 etapas
+340	Prepare a conexão do celular por cabo ou Wi-Fi e confira a solicitação de instalação ou atualização.
+341	Verifique as configurações do Windows, escolha a proteção que deseja adicionar e teste o bloqueio.
+342	Versão do assistente
+343	Qual dispositivo você quer proteger?
+344	Você poderá revisar e aprovar as configurações antes da instalação.
+345	Configuração concluída
+346	Celular   •
+347	/4
+348	, etapa atual
+349	, revisada
+350	Escolha a conexão por cabo ou sem fio e siga as etapas no celular.
+351	Identificamos o celular e conferimos a versão do Sitr e a permissão de gerenciamento do dispositivo.
+352	Confira a identidade do celular e a ação solicitada antes de aceitar.
+353	Termine de configurar a proteção no celular e confira o resultado antes de desconectar.
+354	Mostramos o estado atual do bloqueio no Windows e nos navegadores.
+355	Escolha o que adicionar e confira o efeito das configurações antes de instalar.
+356	Teste o bloqueio de sites e a pesquisa segura. Depois, teste seu navegador.
+357	Sitr   |   Proteção do celular e do computador
+358	Escolher dispositivo
+359	Pesquisa de imagens com o Sitr
+360	Aguarde o fim da operação antes de fechar a janela.
+361	Confira os detalhes do dispositivo e os avisos acima antes de aceitar.
+362	Confira os dados e aceite se o dispositivo estiver correto.
+363	Role a tela para conferir os outros detalhes antes de aceitar.
+364	Repetir
+365	Voltar
+366	Drivers
+367	Mostrar código de pareamento
+368	Código de 6 dígitos
+369	Meu celular está pareado
+370	Não foi possível abrir o navegador. Confira a configuração do navegador padrão do Windows.
+371	A lista de fontes de imagens não está disponível.
+372	A lista de fontes de imagens é inválida.
+373	A lista de fontes de imagens está vazia.
+374	Falta a lista de pesquisa no assistente do Sitr.
+375	A lista de pesquisa está incompleta.
+376	A lista de análise de imagens está incompleta.
+377	Termo de pesquisa vazio.
+378	Número de termos de pesquisa inválido. As políticas do navegador não foram preparadas.
+379	A restauração do DNS não foi confirmada. Mantivemos o serviço para evitar a perda de conexão.
+380	As configurações do serviço mudaram. Verifique novamente antes de continuar.
+381	O serviço local do Sitr não foi iniciado.
+382	O teste de bloqueio e pesquisa segura falhou. Desfizemos a ativação da verificação tripla.
+383	Encontramos uma política de DNS anterior. Verifique novamente.
+384	O teste de DNS e pesquisa segura falhou. Removemos a nova regra do Sitr.
+385	A proteção continua ativa ao fechar o assistente. O Sitr não permite desativá-la pelo app.
+386	Instalar o serviço SitrFamilyDNS, iniciá-lo com o Windows e direcionar as consultas de DNS público a ele. O serviço envia nomes de domínio criptografados ao CleanBrowsing, Cloudflare Family e AdGuard Family. Anúncios e rastreadores podem ser bloqueados. A navegação pode parar se o serviço for interrompido. As exceções de DNS privado serão mantidas.
+387	O Sitr instalará a proteção selecionada para todos os usuários deste computador e manterá as demais políticas do administrador.
+388	• Direcionar o DNS público ao CleanBrowsing Family. Os nomes de domínio podem chegar sem criptografia.
+389	• Forçar a pesquisa segura no Google e no Bing quando disponível e usar o DNS do sistema no Brave, Chrome e Edge.
+390	• Adicionar as regras de palavras que faltam no Brave, Chrome e Edge e atualizar as regras anteriores do Sitr.
+391	• Ativar a restrição moderada do YouTube no Brave, Chrome e Edge.
+392	Sitr  •  Proteção do computador
+393	Quer continuar?
+394	Não foi possível concluir a alteração. Confira o estado do serviço e as políticas na página de proteção do computador.
+395	Imagens do Sitr
+396	Não foi possível abrir a galeria do Sitr. Confira se o Microsoft Edge WebView2 Runtime está instalado e atualizado.
+397	Abra o Sitr sem permissões de administrador para usar a galeria de imagens.
+398	Fechar
+399	Preparando a análise de imagens no computador…
+400	Não foi possível confirmar a aplicação do filtro do Sitr no Windows. Confira o estado da proteção.
+401	Não foi possível remover a regra do Sitr. Confira o estado da proteção.
+402	A ativação do filtro triplo no Windows não foi confirmada.
+403	A restauração das configurações do filtro triplo ficou incompleta. Mantenha o serviço do Sitr em execução.
+404	Não foi possível ler a política de nomes de domínio do Windows.
+405	Não foi possível confirmar se a regra local do Sitr confere.
+406	Aguarde a conclusão da alteração da política de nomes de domínio e tente novamente.
+407	O Windows está demorando para responder. Verifique o estado da proteção de novo.
+408	Não foi possível verificar a política de nomes de domínio do Windows ou executar a solicitação com segurança.
+409	Verificar computador
+410	Escolher proteção
+411	Trabalhando neste computador
+412	Com autorização do administrador do Windows
+413	Computador   •
+414	de 3   •
+415	Verificando seu computador
+416	Conferindo o estado da proteção
+417	Conferimos as configurações do Windows e as regras de pesquisa no Brave, Chrome e Edge.
+418	Não foi possível verificar o computador
+419	Não foi possível ler as configurações. Confira as permissões do Windows e tente novamente.
+420	Confirmar instalação
+421	Confira a solicitação do Windows e os detalhes da proteção na janela do Sitr antes de aceitar.
+422	A instalação não foi iniciada. As configurações de proteção continuam iguais.
+423	Não foi possível obter a permissão do administrador do Windows. A instalação não foi iniciada.
+424	Há outra solicitação de proteção em andamento. Aguarde a conclusão.
+425	A instalação ficou incompleta. Confira o estado abaixo antes de tentar novamente.
+426	O teste de bloqueio e pesquisa segura foi bem-sucedido com a verificação tripla.
+427	Reabra os navegadores para aplicar as novas regras e teste seu navegador.
+428	O teste de bloqueio de sites e pesquisa segura foi bem-sucedido.
+429	Testando o bloqueio de sites
+430	Verificamos a navegação, a pesquisa segura e o bloqueio do domínio de teste sem abrir páginas.
+431	O teste de bloqueio de sites e pesquisa segura do Google via DNS foi bem-sucedido.
+432	Não foi possível confirmar o bloqueio e a pesquisa segura ao mesmo tempo. Confira a conexão e repita o teste.
+433	Palavras
+434	1000 regras
+435	Atualização disponível
+436	Sem configuração
+437	Lista incompleta
+438	Testar
+439	Não foi possível abrir
+440	para o teste.
+441	Usamos um termo de teste seguro. Se aparecer um aviso de bloqueio pelo administrador, o teste funcionou. Se aparecerem resultados, reabra o navegador e tente novamente.
+442	Pesquisar com o Sitr
+443	Verificar palavras
+444	O Sitr verifica a consulta no computador antes de enviá-la ao buscador que você escolher.
+445	Termo de pesquisa
+446	O Sitr só analisa as imagens dentro da galeria. A análise pode falhar.
+447	Abre o Google no navegador. O buscador pode guardar sua consulta.
+448	Digite um termo de pesquisa.
+449	O Sitr bloqueou esta consulta antes de enviá-la. Tente outra pesquisa.
+450	Imagens do Bing com análise
+451	Análise de imagens
+452	O Sitr confere a origem e a descrição da imagem e a analisa no computador. Se a análise falhar, a imagem continua oculta.
+453	Pesquisa do Google
+454	O Sitr verifica a consulta e abre os resultados no navegador externo.
+455	Pressione Enter para buscar imagens com análise.
+456	Resultado da verificação do computador
+457	Todos os usuários do Windows
+458	Filtro de sites
+459	Não foi possível verificar o DNS
+460	Verificação tripla ativa
+461	A verificação tripla precisa de revisão
+462	Política de DNS anterior
+463	Filtro familiar do Sitr
+464	Disponível para instalação
+465	O serviço de verificação tripla é iniciado com o Windows e verifica os nomes de domínio via HTTPS.
+466	O DNS verifica os nomes dos sites. Teste o bloqueio para confirmar que o filtro responde na sua rede.
+467	Pesquisa segura
+468	Salvo
+469	Política anterior diferente
+470	Os navegadores aplicam a pesquisa segura no Google e no Bing quando disponível.
+471	Faltam algumas regras
+472	As regras cobrem links diretos de pesquisa no Brave, Chrome e Edge. Resultados que mudam dentro da página podem passar pelo filtro.
+473	Restrição do YouTube
+474	Opcional
+475	Impõe a restrição moderada nos navegadores mesmo quando o YouTube está fora do filtro de sites.
+476	Manteremos as outras políticas dos navegadores. Alguns sites podem continuar permitidos.
+477	Não foi possível verificar o DNS. Você pode configurar só os navegadores.
+478	Não foi possível confirmar se a verificação tripla funciona. Verifique novamente e, se o problema persistir, consulte o administrador do Windows.
+479	Não substituiremos uma regra de DNS ou um serviço sem confirmar a propriedade.
+480	Alguns sites podem escapar da verificação por causa de exceções de DNS (
+481	Os nomes de domínio são enviados com criptografia ao CleanBrowsing, Cloudflare Family e AdGuard Family.
+482	Completar a proteção
+483	Revisar atualização
+484	Testar bloqueio de sites
+485	Testar sites
+486	Verificamos o bloqueio de um domínio de teste e a pesquisa segura via DNS sem abrir páginas. Para testar palavras, use o botão do navegador.
+487	Opções adicionais
+488	Verificar configurações novamente
+489	Para testar o filtro de palavras, escolha um navegador. Se aparecer um aviso de bloqueio, o teste funcionou.
+490	O teste de sites não inclui termos de pesquisa.
+491	Não alteramos as configurações do computador.
+492	As alterações se aplicam a todos os usuários do Windows.
+493	Filtro familiar com o CleanBrowsing Family
+494	Direciona o DNS ao filtro familiar no Windows. Os nomes de domínio podem chegar sem criptografia.
+495	Instalar filtro familiar
+496	Os nomes de domínio podem chegar sem criptografia.
+497	Atualizar filtro de termos de pesquisa
+498	Filtro de termos de pesquisa
+499	Bloqueia 321 termos em links de pesquisa do Google e do Bing. A análise de imagens só está disponível no Sitr.
+500	Atualizar filtro de palavras
+501	Instalar filtro de palavras
+502	Pesquisa segura pelo DNS do Windows
+503	Ativa a pesquisa segura no Brave, Chrome e Edge e usa as configurações de DNS do Windows.
+504	Instalar pesquisa segura
+505	Restrição do YouTube  •  Opcional
+506	Impõe o modo moderado nos navegadores mesmo quando o YouTube está fora da filtragem por DNS.
+507	Instalar restrição do YouTube
+508	Instalar seleção
+509	A verificação tripla é opcional e independente
+510	Serviço que inicia com o Windows e envia nomes de domínio criptografados ao CleanBrowsing, Cloudflare Family e AdGuard Family. Também pode bloquear anúncios.
+511	Instalar verificação tripla
+512	Algumas regras podem não se aplicar ao perfil do Edge vinculado a uma conta Microsoft.
+513	É necessária permissão de administrador. Não é possível desativar a proteção pelo assistente.
+514	Encontramos outro serviço ou arquivo com o mesmo nome. Não fizemos alterações nele.
+515	O caminho do serviço do Sitr é inválido.
+516	A versão do serviço é diferente. Consulte o administrador do Windows para verificar o serviço do Sitr.
+517	Não foi possível confirmar a conexão com os três provedores ou o início do serviço. Não direcionamos o DNS ao serviço.
+518	Não foi possível garantir a reinicialização do serviço.
+519	O serviço de verificação mudou. Não o removemos.
+520	Outros serviços dependem do Sitr. Não os interrompemos.
+521	Não foi possível desfazer a instalação incompleta. Verifique a proteção novamente.
+522	A política do navegador mudou. Verifique novamente.
+523	A regra do Sitr não foi removida.
+524	Não foi possível confirmar se a configuração do navegador foi salva.
+525	A atualização das regras ficou incompleta. Verifique a proteção novamente para conferir as configurações.
+526	Sobre o telefone
+527	Depuração USB
+528	Em Configurações, abra “Sobre o telefone”. Na Samsung, abra “Informações do software” e toque 7 vezes em “Número da versão”. Se as opções do desenvolvedor já aparecerem, passe para a próxima etapa.
+529	Volte às Configurações e abra “Opções do desenvolvedor” no fim da lista ou em “Sistema”. Ative a depuração USB temporariamente e autorize apenas este computador.
+530	Em Configurações, abra “Opções do desenvolvedor”. Ative a depuração sem fio e toque no nome dela para ver os dois métodos de pareamento. Use uma rede privada de confiança.
+531	Onde fica?
+532	Ver etapas de
+533	Confira as etapas aqui ou escolha um celular conectado e autorizado para abrir a configuração nele.
+534	Verificando a conexão do celular
+535	Escolha o celular
+536	Só abriremos a página de configurações. Você decide se ativa a depuração.
+537	Abrir “
+538	Abrir a configuração em
+539	Ver as etapas pelas configurações do celular
+540	Abrindo as Configurações no celular
+541	Informações do software
+542	Continue no celular
+543	Abrimos “
+544	” no celular selecionado.
+545	Na Samsung, abra “Informações do software”.
+546	Toque 7 vezes em “Número da versão” e digite o código de desbloqueio do celular se solicitado.
+547	Ative “Depuração USB”, conecte o cabo de dados e autorize o computador de confiança.
+548	Ative “Depuração sem fio” e toque no nome da opção.
+549	Escolha o mesmo método de pareamento no celular e no computador.
+550	Voltar à conexão
+551	As opções do desenvolvedor não apareceram?
+552	O Sitr não alterará as opções do desenvolvedor por você.
+553	Não foi possível abrir a configuração automaticamente. Siga as etapas no celular.
+554	Abra as Configurações
+555	Selecione “Sobre o telefone” no fim da lista.
+556	Você também pode buscar “Sobre o telefone” nas Configurações.
+557	Procure “Número da versão”
+558	Na Samsung, abra primeiro “Informações do software”.
+559	Em inglês, procure Build number em Software information.
+560	Toque 7 vezes
+561	Digite o código de desbloqueio do celular se solicitado.
+562	Toque no número da versão até o celular confirmar a ativação do modo de desenvolvedor e volte às Configurações.
+563	Avançar · Depuração sem fio
+564	Avançar · Depuração USB
+565	Já vê as opções do desenvolvedor? Vá para a próxima etapa.
+566	Abra “Opções do desenvolvedor”
+567	No fim das Configurações ou em “Sistema”.
+568	Se não aparecerem, clique em “As opções do desenvolvedor não apareceram?” na parte inferior da janela.
+569	Ative “Depuração USB”
+570	Fica na seção “Depuração”.
+571	Desbloqueie o celular, toque em “Permitir” e clique em “Verificar celular” aqui.
+572	Se a solicitação de permissão não aparecer, tente outro cabo de dados e selecione “Transferência de arquivos” na notificação USB.
+573	Ative a depuração sem fio
+574	Conecte os dois dispositivos ao mesmo Wi-Fi e toque no nome da configuração.
+575	Escolha o método de pareamento
+576	Use o leitor das Configurações ou um código de 6 dígitos.
+577	Selecione “Parear dispositivo com código QR” na depuração sem fio. Se escolher o código numérico, deixe a janela aberta no celular.
+578	Ative a depuração temporariamente e só com um computador de confiança.
+579	A depuração concede permissões amplas. Autorize apenas um computador de confiança.
+580	Última etapa “
+581	”. Passe o mouse sobre os ícones para ver a explicação.
+582	Comece nas Configurações do celular. Passe o mouse sobre os ícones ou clique neles para ver a explicação.
+583	Faltam 3 etapas
+584	Faltam 2 etapas
+585	Falta 1 etapa
+586	Última etapa
+587	A verificação automática foi interrompida. Selecione “Verificar novamente” para continuar.
+588	O acompanhamento foi interrompido. Confira a conexão do mesmo dispositivo e verifique novamente. Não transferiremos sua autorização para outro dispositivo.
+589	Verificando a conexão sem fio
+590	Não foi possível confirmar a conexão do celular. Faça o pareamento novamente.
+591	Encerrando a conexão com este celular
+592	Confira se a conexão foi encerrada
+593	Não foi possível confirmar a desconexão. Em “Depuração sem fio”, selecione este computador, toque em “Esquecer” e desative a depuração.
+594	Tentar novamente
+595	Gerenciar contas
+596	Configurações  →  Contas e backup  →  Gerenciar contas
+597	Configurações  →  Senhas e contas
+598	Pasta Segura
+599	Perfil de trabalho
+600	Procure nas Configurações por “
+601	”. Consulte o administrador do perfil antes de fazer alterações.
+602	Rede privada virtual (VPN)
+603	Conexões  →  Mais configurações de conexão  →  VPN
+604	Rede e internet  →  VPN
+605	Confira o celular
+606	Abra as Configurações manualmente.
+607	Verificamos automaticamente se está pronto
+608	Voltaremos a mostrar o resultado quando o estado mudar. Não instalaremos nada sem sua autorização.
+609	Não remova contas nem perfis. Talvez seja melhor registrar um novo dispositivo.
+610	Não altere uma configuração imposta por outro administrador.
+611	Repetimos a verificação a cada 8 segundos por até 10 minutos.
+612	A sessão do celular mudou. Confira o dispositivo e verifique novamente.
+613	Sem fio
+614	Cabo USB
+615	Para Android 11 ou mais recente. Use o leitor da depuração sem fio ou o código de pareamento de 6 dígitos.
+616	Conecte o celular com um cabo de dados e autorize um computador de confiança.
+617	Este computador
+618	Abra a depuração sem fio
+619	Toque no nome da opção nas opções do desenvolvedor.
+620	Selecione “Parear dispositivo com código QR”
+621	Escaneie o código somente com o leitor das Configurações.
+622	Celular Android
+623	Já conectado  ·
+624	Já conectado por Wi-Fi
+625	Confira o endereço  ·
+626	Confira a porta de pareamento  ·
+627	Digitar código
+628	Celulares pareados
+629	Mantenha os dois dispositivos na mesma rede Wi-Fi.
+630	Código para parear este computador com o celular. Você também pode usar um código de seis dígitos
+631	Não foi possível mostrar o código. Tente parear com o código numérico.
+632	Escolha seu celular na lista.
+633	Se não aparecer, confira a rede e faça o pareamento de novo com o código QR ou numérico.
+634	Selecione “Parear dispositivo com código de pareamento”
+635	Deixe os dígitos visíveis e escolha seu celular aqui.
+636	Digite os seis dígitos no assistente. Se o tempo acabar, reabra a janela de pareamento no celular.
+637	Buscando um celular já conectado…
+638	Aguardando a leitura do código…
+639	Aguardando a abertura da janela de pareamento no celular…
+640	Confira o nome do celular antes da verificação.
+641	O pareamento concede permissão de depuração a este computador.
+642	Digite o código apenas em um computador de confiança.
+643	O código de pareamento expirou. Exiba um novo código quando o celular estiver pronto.
+644	A busca por celulares foi interrompida. Abra a janela de pareamento e busque novamente.
+645	Tempo restante
+646	Não foi possível detectar celulares. Confira o Wi-Fi e as ferramentas do Android.
+647	Verificando a conexão de rede novamente…
+648	Mais de um celular apareceu para o mesmo código. Exiba um novo código para apenas um celular.
+649	Verificando o celular selecionado
+650	Pareando o celular com este computador
+651	Digite o código de pareamento
+652	Mantenha a janela de pareamento aberta no celular.
+653	Endereço de pareamento  ·
+654	Os seis dígitos exibidos no celular
+655	Código de uso único. Não compartilhe com ninguém.
+656	Parear e verificar celular
+657	Digite os seis dígitos de pareamento como aparecem no celular.
+658	Reconecte sem fio
+659	Abra “Depuração sem fio” no celular. Se já estiver conectado, ele aparecerá na lista.
+660	Novo código QR
+661	Buscar novamente
+662	Seu celular não apareceu?
+663	Confira o Wi-Fi
+664	Use a mesma rede privada nos dois dispositivos.
+665	Uma rede de convidados pode impedir que os dispositivos detectem um ao outro.
+666	Mostre as opções do desenvolvedor
+667	Em “Sobre o telefone”
+668	Abra o leitor de pareamento
+669	Mostre os seis dígitos
+670	Depuração sem fio e depois “Parear dispositivo com código QR”
+671	Depuração sem fio e depois “Parear dispositivo com código de pareamento”
+672	Não há uma rede em comum?
+673	Tente usar o hotspot móvel do Windows com senha.
+674	Se o computador tiver o recurso de hotspot móvel, conecte o celular a ele, volte ao Sitr e tente novamente.
+675	Configurações do hotspot móvel do Windows
+676	Abra as Configurações do Windows, acesse Rede e Internet e selecione Hotspot móvel se disponível.
+677	Digitar o endereço do celular manualmente
+678	Se a rede impedir a detecção de dispositivos, use um cabo de dados.
+679	Usar cabo
+680	Mais de um endereço apareceu para o código de pareamento. Exiba um novo código e escaneie com apenas um celular.
+681	Os dados de pareamento mudaram. Escolha o celular novamente ou escaneie um novo código.
+682	Não foi possível associar a conexão ao celular escolhido. Desative a depuração sem fio e refaça o pareamento ou use o cabo.
+683	Não reconhecemos o endereço da conexão segura. Confira o endereço e se a rede permite detectar dispositivos ou use o cabo.
+684	O celular já está conectado. Se terminou a sessão anterior, selecione este computador no celular, toque em “Esquecer” e tente novamente.
+685	O pareamento não foi confirmado. Escaneie um novo código QR com o celular.
+686	O pareamento não foi confirmado. Abra a janela de pareamento no celular e use o novo código.
+687	Escaneie um novo código QR.
+688	Encerre primeiro a conexão anterior.
+689	Prepare a conexão sem fio
+690	Android 11 ou mais recente  •  Conecte os dois dispositivos à mesma rede Wi-Fi privada.
+691	Toque no nome “Depuração sem fio”
+692	Escolha o pareamento por código QR ou numérico.
+693	Escolha o mesmo método aqui e no celular. Para usar o código numérico, mantenha a janela dos seis dígitos aberta no celular.
+694	Use o leitor da depuração sem fio. A câmera comum não permite o pareamento.
+695	Preparando a conexão sem fio
+696	Exemplo de porta
+697	Exemplo de endereço completo
+698	Pareamento manual
+699	Digite o endereço para escolher um celular específico. A rede precisa permitir a detecção de dispositivos.
+700	Abra “Depuração sem fio”
+701	Copie o “Endereço IP e porta” desta página
+702	Use um computador de confiança. A depuração permite o acesso ao celular.
+703	Continuar
+704	Digite o endereço completo da rede privada com a porta, como no exemplo, ou use o cabo.
+705	Verificando o endereço do celular
+706	Parear este computador
+707	Toque em “Parear dispositivo com código de pareamento”
+708	Deixe a janela aberta. Digite os números que aparecem depois de
+709	: e depois o código de pareamento.
+710	Porta de pareamento
+711	Código de pareamento de 6 dígitos
+712	Ao terminar, selecione este computador, toque em “Esquecer” e desative a depuração sem fio.
+713	Digite apenas a nova porta de pareamento da janela do código. Ela é diferente da porta de conexão.
+714	Digite o código de pareamento temporário de 6 dígitos que aparece no celular.
+715	Conferindo o celular e a permissão
+716	5
+717	Faltam 4 etapas
+718	Falta 1 etapa
+719	Não foi possível ativar por aqui
+720	Ver métodos de ativação
+721	Anterior
+722	Como você conecta o celular ao computador?
+723	Samsung
+724	Conexão por cabo
+725	Outros métodos de ativação
+726	Número da versão
+727	Abrir “Sobre o telefone”
+728	Já vejo as opções do desenvolvedor
+729	Permita a conexão por cabo
+730	Depuração USB
+731	Abrir configurações de Wi-Fi
+732	Abrir opções do desenvolvedor
+733	Ativei a depuração sem fio
+734	Ativei a depuração
+735	Pareie o computador com o celular
+736	Autorize o computador de confiança
+737	Parear dispositivo com código QR
+738	Permitir
+739	Meu celular apareceu no assistente
+740	Aguardando o resultado da verificação
+741	Não recebemos um resultado recente. Confira a conexão do celular e repita a verificação pelo assistente no computador.
+742	Ativação pausada
+743	O assistente se conectou. Confira o resultado da verificação no computador.
+744	Verificar propriedade novamente
+745	O Android ainda não confirmou a concessão das permissões de gerenciamento. Confira o resultado no assistente.
+746	Após desativar o administrador do dispositivo, você poderá desinstalar o Sitr pelas Configurações.
+747	Desinstalar o app interrompe o filtro local.
+748	Etapa 2 de 2  ·  Resultado da atribuição
+749	Após concluir a configuração do Android
+750	Não foi possível verificar a solicitação do Android, a assinatura do Sitr ou a permissão de proprietário do dispositivo. O Sitr não autorizou a conclusão da configuração.
+751	O Sitr agora é o proprietário do dispositivo
+752	O Sitr verificou que o Android o definiu como proprietário do dispositivo. Ao continuar, você confirma apenas essa atribuição.
+753	Abra o Sitr, crie o código de proteção e guarde-o em um local seguro. Ative o bloqueio e teste a rede antes de bloquear as configurações do sistema.
+754	Continuar não altera as configurações de DNS, não ativa uma VPN nem cria um código de proteção automaticamente.
+755	Entendi, continuar configurando o Android
+756	Use apenas um computador de confiança. É você quem ativa a depuração nas configurações do celular.
+757	Mostrar opções do desenvolvedor
+758	A conexão sem fio requer Android 11 ou mais recente e suporte a Wi-Fi. Tente usar o cabo.
+759	Ver todas as etapas de conexão
+760	Ao terminar, confira se a depuração está desativada. Se usou a conexão sem fio, selecione “Esquecer” para o computador.
+761	Não foi possível abrir a página. Abra as Configurações e siga as etapas manualmente.
+762	Verificando o filtro
+763	• Reserva 443
+764	• Criptografada 853
+765	Aguardando a conexão da verificação tripla
+766	Aguardamos a confirmação da conexão com o filtro familiar. A navegação pode parar temporariamente.
+767	• Verificação tripla
+768	• Filtro familiar do CleanBrowsing
+769	Sitr • Proteção local
+770	Conexão do Sitr
+771	Não foi possível confirmar a solicitação de transferência. Confira se há um código de proteção e selecione “Verificar propriedade novamente”.
+772	Não foi possível salvar sua autorização neste dispositivo. Tente novamente.
+773	O Sitr recebeu a notificação de transferência do gerenciamento durante a validade da sua autorização.
+774	O Android confirmou a transferência do gerenciamento, mas não foi possível vinculá-la a uma solicitação anterior neste dispositivo. Confira as restrições antes de alterá-las.
+775	O Sitr foi registrado como administrador do dispositivo durante a configuração inicial.
+776	O assistente do Sitr para Windows verificou a propriedade do dispositivo.
+777	Gerenciamento confirmado. Verifique a proteção no Sitr para saber se o bloqueio está funcionando.
+778	Etapa 1 de 2  ·  Escolha do gerenciamento
+779	O que significa gerenciamento total?
+780	Não foi possível verificar a versão do Sitr ou a identidade do administrador do dispositivo. O Sitr não enviou nenhuma escolha ao Android.
+781	O Android não ofereceu a opção de gerenciar o dispositivo inteiro. O Sitr não cria um perfil de trabalho alternativo.
+782	Gerenciamento total do dispositivo
+783	Continue somente se você for o proprietário do dispositivo ou tiver permissão dele para gerenciá-lo por completo.
+784	O gerenciamento permite ao Sitr bloquear as configurações de rede e impedir a desinstalação pelo método habitual. Para encerrar o gerenciamento depois, talvez seja preciso apagar os dados do dispositivo.
+785	Após a aprovação, o Sitr confirmará se foi definido como administrador. Quando terminar a configuração, abra o Sitr para criar o código de proteção, ativar o bloqueio e testá-lo.
+786	Aceito que o Sitr gerencie todo o dispositivo
+787	Não foi possível concluir a configuração
+788	O Sitr não ativou o filtro nem bloqueou a rede nesta etapa. Se o Android impediu o registro, consulte o administrador da organização.
+789	Sitr  ·  Configuração do Android
+790	Estado da proteção
+791	Se você cancelar a configuração depois de iniciá-la, o Android pode pedir que apague os dados do dispositivo. Leia a mensagem do sistema antes de decidir.
+792	Voltar ao assistente de configuração sem aceitar
+793	Não foi possível iniciar a análise das imagens. Elas continuam ocultas.
+794	Detalhes da proteção
+795	Configurações de DNS
+796	Proteção do app
+797	Verificar rede
+798	Verificar proteção
+799	Pesquisar com o Sitr • Análise de imagens
+800	Verificação tripla
+801	Conexão de reserva
+802	Revisar gerenciamento do dispositivo
+803	Código de proteção alterado.
+804	Testar se é possível contornar o bloqueio
+805	Ativar alertas de rede
+806	Guia inicial
+807	Privacidade e limites da proteção
+808	Encerrar gerenciamento do Sitr
+809	Sitr  •  Versão
+810	Como funciona o bloqueio?
+811	No modo normal, o Android envia nomes de sites criptografados ao CleanBrowsing por DNS privado. O Sitr não salva seu histórico de navegação.
+812	Com essa opção ativa, as conexões dos apps passam por uma VPN local. As consultas DNS são enviadas com criptografia ao filtro familiar pela porta 853 ou via HTTPS pela 443. O Sitr não envia o conteúdo da conexão a um servidor VPN. Se o Wi-Fi falhar, o Android pode usar dados móveis.
+813	Verificação tripla opcional
+814	O Sitr também consulta os nomes de domínio no Cloudflare Family e no AdGuard Family via HTTPS. Guarda as decisões na memória por 30 segundos sem registrar o histórico de navegação. Não lê o texto das pesquisas em conexões criptografadas.
+815	Filtro de palavras opcional
+816	Você escolhe quais navegadores recebem as regras entre Brave, Chrome e Edge. O Sitr não monitora a tela nem o teclado. “Pesquisar com o Sitr” verifica a consulta primeiro no celular.
+817	Ao escolher Imagens do Bing, a consulta permitida vai para o Bing, que pode guardá-la. O Sitr compara a origem da imagem com uma lista local de domínios e analisa a descrição e a miniatura no celular. A classificação pode falhar. A análise só cobre as imagens do Sitr.
+818	O que a verificação comprova?
+819	Testamos o bloqueio de um domínio seguro, a pesquisa segura do Google e a restrição moderada do YouTube. Solicitamos arquivos pequenos ao Google e à Mozilla para testar a navegação. O teste básico não confirma a resposta de cada provedor adicional nem a aplicação das regras de palavras. Teste cada navegador em “Filtro de termos de pesquisa”.
+820	Quais são os limites do bloqueio?
+821	Alguns apps podem usar um DNS próprio ou uma VPN para contornar o bloqueio.
+822	Se a internet cair
+823	Abra “Verificar rede”. O Sitr verifica o Wi-Fi mesmo quando você usa dados móveis. Se o filtro não puder ser confirmado em nenhuma das duas conexões, tente uma rede de confiança.
+824	Como desativo a proteção?
+825	Selecione “Revisar gerenciamento do dispositivo” e depois “Remover restrições do Sitr com o código”. Para remover a propriedade, escolha “Encerrar gerenciamento do Sitr”. Não há código mestre nem recuperação remota.
+826	Administrador comum
+827	Sem gerenciamento
+828	Agora
+829	Há um minuto
+830	Há dois minutos
+831	Há
+832	minutos
+833	Conexão local do Sitr
+834	Detectamos uma forma de contornar o bloqueio
+835	Verificando…
+836	Não foi possível confirmar a identidade do Sitr
+837	Proteção desativada
+838	Confira as restrições anteriores
+839	Crie o código de proteção
+840	Conclua a atualização da proteção
+841	Confira a proteção do dispositivo
+842	Termine de configurar o Sitr
+843	Verificando a proteção após a atualização
+844	Verificando a proteção
+845	Bloqueio de sites ativado
+846	A verificação detectou um problema
+847	Proteção não confirmada
+848	Uma consulta criptografada chegou a outro servidor e recebeu o endereço do domínio de teste. Alguns apps podem contornar o filtro.
+849	Mantenha o Sitr aberto enquanto verificamos as configurações.
+850	Confira a versão assinada antes de continuar a ativação.
+851	Para bloquear sites pornográficos e proteger as configurações, o Sitr precisa gerenciar o dispositivo inteiro. Veja os métodos de ativação.
+852	Você precisará do código para alterar ou desativar a proteção. Guarde-o em um local seguro antes de continuar.
+853	O administrador anterior ainda restringe as configurações de DNS. Confira a restrição antes de ativar o Sitr.
+854	Não foi possível verificar o registro do código. Revise o gerenciamento do dispositivo sem apagar dados.
+855	O Android ainda seleciona a conexão anterior do Sitr. Confirme com seu código para removê-la e ativar o bloqueio na sua rede habitual.
+856	Encontramos configurações salvas da versão anterior. Confirme com seu código para configurar o bloqueio de sites na sua rede habitual.
+857	O filtro anterior continua configurado. Selecione “Restaurar proteção” e confirme com seu código para ativar o filtro familiar e a restrição do YouTube.
+858	A confirmação da conexão de reserva ficou incompleta. Verifique novamente com seu código ou revise o gerenciamento do dispositivo.
+859	Confira as configurações do Sitr e restaure as restrições que faltam com o código que anotou. O gerenciamento do dispositivo e seus dados serão mantidos.
+860	O Sitr configurará o filtro familiar e testará a navegação e o bloqueio antes de bloquear as configurações de DNS.
+861	Conecte-se ao Wi-Fi ou ative os dados móveis e verifique novamente.
+862	A conexão do filtro local não foi confirmada. A navegação pode parar até o Sitr se conectar ao servidor familiar. Verifique a rede.
+863	Há uma VPN externa que pode contornar o filtro. Desconecte-a e verifique novamente.
+864	Termine de fazer login na rede e verifique novamente.
+865	O Android não confirmou a conexão criptografada. Confira o resultado do teste de Wi-Fi ou tente outra rede.
+866	Confira o código de proteção no celular antes de contar com o bloqueio.
+867	Não foi possível acompanhar as mudanças de rede. Reabra o Sitr e verifique a proteção novamente.
+868	Verificamos o bloqueio, a pesquisa segura e a conexão com a internet sem abrir conteúdo bloqueado.
+869	Verificação da atualização concluída. Você pode restaurar a proteção se precisar.
+870	Apenas o resultado da verificação de rede
+871	Verificando a rede sem ativar a proteção…
+872	Sem conexão com a internet.
+873	No Android 10, o Sitr impede a própria desinstalação, mas não garante que seja possível impedir a parada forçada ou a limpeza dos dados.
+874	Estado do dispositivo
+875	Identidade não confirmada
+876	Permissões limitadas
+877	Não ativada
+878	O bloqueio pode ter sido contornado
+879	Verificação bem-sucedida
+880	Confira a verificação
+881	Configuração de DNS bloqueada
+882	Desativada
+883	Filtro anterior
+884	Filtro local bloqueado
+885	Bloqueada
+886	Configuração anterior
+887	Restrição anterior
+888	Desbloqueada
+889	Impedir desinstalação e parada forçada
+890	Impedir apenas a desinstalação
+891	Incompleta
+892	Em segundo plano
+893	Ao abrir o Sitr
+894	Sob demanda
+895	Iniciar ativação da proteção
+896	Criar código de proteção
+897	Ativar bloqueio de sites
+898	Verificando…
+899	Confirmar código   •   Configurar bloqueio   •   Verificar conexão
+900	1 de 4   •   Gerenciamento do dispositivo   •   Faltam 3 etapas
+901	2 de 4   •   Código de proteção   •   Faltam 2 etapas
+902	3 de 4   •   Ativar proteção   •   Falta 1 etapa
+903	4 de 4   •   Verificar proteção
+904	Alterar código de proteção
+905	Verificando a rede…
+906	Verificar apenas a rede
+907	Gerenciar conexão de reserva
+908	Gerenciar verificação tripla
+909	Ativar verificação tripla
+910	Gerenciar filtro de termos de pesquisa
+911	Ativar filtro de termos de pesquisa
+912	OK
+913	Cancelar
+914	Um app pode contornar o bloqueio?
+915	O Sitr enviará uma única consulta ao servidor DNS criptografado do Google para obter o endereço do domínio de teste seguro badexample.com. O provedor poderá ver seu endereço IP se receber a consulta. Não abriremos o site nem alteraremos as configurações.
+916	Executar teste
+917	Não há rede ativa.
+918	A rede mudou. Verifique novamente.
+919	Detectamos uma maneira de contornar o bloqueio
+920	Não recebemos o endereço do domínio de teste
+921	Uma conexão HTTPS independente obteve o endereço do domínio de teste. Alguns apps podem contornar o filtro.
+922	O servidor do Google pode estar bloqueado ou indisponível. Esse resultado não comprova que todas as formas de contornar o bloqueio foram impedidas.
+923	Confirmar autorização da transferência
+924	Sua autorização ficará registrada localmente por 15 minutos. Não há garantia de que você possa voltar ao administrador anterior.
+925	O prazo acabou ou o estado do gerenciamento mudou. Verifique a propriedade novamente.
+926	Não foi possível abrir o Andoff. Reabra o guia de ativação para conferir o componente e seguir as etapas manualmente.
+927	Remover restrições do Sitr
+928	A rede e o app serão desbloqueados e a verificação de rede será interrompida. O Sitr continuará gerenciando o dispositivo até você selecionar “Encerrar gerenciamento do Sitr”.
+929	Restrições removidas. O Sitr continua como proprietário do dispositivo.
+930	A conexão continuará no modo automático após o desbloqueio.
+931	Filtro de palavras desativado
+932	Faltam as regras do Sitr no Android
+933	As regras precisam de atualização
+934	As regras conferem no Android
+935	Há outra política de bloqueio
+936	Não foi possível verificar as regras
+937	Filtro de palavras no
+938	O filtro de sites, por si só, não bloqueia termos de pesquisa. Escolha o navegador, ative as regras dele com seu código e teste o bloqueio.
+939	•  Não instalado ou desativado
+940	Regras salvas, navegador indisponível
+941	As regras não cobrem o app do Google, o Samsung Internet nem outros navegadores. Para verificar a consulta no celular, selecione “Pesquisar com o Sitr”.
+942	As regras bloqueiam termos específicos em links de pesquisa do Google e do Bing. Resultados que mudam dentro da página podem aparecer. O Sitr não analisa as imagens em si.
+943	Atualize as regras com seu código para bloquear pesquisas apenas pela palavra hot. Consultas como hot weather continuarão permitidas.
+944	Não encontramos as regras registradas pelo Sitr. Aplique-as novamente com seu código.
+945	O Sitr não alterará a lista de bloqueio atual. Confira as políticas do navegador.
+946	Reabra a tela para tentar novamente.
+947	O Sitr verificou 1000 regras no Android. Teste a resposta do navegador em uma nova guia.
+948	Testar bloqueio de palavras
+949	Ativar regras
+950	Atualizar regras
+951	Reaplicar regras
+952	com o código
+953	Navegador indisponível. Instale ou ative o navegador e verifique novamente.
+954	Desativar filtro com o código
+955	Desativar filtro
+956	O Sitr salvará as regras de bloqueio de termos de pesquisa só para este navegador. Algumas consultas inofensivas podem ser bloqueadas.
+957	O Sitr removerá as regras dele apenas deste navegador. As regras dos outros navegadores e a filtragem de sites continuarão iguais.
+958	no
+959	O estado das regras de pesquisa mudou. Confira as regras novamente.
+960	Desativamos o filtro de palavras no
+961	apenas.
+962	O Sitr envia nomes de domínio criptografados ao CleanBrowsing, Cloudflare Family e AdGuard Family. Basta que um deles negue explicitamente o acesso para bloquear o domínio. Anúncios e rastreadores também podem ser bloqueados.
+963	O CleanBrowsing continua fornecendo a resposta e a pesquisa segura. Se um provedor adicional demorar, o filtro principal continua ativo. Se o principal falhar, a navegação pode parar. Esta opção não analisa as imagens da página.
+964	Desativar verificação tripla
+965	Privacidade da conexão
+966	Se a conexão falhar
+967	Desativação com o código
+968	Ao desativar a verificação tripla, a conexão local e o filtro do CleanBrowsing continuam ativos.
+969	Desativar com o código
+970	Ativar com o código
+971	Não alteramos seu servidor. Este modo requer DNS automático ou o servidor familiar do CleanBrowsing.
+972	Verificação tripla e conexão de reserva
+973	Conexão de reserva criptografada
+974	Verificação de domínios
+975	O mesmo filtro familiar
+976	O Sitr verifica o bloqueio, a pesquisa segura e a restrição do YouTube. Se a conexão pela porta 853 falhar, passa a usar HTTPS pela 443 e tenta a primeira opção de novo mais tarde.
+977	Sua autorização para uma VPN local sempre ativa
+978	As conexões dos apps passam pelo Sitr dentro do celular.
+979	Os nomes dos sites são enviados com criptografia ao CleanBrowsing.
+980	Não enviamos sua navegação a um servidor VPN nem guardamos o histórico.
+981	Bloqueio da conexão
+982	O Sitr bloqueia as configurações de VPN e DNS e impede a desinstalação e a parada do app. Após confirmar o bloqueio, define o DNS privado como “Automático” para o Android usar o resolvedor local. Se o filtro parar, a internet pode falhar até a conexão voltar ou você desbloquear o celular após reiniciá-lo.
+983	Antes de continuar
+984	Não é possível usar outra VPN ao mesmo tempo. Alguns serviços do sistema ficam de fora do bloqueio do Android e certos apps podem usar servidores próprios. Se o celular mudar para dados móveis, poderá haver cobrança.
+985	Controle com seu código
+986	Para desativar este modo e remover as restrições, selecione “Revisar gerenciamento do dispositivo” e depois “Remover restrições do Sitr com o código”. Guarde o código fora do celular.
+987	Verificar novamente com o código
+988	Aceitar e continuar com o código
+989	Confirmar verificação tripla e conexão de reserva
+990	Confirmar conexão de reserva
+991	Verificamos as duas rotas do filtro e o bloqueio da conexão. O teste pode levar cerca de um minuto.
+992	O Sitr não conseguiu ler a configuração da conexão com segurança. Não alteramos nada. Tente novamente.
+993	O Sitr substituirá o filtro anterior pelo filtro familiar do CleanBrowsing e manterá a configuração de conexão original para o desbloqueio.
+994	O Sitr removerá a conexão da versão anterior, se ainda existir, e configurará o filtro familiar do CleanBrowsing na sua rede habitual. A VPN não será reativada.
+995	O Sitr confere o servidor familiar do CleanBrowsing, o bloqueio das configurações de DNS e a proteção do app. Restaura as restrições que faltam e mantém as configurações corretas.
+996	O que vai mudar?
+997	O que será mantido?
+998	O gerenciamento do Sitr, suas contas e seus dados serão mantidos. Digite o código que anotou apenas no celular.
+999	Antes de confirmar que tudo funciona
+1000	Testamos a navegação e o bloqueio. Se não for possível acessar o servidor, a navegação pode parar. Tente outra rede ou remova as restrições com seu código.
+1001	Continuar com o código
+1002	O servidor anterior ficará salvo no celular para ser restaurado ao desbloquear.
+1003	Ao desbloquear ou se a configuração ficar incompleta, o DNS privado passará ao modo automático em vez de ser desativado.
+1004	Antes de ativar o bloqueio de sites
+1005	Sua rede habitual
+1006	O celular usará diretamente o Wi-Fi ou os dados móveis, sem túnel nem alteração do seu endereço.
+1007	Bloqueio de sites
+1008	O Sitr configura o DNS privado para usar o filtro familiar do CleanBrowsing, que recebe os nomes dos sites com criptografia.
+1009	Apps que usam uma VPN ou um DNS próprio podem contornar o filtro.
+1010	Bloqueio das configurações
+1011	Após um teste bem-sucedido, o Sitr bloqueia as configurações de DNS e impede a própria desinstalação. O Android 10 não garante que seja possível impedir a parada do app ou a limpeza dos dados.
+1012	Após um teste bem-sucedido, o Sitr bloqueia as configurações de DNS e impede a desinstalação, a parada forçada e a limpeza dos dados do app.
+1013	Código anotado no papel
+1014	A navegação pode parar se uma nova rede impedir a conexão com o servidor. Mude de rede ou remova as restrições com seu código. O Sitr pode avisar se você permitir notificações.
+1015	Aceitar e continuar
+1016	Confirmar restauração da proteção
+1017	Confirmar bloqueio de sites
+1018	O estado da ativação mudou. Tente novamente.
+1019	A permissão expirou. Reative a proteção com o código.
+1020	Conferimos as restrições e testamos a navegação e o bloqueio. Mantenha o Sitr aberto.
+1021	Testamos a navegação e o bloqueio antes de bloquear as configurações de DNS. Mantenha o Sitr aberto.
+1022	Remover restrição de DNS anterior
+1023	Você poderá alterar o DNS se outro administrador não o impuser. O endereço do servidor atual e as outras restrições serão mantidos.
+1024	Abra as notificações do Sitr nas Configurações do Android.
+1025	O monitoramento não foi iniciado. Confira a permissão de notificações.
+1026	A proteção será interrompida e as restrições transferidas por um administrador anterior poderão ser removidas. O administrador anterior não voltará automaticamente. Um novo registro pode exigir um novo dispositivo.\n\nO Sitr não apagará seus dados. O Android reserva esta ação para testes e seu dispositivo pode recusá-la.
+1027	Confirmar encerramento do gerenciamento
+1028	Digite o código de proteção para encerrar o gerenciamento do Sitr e interromper o bloqueio de sites e a verificação de rede.
+1029	O gerenciamento do Sitr não foi confirmado.
+1030	O Sitr deixou de gerenciar o dispositivo.
+1031	Não foi possível concluir a solicitação. Confira o estado do gerenciamento e da conexão.
+1032	Os dois provedores adicionais responderam no último minuto
+1033	Dos provedores adicionais, só o Cloudflare respondeu
+1034	Dos provedores adicionais, só o AdGuard respondeu
+1035	A conexão dos provedores adicionais não foi confirmada recentemente
+1036	A rede mudou durante o teste. Verifique novamente.
+1037	Nem todas as respostas DNS chegaram. Confira sua conexão com a internet e verifique novamente.
+1038	Há uma VPN que pode usar outro servidor. Não é possível confirmar o bloqueio enquanto ela estiver ativa.
+1039	Recebemos as respostas de bloqueio, mas não conseguimos carregar as duas páginas de teste por uma conexão segura. Confira a navegação e tente novamente.
+1040	O celular não se conectou ao servidor de bloqueio criptografado nesta rede. Confira a conexão ou tente outra rede.
+1041	O Android não confirmou o acesso desta rede à internet. Confira a conexão e verifique novamente.
+1042	Termine de fazer login no Wi-Fi e verifique novamente.
+1043	Não há rede ativa para verificar.
+1044	O domínio de teste não foi bloqueado na rede atual. Verifique novamente.
+1045	O domínio de teste foi bloqueado, mas não conseguimos confirmar a ativação da pesquisa segura do Google.
+1046	O domínio de teste foi bloqueado, mas não conseguimos verificar a restrição moderada do YouTube no filtro familiar.
+1047	O domínio de teste foi bloqueado. A verificação de DNS confirmou a pesquisa segura do Google e a restrição moderada do YouTube.
+1048	Nome do componente do Sitr
+1049	Impressão digital do certificado do Sitr (SHA-256)
+1050	O Android confirmou que o Sitr é o proprietário do dispositivo
+1051	Confira as restrições de rede e dos apps. As restrições do administrador anterior podem continuar em vigor e o Sitr não as remove automaticamente.
+1052	Crie o código de proteção e guarde-o em um local seguro. Você precisará dele para remover as restrições.
+1053	Bloqueio anterior das configurações de DNS
+1054	Para ativar o bloqueio de sites, confira primeiro o servidor DNS e depois remova a restrição anterior com seu código. O endereço do servidor continuará o mesmo.
+1055	Remover restrição de DNS anterior com o código
+1056	As configurações estão bloqueadas. Verifique a proteção para confirmar que o bloqueio funciona na sua rede.
+1057	Restaure a proteção com o código que anotou para completar as configurações pendentes. O gerenciamento do Sitr e os dados do celular serão mantidos.
+1058	O Sitr testa o bloqueio de sites na sua rede e bloqueia as configurações de DNS com seu código.
+1059	Remover restrições do Sitr com o código
+1060	Transferir o gerenciamento do Andoff para o Sitr
+1061	O Sitr verificou as assinaturas dos dois apps. O Andoff gerencia o dispositivo e só ele pode iniciar a transferência.
+1062	Não desinstale o Andoff nem toque em “Revoke”.
+1063	1. Confira o que vai mudar
+1064	O Andoff pode desbloquear as configurações e permitir a restauração de fábrica. As restrições dele podem passar para o Sitr e não há garantia de que você possa voltar ao Andoff.
+1065	Continue só se for o proprietário do dispositivo e tiver autorização para transferir o gerenciamento. Pare se depender de outras restrições.
+1066	2. Verifique a identidade do Sitr
+1067	Confira a origem do arquivo do Sitr e compare a impressão digital da assinatura antes da transferência. O Andoff pode não mostrar a impressão digital.
+1068	3. Conclua a transferência no Andoff
+1069	Na versão que testamos, ative “Turn on advanced mode” nas configurações se necessário. Abra “Protection Features”, depois “General” e, em seguida, “Transfer ownership”.
+1070	Leia o aviso e cole o nome do componente em “Component-Name”. Confira se o nome do app é “Sitr”, confirme e volte ao Sitr.
+1071	Se não encontrar a opção de transferência ou não puder verificar a identidade, pare. A permissão de administrador comum não basta.
+1072	Criar primeiro o código de proteção
+1073	O Android ainda não confirmou a transferência. Sua autorização no Sitr é válida por 15 minutos após a confirmação do código. Cancelar a autorização ou deixar o prazo expirar não interrompe uma transferência iniciada pelo Andoff.
+1074	Copiar componente e abrir o Andoff
+1075	Cancelar autorização local
+1076	Quando você confirmar com o código, o Sitr copiará o nome do componente e abrirá o Andoff. Lá você decide se quer fazer a transferência.
+1077	Confirmar com o código e abrir o Andoff
+1078	Não foi possível verificar a versão do Andoff
+1079	Um app chamado Andoff gerencia o dispositivo. Não foi possível verificar a assinatura ou o componente de gerenciamento dele. Por isso, o Sitr não abrirá a solicitação de transferência. Mantenha o gerenciamento atual.
+1080	O Sitr gerencia apenas o perfil de trabalho
+1081	Para proteger as configurações de bloqueio, é necessário gerenciar o dispositivo inteiro. As permissões atuais do Sitr se limitam ao perfil de trabalho.
+1082	Preparar este celular
+1083	Não encontramos um administrador que possa transferir o gerenciamento pelo celular. O assistente do Sitr para Windows verifica se é possível ativar a proteção sem apagar seus dados.
+1084	Se o celular tiver um administrador que não aparece aqui, peça que inicie a transferência se tiver esse recurso.
+1085	Outro app gerencia o dispositivo
+1086	Só o administrador atual pode iniciar a transferência, se tiver esse recurso e verificar a assinatura do Sitr. Confira o nome do componente e a impressão digital do certificado com o administrador do dispositivo antes de aceitar.
+1087	Não foi possível verificar o Sitr ou o gerenciamento do dispositivo
+1088	Confira se a versão original assinada está instalada e se os serviços de gerenciamento do dispositivo estão disponíveis. Depois, tente novamente.
+1089	Está configurando outro dispositivo?
+1090	Gere o código aqui e escaneie com a câmera do novo dispositivo durante a configuração inicial. É preciso um link direto para a versão assinada e o Android precisa aceitar o Sitr como administrador do dispositivo. O gerenciamento deste celular não mudará.
+1091	Criar código QR para novo dispositivo
+1092	Código aleatório em três grupos. Escreva as letras e os números da esquerda para a direita.
+1093	Dica para se proteger
+1094	Recomendamos anotar o código de proteção em um papel e guardá-lo em um local seguro, fora do seu alcance no dia a dia. Evite salvá-lo no celular. Assim, fica mais difícil desativar a proteção em um momento de fraqueza, mas você ainda pode acessar o código quando precisar.
+1095	Guardei o código de proteção em um local seguro
+1096	Confirmar código de proteção
+1097	Você já tem um código salvo. Selecione “Alterar código de proteção”.
+1098	Digite primeiro o código atual que anotou. O novo código só aparecerá após a verificação do atual.
+1099	Reserve um tempo para anotar o código em um papel. Não tire foto da tela.
+1100	Anote os 12 caracteres da esquerda para a direita. O código desaparecerá ao continuar ou sair do app.
+1101	Você tem 3 minutos para confirmar o novo código. O atual continuará válido até você salvar o novo.
+1102	O código só será salvo quando você digitar o que anotou no papel. Não há código de recuperação.
+1103	Digite o código que anotou
+1104	Digite 12 caracteres sem espaços. As letras latinas minúsculas serão convertidas em maiúsculas automaticamente.
+1105	Código atual
+1106	Novo código anotado no papel
+1107	Código de proteção anotado no papel
+1108	Verificar código
+1109	Ocultar código e continuar
+1110	Confirmar e continuar
+1111	Confirmar
+1112	Anote o código em um papel e depois confirme que o guardou em um local seguro.
+1113	Salvar código
+1114	Digite seu código atual sem espaços. Os códigos numéricos anteriores continuam funcionando.
+1115	O código não confere com o que o Sitr mostrou. Confira o que anotou e tente novamente.
+1116	Confirme que guardou o código em um local seguro.
+1117	Atualize primeiro o código de proteção.
+1118	Não foi possível verificar o código.
+1119	Não foi possível verificar o código neste dispositivo.
+1120	Novo código de proteção
+1121	A permissão para alterar o código expirou. Digite seu código atual novamente.
+1122	Não foi possível aceitar este código. Cancele a operação e solicite um novo código aleatório.
+1123	Você já tem um código salvo. Selecione “Alterar código de proteção” para modificá-lo.
+1124	Os dois códigos são iguais. Cancele a operação e solicite um novo código.
+1125	Não foi possível atualizar o número de tentativas. Tente novamente.
+1126	Não foi possível salvar o código. Tente novamente.
+1127	Não foi possível atualizar o tempo de espera. Tente mais tarde.
+1128	Não foi possível ler o código de proteção.
+1129	Crie o código de proteção primeiro.
+1130	Tente novamente em
+1131	segundos.
+1132	Não foi possível salvar o número de tentativas.
+1133	Código incorreto.
+1134	Confira o código e tente novamente.
+1135	Conclua a conexão de reserva e confirme o bloqueio dela primeiro.
+1136	Não foi possível salvar a opção de verificação tripla.
+1137	Conclua a configuração da proteção antes de alterar o filtro de pesquisa.
+1138	A conexão de reserva requer o Android 11, o gerenciamento do Sitr e o código de proteção.
+1139	O estado da proteção mudou. Repita a verificação e a solicitação.
+1140	O bloqueio da conexão não foi confirmado. Confira o gerenciamento do Sitr antes de reativar a proteção.
+1141	O servidor do dispositivo mudou. O Sitr não vai substituí-lo.
+1142	Conclua primeiro a proteção atual do Sitr.
+1143	Esta opção requer DNS automático ou o servidor familiar atual. Não alteramos seu provedor.
+1144	Já existe uma VPN ou uma restrição. O Sitr não vai substituí-la.
+1145	Não foi possível verificar o filtro pelas portas 853 e 443 em uma conexão estável. Não alteramos a proteção.
+1146	A rede ou as configurações mudaram. Tente novamente.
+1147	O Android não confirmou os bloqueios de proteção.
+1148	Não foi possível salvar o estado da conexão.
+1149	As configurações de conexão mudaram antes da ativação.
+1150	Não foi possível restaurar o modo de DNS anterior. Confira o gerenciamento do Sitr.
+1151	Não foi possível confirmar a VPN sempre ativa nem o bloqueio de conexões fora dela.
+1152	A conexão familiar local não está pronta. Confira a rede e tente novamente.
+1153	Não foi possível usar o resolvedor local do Sitr. Confira as configurações de conexão.
+1154	A proteção da conexão não foi confirmada. Tente novamente com o código.
+1155	Não foi possível confirmar a navegação e o bloqueio ao mesmo tempo. Verifique novamente a conexão de reserva ou revise o gerenciamento do dispositivo com seu código.
+1156	Não foi possível executar a solicitação em segundo plano. Tente novamente.
+1157	Ative primeiro o gerenciamento do dispositivo. Esta opção exige que o Sitr seja o proprietário do dispositivo.
+1158	Não foi possível salvar as alterações no gerenciamento do dispositivo. Tente novamente.
+1159	Não foi possível registrar a remoção da restrição. Confira o estado do gerenciamento e tente novamente.
+1160	Não foi possível permitir a parada do Sitr e a limpeza dos dados dele. Confira as restrições de gerenciamento do dispositivo.
+1161	Esta configuração já está bloqueada. O Sitr não alterará a restrição atual.
+1162	Remova as restrições anteriores do Sitr com seu código antes de reativar a proteção.
+1163	Revise o gerenciamento do Sitr para terminar de restaurar as configurações de rede.
+1164	A operação anterior ficou incompleta. Revise o gerenciamento do dispositivo antes de continuar.
+1165	O Sitr não encontrou nenhuma restrição de DNS anterior que corresponda às configurações de bloqueio.
+1166	O bloqueio das configurações de DNS mudou. Confira as configurações antes de continuar.
+1167	O Android não confirmou a proteção do app.
+1168	Não foi possível salvar as configurações do bloqueio de DNS anterior.
+1169	O Sitr não encontrou nenhuma restrição de DNS anterior que pudesse remover.
+1170	Não foi possível remover a restrição de DNS anterior. Revise o gerenciamento do dispositivo.
+1171	Reative a proteção e aceite configurar o servidor de bloqueio.
+1172	O Android não confirmou a remoção do bloqueio de conexão anterior. Tente novamente com seu código.
+1173	Não foi possível remover a restrição anterior. Tente novamente com seu código.
+1174	Não foi possível registrar a mudança para a proteção por DNS.
+1175	A configuração de conexão mudou durante a ativação. Tente novamente.
+1176	Não foi possível salvar a configuração de conexão anterior.
+1177	Não foi possível conectar ao servidor de bloqueio criptografado. Esta rede pode impedir a conexão. Tente outra rede.
+1178	O Android não confirmou a configuração do servidor de bloqueio. Não ativamos o bloqueio das configurações.
+1179	Não foi possível confirmar a navegação e o bloqueio ao mesmo tempo. Confira a rede e tente novamente.
+1180	O Android não confirmou o bloqueio do DNS nem a proteção do app.
+1181	As configurações do dispositivo mudaram durante a verificação. Tente novamente.
+1182	Não foi possível registrar a conclusão da configuração do filtro familiar. Tente novamente.
+1183	O estado do gerenciamento mudou. Reative a proteção pelo Sitr.
+1184	As configurações de conexão mudaram. Reative a proteção.
+1185	Desconecte a VPN externa temporariamente para testar a rede habitual do celular.
+1186	As configurações de DNS já estão restritas. Revise o gerenciamento do dispositivo.
+1187	Há outra VPN. Não alteramos as configurações dela.
+1188	Verifique a conexão de reserva novamente na tela do Sitr.
+1189	Não há mais configurações anteriores do Sitr. Revise o gerenciamento do dispositivo.
+1190	As configurações de conexão mudaram. Confirme a restauração novamente.
+1191	Há outra conexão VPN ou um bloqueio não confirmado. Confira sua conexão e tente novamente.
+1192	Há uma restrição de DNS anterior que o Sitr não gerencia. Revise o gerenciamento do dispositivo.
+1193	O servidor DNS foi alterado fora do Sitr. Revise o gerenciamento do dispositivo antes de reativar a proteção.
+1194	Confira se o celular está conectado a uma rede normal e restaure a proteção.
+1195	A restrição de DNS mudou durante a restauração. Revise o gerenciamento do dispositivo.
+1196	A restauração da conexão ficou incompleta. Revise o gerenciamento do dispositivo e tente novamente com seu código.
+1197	A ativação ficou incompleta e algumas restrições podem continuar em vigor. Abra “Revisar gerenciamento do dispositivo” e selecione “Remover restrições do Sitr com o código”.
+1198	Não foi possível salvar a solicitação de remoção das restrições. Tente novamente.
+1199	Não foi possível remover a restrição das configurações de rede. Tente novamente.
+1200	Não foi possível permitir a desinstalação do Sitr. Confira as restrições de gerenciamento do dispositivo.
+1201	Não foi possível salvar o resultado da remoção das restrições. Tente novamente.
+1202	Não foi possível restaurar o DNS privado para o modo “Automático”. Tente novamente.
+1203	Não foi possível restaurar o servidor de rede anterior. Confira a conexão com a internet e tente novamente.
+1204	Confira a restrição de DNS anterior e remova-a com seu código em uma etapa separada antes de encerrar o gerenciamento do Sitr.
+1205	O Android não permitiu encerrar o gerenciamento do Sitr. O Sitr continua como proprietário do dispositivo.
+1206	O link redireciona para outro endereço. Digite diretamente o endereço final do APK.
+1207	O servidor exige permissão para baixar. O assistente do Android precisa de um link público sem login.
+1208	O servidor não encontrou o arquivo. Confira o nome e o caminho do arquivo.
+1209	O servidor não retornou o arquivo completo. Confira a configuração da hospedagem.
+1210	O link leva a uma página da web. Use um link direto para baixar o próprio APK.
+1211	O tamanho do arquivo é diferente. Use o mesmo APK com que instalou o Sitr aqui.
+1212	O servidor está compactando o arquivo novamente. Configure-o para enviar diretamente o APK original.
+1213	Não foi possível verificar a assinatura do Sitr ou a identidade do administrador do dispositivo. Não é possível gerar um código com esta versão.
+1214	Ainda não verificamos o link. O download só começará após sua autorização.
+1215	Código QR para novo dispositivo
+1216	Exiba o código aqui e escaneie com o novo celular durante a configuração inicial. As configurações deste celular continuarão iguais.
+1217	Confira se o registro é permitido
+1218	Use um dispositivo de teste sem dados e com a autorização do proprietário para o gerenciamento total. Não restaure seu celular pessoal para os padrões de fábrica.
+1219	O Google impede o registro empresarial com um administrador não aprovado. Ainda não confirmamos a aprovação do Sitr. Confira antes de escanear o código.
+1220	Na Samsung, use o assistente de configuração do Android. O Knox Mobile Enrollment exige um código separado da organização.
+1221	Prepare o link de instalação
+1222	Cole um link HTTPS para a versão assinada do Sitr instalada aqui. Ele deve terminar em .apk e baixar o mesmo arquivo diretamente, sem login nem redirecionamento.
+1223	O Sitr não envia nenhum arquivo. Todos que escanearem o código verão o link. Não inclua dados pessoais nem códigos de acesso.
+1224	Link de download direto
+1225	Revisar link
+1226	Parar verificação
+1227	Verificação interrompida. Nenhum código foi gerado.
+1228	Cole o link de novo para verificá-lo. Não salvamos o link nem o código.
+1229	Escaneie o código com o novo celular
+1230	Na tela de boas-vindas, toque 6 vezes no mesmo ponto. Conecte-se ao Wi-Fi quando solicitado e aponte a câmera para o código.
+1231	Boas-vindas  ·  6 toques
+1232	O código pede que os apps do sistema continuem ativos. O suporte a essa solicitação varia conforme o dispositivo.
+1233	Não substitua o arquivo no servidor. Se ele mudar, o Android pode pedir que você apague os dados do dispositivo de teste.
+1234	Confira se a solicitação de gerenciamento total está em nome do Sitr. Se o Android impedir a instalação, pare e consulte o administrador da organização.
+1235	Após a configuração, abra o Sitr, crie o código de proteção, ative o bloqueio e faça o teste.
+1236	Etapa
+1237	de 3,
+1238	Versão instalada
+1239	O arquivo de instalação precisa ser idêntico
+1240	Você permite baixar o arquivo para verificação?
+1241	O Sitr se conectará ao servidor
+1242	. O servidor verá seu endereço IP e o caminho do arquivo.
+1243	O Sitr compara as impressões digitais SHA-256 dos dois arquivos na memória sem salvar nem instalar o arquivo. O Sitr recusa redirecionamentos.
+1244	Arquivos idênticos não garantem a aprovação do Google nem o sucesso do registro.
+1245	Baixar e verificar
+1246	Verificando a assinatura e comparando o arquivo…
+1247	O tempo de verificação acabou. Nenhum código foi gerado.
+1248	Esta versão está dividida em vários arquivos. O código exige um único APK.
+1249	Não foi possível ler o APK instalado. É preciso um único arquivo de até 64 MB.
+1250	Não foi possível baixar o arquivo completo. Confira a rede e o link e tente novamente.
+1251	O arquivo não corresponde à versão do Sitr instalada aqui. Nenhum código foi gerado.
+1252	Não foi possível gerar o código. Confira o link e tente novamente.
+1253	As impressões digitais dos arquivos conferem. O código está pronto. O registro do dispositivo ainda não começou.
+1254	Não foi possível estabelecer uma conexão segura com o servidor. Confira o certificado do site.
+1255	O servidor não respondeu a tempo. Nenhum código foi gerado.
+1256	A verificação foi interrompida ao sair da página. Repita se necessário.
+1257	O código foi ocultado ao sair da página. Verifique novamente para exibi-lo.
+1258	Código QR para configurar o Sitr em um novo dispositivo de teste
+1259	Nenhuma rede disponível
+1260	Wi-Fi
+1261	Dados móveis
+1262	Rede atual
+1263	A verificação detectou uma falha no bloqueio
+1264	Teste de bloqueio bem-sucedido
+1265	Não foi possível confirmar o bloqueio
+1266	Não foi possível preparar a lista de pesquisa dentro dos limites do navegador.
+1267	Não foi possível executar a solicitação do navegador em segundo plano.
+1268	Não foi possível verificar se o Sitr gerencia o dispositivo.
+1269	Para configurar a pesquisa, o Sitr precisa ser o proprietário de confiança do dispositivo.
+1270	Não foi possível salvar o estado do filtro de pesquisa. Tente novamente.
+1271	Não foi possível ler as configurações do
+1272	. Tente novamente.
+1273	Não foi possível salvar as configurações do
+1274	. Revise o gerenciamento do dispositivo.
+1275	Instale o
+1276	e ative-o primeiro.
+1277	Há outra política de bloqueio no
+1278	. O Sitr não a alterou.
+1279	O Android não confirmou se as regras de pesquisa foram salvas no
+1280	Algumas regras podem ter ficado no
+1281	. Verifique novamente com seu código.
+1282	O Android não confirmou a remoção do filtro do
+1283	. Tente novamente com seu código.
+1284	Abriremos uma pesquisa de imagens com um termo de teste seguro no
+1285	. A mensagem “Bloqueado pelo administrador” confirma o bloqueio do link. Para testar a navegação anônima, copie o link e cole em uma nova guia anônima. Se aparecerem resultados, reinicie o navegador e repita o teste.
+1286	Testar filtro do
+1287	Copiar link
+1288	Abrir teste
+1289	O Sitr verifica a consulta primeiro. Escolha Imagens do Bing para analisar cada imagem no celular antes de exibi-la ou abra a Pesquisa do Google no navegador.
+1290	Digite sua pesquisa
+1291	O buscador escolhido recebe a consulta e pode guardá-la. A análise de imagens só funciona dentro do Sitr e a classificação pode falhar.
+1292	Não foi possível abrir o navegador. Confira se está disponível e tente novamente.
+1293	Alertas de bloqueio
+1294	Sitr • Verificação de rede
+1295	Estamos verificando o bloqueio nesta rede.
+1296	Verificando o bloqueio
+1297	A conexão local do Sitr não foi confirmada
+1298	Alguns apps podem contornar o bloqueio.
+1299	Não foi possível monitorar algumas mudanças.
+1300	Sitr •
+1301	Sitr • Confira a conexão Wi-Fi
+1302	Último alerta •
+1303	A conexão atual usa dados móveis e pode gerar cobranças.
+1304	O Wi-Fi não conseguiu se conectar ao filtro do Sitr pela porta 853. O teste criptografado pela 443 foi bem-sucedido.
+1305	Para que os apps possam usá-la, ative “Conexão de reserva”.
+1306	Peça ao administrador da rede para permitir o acesso ao filtro familiar pela porta TCP 853.
+1307	Não foi possível confirmar o filtro familiar no Wi-Fi pelas portas 853 ou 443. Tente uma rede de confiança e verifique novamente.
+1308	O servidor de bloqueio respondeu pela porta 853. O Android ainda não confirmou o acesso à internet por Wi-Fi.
+1309	Use um link HTTPS direto para o arquivo .apk em um domínio público, sem parâmetros nem credenciais.
+1310	Verificação tripla • %1$s
+1311	O Sitr usa o gerenciamento total do dispositivo para bloquear as configurações de rede e proteger o app. A permissão de administrador comum não basta.
+1312	Pular guia
+1313	Avançar
+1314	Ver métodos de ativação
+1315	Continuar configuração
+1316	Etapa %1$s de 4
+1317	Boas-vindas ao Sitr
+1318	O filtro familiar do Sitr bloqueia sites pornográficos e nocivos e força a pesquisa segura. Não garante o bloqueio de todo o conteúdo pornográfico nos apps de redes sociais.
+1319	Filtro familiar do CleanBrowsing
+1320	Bloqueia sites pornográficos e nocivos, além de sites conhecidos de phishing e proxy. Pode bloquear sites inteiros que misturam conteúdo geral e adulto.
+1321	Força a pesquisa segura no Google e no Bing e aplica a restrição moderada no YouTube. Alguns vídeos e comentários podem desaparecer.
+1322	O bloqueio se aplica ao site inteiro. Não garante o bloqueio de todo o conteúdo pornográfico nos apps de redes sociais nem analisa cada imagem ou publicação separadamente.
+1323	Guia de DNS privado
+1324	O Sitr configura o filtro automaticamente na ativação. Após atualizar, se aparecer “Restaurar proteção”, confirme com o código que anotou.
+1325	Configuração manual no Android
+1326	1. Copie o nome do servidor abaixo.
+1327	2. Procure “DNS privado” nas Configurações. Na Samsung, abra “Conexões” e depois “Mais configurações de conexão”.
+1328	3. Selecione “Nome do host do provedor de DNS privado”, cole o nome e toque em “Salvar”.
+1329	A configuração manual não bloqueia os ajustes. Se o Sitr bloqueou a opção, use “Restaurar proteção” na tela inicial.
+1330	Copiar endereço DNS
+1331	Nome do servidor copiado
+1332	Não foi possível copiar. Selecione o nome do servidor e copie manualmente.
+1333	Só instalar o app não ativa a proteção. Vamos explicar o que você precisa antes de começar.
+1334	Você pode abrir o “Guia inicial” na tela principal a qualquer momento sem mudar suas configurações.
+1335	Quem gerencia seu dispositivo?
+1336	O Sitr precisa gerenciar o celular inteiro para impedir a desativação do bloqueio. A tela comum de permissões não concede esse gerenciamento.
+1337	No celular atual, use o assistente do Windows ou transfira o gerenciamento do administrador atual se houver essa opção. Para um novo dispositivo, você pode criar um código QR.
+1338	Outro app gerencia este celular. Após o guia, confira se é possível transferir o gerenciamento pelo celular antes de usar o computador. Não remova o administrador atual.
+1339	Preparar conexão
+1340	Ativação pelo Windows
+1341	Abra Sitr-Activator.exe em um computador de confiança. Escolha como conectar este celular.
+1342	Contas ou perfis de trabalho podem impedir a ativação. Não apague seus dados nem restaure o celular para os padrões de fábrica.
+1343	Detectamos um perfil extra no celular que pode impedir a ativação. Deixe-o como está para o assistente verificar se o celular está pronto.
+1344	Em “Sobre o telefone”, abra “Informações do software”. Toque 7 vezes seguidas em “Número da versão”. Confirme o bloqueio de tela se solicitado e volte ao Sitr.
+1345	Em “Sobre o telefone”, toque 7 vezes seguidas em “Número da versão”. A opção pode ficar em “Informações do software”. Confirme o bloqueio de tela se solicitado e volte ao Sitr.
+1346	Em “Opções do desenvolvedor”, ative temporariamente “Depuração USB” e volte ao Sitr. Não altere as outras opções.
+1347	No computador, selecione “Proteção do celular” e depois “Cabo USB”. Conecte um cabo de dados e desbloqueie o celular. Confira a impressão digital do computador se aparecer e toque em “Permitir” sem selecionar a permissão permanente. Depois selecione “Verificar celular” no computador.
+1348	Conecte o celular e o computador à mesma rede Wi-Fi privada. Em “Opções do desenvolvedor”, ative temporariamente “Depuração sem fio” e toque no nome da opção.
+1349	No computador, selecione “Proteção do celular” e depois “Sem fio”. Se o celular aparecer entre os dispositivos conectados, selecione-o diretamente.
+1350	Em “Depuração sem fio”, selecione “Parear dispositivo com código QR” e escaneie o código de pareamento no assistente do Sitr no computador.
+1351	Outra opção é selecionar “Código de 6 dígitos” no computador e “Parear dispositivo com código de pareamento” no celular. Confira a porta, escolha seu celular e digite os seis dígitos apenas no assistente.
+1352	Confira o motivo no assistente. Não remova contas nem perfis. Depois de resolver o problema, selecione “Verificar novamente” no computador se não houver atualização automática.
+1353	Confira o celular e o resultado da verificação. Se a ativação for possível e você tiver autorização para gerenciar o celular, leia o termo, marque a caixa e selecione “Ativar o gerenciamento do Sitr”.
+1354	Quando o assistente terminar, desative a depuração e desconecte o cabo. Se usou Wi-Fi, selecione “Esquecer” para o computador nos dispositivos pareados antes de desativar a depuração sem fio.
+1355	Quando o assistente terminar, toque no nome do computador em “Dispositivos pareados”, selecione “Esquecer” e desative a depuração sem fio. Termine de configurar a proteção e teste o bloqueio.
+1356	Etapa %1$s de 5
+1357	%1$s · Android %2$s
+1358	A política do celular impede a depuração. Consulte o administrador do dispositivo para saber se é possível transferir o gerenciamento. Não remova contas nem perfis de trabalho.
+1359	Você está em um perfil de trabalho. Abra o Sitr no perfil pessoal do proprietário do celular e mantenha o perfil de trabalho e os dados dele intactos.
+1360	O “Bloqueador automático” da Samsung pode impedir a conexão por cabo. Se a conexão falhar, não altere as configurações de segurança.
+1361	O Android confirmou que o Sitr é o proprietário deste dispositivo. Com essa permissão, ele pode bloquear as configurações de rede e proteger o app contra desinstalação.
+1362	Confira o estado do bloqueio na tela principal. A permissão de gerenciamento por si só não comprova que o filtro funciona.
+1363	Guarde o código de proteção
+1364	O Sitr gera um código aleatório de 12 caracteres com números e letras latinas maiúsculas. Anote em um papel e não tire foto da tela. Digite o código que anotou para confirmar. As minúsculas viram maiúsculas automaticamente. Guarde o papel longe do celular.
+1365	O Sitr configura o DNS privado com o filtro familiar sem ativar uma VPN. Após a confirmação do código, testa a navegação e o bloqueio antes de bloquear as configurações.
+1366	Confira se o bloqueio funciona
+1367	Toque em “Verificar proteção” para testar a navegação, o bloqueio, a pesquisa segura e a restrição moderada do YouTube na sua rede.
+1368	Alguns apps podem contornar o filtro. Use “Testar se é possível contornar o bloqueio” para verificar uma única rota criptografada. O teste não garante o bloqueio de todas as rotas.
+1369	Progresso da análise
+1370	Resultados de imagens
+1371	Análise de imagens no celular
+1372	Preparando a análise. As imagens ficarão ocultas até o fim da análise.
+1373	Miniaturas do Bing. Mostramos apenas a versão analisada pelo Sitr. A análise automática pode falhar.
+1374	Ampliar imagem analisada
+1375	Não encontramos imagens que possam ser analisadas. Tente outra consulta.
+1376	Aguardando análise
+1377	Bloqueada pelo Sitr
+1378	Analisadas
+1379	de
+1380	Não foi possível analisar as imagens. Elas continuam ocultas. Tente novamente.
+1381	Exibidas
+1382	·  Bloqueadas
+1383	·  Sem análise
+1384	Não foi possível carregar os resultados com segurança. Confira a conexão e tente novamente.
+1385	Análise de imagens no computador
+1386	Idioma
+1387	Idioma do app
+1388	Idioma do assistente

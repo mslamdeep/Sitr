@@ -1,0 +1,1388 @@
+1	Cihaz belirlenemedi. Diğer cihazların bağlantısını kesip yeniden kontrol edin.
+2	Bağlanılamadı. Diğer telefon yönetimi uygulamalarını kapatıp Google araçlarını kontrol edin.
+3	Telefon bağlantısı tamamlanmadı. Kabloyu çıkarıp yeniden takın ve tekrar kontrol edin.
+4	Cihaz değişti veya bağlantı kesildi. Yeniden bağlanıp kontrol edin.
+5	Google araçları doğrulanamadı. Android araçlarının resmi bir sürümünü seçin.
+6	Telefonun yanıtı gecikti. İzin isteğini inceleyip yeniden kontrol edin.
+7	Bağlantı aracı zaman aşımına uğradı. Telefonun durumunu yeniden kontrol edin.
+8	Sitr için Android 10 veya üzeri gerekir.
+9	Ana kullanıcıya geçip yeniden kontrol edin.
+10	Cihaz yönetimi desteği doğrulanamadı. Üreticiye veya BT yöneticinize danışın.
+11	Sitr sürümü kontrol edilmedi. Yeniden kontrol edin.
+12	Telefondaki sürüm yardımcıdakinden daha yeni. Bilgisayardaki yardımcıyı güncelleyin. Eski sürüm yüklenmeyecek.
+13	Uygulama dosyası doğrulanamadı. Resmi yardımcının son sürümünü kullanın ve uygulamayı telefondan kaldırmayın.
+14	Mevcut yönetici doğrulanamadı. Yeniden kontrol edin.
+15	Cihaz yöneticinize danışın. Mevcut yönetim ayarlarını değiştirmeyin.
+16	Cihazı Sitr yönetiyor ancak bu kullanıcı Sitr’e erişemiyor. Yönetim ayarlarını kontrol edin.
+17	Ek profil Güvenli Klasör olabilir. Silerseniz içeriğini kaybedebilirsiniz.
+18	Cihazda iş profili var gibi görünüyor. Değişiklik yapmadan önce profili yöneten kuruluşa danışın.
+19	Başka bir kullanıcı veya profil var. Verilerini silmeyin.
+20	Kullanıcılar sayılamadı. Ana kullanıcıya geçip yeniden kontrol edin.
+21	Hesap sayısı doğrulanamadı. Etkinleştirme durduruldu.
+22	Hesaplar Sitr’in yönetici olarak atanmasını engelleyebilir. Hesap veya veri silmeden senkronizasyon ve kurtarma ayarlarını inceleyin.
+23	Cihazın durumu değişti. Durumu inceleyip yeniden kontrol edin.
+24	Telefonun durumu okunamadı. Kilidi açıp hata ayıklama iznini kontrol edin.
+25	Geçerli oturum doğrulanamadı. Telefonun kilidini açıp yeniden kontrol edin.
+26	Telefonda engellemeyi aşabilecek, her zaman açık bir VPN ayarlı. Sitr başka bir uygulamanın ayarlarını değiştirmez.
+27	Mevcut VPN engellemeyi aşabilir. Normal ağınızı test etmek için VPN bağlantısını kesin.
+28	VPN bağlantısı kontrol edilemedi. Etkin bir VPN engellemeyi aşabilir.
+29	Telefonun açılmasını bekleyin, ardından kilidi açın.
+30	Android sürümü belirlenemedi.
+31	Yalnızca hesaplarınızı görüntülemek için telefonda Ayarlar’ı açıp “Hesapları yönet”i arayın.
+32	Yardımcıyla gelen Sitr dosyası eksik.
+33	Sitr dosyasının bütünlüğü doğrulanamadı. Yükleme durduruldu.
+34	Telefondaki sürüm daha yeni. Bilgisayardaki yardımcıyı güncelleyin ve uygulamayı telefondan kaldırmayın.
+35	İmza veya sürüm farklı. Uygulamayı kaldırmayın ve uyumlu bir yardımcı kullanın.
+36	Telefonda Sitr’i yüklemek için yeterli alan yok.
+37	Telefon yüklemeyi reddetti. Güvenlik özelliklerini kapatmadan izin isteğini inceleyin.
+38	Yükleme doğrulanamadı. Telefonu kontrol edip yeniden deneyin. Yönetim değişikliği istenmedi.
+39	Hesaplar etkinleştirmeyi engelledi. Hesapları veya uygulama verilerini silmeyin.
+40	Veri silmeden kullanıcıları ve iş profillerini inceleyin.
+41	Cihazın zaten bir yöneticisi var. Devir seçenekleri için yeniden kontrol edin.
+42	Android, cihaz kurulduktan sonra etkinleştirmeyi engelledi. Telefonunuzu sıfırlamayın.
+43	Android, Sitr’in cihaz sahibi olduğunu doğrulamadı. Yeniden denemeden önce tekrar kontrol edin.
+44	Seçilen cihaz doğrulanıyor…
+45	Sitr güncelleniyor. Yeni sürüm
+46	Sitr yükleniyor
+47	Cihazın durumu değişti veya uygulama doğrulanamadı. Yönetim değişikliği istenmedi.
+48	Android’den Sitr’i cihaz sahibi olarak ataması isteniyor…
+49	Android cihaz yönetimi kayıtları inceleniyor…
+50	Telefonda Sitr açılıyor…
+51	Sitr Yardımcısı zaten açık. Penceresine dönmek için görev çubuğundan seçin.
+52	Sitr
+53	Android telefonunuzu hazırlayın
+54	1
+55	“Derleme numarası”na 7 kez dokunun
+56	“Telefon hakkında” bölümünde
+57	2
+58	USB hata ayıklamayı açın
+59	“Geliştirici seçenekleri” bölümünde
+60	3
+61	Veri kablosunu bağlayın
+62	Telefonun kilidini açıp “İzin ver”e dokunun.
+63	Dosya aktarımını destekleyen bir kablo kullanın. İzin isteği görünmezse USB bildirimini açıp “Dosya aktarımı”nı seçin ve yeniden bağlayın.
+64	Yüklemeye veya güncellemeye hazır.
+65	Yardım
+66	Bağlantı yardımı
+67	Geliştirici seçenekleri görünmüyor mu?
+68	“Telefon hakkında” bölümünden açın
+69	Telefon yalnızca şarj mı oluyor?
+70	USB bildiriminden “Dosya aktarımı”nı seçin.
+71	Seçenek görünmezse başka bir veri kablosu veya USB bağlantı noktası deneyin.
+72	İzin isteği görünmedi mi?
+73	Telefonun kilidini açıp kabloyu yeniden bağlayın.
+74	USB hata ayıklamanın açık olduğundan emin olun. “OEM kilit açma” ayarını değiştirmeyin.
+75	Samsung’da “Otomatik Engelleyici” uyarısı görünürse inceleyin. Korumayı doğrudan kapatmayın.
+76	Üreticilerin USB sürücüleri
+77	Yönetimi Andoff’tan devralma
+78	QR koduyla yeni cihaz kaydetme
+79	İş cihazı kullanıyorsanız yöneticinize danışın. Hesaplarınızı veya Güvenli Klasör’ü silmeyin.
+80	Bağlantıyı kontrol et
+81	Başlangıç
+82	Yeni cihaz kaydet
+83	İlk karşılama ekranındaki uygun cihazlar içindir. USB hata ayıklama gerekmez.
+84	Mevcut telefonunuzu sıfırlamayın. Kayıt başarısız olursa Android yeni cihazı silmenizi isteyebilir.
+85	Uygulama bağlantısını hazırlayın
+86	İmzalı Sitr dosyasına doğrudan HTTPS bağlantısı.
+87	APK, diğer telefonda yüklü olan sürümle eşleşmelidir.
+88	Kodu diğer telefonda oluşturun
+89	Sitr’de “Cihaz yönetimi”ni açıp “Yeni cihaz için QR kodu hazırla”yı seçin.
+90	Bağlantıyı girin. Kodu göstermeden önce uygulama dosyasının eşleştiğinin doğrulanmasını bekleyin.
+91	Kodu yeni cihazla tarayın
+92	Karşılama ekranında aynı noktaya 6 kez dokunun.
+93	İstenirse Wi-Fi’ye bağlanın. Cihaz, onaylanmamış bir yöneticiyi reddedebilir. Kayıttan sonra Sitr’de cihaz sahipliğini kontrol edin.
+94	Onaylamadan önce Sitr’in adını ve izinlerini inceleyin.
+95	Geri
+96	Bağlantı aracını hazırlayın
+97	Bu bilgisayara Google araçlarını bir kez kurmanız gerekir.
+98	Windows araçlarını indirin
+99	Windows için SDK Platform-Tools’u seçin.
+100	Google’ın sitesini açın, “Download SDK Platform-Tools for Windows”u seçip koşulları inceleyin.
+101	Dosyayı seçin
+102	ZIP dosyasını açmadan seçin veya adb.exe dosyasını seçin.
+103	ZIP dosyasını İndirilenler’de bulabilirsiniz. Android araçları zaten yüklüyse platform-tools klasöründen adb.exe dosyasını seçin.
+104	Bilgisayarda yeniden ara
+105	Google’ın sitesini aç
+106	Dosya seç
+107	Google’ın Android araçlarını seçin
+108	Google araçları doğrulanıyor
+109	Bağlantı aracı aranıyor
+110	Bağlı cihazlar aranıyor
+111	Bağlantı kontrol edilemedi
+112	Kablosuz hata ayıklamayı ve telefonla bilgisayarın aynı ağda olduğunu kontrol edin. Eşleşme kaybolduysa telefonda “Unut”a dokunup yeniden eşleyin.
+113	Telefonun kilidini açıp hata ayıklama iznini kontrol edin.
+114	Yeniden kontrol et
+115	Yeniden eşle
+116	Araçları seç
+117	Telefonun bağlanması bekleniyor
+118	Bağlantı 3 saniyede bir otomatik olarak kontrol edilir.
+119	Veri kablosu bağlayın
+120	Telefonun kilidini açın ve görünüyorsa “Dosya aktarımı”nı seçin.
+121	USB hata ayıklamayı açıp “İzin ver”e dokunun
+122	Telefon görünmezse kabloyu ve izni kontrol edin veya kablosuz bağlanın.
+123	Kablosuz bağlan
+124	Cihazınızı seçin
+125	Sistem, cihaz yönetimi, hesap ve kullanıcı sayıları kontrol edilir. Hesap adları gösterilmez.
+126	Test emülatörü
+127	Telefon
+128	Başka bir cihazın adı ve seri numarasının sonu aynı. Diğer cihazların bağlantısını kesip yeniden kontrol edin.
+129	Yalnızca emülatör kontrolü.
+130	Modeli ve seri numarasının son 4 karakterini karşılaştırın.
+131	Telefonda → USB hata ayıklamaya izin ver → İzin ver. Onayınız bekleniyor.
+132	Google araçlarını güncelleyip yeniden kontrol edin.
+133	Telefonun kilidini açıp kabloyu yeniden bağlayın.
+134	Emülatörü kontrol et
+135	Bu telefonu kontrol et
+136	Telefonu kontrol et
+137	Google araçlarını güncelle
+138	Hangi cihazı seçeceğinizden emin değilseniz diğer telefonların bağlantısını kesip yeniden kontrol edin.
+139	Cihazın hazır olup olmadığı kontrol ediliyor
+140	Seçilen telefon
+141	•   Android
+142	Yok
+143	Başka bir yönetici veya iş profili
+144	Doğrulanamadı
+145	Kontrol edilmedi
+146	Güncel ·
+147	Yüklü sürüm
+148	· Mevcut sürüm
+149	Telefondaki sürüm yardımcıdakinden daha yeni
+150	Yüklü değil
+151	Yüklemeye hazır ·
+152	Sürüm eşleşmiyor veya doğrulanamıyor
+153	Etkinleştirilemedi
+154	Yönetim isteğini inceleyin
+155	Yönetim devrini inceleyin
+156	Sitr güncellemesi mevcut
+157	Sitr güncel
+158	Sitr’e cihazı tam yönetme yetkisi vereceksiniz. Telefonda onayladıktan sonra Sitr aile filtresini ayarlar, ayarları kilitler ve siz kodunuzla kısıtlamaları kaldırana kadar uygulamanın kaldırılmasını engeller.
+159	Sitr, Andoff’un kimliğini doğrulayacak. Devir Andoff’ta başlar ve kısıtlamalar aktarılabilir. “Revoke”a dokunmayın.
+160	Sitr cihaz yöneticisi olarak kalacak. Güncellemeden sonra korumayı kontrol edin.
+161	Telefonda gezinmeyi ve engellemeyi kontrol edin.
+162	Harici bir VPN engellemeyi aşabilir.
+163	Telefonda VPN’i incele
+164	Sitr uygulaması
+165	Sürüm henüz kontrol edilmedi
+166	Başka cihaz seç
+167	Cihaz yönetimi
+168	Kullanılabilir
+169	Doğrulanmadı
+170	Önce telefonun cihaz yönetimini destekleyip desteklemediği, ardından mevcut cihaz sahibi kontrol edilir.
+171	Mevcut yönetici
+172	Hesaplar
+173	Yok
+174	cihazda
+175	Kullanıcılar
+176	Yalnızca ana kullanıcı
+177	Ek profiller
+178	Doğrulanmadı
+179	Mevcut sürüm
+180	. Yükleme veya güncellemeden sonra telefonda kodunuzla üçlü denetimi ve kelime filtresini seçebilirsiniz.
+181	Telefonunuzda değişiklik yapılmadı. Telefonu sıfırlamayın.
+182	Hesapları görüntüle
+183	Profilleri ve kullanıcıları incele
+184	Sitr’i yükle
+185	Sitr’i güncelle
+186	Sitr’i aç
+187	ve cihaz sahibi olarak ata
+188	Sitr’i cihaz sahibi olarak ata
+189	ve kodu göndermeden kurulumu 15 dakika izle
+190	ve kurulum başarıyla tamamlanınca USB hata ayıklamayı otomatik olarak kapat
+191	Telefonun sahibiyim veya yönetim yetkim var. Aşağıdaki işlemleri onaylıyorum.
+192	Sitr cihaz yönetimini etkinleştir
+193	ve uygulamayı aç
+194	Onayladıktan sonra koruma kurulumunu telefonda tamamlayın.
+195	Cihaz yeniden kontrol ediliyor
+196	Doğrulama tamamlanmadı
+197	Sitr zaten yüklü olabilir. Yeniden kontrol edin. Yöneticiyi kaldırmayın veya verilerini silmeyin.
+198	Cihazı yeniden kontrol et
+199	Cihaz sahibi doğrulanmadı.
+200	Devri yalnızca mevcut yönetici başlatabilir.
+201	Andoff cihaz sahibiyse ve devri destekliyorsa Sitr’i yüklemeniz yeterlidir. USB hata ayıklama gerekmez.
+202	Sitr’i açın
+203	Etkinleştirmeyi başlatın, kodu kâğıda yazın ve Andoff’un açılmasını onaylayın.
+204	Andoff doğrulandıktan sonra “Kodla onayla ve Andoff’u aç”ı seçin.
+205	Devri Andoff’ta inceleyin
+206	“Transfer ownership”i açıp bileşeni “Component-Name” alanına yapıştırın.
+207	Gelişmiş modda sırasıyla “Protection Features”, “General” ve “Transfer ownership” seçeneklerini seçin.
+208	Sitr’i doğrulayamıyor veya devir seçeneğini bulamıyorsanız durun. Kısıtlamalar aktarılabilir ve devri geri alamayabilirsiniz. “Revoke”a dokunmayın ve Andoff’u kaldırmayın.
+209	Sahipliği doğrulayın
+210	Etkinleştirmeden önce Sitr’de “Sahipliği yeniden kontrol et”e dokunun.
+211	Önceki yöneticiden bir kısıtlama devralındıysa Sitr’de “Cihaz yönetimini incele”yi açıp kaldırmayı kodunuzla onaylayın.
+212	Sitr’i bilgisayardan yüklemek için başlangıca dönün.
+213	Bitir
+214	Telefonun kilidini açık ve bağlantısını etkin tutun. İzin isteklerini inceleyin.
+215	Bu adım tamamlanamadı. Bağlantıyı ve Google araçlarını kontrol edip yeniden deneyin.
+216	“Kablosuz hata ayıklama” bölümünden bu bilgisayarı seçin, “Unut”a dokunup hata ayıklamayı kapatın.
+217	Geliştirici seçeneklerinde USB hata ayıklamayı kapatıp kabloyu çıkarın.
+218	Kurulum takibi durduruluyor…
+219	Bağlantının kesildiği doğrulanamadı. Telefonda bu bilgisayar için “Unut”u seçip kablosuz hata ayıklamayı kapatın.
+220	Kurulumu telefonda tamamlayın
+221	Bilgisayarı eşlenen cihazlardan kaldırıp kablosuz hata ayıklamayı kapattım.
+222	Telefonda USB hata ayıklamayı kapattım.
+223	Korumayı yeniden kur
+224	Filtreyi yeniden ayarlamak için Sitr’de bir onay isteği açar. Kodu yalnızca telefona girin.
+225	Geliştirici seçenekleri
+226	İşiniz bittiğinde hata ayıklamayı elle kapatabilmeniz için telefonun ayarlarını açar.
+227	Yeni oturum
+228	Telefon yeniden kontrol edilecek ve tekrar onayınız istenecek.
+229	Başka cihazı kontrol et
+230	Telefon bağlantısı
+231	Takip sona erdi
+232	Bağlı
+233	Kontrol ediliyor
+234	Güncel ·
+235	Cihaz sahibi
+236	Koruma kodu
+237	Hazır
+238	Güncelleme gerekiyor
+239	Kodun oluşturulması bekleniyor
+240	Doğrulanamadı
+241	Aile filtresi
+242	Doğrulanıyor
+243	Önceki sürümün ayarları
+244	Önceki her zaman açık Sitr bağlantısı
+245	Yeniden kurulması gerekiyor
+246	Önceki yöneticiden kalan kısıtlama
+247	Eksik kısıtlamalar
+248	Harici VPN bağlantısı
+249	Ayarlar kilitli
+250	Kilitli, bağlantı doğrulanmadı
+251	Etkinleştirme bekleniyor
+252	Sitr telefonunuzdaki filtre ayarlarını kilitler. Engellemenin ağınızda çalıştığından emin olmak için site testi sonuçlarını inceleyin.
+253	Site filtreleme
+254	Engellemenin aşıldığı tespit edildi
+255	Test başarısız
+256	Mevcut ağda test başarılı
+257	Doğrulanmış sonuç yok
+258	Kelime filtresi
+259	Kapalı
+260	Kurallar kaydedildi
+261	Kuralları kodunuzla güncelleyin
+262	Kuralları telefonda inceleyin
+263	Başka bir engelleme ilkesi
+264	Kontrol edilemedi
+265	İsteğe bağlıdır. Kodunuzla etkinleştirmek veya tarayıcıları incelemek için telefonda Sitr’in “Arama kelimeleri filtresi” bölümünü açın. Android’e kaydedilen kurallar her tarayıcıda uygulanmayabilir.
+266	Kablosuz hata ayıklama
+267	USB hata ayıklama
+268	Kapalı
+269	Kontrol edilip kapatılıyor
+270	Telefonda siz onayladınız
+271	Telefonda kontrol edin
+272	Başarılı kurulumdan sonra otomatik kapat
+273	Bitince elle kapat
+274	Koruma doğrulanıp USB hata ayıklama kapatılana kadar kabloyu çıkarmayın.
+275	Android, USB hata ayıklamanın kapatıldığını doğruladı. Artık kabloyu çıkarabilirsiniz.
+276	Kapatıldığı doğrulanamadı. Kabloyu çıkarmadan önce Geliştirici seçeneklerinde USB hata ayıklamanın kapalı olduğundan emin olun.
+277	Telefon ve Sitr sürümü kontrol ediliyor…
+278	Telefondaki Sitr durumu inceleniyor…
+279	Telefonun durumunu incelemek için yeni bir oturum başlatın.
+280	Bağlantı kesilmeden önceki son kontrol başarılıydı.
+281	Mevcut durum belirsiz. Bağlantının kesilmesi hata ayıklamanın kapatıldığını göstermez.
+282	Sitr sürümü ve cihaz sahipliği doğrulanamadı. Telefonu yeniden kontrol edin.
+283	Yeniden kontrol etmek ve onay vermek için yeni bir oturum başlatın.
+284	Sitr’den doğrulanmış sonuç bekleniyor.
+285	İstenirse telefonda onaylayıp sonucu bekleyin.
+286	Telefonda kâğıda yazdığınız kodla onaylayın, ardından gezinme ve engelleme testlerini bekleyin.
+287	İsteğin açıldığı doğrulanamadı. Telefonda Sitr’i açıp “Korumayı yeniden kur”u seçin.
+288	Telefonda kelime filtresini kodunuzla güncelleyin.
+289	Telefonda Sitr’in “Arama kelimeleri filtresi” bölümünü açıp durumunu inceleyin.
+290	USB hata ayıklama kapatılmaya hazırlanıyor.
+291	Ayarlar’ı açıp “Geliştirici seçenekleri”ni arayın.
+292	Başlangıç kılavuzu görünürse tamamlayın, ardından
+293	Sitr’i açın, ardından
+294	“Koruma kodu oluştur”u seçin. Kodu kâğıda yazıp onaylayın. Fotoğrafını çekmeyin ve paylaşmayın.
+295	Koruma kodu doğrulanamadı. Telefonda Sitr’i kontrol edin. Bilgisayar kodunuzu istemez.
+296	“Korumayı yeniden kur”a dokunun. Yeni kodu kâğıda yazın, ardından eski ve yeni kodu telefona girin.
+297	Aile filtresini ayarlamak için “Korumayı yeniden kur”a dokunun ve telefonda kâğıttaki kodla onaylayın. Verileriniz korunur.
+298	Sitr’de “Koruma kodunu değiştir”i seçin. Yeni kodu kâğıda yazın, ardından eski ve yeni kodu telefona girin.
+299	Sitr’de “Cihaz yönetimini incele”yi açıp önceki yöneticinin kısıtlamasının kaldırılmasını kodunuzla onaylayın.
+300	Harici VPN engellemeyi aşabilir. Bağlantıyı kesip normal ağınızda Sitr’den yeniden kontrol edin.
+301	Sorunun nedenini Sitr’de inceleyin. Test başarılı olana kadar engellemeye güvenmeyin.
+302	Telefonda “Site engellemeyi aç”ı seçip gezinme ve engelleme testlerini bekleyin.
+303	Filtre bağlantısı doğrulanamadı. İnternet bağlantınızı kontrol edip yeniden deneyin. Sitelere erişemiyorsanız “Cihaz yönetimini incele”yi, ardından “Sitr kısıtlamalarını kodla kaldır”ı seçin.
+304	Sitr ağı kontrol ediyor. Sonucu bekleyin.
+305	Mevcut ağınızdayken Sitr’i açıp “Korumayı kontrol et”e dokunun.
+306	Onayınız yalnızca bu oturum için kaydedildi. Bağlantıyı kestikten sonra Sitr’de engelleme durumunu kontrol edin.
+307	Telefon kurulumu tamamlanıyor
+308	Telefon kurulumu tamamlandı
+309	USB hata ayıklamayı kontrol edin
+310	Telefonda onay ekranı açılıyor
+311	Kelime filtresini inceleyin
+312	Koruma kontrolü başarılı
+313	Takip oturumu sona erdi
+314	Telefonda doğrulanıyor
+315	Canlı takip durdu
+316	Koruma ayarlarını inceleyin
+317	Hata ayıklama durumunu siz onayladınız. Otomatik kontrol yapılmadı.
+318	Bağlantının kesilmesi tek başına hata ayıklamanın kapatıldığını doğrulamaz.
+319	Kodu yalnızca telefonunuza girin.
+320	Kurulum tamamlanınca Sitr USB hata ayıklamayı kapatmayı deneyecek.
+321	Google araçları doğrulanamadı. Windows için resmi Platform-Tools paketini seçin.
+322	Araç paketi eksik veya güvenli değil. Google’ın orijinal ZIP dosyasını seçin.
+323	adb.exe dosyasını veya Platform-Tools ZIP paketini seçin.
+324	Araçlar açılamadı. Google’dan indirilmiş geçerli bir yerel dosya seçin.
+325	Yerel bir sürücüden dosya seçin.
+326	Araçların kayıtlı olduğu klasör güvenli değil. Google’dan başka bir kopya seçin.
+327	Telefonu hazırla
+328	İsteği incele
+329	Korumayı doğrula
+330	4
+331	Onaylamadan önce cihaz ayrıntılarını ve uyarıları okumak için kaydırın.
+332	Daha fazla bilgi
+333	Koruma yardımcısı
+334	Telefon koruması
+335	Bilgisayar koruması
+336	Android’e Sitr’i yükle veya güncelle
+337	Windows’ta Sitr filtresini aç
+338	4 adım
+339	3 adım
+340	Telefonunuzu kabloyla veya Wi-Fi üzerinden bağlayın, ardından yükleme veya güncelleme isteğini inceleyin.
+341	Windows ayarlarını kontrol edin, eklemek istediğiniz korumayı seçin ve engellemeyi test edin.
+342	Yardımcı sürümü
+343	Hangi cihazı korumak istiyorsunuz?
+344	Yüklemeden önce ayarları inceleyip onaylayacaksınız.
+345	Kurulum tamamlandı
+346	Telefon   •
+347	/4
+348	, geçerli adım
+349	, incelendi
+350	Kablolu veya kablosuz bağlantıyı seçip telefondaki adımları izleyin.
+351	Telefonunuz belirlenip Sitr sürümü ve cihaz yönetimi izinleri kontrol edilecek.
+352	Onaylamadan önce telefonu ve istenen işlemi doğrulayın.
+353	Bağlantıyı kesmeden önce telefonda koruma kurulumunu tamamlayıp sonucu doğrulayın.
+354	Windows ve tarayıcılarınızdaki mevcut engelleme durumu gösterilecek.
+355	Eklenecekleri seçin ve yüklemeden önce ayarların etkisini inceleyin.
+356	Site engellemeyi ve Güvenli Arama’yı test edip tarayıcınızı deneyin.
+357	Sitr   |   Telefon ve bilgisayar koruması
+358	Cihaz seç
+359	Sitr ile görsel arama
+360	Pencereyi kapatmadan önce işlemin tamamlanmasını bekleyin.
+361	Onaylamadan önce yukarıdaki cihaz ayrıntılarını ve uyarıları inceleyin.
+362	Bilgileri inceleyin ve cihaz doğruysa onaylayın.
+363	Onaylamadan önce diğer ayrıntıları görmek için kaydırın.
+364	Yeniden dene
+365	Geri dön
+366	Sürücüler
+367	Eşleme kodunu göster
+368	6 haneli kod
+369	Telefonum eşlendi
+370	Tarayıcı açılamadı. Windows’ta varsayılan tarayıcı ayarlarını kontrol edin.
+371	Görsel kaynakları listesi kullanılamıyor.
+372	Görsel kaynakları listesi geçersiz.
+373	Görsel kaynakları listesi boş.
+374	Sitr Yardımcısı’nda arama listesi eksik.
+375	Arama listesi eksik.
+376	Görsel denetim listesi eksik.
+377	Arama sorgusu boş.
+378	Arama sorgusu sayısı geçersiz. Tarayıcı ilkeleri hazırlanmadı.
+379	DNS’in geri yüklendiği doğrulanamadı. Bağlantı kesilmesin diye hizmet açık bırakıldı.
+380	Hizmet ayarları değişti. Önce yeniden kontrol edin.
+381	Yerel Sitr hizmeti başlamadı.
+382	Engelleme ve Güvenli Arama testleri başarısız oldu. Üçlü denetim geri alındı.
+383	Mevcut bir DNS ilkesi bulundu. Yeniden kontrol edin.
+384	DNS ve Güvenli Arama testleri başarısız oldu. Yeni Sitr kuralı kaldırıldı.
+385	Yardımcıyı kapattığınızda koruma sürer. Sitr, uygulama içinden korumayı kapatmanıza izin vermez.
+386	SitrFamilyDNS hizmeti yüklenir, Windows ile başlar ve genel DNS istekleri bu hizmete yönlendirilir. Hizmet alan adlarını şifreli olarak CleanBrowsing, Cloudflare Family ve AdGuard Family’ye gönderir. Reklamlar ve izleyiciler engellenebilir. Hizmet durursa sitelere erişim kesilebilir. Özel DNS istisnaları korunur.
+387	Sitr, seçtiğiniz korumayı bu bilgisayarın tüm kullanıcıları için kuracak ve yöneticinin diğer ilkelerini koruyacak.
+388	• Genel DNS istekleri CleanBrowsing Family’ye yönlendirilir. Alan adları şifresiz gönderilebilir.
+389	• Desteklendiği yerlerde Google ve Bing’de Güvenli Arama zorunlu olur. Brave, Chrome ve Edge’de sistem DNS’i kullanılır.
+390	• Brave, Chrome ve Edge’de eksik kelime kuralları eklenir ve mevcut Sitr kuralları güncellenir.
+391	• Brave, Chrome ve Edge’de YouTube için orta düzey kısıtlı mod açılır.
+392	Sitr  •  Bilgisayar koruması
+393	Devam etmek istiyor musunuz?
+394	Değişiklik tamamlanamadı. Bilgisayar koruması sayfasında hizmet ve ilke durumunu inceleyin.
+395	Sitr Görseller
+396	Sitr galerisi açılamadı. Microsoft Edge WebView2 Runtime’ın yüklü ve güncel olduğundan emin olun.
+397	Görsel galerisini kullanmak için Sitr’i yönetici yetkileri olmadan açın.
+398	Kapat
+399	Bilgisayarda görsel denetimi hazırlanıyor…
+400	Windows’un Sitr filtresini uyguladığı doğrulanamadı. Koruma durumunu inceleyin.
+401	Sitr kuralı kaldırılamadı. Koruma durumunu inceleyin.
+402	Üçlü filtrenin Windows’ta çalıştığı doğrulanamadı.
+403	Üçlü filtre ayarları tam olarak geri yüklenemedi. Sitr hizmetini çalışır durumda tutun.
+404	Windows alan adı ilkesi okunamadı.
+405	Yerel Sitr kuralının eşleştiği doğrulanamadı.
+406	Alan adı ilkesinin güncellenmesini bekleyip yeniden deneyin.
+407	Windows’un yanıtı gecikti. Koruma durumunu yeniden kontrol edin.
+408	Windows alan adı ilkesi doğrulanamadı veya istek güvenle yerine getirilemedi.
+409	Bilgisayarı kontrol et
+410	Korumayı seç
+411	Bu bilgisayarda çalışılıyor
+412	Windows yöneticisinin onayıyla
+413	Bilgisayar   •
+414	/ 3   •
+415	Bilgisayarınız kontrol ediliyor
+416	Koruma durumu inceleniyor
+417	Windows ayarları ile Brave, Chrome ve Edge’deki arama kuralları kontrol ediliyor.
+418	Bilgisayar kontrol edilemedi
+419	Ayarlar okunamadı. Windows izinlerini kontrol edip yeniden deneyin.
+420	Yüklemeyi onayla
+421	Onaylamadan önce Windows isteğini ve Sitr penceresindeki koruma ayrıntılarını inceleyin.
+422	Yükleme başlamadı. Koruma ayarları değişmedi.
+423	Windows yönetici izni alınamadı. Yükleme başlamadı.
+424	Başka bir koruma isteği işleniyor. Tamamlanmasını bekleyin.
+425	Yükleme tamamlanmadı. Yeniden denemeden önce aşağıdaki durumu inceleyin.
+426	Üçlü denetimle engelleme ve Güvenli Arama testleri başarılı oldu.
+427	Yeni kuralları uygulamak için tarayıcıları kapatıp açın, ardından tarayıcınızı test edin.
+428	Site engelleme ve Güvenli Arama testleri başarılı oldu.
+429	Site engelleme test ediliyor
+430	Sayfa açılmadan gezinme, Güvenli Arama ve test alan adının engellenmesi kontrol ediliyor.
+431	DNS üzerinden site engelleme ve Google Güvenli Arama testleri başarılı oldu.
+432	Engelleme ve Güvenli Arama birlikte doğrulanamadı. Bağlantıyı kontrol edip yeniden test edin.
+433	Kelimeler
+434	1.000 kural
+435	Güncelleme var
+436	Ayarlanmadı
+437	Liste eksik
+438	Test et
+439	Test için
+440	açılamadı.
+441	Güvenli bir test sorgusu açılacak. Yönetici tarafından engellendiğini belirten bir mesaj görürseniz test başarılıdır. Sonuçlar görünürse tarayıcıyı kapatıp açın ve yeniden deneyin.
+442	Sitr ile ara
+443	Kelime denetimi
+444	Sitr, sorgunuzu seçtiğiniz arama motoruna göndermeden önce bu bilgisayarda kontrol eder.
+445	Arama sorgusu
+446	Sitr görselleri yalnızca galeride denetler. Denetimde hatalar olabilir.
+447	Google’ı tarayıcıda açar. Arama motoru sorgunuzu kaydedebilir.
+448	Bir arama sorgusu girin.
+449	Sitr bu sorguyu göndermeden engelledi. Başka bir arama deneyin.
+450	Denetlenen Bing görselleri
+451	Görsel denetimi
+452	Sitr görselin kaynağını ve açıklamasını inceler, ardından görseli bilgisayarda denetler. Denetlenemeyen görseller gizli kalır.
+453	Google Arama
+454	Sitr sorgunuzu kontrol edip sonuçları harici tarayıcıda açar.
+455	Denetlenen görselleri aramak için Enter’a basın.
+456	Bilgisayar kontrol sonucu
+457	Tüm Windows kullanıcıları
+458	Site filtresi
+459	DNS kontrol edilemedi
+460	Üçlü denetim etkin
+461	Üçlü denetim gözden geçirilmeli
+462	Mevcut DNS ilkesi
+463	Sitr aile filtresi
+464	Yüklenebilir
+465	Üçlü denetim hizmeti Windows ile başlar ve alan adlarını HTTPS üzerinden kontrol eder.
+466	DNS site adlarını kontrol eder. Filtrenin ağınızda yanıt verdiğinden emin olmak için engellemeyi test edin.
+467	Güvenli Arama
+468	Kaydedildi
+469	Mevcut ilke farklı
+470	Tarayıcılar desteklendiği yerlerde Google ve Bing’de Güvenli Arama’yı zorunlu kılar.
+471	Bazı kurallar eksik
+472	Kurallar Brave, Chrome ve Edge’deki doğrudan arama bağlantılarını kapsar. Sayfa içinde değişen sonuçlar filtreden geçebilir.
+473	YouTube kısıtlaması
+474	İsteğe bağlı
+475	YouTube site filtresinin dışında tutulsa bile tarayıcılarda orta düzey kısıtlı modu zorunlu kılar.
+476	Diğer tarayıcı ilkeleri korunacak. Bazı sitelere erişim açık kalabilir.
+477	DNS kontrol edilemedi. Yalnızca tarayıcıları ayarlayabilirsiniz.
+478	Üçlü denetimin çalıştığı doğrulanamadı. Yeniden kontrol edin. Sorun sürerse Windows yöneticinize danışın.
+479	Sahibi doğrulanamayan DNS kuralları veya hizmetler değiştirilmeyecek.
+480	DNS istisnaları nedeniyle bazı siteler denetimi aşabilir (
+481	Alan adları CleanBrowsing, Cloudflare Family ve AdGuard Family’ye şifreli olarak gönderilir.
+482	Koruma kurulumunu tamamla
+483	Güncellemeyi incele
+484	Site engellemeyi test et
+485	Siteleri test et
+486	Sayfa açmadan DNS üzerinden test alan adının engellenmesini ve Güvenli Arama’yı kontrol ederiz. Kelimeleri test etmek için tarayıcı düğmesini kullanın.
+487	Diğer seçenekler
+488	Ayarları yeniden kontrol et
+489	Kelimeleri test etmek için tarayıcı seçin. Engelleme mesajı görünürse test başarılıdır.
+490	Site testi arama kelimelerini kapsamaz.
+491	Bilgisayarınızın ayarları değiştirilmedi.
+492	Eklenen özellikler tüm Windows kullanıcıları için geçerlidir.
+493	CleanBrowsing Family ile aile filtresi
+494	Windows’ta DNS isteklerini aile filtresine yönlendirir. Alan adları şifresiz gönderilebilir.
+495	Aile filtresini yükle
+496	Alan adları şifresiz gönderilebilir.
+497	Arama kelimeleri filtresini güncelle
+498	Arama kelimeleri filtresi
+499	Google ve Bing arama bağlantılarında 321 ifadeyi engeller. Görsel denetimi yalnızca Sitr’de kullanılabilir.
+500	Kelime filtresini güncelle
+501	Kelime filtresini yükle
+502	Windows DNS’i üzerinden Güvenli Arama
+503	Brave, Chrome ve Edge’de Güvenli Arama’yı açar ve Windows DNS ayarlarını kullanır.
+504	Güvenli Arama’yı yükle
+505	YouTube kısıtlaması  •  İsteğe bağlı
+506	YouTube DNS filtresinin dışında tutulsa bile tarayıcılarda orta düzey kısıtlı modu zorunlu kılar.
+507	YouTube kısıtlamasını yükle
+508	Seçilenleri yükle
+509	Üçlü denetim isteğe bağlı ve bağımsızdır
+510	Windows ile başlayan bu hizmet alan adlarını CleanBrowsing, Cloudflare Family ve AdGuard Family’ye şifreli olarak gönderir. Reklamları da engelleyebilir.
+511	Üçlü denetimi yükle
+512	Bazı kurallar Microsoft hesabına bağlı Edge profilinde uygulanmayabilir.
+513	Yönetici izni gerekir. Koruma yardımcıdan kapatılamaz.
+514	Aynı adlı başka bir hizmet veya dosya bulundu. Değişiklik yapılmadı.
+515	Sitr hizmet yolu geçersiz.
+516	Hizmet sürümü farklı. Windows yöneticinizden Sitr hizmetini doğrulamasını isteyin.
+517	Üç sağlayıcıya bağlantı veya hizmetin çalıştığı doğrulanamadı. DNS bu hizmete yönlendirilmedi.
+518	Hizmetin yeniden başlaması güvenceye alınamadı.
+519	Denetim hizmeti değişti. Hizmet kaldırılmadı.
+520	Başka hizmetler Sitr’e bağlı. Bu hizmetler durdurulmadı.
+521	Yarım kalan yükleme geri alınamadı. Korumayı yeniden kontrol edin.
+522	Tarayıcı ilkesi değişti. Yeniden kontrol edin.
+523	Sitr kuralı kaldırılmadı.
+524	Tarayıcı ayarının kaydedildiği doğrulanamadı.
+525	Kural güncellemesi tamamlanmadı. Ayarları doğrulamak için korumayı yeniden kontrol edin.
+526	Telefon hakkında
+527	USB hata ayıklama
+528	Ayarlar’da “Telefon hakkında” bölümünü açın. Samsung’da “Yazılım bilgileri”ni açın. “Derleme numarası”na 7 kez dokunun. Geliştirici seçenekleri zaten görünüyorsa sonraki adıma geçin.
+529	Ayarlar’a dönüp listenin sonunda veya “Sistem” altında “Geliştirici seçenekleri”ni açın. USB hata ayıklamayı geçici olarak açıp yalnızca bu bilgisayara izin verin.
+530	Ayarlar’da “Geliştirici seçenekleri”ni açın. Kablosuz hata ayıklamayı açıp iki eşleme yöntemini görmek için adına dokunun. Güvendiğiniz özel bir ağ kullanın.
+531	Nerede bulabilirim?
+532	Adımları göster
+533	Adımları burada görüntüleyin veya ayarı telefonda açmak için bağlı ve yetkilendirilmiş bir telefon seçin.
+534	Telefon bağlantısı kontrol ediliyor
+535	Telefon seçin
+536	Yalnızca ayarlar sayfası açılacak. Hata ayıklamayı açıp açmamaya siz karar verirsiniz.
+537	Ayarı aç · “
+538	Ayarın açılacağı cihaz
+539	Telefon ayarlarındaki adımları göster
+540	Telefonda Ayarlar açılıyor
+541	Yazılım bilgileri
+542	Telefonunuzdan devam edin
+543	Seçilen telefonda “
+544	” açıldı.
+545	Samsung’da “Yazılım bilgileri”ni açın.
+546	“Derleme numarası”na 7 kez dokunun ve istenirse telefonun kilit kodunu girin.
+547	“USB hata ayıklama”yı açın, veri kablosunu bağlayın ve güvendiğiniz bilgisayara izin verin.
+548	“Kablosuz hata ayıklama”yı açıp adına dokunun.
+549	Telefonda ve bilgisayarda aynı eşleme yöntemini seçin.
+550	Bağlantıya dön
+551	Geliştirici seçenekleri görünmüyor mu?
+552	Sitr geliştirici seçeneklerini sizin yerinize değiştirmez.
+553	Ayar otomatik olarak açılamadı. Telefondaki adımları izleyin.
+554	Ayarlar’ı açın
+555	Listenin altındaki “Telefon hakkında”yı seçin.
+556	Ayarlar’da “Telefon hakkında”yı da arayabilirsiniz.
+557	“Derleme numarası”nı bulun
+558	Samsung’da önce “Yazılım bilgileri”ni açın.
+559	İngilizce arayüzde “Software information” altında “Build number”ı arayın.
+560	7 kez dokunun
+561	İstenirse telefonun kilit kodunu girin.
+562	Telefon geliştirici modunun açıldığını doğrulayana kadar derleme numarasına dokunun, ardından Ayarlar’a dönün.
+563	Sonraki · Kablosuz hata ayıklama
+564	Sonraki · USB hata ayıklama
+565	Geliştirici seçenekleri görünüyor mu? Sonraki adıma geçin.
+566	“Geliştirici seçenekleri”ni açın
+567	Ayarlar’ın sonunda veya “Sistem” altında.
+568	Görünmüyorsa pencerenin altındaki “Geliştirici seçenekleri görünmüyor mu?” seçeneğine dokunun.
+569	“USB hata ayıklama”yı açın
+570	“Hata ayıklama” bölümünde bulabilirsiniz.
+571	Telefonun kilidini açıp “İzin ver”e dokunun, ardından burada “Telefonu kontrol et”i seçin.
+572	İzin isteği görünmezse başka bir veri kablosu deneyin ve USB bildiriminden “Dosya aktarımı”nı seçin.
+573	Kablosuz hata ayıklamayı açın
+574	İki cihazı aynı Wi-Fi ağına bağlayıp ayarın adına dokunun.
+575	Eşleme yöntemini seçin
+576	Ayarlar’daki tarayıcıyı veya 6 haneli kodu kullanın.
+577	Kablosuz hata ayıklamada “Cihazı QR koduyla eşle”yi seçin. Sayısal kod için telefondaki eşleme penceresini açık tutun.
+578	Hata ayıklamayı geçici olarak ve yalnızca güvendiğiniz bir bilgisayarla kullanın.
+579	Hata ayıklama geniş yetkiler verir. Yalnızca güvendiğiniz bir bilgisayara izin verin.
+580	Son adım “
+581	”. Ayrıntılar için imleci simgelerin üzerine getirin.
+582	Telefonun Ayarlar bölümünden başlayın. Ayrıntılar için simgelerin üzerine gelin veya tıklayın.
+583	3 adım kaldı
+584	2 adım kaldı
+585	1 adım kaldı
+586	Son adım
+587	Otomatik kontrol durdu. Devam etmek için “Yeniden kontrol et”i seçin.
+588	Takip durdu. Aynı cihazın bağlantısını kontrol edip yeniden deneyin. Onayınız başka bir cihaza aktarılmayacak.
+589	Kablosuz bağlantı kontrol ediliyor
+590	Telefonun bağlı olduğu doğrulanamadı. Yeniden eşleyin.
+591	Bu telefonun bağlantısı kesiliyor
+592	Bağlantının kesildiğini doğrulayın
+593	Bağlantının kesildiği doğrulanamadı. “Kablosuz hata ayıklama”dan bu bilgisayarı seçin, “Unut”a dokunup hata ayıklamayı kapatın.
+594	Yeniden dene
+595	Hesapları yönet
+596	Ayarlar → Hesaplar ve yedekleme → Hesapları yönet
+597	Ayarlar → Şifreler ve hesaplar
+598	Güvenli Klasör
+599	İş profili
+600	Ayarlar’da “
+601	” ifadesini arayın. Değişiklik yapmadan önce profil yöneticisine danışın.
+602	Sanal özel ağ (VPN)
+603	Bağlantılar → Diğer bağlantı ayarları → VPN
+604	Ağ ve internet → VPN
+605	Telefonunuzu kontrol edin
+606	Ayarlar’ı elle açın.
+607	Hazırlık durumu otomatik kontrol ediliyor
+608	Durum değişince sonuç ekranına dönülecek. Onayınız olmadan hiçbir şey yüklenmeyecek.
+609	Hesap veya profil silmeyin. Yeni bir cihaz kaydetmek daha uygun olabilir.
+610	Başka bir yöneticinin zorunlu tuttuğu ayarları değiştirmeyin.
+611	En fazla 10 dakika boyunca 8 saniyede bir kontrol edilir.
+612	Telefon oturumu değişti. Cihazı doğrulayıp yeniden kontrol edin.
+613	Kablosuz
+614	USB kablosu
+615	Android 11 ve üzeri için. Kablosuz hata ayıklama tarayıcısını veya 6 haneli eşleme kodunu kullanın.
+616	Telefonu veri kablosuyla bağlayın ve güvendiğiniz bir bilgisayara izin verin.
+617	Bu bilgisayar
+618	Kablosuz hata ayıklamayı açın
+619	Geliştirici seçeneklerinde adına dokunun.
+620	“Cihazı QR koduyla eşle”yi seçin
+621	Kodu yalnızca Ayarlar’daki tarayıcıyla tarayın.
+622	Android telefon
+623	Zaten bağlı  ·
+624	Wi-Fi üzerinden zaten bağlı
+625	Adresi karşılaştırın  ·
+626	Eşleme bağlantı noktasını karşılaştırın  ·
+627	Kodu gir
+628	Eşlenen telefonlar
+629	İki cihazı aynı Wi-Fi ağında tutun.
+630	Bu bilgisayarı telefonla eşleme kodu. 6 haneli kod da kullanılabilir.
+631	Kod gösterilemedi. Sayısal kodla eşlemeyi deneyin.
+632	Listeden telefonunuzu seçin.
+633	Görünmezse ağı kontrol edip QR koduyla veya sayısal kodla yeniden eşleyin.
+634	“Cihazı eşleme koduyla eşle”yi seçin
+635	Rakamları ekranda tutun ve burada telefonunuzu seçin.
+636	Altı rakamı yardımcıya girin. Süre dolarsa telefondaki eşleme penceresini yeniden açın.
+637	Daha önce bağlanan telefon aranıyor…
+638	QR kodunun taranması bekleniyor…
+639	Telefonda eşleme penceresinin açılması bekleniyor…
+640	Kontrolden önce telefonunuzun adını doğrulayın.
+641	Eşleme bu bilgisayara hata ayıklama yetkisi verir.
+642	Kodu yalnızca güvendiğiniz bir bilgisayara girin.
+643	Eşleme kodunun süresi doldu. Telefonunuz hazır olduğunda yeni bir kod görüntüleyin.
+644	Telefon araması durdu. Eşleme penceresini açıp yeniden arayın.
+645	Kalan süre
+646	Telefonlar bulunamadı. Wi-Fi ağını ve Android araçlarını kontrol edin.
+647	Ağ bağlantısı yeniden kontrol ediliyor…
+648	Bu kod için birden fazla telefon bulundu. Tek bir telefon için yeni bir kod görüntüleyin.
+649	Seçilen telefon doğrulanıyor
+650	Telefon bu bilgisayarla eşleniyor
+651	Eşleme kodunu girin
+652	Telefonunuzda eşleme penceresini açık tutun.
+653	Eşleme adresi  ·
+654	Telefonda görünen altı rakam
+655	Tek kullanımlık kod. Kimseyle paylaşmayın.
+656	Telefonu eşle ve kontrol et
+657	Altı haneli eşleme kodunu telefonda göründüğü gibi girin.
+658	Kablosuz olarak yeniden bağlanın
+659	Telefonda “Kablosuz hata ayıklama”yı açın. Telefon zaten bağlıysa listede görünür.
+660	Yeni QR kodu
+661	Yeniden ara
+662	Telefonunuz görünmüyor mu?
+663	Wi-Fi’yi kontrol edin
+664	İki cihaz için aynı özel ağı kullanın.
+665	Misafir ağları cihazların birbirini bulmasını engelleyebilir.
+666	Geliştirici seçeneklerini gösterin
+667	“Telefon hakkında” bölümünden
+668	Eşleme tarayıcısını açın
+669	Altı rakamı görüntüleyin
+670	Kablosuz hata ayıklama, ardından “Cihazı QR koduyla eşle”
+671	Kablosuz hata ayıklama, ardından “Cihazı eşleme koduyla eşle”
+672	Ortak ağ yok mu?
+673	Parola korumalı bir Windows etkin noktası deneyin.
+674	Bilgisayarınız etkin noktayı destekliyorsa telefonu bu ağa bağlayın, ardından Sitr’e dönüp yeniden deneyin.
+675	Windows etkin nokta ayarları
+676	Windows Ayarları’nda “Ağ ve internet”i açın ve varsa “Mobil etkin nokta”yı seçin.
+677	Telefon adresini elle gir
+678	Ağ cihazların bulunmasını engelliyorsa veri kablosu kullanın.
+679	Kablo kullan
+680	Bu eşleme kodu için birden fazla adres bulundu. Yeni bir kod görüntüleyip tek bir telefonla tarayın.
+681	Eşleme bilgileri değişti. Telefonunuzu yeniden seçin veya yeni bir kod tarayın.
+682	Bağlantı seçtiğiniz telefonla eşleştirilemedi. Kablosuz hata ayıklamayı kapatıp yeniden eşleyin veya kablo kullanın.
+683	Güvenli bağlantı adresi belirlenemedi. Adresi ve ağın cihaz keşfine izin verdiğini kontrol edin veya kablo kullanın.
+684	Telefon zaten bağlı. Önceki işleminiz bittiyse telefonda bu bilgisayarı seçip “Unut”a dokunun ve yeniden deneyin.
+685	Eşleme doğrulanamadı. Telefonla yeni bir QR kodu tarayın.
+686	Eşleme doğrulanamadı. Telefonda eşleme penceresini açıp yeni kodu kullanın.
+687	Yeni bir QR kodu tarayın.
+688	Önce mevcut bağlantıyı kapatın.
+689	Kablosuz bağlantıyı hazırlayın
+690	Android 11 ve üzeri  •  İki cihazı aynı özel Wi-Fi ağına bağlayın.
+691	“Kablosuz hata ayıklama” adına dokunun
+692	QR koduyla veya sayısal kodla eşlemeyi seçin.
+693	Burada ve telefonda aynı yöntemi seçin. Sayısal kod için telefondaki 6 haneli kod penceresini açık tutun.
+694	Kablosuz hata ayıklama tarayıcısını kullanın. Normal kamera eşlemeyi desteklemez.
+695	Kablosuz bağlantı hazırlanıyor
+696	Örnek bağlantı noktası
+697	Örnek tam adres
+698	Elle eşleme
+699	Belirli bir telefonu seçmek için adresini girin. Ağın cihaz keşfine izin vermesi gerekir.
+700	“Kablosuz hata ayıklama”yı açın
+701	Bu sayfadaki “IP adresi ve bağlantı noktası” bilgisini girin
+702	Güvendiğiniz bir bilgisayar kullanın. Hata ayıklama telefonunuza erişim sağlar.
+703	Devam et
+704	Örnekteki gibi özel ağ adresini bağlantı noktasıyla birlikte eksiksiz girin veya kablo kullanın.
+705	Telefon adresi doğrulanıyor
+706	Bu bilgisayarı eşle
+707	“Cihazı eşleme koduyla eşle”ye dokunun
+708	Pencereyi açık tutun. Önce
+709	: sonrasındaki rakamları, ardından eşleme kodunu girin.
+710	Eşleme bağlantı noktası
+711	6 haneli eşleme kodu
+712	İşiniz bitince bu bilgisayarı seçin, “Unut”a dokunup kablosuz hata ayıklamayı kapatın.
+713	Yalnızca kod penceresindeki yeni eşleme bağlantı noktasını girin. Bağlantı için kullanılan noktadan farklıdır.
+714	Telefondaki 6 haneli geçici eşleme kodunu girin.
+715	Telefon eşleştiriliyor ve izin doğrulanıyor
+716	5
+717	4 adım kaldı
+718	Bir adım kaldı
+719	Buradan etkinleştirilemiyor
+720	Etkinleştirme yöntemlerini incele
+721	Önceki
+722	Telefonunuzu bilgisayara nasıl bağlayacaksınız?
+723	Samsung
+724	Kabloyla bağlan
+725	Diğer etkinleştirme yöntemleri
+726	Derleme numarası
+727	“Telefon hakkında”yı aç
+728	Geliştirici seçeneklerini görüyorum
+729	Kablolu bağlantıya izin verin
+730	USB hata ayıklama
+731	Wi-Fi ayarlarını aç
+732	Geliştirici seçeneklerini aç
+733	Kablosuz hata ayıklamayı açtım
+734	Hata ayıklamayı açtım
+735	Bilgisayarı telefonla eşleyin
+736	Güvendiğiniz bilgisayara izin verin
+737	Cihazı QR koduyla eşle
+738	İzin ver
+739	Telefonum yardımcıda göründü
+740	Kontrol sonucu bekleniyor
+741	Güncel bir sonuç alınmadı. Telefon bağlantısını kontrol edip bilgisayardaki yardımcıdan yeniden kontrol edin.
+742	Etkinleştirme duraklatıldı
+743	Yardımcı bağlandı. Kontrol sonucunu bilgisayarda inceleyin.
+744	Sahipliği yeniden kontrol et
+745	Android henüz yönetim yetkisini doğrulamadı. Yardımcıdaki sonucu inceleyin.
+746	Cihaz yöneticisini devre dışı bıraktıktan sonra Sitr’i Ayarlar’dan kaldırabilirsiniz.
+747	Uygulamayı kaldırmak yerel filtreyi durdurur.
+748	Adım 2/2  ·  Atama sonucu
+749	Android kurulumu tamamlandıktan sonra
+750	Android isteği, Sitr imzası veya cihaz sahibi yetkileri doğrulanamadı. Sitr kurulumun tamamlanmasını onaylamadı.
+751	Sitr artık cihaz sahibi
+752	Sitr, Android’in kendisini cihaz sahibi olarak atadığını doğruladı. Devam etmeniz yalnızca bu atamayı onaylar.
+753	Sitr’i açın, koruma kodu oluşturup güvenli bir yerde saklayın. Sistem ayarlarını kilitlemeden önce engellemeyi açıp ağı test edin.
+754	Devam ettiğinizde DNS ayarları değişmez, VPN başlatılmaz ve otomatik koruma kodu oluşturulmaz.
+755	Anladım, Android kurulumuna devam et
+756	Yalnızca güvendiğiniz bir bilgisayar kullanın. Telefon ayarlarından hata ayıklamayı siz açarsınız.
+757	Geliştirici seçeneklerini göster
+758	Kablosuz bağlantı için Android 11 veya üzeri ve Wi-Fi desteği gerekir. Kablo kullanmayı deneyin.
+759	Tüm bağlantı adımlarını göster
+760	Bitirdiğinizde hata ayıklamanın kapalı olduğundan emin olun. Kablosuz bağlandıysanız bilgisayar için “Unut”u seçin.
+761	Sayfa açılamadı. Ayarlar’ı açıp adımları elle uygulayın.
+762	Filtre kontrol ediliyor
+763	• Yedek 443
+764	• Şifreli 853
+765	Üçlü denetim bağlantısı bekleniyor
+766	Aile filtresi bağlantısının doğrulanması bekleniyor. Sitelere erişim geçici olarak kesilebilir.
+767	• Üçlü denetim
+768	• CleanBrowsing aile filtresi
+769	Sitr • Yerel koruma
+770	Sitr bağlantısı
+771	Devir isteği doğrulanamadı. Koruma kodunuz olduğundan emin olup “Sahipliği yeniden kontrol et”i seçin.
+772	Onayınız bu cihaza kaydedilemedi. Yeniden deneyin.
+773	Onayınız geçerliyken Sitr yönetim devri bildirimi aldı.
+774	Android yönetim devrini doğruladı ancak devir bu cihazdaki önceki bir istekle eşleştirilemedi. Kısıtlamaları değiştirmeden önce inceleyin.
+775	Sitr ilk kurulumda cihaz yöneticisi olarak kaydedildi.
+776	Windows’taki Sitr Yardımcısı cihaz sahipliğini doğruladı.
+777	Yönetim doğrulandı. Engellemenin çalıştığından emin olmak için Sitr’de korumayı kontrol edin.
+778	Adım 1/2  ·  Yönetim seçimi
+779	Tam yönetim ne demektir?
+780	Sitr sürümü veya cihaz yöneticisinin kimliği doğrulanamadı. Sitr Android’e herhangi bir seçim göndermedi.
+781	Android bu cihaz için tam yönetim seçeneği sunmadı. Sitr bunun yerine iş profili oluşturmaz.
+782	Tam cihaz yönetimi
+783	Yalnızca cihaz sahibiyseniz veya sahibinden tam yönetim izni aldıysanız devam edin.
+784	Yönetim yetkisi Sitr’in ağ ayarlarını kilitlemesini ve normal yolla kaldırılmasını engellemesini sağlar. Yönetimi daha sonra sonlandırmak için cihazın silinmesi gerekebilir.
+785	Onayınızdan sonra Sitr yönetici olarak atandığını doğrulayacak. Kurulum bitince Sitr’i açın, koruma kodu oluşturun ve engellemeyi açıp test edin.
+786	Sitr’in bu cihazı tamamen yönetmesini kabul ediyorum
+787	Kurulum tamamlanamadı
+788	Sitr bu adımda engellemeyi açmadı ve ağ ayarlarını kilitlemedi. Android kaydı engellediyse kuruluşunuzun yöneticisine danışın.
+789	Sitr  ·  Android kurulumu
+790	Koruma durumu
+791	Kurulum başladıktan sonra iptal ederseniz Android cihazı silmenizi isteyebilir. Karar vermeden önce sistem mesajını okuyun.
+792	Onaylamadan kurulum sihirbazına dön
+793	Görsel denetimi başlatılamadı. Görseller gizli tutuluyor.
+794	Koruma ayrıntıları
+795	DNS ayarları
+796	Uygulama koruması
+797	Ağ kontrolü
+798	Korumayı kontrol et
+799	Sitr ile ara • Görsel denetimi
+800	Üçlü denetim
+801	Yedek bağlantı
+802	Cihaz yönetimini incele
+803	Koruma kodu değiştirildi.
+804	Engellemeyi aşma testi
+805	Ağ uyarılarını etkinleştir
+806	Başlangıç kılavuzu
+807	Gizlilik ve korumanın sınırları
+808	Sitr yönetimini sonlandır
+809	Sitr  •  Sürüm
+810	Engelleme nasıl çalışır?
+811	Normal modda Android site adlarını Özel DNS üzerinden CleanBrowsing’e şifreli olarak gönderir. Sitr tarama geçmişinizi kaydetmez.
+812	Etkinleştirdiğinizde uygulama bağlantıları yerel bir VPN’den geçer. Şifreli DNS sorguları aile filtresine 853 numaralı bağlantı noktasından veya HTTPS ile 443 üzerinden gönderilir. Sitr bağlantı içeriğinizi bir VPN sunucusuna göndermez. Wi-Fi kullanılamıyorsa Android mobil veriyi kullanabilir.
+813	İsteğe bağlı üçlü denetim
+814	Sitr alan adlarını ayrıca HTTPS üzerinden Cloudflare Family ve AdGuard Family’ye sorar. Kararları tarama geçmişi kaydetmeden 30 saniye bellekte tutar. Şifreli bağlantılardaki arama metnini okumaz.
+815	İsteğe bağlı kelime filtresi
+816	Kuralları alacak tarayıcıları Brave, Chrome ve Edge arasından seçersiniz. Sitr ekranınızı veya klavyenizi izlemez. “Sitr ile ara” sorguyu önce telefonunuzda kontrol eder.
+817	Bing görsellerini seçtiğinizde izin verilen sorgu Bing’e gider ve Bing sorguyu saklayabilir. Sitr görsel kaynağını yerel alan adı listesiyle karşılaştırır, açıklamayı ve küçük resmi telefonda denetler. Sınıflandırma hatalı olabilir. Denetim yalnızca Sitr Görseller’i kapsar.
+818	Kontrol neyi doğrular?
+819	Güvenli bir alan adının engellenmesini, Google Güvenli Arama’yı ve YouTube orta düzey kısıtlı modunu test ederiz. Gezinmenin çalıştığını doğrulamak için Google ve Mozilla’dan küçük dosyalar isteriz. Temel test her ek sağlayıcının yanıtını veya kelime kurallarının uygulandığını doğrulamaz. “Arama kelimeleri filtresi” bölümünde her tarayıcıyı test edin.
+820	Engellemenin sınırları nelerdir?
+821	Bazı uygulamalar kendi DNS’lerini veya VPN kullanarak engellemeyi aşabilir.
+822	İnternet bağlantısı kesilirse
+823	Ağ kontrolünü açın. Sitr mobil veri kullanırken bile Wi-Fi bağlantısını kontrol eder. Filtre iki bağlantıda da doğrulanamazsa güvendiğiniz bir ağı deneyin.
+824	Korumayı nasıl kapatabilirim?
+825	“Cihaz yönetimini incele”yi, ardından “Sitr kısıtlamalarını kodla kaldır”ı seçin. Cihaz sahipliğini sonlandırmak için “Sitr yönetimini sonlandır”ı seçin. Ana kod veya uzaktan kurtarma yoktur.
+826	Standart yönetici
+827	Yönetilmiyor
+828	Şimdi
+829	1 dakika önce
+830	2 dakika önce
+831	Yaklaşık
+832	dakika önce
+833	Yerel Sitr bağlantısı
+834	Engellemeyi aşmanın bir yolu tespit edildi
+835	Doğrulanıyor…
+836	Sitr’in kimliği doğrulanamadı
+837	Koruma kapalı
+838	Önceki kısıtlamaları inceleyin
+839	Koruma kodunuzu oluşturun
+840	Koruma güncellemesini tamamlayın
+841	Cihaz korumasını inceleyin
+842	Sitr kurulumunu tamamlayın
+843	Güncellemeden sonra koruma kontrol ediliyor
+844	Koruma kontrol ediliyor
+845	Site engelleme açık
+846	Kontrolde sorun bulundu
+847	Koruma doğrulanmadı
+848	Şifreli bir istek başka bir sunucuya ulaştı ve test alan adının adresini aldı. Bazı uygulamalar filtreyi aşabilir.
+849	Ayarlar doğrulanırken Sitr’i açık tutun.
+850	Etkinleştirmeye devam etmeden önce imzalı sürümü kontrol edin.
+851	Sitr’in pornografik siteleri engellemesi ve ayarları kilitlemesi için tam cihaz yönetimi gerekir. Etkinleştirme yöntemlerini inceleyin.
+852	Korumayı değiştirmek veya kapatmak için kod gerekir. Devam etmeden önce kodu güvenli bir yerde saklayın.
+853	Önceki cihaz yöneticisi hâlâ DNS ayarlarını kısıtlıyor. Sitr’i başlatmadan önce kısıtlamayı inceleyin.
+854	Kod kaydı doğrulanamadı. Verileri silmeden cihaz yönetimini inceleyin.
+855	Android hâlâ önceki Sitr bağlantısını seçiyor. Bu bağlantıyı kaldırıp normal ağınızda engellemeyi açmak için kodunuzla onaylayın.
+856	Önceki sürümden kayıtlı ayarlar bulundu. Normal ağınızda site engellemeyi ayarlamak için kodunuzla onaylayın.
+857	Önceki filtre hâlâ ayarlı. Aile filtresini ve YouTube kısıtlamasını açmak için “Korumayı yeniden kur”u seçip kodunuzla onaylayın.
+858	Yedek bağlantı tam doğrulanamadı. Kodunuzla yeniden doğrulayın veya cihaz yönetimini inceleyin.
+859	Sitr ayarlarını inceleyip kâğıttaki kodla eksik kısıtlamaları geri yükleyin. Cihaz yönetimi ve verileriniz değişmez.
+860	Sitr aile filtresini ayarlayacak ve DNS ayarlarını kilitlemeden önce gezinmeyi ve engellemeyi test edecek.
+861	Wi-Fi’ye bağlanın veya mobil veriyi açın, ardından yeniden kontrol edin.
+862	Yerel filtre bağlantısı doğrulanamadı. Sitr aile filtresi sunucusuna ulaşana kadar sitelere erişim kesilebilir. Ağı kontrol edin.
+863	Harici bir VPN filtreyi aşabilir. Bağlantısını kesip yeniden kontrol edin.
+864	Ağda oturum açmayı tamamlayıp yeniden kontrol edin.
+865	Android şifreli bağlantıyı doğrulamadı. Wi-Fi test sonucunu inceleyin veya başka bir ağ deneyin.
+866	Engellemeye güvenmeden önce telefonda koruma kodunu kontrol edin.
+867	Ağ değişiklikleri izlenemedi. Sitr’i yeniden açıp korumayı tekrar kontrol edin.
+868	Engellenen içerikler açılmadan engelleme, Güvenli Arama ve internet erişimi kontrol ediliyor.
+869	Güncelleme kontrolü tamamlandı. Gerekirse korumayı yeniden kurabilirsiniz.
+870	Yalnızca ağ kontrolü sonucu
+871	Koruma açılmadan ağ kontrol ediliyor…
+872	İnternet bağlantısı yok.
+873	Android 10’da Sitr kaldırılmayı engeller ancak zorla durdurmayı veya verilerin silinmesini engellemeyi garanti etmez.
+874	Cihaz durumu
+875	Kimlik doğrulanmadı
+876	Sınırlı yetki
+877	Etkinleştirilmedi
+878	Engelleme aşılabilir
+879	Kontrol başarılı
+880	Kontrolü incele
+881	DNS ayarları kilitli
+882	Kapalı
+883	Önceki filtre
+884	Yerel filtre kilitli
+885	Kilitli
+886	Önceki ayar
+887	Önceki kısıtlama
+888	Kilit açık
+889	Kaldırma ve zorla durdurma engelleniyor
+890	Yalnızca kaldırma engelleniyor
+891	Eksik
+892	Arka planda
+893	Sitr açıldığında
+894	İstek üzerine
+895	Korumayı etkinleştirmeye başla
+896	Koruma kodu oluştur
+897	Site engellemeyi aç
+898	Kontrol ediliyor…
+899	Kodu onayla   •   Engellemeyi ayarla   •   Bağlantıyı kontrol et
+900	1/4   •   Cihaz yönetimi   •   3 adım kaldı
+901	2/4   •   Koruma kodu   •   2 adım kaldı
+902	3/4   •   Korumayı aç   •   1 adım kaldı
+903	4/4   •   Korumayı doğrula
+904	Koruma kodunu değiştir
+905	Ağ kontrol ediliyor…
+906	Yalnızca ağı kontrol et
+907	Yedek bağlantıyı yönet
+908	Üçlü denetimi yönet
+909	Üçlü denetimi etkinleştir
+910	Arama kelimeleri filtresini yönet
+911	Arama kelimeleri filtresini etkinleştir
+912	Tamam
+913	İptal
+914	Bir uygulama engellemeyi aşabilir mi?
+915	Sitr, güvenli test alan adı badexample.com adresini öğrenmek için Google’ın şifreli DNS sunucusuna tek bir istek gönderir. İstek ulaşırsa sağlayıcı IP adresinizi görebilir. Site açılmaz, ayarlar değişmez.
+916	Testi başlat
+917	Etkin ağ yok.
+918	Ağ değişti. Yeniden kontrol edin.
+919	Engellemeyi aşmanın bir yolu tespit edildi
+920	Test alan adının adresi alınamadı
+921	Bağımsız bir HTTPS bağlantısı test alan adının adresini aldı. Bazı uygulamalar filtreyi aşabilir.
+922	Google sunucusu engellenmiş veya erişilemez olabilir. Bu sonuç tüm aşma yollarının engellendiğini kanıtlamaz.
+923	Devir onayını doğrula
+924	Onayınız cihazda 15 dakika saklanır. Önceki yöneticiye dönemeyebilirsiniz.
+925	Süre doldu veya yönetim durumu değişti. Sahipliği yeniden kontrol edin.
+926	Andoff açılamadı. Bileşeni incelemek ve elle devam etmek için etkinleştirme kılavuzunu yeniden açın.
+927	Sitr kısıtlamalarını kaldır
+928	Ağ ve uygulama kilitleri kaldırılacak, ağ kontrolleri duracak. “Sitr yönetimini sonlandır”ı seçene kadar Sitr cihaz yöneticisi olarak kalacak.
+929	Kısıtlamalar kaldırıldı. Sitr cihaz sahibi olarak kaldı.
+930	Kilit açıldıktan sonra bağlantı ayarı Otomatik modda kalacak.
+931	Kelime filtresi kapalı
+932	Android’de Sitr kuralları eksik
+933	Kurallar güncellenmeli
+934	Android’deki kurallar eşleşiyor
+935	Başka bir engelleme ilkesi var
+936	Kurallar kontrol edilemedi
+937	Kelime filtresi ·
+938	Site filtresi tek başına arama kelimelerini engellemez. Tarayıcıyı seçip kodunuzla kuralları etkinleştirin ve engellemeyi test edin.
+939	•  Yüklü değil veya devre dışı
+940	Kurallar kaydedildi, tarayıcı kullanılamıyor
+941	Kurallar Google uygulamasını, Samsung Internet’i veya diğer tarayıcıları kapsamaz. Sorguyu telefonda kontrol etmek için “Sitr ile ara”yı seçin.
+942	Kurallar Google ve Bing arama bağlantılarında belirli ifadeleri engeller. Sayfa içinde değişen sonuçlar görünebilir. Sitr görsellerin kendisini denetlemez.
+943	Tek başına “hot” aramasını da engellemek için kuralları kodunuzla güncelleyin. “hot weather” gibi ifadelere izin verilmeye devam edilir.
+944	Sitr’in kaydettiği kurallar bulunamadı. Kodunuzla yeniden uygulayın.
+945	Sitr mevcut engelleme listesini değiştirmez. Tarayıcı ilkelerini inceleyin.
+946	Yeniden denemek için bu ekranı kapatıp açın.
+947	Sitr Android’de 1.000 kuralı doğruladı. Tarayıcının nasıl yanıt verdiğini yeni bir sekmede test edin.
+948	Kelime engellemeyi test et
+949	Kuralları etkinleştir
+950	Kuralları güncelle
+951	Kuralları yeniden uygula
+952	(kodla)
+953	Tarayıcı kullanılamıyor. Yükleyin veya etkinleştirin, ardından yeniden kontrol edin.
+954	Filtreyi kodla kapat
+955	Filtreyi kapat
+956	Sitr arama ifadelerini engelleme kurallarını yalnızca bu tarayıcı için kaydedecek. Bazı zararsız ifadeler de engellenebilir.
+957	Sitr kurallarını yalnızca bu tarayıcıdan kaldıracak. Diğer tarayıcıların kuralları ve site filtreleme değişmeyecek.
+958	· Tarayıcı
+959	Arama kurallarının durumu değişti. Kuralları yeniden inceleyin.
+960	Kelime filtresi yalnızca
+961	için kapatıldı.
+962	Sitr alan adlarını CleanBrowsing, Cloudflare Family ve AdGuard Family’ye şifreli olarak gönderir. Sağlayıcılardan birinin açıkça engellemesi alan adını engellemek için yeterlidir. Reklamlar ve izleyiciler de engellenebilir.
+963	DNS yanıtlarını ve Güvenli Arama’yı yine CleanBrowsing sağlar. Ek sağlayıcı gecikirse ana filtre çalışmaya devam eder. Ana filtreye erişilemezse sitelere erişim kesilebilir. Bu seçenek sayfa içindeki görselleri denetlemez.
+964	Üçlü denetimi kapat
+965	Bağlantı gizliliği
+966	Bağlantı kurulamazsa
+967	Kodla kapatma
+968	Üçlü denetim kapatıldığında yerel bağlantı ve CleanBrowsing filtresi açık kalır.
+969	Kodla kapat
+970	Kodla etkinleştir
+971	Sunucunuz değiştirilmedi. Bu mod için Otomatik DNS veya CleanBrowsing aile sunucusu gerekir.
+972	Üçlü denetim ve yedek bağlantı
+973	Şifreli yedek bağlantı
+974	Alan adı denetimi
+975	Aynı aile filtresi
+976	Sitr engellemeyi, Güvenli Arama’yı ve YouTube kısıtlamasını kontrol eder. 853 üzerinden bağlanamazsa 443 üzerinden HTTPS’e geçer ve ilk bağlantıyı daha sonra yeniden dener.
+977	Her zaman açık yerel VPN için onayınız
+978	Uygulama bağlantıları telefonda Sitr üzerinden geçer.
+979	Site adları CleanBrowsing’e şifreli olarak gönderilir.
+980	Gezinme etkinliğinizi bir VPN sunucusuna göndermeyiz ve kayıt tutmayız.
+981	Bağlantı kilidi
+982	Sitr VPN ve DNS ayarlarını kilitler, uygulamanın kaldırılmasını ve zorla durdurulmasını engeller. Kilit doğrulandıktan sonra Android’in yerel çözümleyiciyi kullanması için Özel DNS’i “Otomatik” olarak ayarlar. Filtre durursa bağlantı yeniden kurulana veya telefonu yeniden başlatıp kilidini açana kadar internet kesilebilir.
+983	Devam etmeden önce
+984	Aynı anda başka VPN kullanamazsınız. Android bazı sistem hizmetlerini kilitten muaf tutar ve uygulamalar kendi sunucularını kullanabilir. Telefon mobil veriye geçerse ücret alınabilir.
+985	Kodunuzla kontrol
+986	Bu modu kapatıp kısıtlamaları kaldırmak için “Cihaz yönetimini incele”yi, ardından “Sitr kısıtlamalarını kodla kaldır”ı seçin. Kodu telefon dışında saklayın.
+987	Kodla yeniden doğrula
+988	Kabul et ve kodla devam et
+989	Üçlü denetimi ve yedek bağlantıyı onayla
+990	Yedek bağlantıyı onayla
+991	Filtrenin iki bağlantısı ve bağlantı kilidi kontrol ediliyor. Bu işlem yaklaşık bir dakika sürebilir.
+992	Sitr bağlantı ayarını güvenle okuyamadı. Değişiklik yapılmadı. Yeniden deneyin.
+993	Sitr önceki filtreyi CleanBrowsing aile filtresiyle değiştirecek ve kilit açıldığında kullanmak üzere ilk bağlantı ayarını saklayacak.
+994	Sitr, eski sürümden kalan bağlantıyı kaldırıp normal ağınızda CleanBrowsing aile filtresini ayarlayacak. VPN’i yeniden başlatmayacak.
+995	Sitr CleanBrowsing aile sunucusunu, DNS ayarları kilidini ve uygulama korumasını kontrol eder. Eksik kısıtlamaları geri yükler ve çalışan ayarları değiştirmez.
+996	Neler değişecek?
+997	Neler aynı kalacak?
+998	Sitr yönetimi, hesaplarınız ve verileriniz korunacak. Kâğıttaki kodu yalnızca telefona girin.
+999	Başarıyı doğrulamadan önce
+1000	Gezinme ve engelleme test edilir. Sunucuya ulaşılamazsa sitelere erişim kesilebilir. Başka bir ağ deneyin veya kısıtlamaları kodunuzla kaldırın.
+1001	Kodla devam et
+1002	Önceki sunucunuz telefona kaydedilecek ve kilit açıldığında geri yüklenecek.
+1003	Kilit açılırsa veya kurulum tamamlanamazsa Kapalı yerine Otomatik mod kullanılacak.
+1004	Site engellemeyi açmadan önce
+1005	Normal ağınız
+1006	Telefonunuz tünel kullanmadan veya IP adresinizi değiştirmeden doğrudan Wi-Fi ya da mobil veri kullanır.
+1007	Site engelleme
+1008	Sitr, Özel DNS’i CleanBrowsing aile filtresine ayarlar. Site adları filtreye şifreli ulaşır.
+1009	VPN veya kendi DNS’ini kullanan uygulamalar filtreyi aşabilir.
+1010	Ayar kilidi
+1011	Test başarılı olursa Sitr DNS ayarlarını kilitler ve kaldırılmasını engeller. Android 10 zorla durdurmayı veya verileri silmeyi yine de mümkün kılabilir.
+1012	Test başarılı olursa Sitr DNS ayarlarını kilitler, kaldırılmasını, zorla durdurulmasını ve verilerinin silinmesini engeller.
+1013	Kâğıda yazdığınız kod
+1014	Yeni bir ağ sunucuya erişimi engellerse sitelere erişim kesilebilir. Ağı değiştirin veya kısıtlamaları kodunuzla kaldırın. Bildirimlere izin verirseniz Sitr sizi uyarabilir.
+1015	Kabul et ve devam et
+1016	Korumanın yeniden kurulmasını onayla
+1017	Site engellemeyi onayla
+1018	Etkinleştirme durumu değişti. Yeniden deneyin.
+1019	İzin süresi doldu. Kodunuzla yeniden etkinleştirin.
+1020	Kısıtlamalar kontrol ediliyor, gezinme ve engelleme test ediliyor. Sitr’i açık tutun.
+1021	DNS ayarlarını kilitlemeden önce gezinme ve engelleme test ediliyor. Sitr’i açık tutun.
+1022	Önceki DNS kısıtlamasını kaldır
+1023	Başka bir yönetici zorunlu tutmuyorsa DNS’i değiştirebileceksiniz. Mevcut sunucu adresi ve diğer kısıtlamalar aynı kalacak.
+1024	Android Ayarları’nda Sitr bildirimlerini açın.
+1025	İzleme başlamadı. Bildirim iznini kontrol edin.
+1026	Koruma duracak ve önceki yöneticiden devralınan kısıtlamalar kaldırılabilir. Önceki yönetici otomatik olarak geri dönmez. Yeniden kayıt için yeni bir cihaz gerekebilir.\n\nSitr verilerinizi silmez. Android bu işlemi test amacıyla sunar ve cihazınız işlemi reddedebilir.
+1027	Yönetimi sonlandırmayı onayla
+1028	Sitr yönetimini sonlandırmak, site engellemeyi ve ağ kontrollerini durdurmak için koruma kodunuzu girin.
+1029	Sitr yönetimi doğrulanamadı.
+1030	Sitr artık bu cihazı yönetmiyor.
+1031	İstek tamamlanamadı. Yönetim ve bağlantı durumunu kontrol edin.
+1032	İki ek sağlayıcı da son bir dakika içinde yanıt verdi
+1033	Ek sağlayıcılardan yalnızca Cloudflare yanıt verdi
+1034	Ek sağlayıcılardan yalnızca AdGuard yanıt verdi
+1035	Ek sağlayıcılara bağlantı son zamanlarda doğrulanmadı
+1036	Test sırasında ağ değişti. Yeniden kontrol edin.
+1037	Bazı DNS yanıtları alınamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.
+1038	Etkin VPN farklı bir sunucu kullanabilir. VPN açıkken engelleme doğrulanamaz.
+1039	Engelleme yanıtları geldi ancak iki test sayfası güvenli bağlantıyla yüklenemedi. Gezinmeyi kontrol edip yeniden deneyin.
+1040	Telefon bu ağda şifreli filtre sunucusuna bağlanamadı. Bağlantınızı kontrol edin veya başka bir ağ deneyin.
+1041	Android bu ağda internet erişimini doğrulamadı. Bağlantıyı kontrol edip yeniden deneyin.
+1042	Wi-Fi ağında oturum açmayı tamamlayıp yeniden kontrol edin.
+1043	Kontrol edilecek etkin ağ yok.
+1044	Mevcut ağda test alan adı engellenmedi. Yeniden kontrol edin.
+1045	Test alan adı engellendi ancak Google Güvenli Arama doğrulanamadı.
+1046	Test alan adı engellendi ancak aile filtresinde YouTube orta düzey kısıtlı modu doğrulanamadı.
+1047	Test alan adı engellendi. DNS kontrolü Google Güvenli Arama’yı ve YouTube orta düzey kısıtlı modunu doğruladı.
+1048	Sitr bileşen adı
+1049	Sitr sertifikası parmak izi (SHA-256)
+1050	Android, Sitr’in cihaz sahibi olduğunu doğruladı
+1051	Ağ ve uygulama kısıtlamalarını inceleyin. Önceki yöneticinin kısıtlamaları hâlâ geçerli olabilir. Sitr bunları otomatik olarak kaldırmaz.
+1052	Koruma kodu oluşturup güvenli bir yerde saklayın. Kısıtlamaları kaldırmak için bu kod gerekecek.
+1053	Mevcut DNS ayarları kilidi
+1054	Site engellemeyi açmak için önce DNS sunucusunu inceleyin, ardından eski kısıtlamayı kodunuzla kaldırın. Sunucu adresi aynı kalacak.
+1055	Önceki DNS kısıtlamasını kodla kaldır
+1056	Ayarlar kilitli. Engellemenin ağınızda çalıştığından emin olmak için korumayı kontrol edin.
+1057	Eksik ayarları geri yüklemek için kâğıttaki kodla korumayı yeniden kurun. Sitr yönetimi ve telefon verileri korunacak.
+1058	Sitr ağınızda site engellemeyi test eder, ardından DNS ayarlarını kodunuzla kilitler.
+1059	Sitr kısıtlamalarını kodla kaldır
+1060	Yönetimi Andoff’tan Sitr’e devret
+1061	Sitr iki uygulamanın da imzasını doğruladı. Cihazı Andoff yönetiyor ve devri yalnızca Andoff başlatabilir.
+1062	Andoff’u kaldırmayın ve “Revoke”a dokunmayın.
+1063	1. Nelerin değişeceğini inceleyin
+1064	Andoff ayarların kilidini açabilir ve fabrika ayarlarına sıfırlamaya izin verebilir. Kısıtlamaları Sitr’e devredilebilir ve Andoff’a geri dönemeyebilirsiniz.
+1065	Yalnızca cihazın sahibiyseniz ve yönetimi devretmeye yetkiniz varsa devam edin. Başka kısıtlamalara güveniyorsanız durun.
+1066	2. Sitr’in kimliğini doğrulayın
+1067	Devirden önce Sitr dosyasının kaynağını doğrulayıp imza parmak izini karşılaştırın. Andoff parmak izini göstermeyebilir.
+1068	3. Devri Andoff’ta tamamlayın
+1069	Test ettiğimiz sürümde gerekirse Ayarlar’dan “Turn on advanced mode”u açın. Sırasıyla “Protection Features”, “General” ve “Transfer ownership”i açın.
+1070	Uyarıyı okuyun ve bileşen adını “Component-Name” alanına yapıştırın. Uygulama adının “Sitr” olduğunu doğrulayın, ardından onaylayıp Sitr’e dönün.
+1071	Devir seçeneği yoksa veya kimliği doğrulayamıyorsanız durun. Standart yönetici yetkisi yeterli değildir.
+1072	Önce koruma kodu oluşturun
+1073	Android henüz devri doğrulamadı. Sitr’deki onayınız, kodu doğruladıktan sonra 15 dakika geçerlidir. Onayın iptal edilmesi veya süresinin dolması Andoff’un başlattığı devri durdurmaz.
+1074	Bileşeni kopyala ve Andoff’u aç
+1075	Yerel onayı iptal et
+1076	Kodunuzla onayladığınızda Sitr bileşen adını kopyalayıp Andoff’u açacak. Devre orada siz karar vereceksiniz.
+1077	Kodla onayla ve Andoff’u aç
+1078	Andoff sürümü doğrulanamadı
+1079	Bu cihazı Andoff adlı bir uygulama yönetiyor. İmzası veya yönetim bileşeni doğrulanamadığı için Sitr devir isteği açmayacak. Mevcut yönetimi değiştirmeyin.
+1080	Sitr yalnızca iş profilini yönetiyor
+1081	Engelleme ayarlarını korumak için tam cihaz yönetimi gerekir. Sitr’in mevcut yetkileri yalnızca iş profilini kapsıyor.
+1082	Bu telefonu hazırla
+1083	Bu telefondan yönetimi devredebilecek bir yönetici bulunamadı. Windows’taki Sitr Yardımcısı verilerinizi silmeden etkinleştirmenin mümkün olup olmadığını kontrol eder.
+1084	Telefonunuzu yöneten uygulama burada görünmüyorsa yöneticinizden, destekleniyorsa devri başlatmasını isteyin.
+1085	Bu cihazı başka bir uygulama yönetiyor
+1086	Devri yalnızca mevcut yönetici, devri destekliyorsa ve Sitr’in imzasını doğruluyorsa başlatabilir. Onaylamadan önce cihaz yöneticisiyle bileşen adını ve sertifika parmak izini karşılaştırın.
+1087	Sitr veya cihaz yönetimi doğrulanamadı
+1088	Orijinal imzalı sürümün yüklü ve cihaz yönetimi hizmetlerinin kullanılabilir olduğundan emin olup yeniden deneyin.
+1089	Başka bir cihaz mı kuruyorsunuz?
+1090	Kodu burada oluşturun ve yeni cihazın ilk kurulumu sırasında kamerasıyla tarayın. İmzalı sürüme doğrudan bağlantı gerekir. Android, Sitr’i cihaz yöneticisi olarak kabul etmelidir. Bu telefonun yönetimi değişmez.
+1091	Yeni cihaz için QR kodu hazırla
+1092	Üç gruptan oluşan rastgele kod. Harfleri ve rakamları soldan sağa yazın.
+1093	Kendinizi korumak için bir öneri
+1094	Koruma kodunuzu kâğıda yazın ve günlük hayatta kolayca erişemeyeceğiniz güvenli bir yerde saklayın. Kodu telefonunuzda tutmayın. Böylece bir anlık kararla korumayı kapatmanız zorlaşır, gerektiğinde ise koda ulaşabilirsiniz.
+1095	Koruma kodumu güvenli bir yerde sakladım
+1096	Koruma kodunu onayla
+1097	Zaten kayıtlı bir kodunuz var. “Koruma kodunu değiştir”i seçin.
+1098	Önce kâğıttaki mevcut kodunuzu girin. Doğrulanmadan yeni kod gösterilmez.
+1099	Kodu kâğıda yazmak için zaman ayırın. Ekran görüntüsü almayın.
+1100	12 karakterin tümünü soldan sağa yazın. Devam ettiğinizde veya uygulamadan ayrıldığınızda kod kaybolur.
+1101	Yeni kodu onaylamak için 3 dakikanız var. Kaydedene kadar mevcut kodunuz geçerli kalır.
+1102	Kâğıda yazdığınız kodu girmeden kod kaydedilmez. Kurtarma kodu yoktur.
+1103	Kâğıda yazdığınız kodu girin
+1104	Boşluk bırakmadan 12 karakter girin. İngilizce küçük harfler otomatik olarak büyük harfe çevrilir.
+1105	Mevcut kod
+1106	Kâğıttaki yeni kod
+1107	Kâğıttaki koruma kodu
+1108	Kodu doğrula
+1109	Kodu gizle ve devam et
+1110	Onayla ve devam et
+1111	Onayla
+1112	Önce kodu kâğıda yazın, ardından güvenli bir yerde sakladığınızı onaylayın.
+1113	Kodu kaydet
+1114	Mevcut kodunuzu boşluksuz girin. Önceki sayısal kodlar hâlâ geçerli.
+1115	Kod Sitr’in gösterdiğiyle eşleşmiyor. Kâğıdı kontrol edip yeniden deneyin.
+1116	Kodu güvenli bir yerde sakladığınızı onaylayın.
+1117	Önce koruma kodunu güncelleyin.
+1118	Kod doğrulanamadı.
+1119	Kod bu cihazda doğrulanamadı.
+1120	Yeni koruma kodu
+1121	Kod değiştirme izninin süresi doldu. Mevcut kodunuzu yeniden girin.
+1122	Bu kod kabul edilemedi. İşlemi iptal edip yeni bir rastgele kod isteyin.
+1123	Zaten kayıtlı bir kodunuz var. Değiştirmek için “Koruma kodunu değiştir”i seçin.
+1124	Kodlar aynı. İşlemi iptal edip yeni bir kod isteyin.
+1125	Deneme sayısı güncellenemedi. Yeniden deneyin.
+1126	Kod kaydedilemedi. Yeniden deneyin.
+1127	Bekleme süresi güncellenemedi. Daha sonra yeniden deneyin.
+1128	Koruma kodu okunamadı.
+1129	Önce koruma kodu oluşturun.
+1130	Yeniden denemek için
+1131	saniye bekleyin.
+1132	Deneme sayısı kaydedilemedi.
+1133	Kod yanlış.
+1134	Kodu kontrol edip yeniden deneyin.
+1135	Önce yedek bağlantı kurulumunu tamamlayıp kilidini doğrulayın.
+1136	Üçlü denetim tercihi kaydedilemedi.
+1137	Arama filtresini değiştirmeden önce koruma kurulumunu tamamlayın.
+1138	Yedek bağlantı için Android 11, Sitr yönetimi ve koruma kodu gerekir.
+1139	Koruma durumu değişti. Yeniden kontrol edip isteği tekrar gönderin.
+1140	Bağlantı kilidi doğrulanamadı. Yeniden etkinleştirmeden önce Sitr yönetimini inceleyin.
+1141	Cihazın sunucusu değişti. Sitr bu sunucuyu değiştirmez.
+1142	Önce mevcut Sitr korumasının kurulumunu tamamlayın.
+1143	Bu seçenek için Otomatik DNS veya mevcut aile sunucusu gerekir. Sağlayıcınız değiştirilmedi.
+1144	Mevcut bir VPN veya kısıtlama var. Sitr bunu değiştirmez.
+1145	Kararlı bir bağlantıda 853 ve 443 üzerinden filtre doğrulanamadı. Koruma değişmedi.
+1146	Ağ veya ayarlar değişti. Yeniden deneyin.
+1147	Android koruma kilitlerini doğrulamadı.
+1148	Bağlantı durumu kaydedilemedi.
+1149	Etkinleştirmeden önce bağlantı ayarları değişti.
+1150	Önceki DNS modu geri yüklenemedi. Sitr yönetimini inceleyin.
+1151	Her zaman açık VPN ve VPN dışı bağlantıların engellendiği doğrulanamadı.
+1152	Yerel aile filtresi bağlantısı hazır değil. Ağı kontrol edip yeniden deneyin.
+1153	Sitr’in yerel çözümleyicisi kullanılamadı. Bağlantı ayarlarını kontrol edin.
+1154	Bağlantı koruması doğrulanamadı. Kodunuzla yeniden deneyin.
+1155	Gezinme ve engelleme birlikte doğrulanamadı. Yedek bağlantıyı yeniden kontrol edin veya kodunuzla cihaz yönetimini inceleyin.
+1156	İstek arka planda işlenemedi. Yeniden deneyin.
+1157	Önce cihaz yönetimini etkinleştirin. Bu seçenek için Sitr’in cihaz sahibi olması gerekir.
+1158	Cihaz yönetimi değişiklikleri kaydedilemedi. Yeniden deneyin.
+1159	Kısıtlamanın kaldırıldığı kaydedilemedi. Yönetim durumunu kontrol edip yeniden deneyin.
+1160	Sitr’i zorla durdurmaya ve verilerini silmeye izin verilemedi. Cihaz yönetimi kısıtlamalarını inceleyin.
+1161	Bu ayar zaten kilitli. Sitr mevcut kısıtlamayı değiştirmez.
+1162	Yeniden etkinleştirmeden önce eski Sitr kısıtlamalarını kodunuzla kaldırın.
+1163	Ağ ayarlarının geri yüklenmesini tamamlamak için Sitr yönetimini inceleyin.
+1164	Önceki işlem tamamlanmadı. Devam etmeden önce cihaz yönetimini inceleyin.
+1165	Sitr engelleme ayarlarıyla eşleşen eski bir DNS kısıtlaması bulamadı.
+1166	DNS ayarları kilidi değişti. Devam etmeden önce ayarları inceleyin.
+1167	Android uygulama korumasını doğrulamadı.
+1168	Önceki DNS kilidi ayarları kaydedilemedi.
+1169	Sitr kaldırabileceği eski bir DNS kısıtlaması bulamadı.
+1170	Önceki DNS kısıtlaması kaldırılamadı. Cihaz yönetimini inceleyin.
+1171	Yeniden etkinleştirin ve filtre sunucusu kurulumunu onaylayın.
+1172	Android önceki bağlantı kilidinin kaldırıldığını doğrulamadı. Kodunuzla yeniden deneyin.
+1173	Önceki kısıtlama kaldırılamadı. Kodunuzla yeniden deneyin.
+1174	DNS korumasına geçiş kaydedilemedi.
+1175	Etkinleştirme sırasında bağlantı ayarı değişti. Yeniden deneyin.
+1176	Önceki bağlantı ayarı kaydedilemedi.
+1177	Şifreli filtre sunucusuna bağlanılamadı. Bu ağ bağlantıyı engelliyor olabilir. Başka bir ağ deneyin.
+1178	Android filtre sunucusu kurulumunu doğrulamadı. Kilit etkinleştirilmedi.
+1179	Gezinme ve engelleme birlikte doğrulanamadı. Ağı kontrol edip yeniden deneyin.
+1180	Android DNS kilidini ve uygulama korumasını doğrulamadı.
+1181	Kontrol sırasında cihaz ayarları değişti. Yeniden deneyin.
+1182	Aile filtresi kurulumunun tamamlandığı kaydedilemedi. Yeniden deneyin.
+1183	Yönetim durumu değişti. Sitr’den yeniden etkinleştirin.
+1184	Bağlantı ayarları değişti. Yeniden etkinleştirin.
+1185	Telefonun normal ağını test etmek için harici VPN bağlantısını geçici olarak kesin.
+1186	DNS ayarları zaten kısıtlı. Cihaz yönetimini inceleyin.
+1187	Başka bir VPN var. Ayarları değiştirilmedi.
+1188	Sitr ekranından yedek bağlantıyı yeniden kontrol edin.
+1189	Önceki Sitr ayarlarından hiçbiri kalmadı. Cihaz yönetimini inceleyin.
+1190	Bağlantı ayarları değişti. Yeniden kurulumu tekrar onaylayın.
+1191	Başka bir VPN bağlı veya kilit doğrulanmadı. Bağlantınızı kontrol edip yeniden deneyin.
+1192	Sitr’in yönetmediği mevcut bir DNS kısıtlaması var. Cihaz yönetimini inceleyin.
+1193	DNS sunucusu Sitr dışında değiştirildi. Yeniden etkinleştirmeden önce cihaz yönetimini inceleyin.
+1194	Telefonun normal bir ağa bağlı olduğundan emin olup korumayı yeniden kurun.
+1195	Yeniden kurulum sırasında DNS kısıtlaması değişti. Cihaz yönetimini inceleyin.
+1196	Bağlantı tam olarak geri yüklenemedi. Cihaz yönetimini inceleyip kodunuzla yeniden deneyin.
+1197	Etkinleştirme tamamlanmadı. Bazı kısıtlamalar kalmış olabilir. “Cihaz yönetimini incele”yi açıp “Sitr kısıtlamalarını kodla kaldır”ı seçin.
+1198	Kısıtlamaları kaldırma isteği kaydedilemedi. Yeniden deneyin.
+1199	Ağ ayarlarındaki kısıtlama kaldırılamadı. Yeniden deneyin.
+1200	Sitr’in kaldırılmasına izin verilemedi. Cihaz yönetimi kısıtlamalarını inceleyin.
+1201	Kısıtlamaları kaldırma sonucu kaydedilemedi. Yeniden deneyin.
+1202	Özel DNS “Otomatik” moda döndürülemedi. Yeniden deneyin.
+1203	Önceki ağ sunucusu geri yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.
+1204	Sitr yönetimini sonlandırmadan önce eski DNS kısıtlamasını inceleyip ayrı bir adımda kodunuzla kaldırın.
+1205	Android Sitr yönetiminin sonlandırılmasına izin vermedi. Sitr hâlâ cihaz sahibi.
+1206	Bağlantı yönlendirme yapıyor. APK dosyasının son adresini doğrudan girin.
+1207	Sunucu indirme izni istiyor. Android kurulum sihirbazı için oturum açmayı gerektirmeyen herkese açık bir bağlantı gerekir.
+1208	Dosya sunucuda bulunamadı. Dosyanın adını ve yolunu kontrol edin.
+1209	Sunucu dosyayı eksik gönderdi. Barındırma ayarlarını kontrol edin.
+1210	Bağlantı bir web sayfasına gidiyor. APK dosyasının doğrudan indirme bağlantısını kullanın.
+1211	Dosya boyutu farklı. Sitr’i bu cihaza yüklediğiniz APK dosyasını kullanın.
+1212	Sunucu dosyayı yeniden sıkıştırıyor. Orijinal APK dosyasını doğrudan gönderecek şekilde ayarlayın.
+1213	Sitr’in imzası veya cihaz yöneticisinin kimliği doğrulanamadı. Bu sürümle kod oluşturulamaz.
+1214	Bağlantı henüz kontrol edilmedi. İndirme yalnızca onayınızdan sonra başlar.
+1215	Yeni cihaz için QR kodu
+1216	Kodu burada görüntüleyin ve ilk kurulum sırasında yeni telefonla tarayın. Bu telefonun ayarları değişmeyecek.
+1217	Kayıt uygunluğunu kontrol edin
+1218	Sahibinin tam yönetimi onayladığı, veri içermeyen bir test cihazı kullanın. Kişisel telefonunuzu sıfırlamayın.
+1219	Google, onaylanmamış bir yöneticiyle kurumsal kaydı engeller. Sitr’in onaylandığı doğrulanmadı. Kodu taramadan önce bunu doğrulayın.
+1220	Samsung’da Android kurulum sihirbazını kullanın. Knox Mobile Enrollment için kuruluştan ayrı bir kod gerekir.
+1221	Yükleme bağlantısını hazırlayın
+1222	Burada yüklü olan imzalı Sitr sürümünün HTTPS bağlantısını yapıştırın. Bağlantı .apk ile bitmeli ve oturum açma veya yönlendirme olmadan aynı dosyayı doğrudan indirmelidir.
+1223	Sitr hiçbir dosyayı sunucuya yüklemez. Kodu tarayan herkes bağlantıyı görebilir. Bağlantıya kişisel bilgi veya erişim kodu eklemeyin.
+1224	Doğrudan indirme bağlantısı
+1225	Bağlantıyı incele
+1226	Doğrulamayı durdur
+1227	Doğrulama durdu. Kod oluşturulmadı.
+1228	Doğrulamak için bağlantıyı yeniden yapıştırın. Bağlantı ve kod kaydedilmedi.
+1229	Kodu yeni telefonla tarayın
+1230	Karşılama ekranında aynı noktaya 6 kez dokunun. İstenirse Wi-Fi’ye bağlanın ve kamerayı koda doğrultun.
+1231	Hoş geldiniz  ·  6 dokunuş
+1232	Kod, sistem uygulamalarının etkin kalmasını ister. Bu isteğin desteklenmesi cihaza göre değişir.
+1233	Sunucudaki dosyayı değiştirmeyin. Değişirse Android test cihazını silmenizi isteyebilir.
+1234	Tam yönetim isteğinde Sitr adının yazdığından emin olun. Android yüklemeyi engellerse durup kuruluşunuzun yöneticisine danışın.
+1235	Kurulumdan sonra Sitr’i açın, koruma kodunuzu oluşturun, ardından engellemeyi açıp test edin.
+1236	Adım
+1237	/3,
+1238	Yüklü sürüm
+1239	Yükleme dosyası birebir eşleşmelidir
+1240	Dosyanın doğrulama için indirilmesine izin veriyor musunuz?
+1241	Sitr’in bağlanacağı sunucu
+1242	. Sunucu IP adresinizi ve dosya yolunu görecek.
+1243	Sitr, dosyayı kaydetmeden veya yüklemeden iki dosyanın SHA-256 parmak izlerini bellekte karşılaştırır. Yönlendirmeleri reddeder.
+1244	Dosyaların eşleşmesi Google’ın onayını veya kaydın başarısını garanti etmez.
+1245	İndir ve kontrol et
+1246	İmza kontrol ediliyor ve dosyalar karşılaştırılıyor…
+1247	Doğrulama zaman aşımına uğradı. Kod oluşturulmadı.
+1248	Bu sürüm birden fazla dosyaya bölünmüş. Kod için tek bir APK dosyası gerekir.
+1249	Yüklü APK dosyası okunamadı. En fazla 64 MB boyutunda tek bir dosya gerekir.
+1250	Dosyanın tamamı indirilemedi. Ağı ve bağlantıyı kontrol edip yeniden deneyin.
+1251	Dosya burada yüklü Sitr sürümüyle eşleşmiyor. Kod oluşturulmadı.
+1252	Kod oluşturulamadı. Bağlantıyı kontrol edip yeniden deneyin.
+1253	Dosyaların parmak izleri eşleşti. Kod hazır. Cihaz kaydı henüz başlamadı.
+1254	Sunucuyla güvenli bağlantı kurulamadı. Site sertifikasını kontrol edin.
+1255	Sunucu zamanında yanıt vermedi. Kod oluşturulmadı.
+1256	Sayfadan ayrıldığınızda doğrulama durdu. Gerekiyorsa yeniden başlatın.
+1257	Sayfadan ayrıldığınızda kod gizlendi. Görüntülemek için yeniden doğrulayın.
+1258	Yeni bir test cihazına Sitr kurmak için QR kodu
+1259	Kullanılabilir ağ yok
+1260	Wi-Fi
+1261	Mobil veri
+1262	Mevcut ağ
+1263	Testte bir engelleme sorunu bulundu
+1264	Engelleme testi başarılı
+1265	Engelleme doğrulanamadı
+1266	Arama listesi tarayıcının sınırları içinde hazırlanamadı.
+1267	Tarayıcı isteği arka planda işlenemedi.
+1268	Cihazı Sitr’in yönettiği doğrulanamadı.
+1269	Aramayı yapılandırmak için Sitr’in güvenilir cihaz sahibi olması gerekir.
+1270	Arama filtresi durumu kaydedilemedi. Yeniden deneyin.
+1271	Ayarlar okunamadı ·
+1272	. Yeniden deneyin.
+1273	Ayarlar kaydedilemedi ·
+1274	. Cihaz yönetimini inceleyin.
+1275	Önce
+1276	uygulamasını yükleyip etkinleştirin.
+1277	Başka bir engelleme ilkesi var ·
+1278	. Sitr mevcut ilkeyi değiştirmedi.
+1279	Android arama kurallarının kaydedildiğini doğrulamadı ·
+1280	Bazı kurallar kalmış olabilir ·
+1281	. Kodunuzla yeniden kontrol edin.
+1282	Android filtrenin kaldırıldığını doğrulamadı ·
+1283	. Kodunuzla yeniden deneyin.
+1284	Güvenli bir test sorgusuyla görsel arama açılacak ·
+1285	. “Yöneticiniz tarafından engellendi” mesajı bağlantının engellendiğini doğrular. Gizli gezinmeyi test etmek için bağlantıyı kopyalayıp yeni bir gizli sekmeye yapıştırın. Sonuçlar görünürse tarayıcıyı yeniden başlatıp tekrar test edin.
+1286	Filtre testi ·
+1287	Bağlantıyı kopyala
+1288	Testi aç
+1289	Sitr önce sorgunuzu kontrol eder. Her görseli görüntülemeden önce telefonunuzda denetlemek için Bing görsellerini seçin veya tarayıcıda Google Arama’yı açın.
+1290	Arama sorgunuzu girin
+1291	Sorgu seçtiğiniz arama motoruna iletilir ve kaydedilebilir. Görsel denetimi yalnızca Sitr’de çalışır ve sınıflandırma hatalı olabilir.
+1292	Tarayıcı açılamadı. Kullanılabilir olduğundan emin olup yeniden deneyin.
+1293	Engelleme uyarıları
+1294	Sitr • Ağ kontrolü
+1295	Bu ağda engelleme kontrol ediliyor.
+1296	Engelleme kontrol ediliyor
+1297	Yerel Sitr bağlantısı doğrulanmadı
+1298	Bazı uygulamalar engellemeyi aşabilir.
+1299	Bazı değişiklikler izlenemedi.
+1300	Sitr •
+1301	Sitr • Wi-Fi bağlantısını kontrol edin
+1302	Son uyarı •
+1303	Mobil veri kullanıyorsunuz. Ücret alınabilir.
+1304	Wi-Fi üzerinden Sitr filtresine 853 numaralı bağlantı noktasından ulaşılamadı. 443 üzerinden şifreli test başarılı oldu.
+1305	Uygulamaların bunu kullanması için “Yedek bağlantı”yı açın.
+1306	Ağ yöneticinizden TCP 853 üzerinden aile filtresine izin vermesini isteyin.
+1307	Wi-Fi üzerinden aile filtresi 853 veya 443 bağlantı noktalarında doğrulanamadı. Güvendiğiniz bir ağı deneyip yeniden kontrol edin.
+1308	Filtre sunucusu 853 üzerinden yanıt verdi. Android Wi-Fi üzerinden internet erişimini henüz doğrulamadı.
+1309	Herkese açık bir alan adındaki .apk dosyasına doğrudan HTTPS bağlantısı kullanın. Parametre veya giriş bilgisi eklemeyin.
+1310	Üçlü denetim • %1$s
+1311	Sitr ağ ayarlarını kilitlemek ve uygulamayı korumak için tam cihaz yönetimini kullanır. Standart yönetici yetkisi yeterli değildir.
+1312	Kılavuzu atla
+1313	Sonraki
+1314	Etkinleştirme yöntemlerini göster
+1315	Kuruluma devam et
+1316	Adım %1$s/4
+1317	Sitr’e hoş geldiniz
+1318	Sitr aile filtresi pornografik ve zararlı siteleri engeller, Güvenli Arama’yı zorunlu kılar. Sosyal medya uygulamalarındaki tüm pornografik içeriklerin engelleneceğini garanti etmez.
+1319	CleanBrowsing aile filtresi
+1320	Pornografik ve zararlı sitelerle bilinen kimlik avı ve proxy sitelerini engeller. Genel içerikle yetişkin içeriğini birlikte sunan sitelerin tamamını engelleyebilir.
+1321	Google ve Bing’de Güvenli Arama’yı, YouTube’da orta düzey kısıtlı modu zorunlu kılar. Bazı videolar ve yorumlar gizlenebilir.
+1322	Engelleme site düzeyinde çalışır. Sosyal medya uygulamalarındaki tüm pornografik içeriklerin engelleneceği garanti edilemez. Görsel veya gönderi bazında inceleme yapılmaz.
+1323	Özel DNS kılavuzu
+1324	Sitr etkinleştirme sırasında filtreyi otomatik ayarlar. Güncellemeden sonra “Korumayı yeniden kur” görünürse kâğıttaki kodla onaylayın.
+1325	Android’de elle kurulum
+1326	1. Aşağıdaki sunucu adını kopyalayın.
+1327	2. Ayarlar’da “Özel DNS”i arayın. Samsung’da “Bağlantılar”ı, ardından “Diğer bağlantı ayarları”nı açın.
+1328	3. “Özel DNS sağlayıcısı ana makine adı”nı seçin, adı yapıştırıp “Kaydet”e dokunun.
+1329	Elle kurulum ayarları kilitlemez. Seçeneği Sitr kilitlediyse ana ekrandaki “Korumayı yeniden kur”u kullanın.
+1330	DNS adresini kopyala
+1331	Sunucu adı kopyalandı
+1332	Kopyalanamadı. Sunucu adını seçip elle kopyalayın.
+1333	Uygulamayı yüklemek tek başına korumayı etkinleştirmez. Başlamadan önce gereksinimleri açıklayacağız.
+1334	Ayarlarınızı değiştirmeden istediğiniz zaman ana ekrandan “Başlangıç kılavuzu”nu açabilirsiniz.
+1335	Cihazınızı kim yönetiyor?
+1336	Sitr’in engelleme ayarlarını kilitlemesi için tam telefon yönetimi gerekir. Standart izin ekranı bu yetkiyi vermez.
+1337	Mevcut telefonunuz için Windows yardımcısını kullanın veya destekleniyorsa yönetimi mevcut yöneticiden devralın. Yeni cihaz için QR kodu hazırlayabilirsiniz.
+1338	Bu telefonu başka bir uygulama yönetiyor. Kılavuzdan sonra bilgisayarı kullanmadan önce yönetimi telefondan devralıp alamayacağınızı kontrol edin. Mevcut yöneticiyi kaldırmayın.
+1339	Bağlantıyı hazırla
+1340	Windows’tan etkinleştir
+1341	Güvendiğiniz bir bilgisayarda Sitr-Activator.exe dosyasını açın. Bu telefonun bağlantı yöntemini seçin.
+1342	Hesaplar veya iş profilleri etkinleştirmeyi engelleyebilir. Verilerinizi silmeyin ve telefonu sıfırlamayın.
+1343	Telefondaki ek profil etkinleştirmeyi engelleyebilir. Yardımcının hazırlık durumunu kontrol etmesi için profili olduğu gibi bırakın.
+1344	“Telefon hakkında” bölümünden “Yazılım bilgileri”ni açın. “Derleme numarası”na art arda 7 kez dokunun. İstenirse ekran kilidini doğrulayıp Sitr’e dönün.
+1345	“Telefon hakkında” bölümünde “Derleme numarası”na art arda 7 kez dokunun. Bu ayar “Yazılım bilgileri” altında olabilir. İstenirse ekran kilidini doğrulayıp Sitr’e dönün.
+1346	“Geliştirici seçenekleri”nde “USB hata ayıklama”yı geçici olarak açıp Sitr’e dönün. Diğer seçenekleri değiştirmeyin.
+1347	Bilgisayarda “Telefon koruması”nı, ardından “USB kablosu”nu seçin. Veri kablosunu bağlayıp telefonun kilidini açın. Görünürse bilgisayarın parmak izini karşılaştırın ve “Her zaman izin ver”i seçmeden “İzin ver”e dokunun. Ardından bilgisayarda “Telefonu kontrol et”i seçin.
+1348	Telefonla bilgisayarı aynı özel Wi-Fi ağına bağlayın. “Geliştirici seçenekleri”nde “Kablosuz hata ayıklama”yı geçici olarak açıp adına dokunun.
+1349	Bilgisayarda “Telefon koruması”nı, ardından “Kablosuz”u seçin. Telefonunuz bağlı cihazlar arasında görünüyorsa doğrudan seçin.
+1350	“Kablosuz hata ayıklama”dan “Cihazı QR koduyla eşle”yi seçin ve bilgisayardaki Sitr Yardımcısı’nda görünen eşleme kodunu tarayın.
+1351	Alternatif olarak bilgisayarda “6 haneli kod”u, telefonda “Cihazı eşleme koduyla eşle”yi seçin. Bağlantı noktasını karşılaştırın, telefonunuzu seçin ve altı rakamı yalnızca yardımcıya girin.
+1352	Nedeni yardımcıda inceleyin. Hesap veya profil silmeyin. Sorunu giderdikten sonra sonuç otomatik güncellenmezse bilgisayarda “Yeniden kontrol et”i seçin.
+1353	Telefonu doğrulayıp kontrol sonucunu inceleyin. Etkinleştirme mümkünse ve telefonu yönetmeye yetkiniz varsa onay metnini okuyun, kutuyu işaretleyin ve “Sitr cihaz yönetimini etkinleştir”i seçin.
+1354	Yardımcı işlemi bitirdiğinde hata ayıklamayı kapatıp kabloyu çıkarın. Wi-Fi kullandıysanız kablosuz hata ayıklamayı kapatmadan önce eşlenen cihazlarda bilgisayar için “Unut”u seçin.
+1355	Yardımcı işlemi bitirdiğinde “Eşlenen cihazlar” bölümünde bilgisayarın adına dokunun, “Unut”u seçip kablosuz hata ayıklamayı kapatın. Koruma kurulumunu tamamlayıp engellemeyi test edin.
+1356	Adım %1$s/5
+1357	%1$s · Android %2$s
+1358	Bu telefonun ilkesi hata ayıklamayı engelliyor. Yönetim devrinin mümkün olup olmadığını cihaz yöneticisine sorun. Hesapları veya iş profillerini kaldırmayın.
+1359	İş profili kullanıyorsunuz. Sitr’i telefon sahibinin kişisel profilinden açın. İş profilini ve verilerini değiştirmeyin.
+1360	Samsung’un “Otomatik Engelleyici” özelliği kablolu bağlantıyı engelleyebilir. Bağlantı kurulamazsa güvenlik ayarlarını değiştirmeyin.
+1361	Android, Sitr’in bu cihazın sahibi olduğunu doğruladı. Bu yetki Sitr’in ağ ayarlarını kilitlemesini ve uygulamanın kaldırılmasını engellemesini sağlar.
+1362	Ana ekranda engelleme durumunu inceleyin. Yönetim yetkisi tek başına filtrenin çalıştığını kanıtlamaz.
+1363	Koruma kodunuzu saklayın
+1364	Sitr rakamlardan ve İngilizce büyük harflerden oluşan 12 karakterlik rastgele bir kod üretir. Kodu kâğıda yazın, ekran görüntüsü almayın. Onaylamak için kâğıttaki kodu girin. Küçük harfler otomatik olarak büyük harfe çevrilir. Kâğıdı telefonunuzdan uzakta saklayın.
+1365	Sitr VPN başlatmadan Özel DNS’i aile filtresine ayarlar. Kodu onayladığınızda ayarları kilitlemeden önce gezinmeyi ve engellemeyi test eder.
+1366	Engellemenin çalıştığından emin olun
+1367	Ağınızda gezinmeyi, engellemeyi, Güvenli Arama’yı ve YouTube orta düzey kısıtlı modunu doğrulamak için “Korumayı kontrol et”e dokunun.
+1368	Bazı uygulamalar filtreyi aşabilir. Tek bir şifreli bağlantıyı kontrol etmek için “Engellemeyi aşma testi”ni kullanın. Test tüm yolların engellendiğini garanti etmez.
+1369	Denetim ilerlemesi
+1370	Görsel sonuçları
+1371	Telefonda görsel denetimi
+1372	Denetim hazırlanıyor. Görseller denetimleri tamamlanana kadar gizli kalır.
+1373	Bing’den küçük resimler. Yalnızca Sitr’in denetlediği sürüm gösterilir. Otomatik denetim hata yapabilir.
+1374	Denetlenen görseli büyüt
+1375	Denetlenebilecek görsel bulunamadı. Başka bir sorgu deneyin.
+1376	Denetim bekleniyor
+1377	Sitr engelledi
+1378	Denetlenen
+1379	/
+1380	Görseller denetlenemedi. Gizli tutuluyor. Yeniden deneyin.
+1381	Gösterilen
+1382	·  Engellenen
+1383	·  Denetlenemeyen
+1384	Sonuçlar güvenli şekilde yüklenemedi. Bağlantıyı kontrol edip yeniden deneyin.
+1385	Bilgisayarda görsel denetimi
+1386	Dil
+1387	Uygulama dili
+1388	Yardımcı dili

@@ -1,0 +1,154 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Reflection;
+using System.Text;
+
+namespace Sitr.Activation
+{
+    internal static class PcBrowserTests
+    {
+        private static void Check(bool ok, string message)
+        {
+            if (!ok) throw new Exception("PcBrowser check failed: " + message);
+        }
+
+        internal static void Run()
+        {
+            Check(PcBrowser.Encode("\u0623 \u05D0+&*=#?") == "%D8%A3+%D7%90%2B%26%2A%3D%23%3F",
+                "UTF-8 and escaped query operators");
+            Check(PcBrowser.Encode("A.b_2-~") == "A.b_2-%7E", "Android form encoding");
+
+            var terms = new List<string>();
+            using (var input = Assembly.GetExecutingAssembly().GetManifestResourceStream("Sitr.terms"))
+            {
+                Check(input != null, "embedded terms");
+                using (var reader = new StreamReader(input, new UTF8Encoding(false, true), false))
+                {
+                    string term;
+                    while ((term = reader.ReadLine()) != null)
+                    {
+                        if(term=="@PHOTO_EXACT")break;
+                        Check(term.Length > 0 && term == term.Trim() && term[0] != '\uFEFF', "one phrase per line");
+                        terms.Add(term);
+                    }
+                }
+            }
+            Check(terms.Count == 320 && new HashSet<string>(terms, StringComparer.Ordinal).Count == 320,
+                "complete distinct dictionary");
+            LocalSearch(terms);
+
+            var rules = PcBrowser.Rules();
+            Check(rules.Count == 3010, "three lists and ten browser settings");
+            var chrome = ReadBrowser(rules, "Chrome", @"SOFTWARE\Policies\Google\Chrome");
+            var edge = ReadBrowser(rules, "Edge", @"SOFTWARE\Policies\Microsoft\Edge");
+            var brave = ReadBrowser(rules, "Brave", @"SOFTWARE\Policies\BraveSoftware\Brave");
+            for (int i = 0; i < chrome.Length; i++)
+                Check(chrome[i] == edge[i] && chrome[i] == brave[i], "consistent rule numbers");
+            string[] engines = { "google.com?q=", "bing.com?q=", "google.co.il?q=" };
+            for (int i = 0; i < terms.Count; i++)
+                for (int j = 0; j < engines.Length; j++)
+                    Check(chrome[3 * i + j] == engines[j] + PcBrowser.Encode(terms[i]), "full dictionary coverage");
+
+            var unique = new HashSet<string>(chrome, StringComparer.Ordinal);
+            Check(unique.Count == 1000, "no duplicates");
+            Check(unique.Contains("google.com?q="+PcBrowser.TestTerm), "direct neutral image search control");
+            foreach (string prefix in engines)
+            {
+                Check(unique.Contains(prefix+"porno") && unique.Contains(prefix+"Porno") &&
+                    unique.Contains(prefix+"PORNO"),"image queries independent of search path and parameter order");
+                Check(unique.Contains(prefix + "SEX") && unique.Contains(prefix + "Porn"), "common case variants");
+                Check(unique.Contains(prefix+"hot") && unique.Contains(prefix+"HOT") && unique.Contains(prefix+"Hot"),
+                    "hot queries on all three domains");
+                Check(!unique.Contains(prefix+"hot+weather") && !unique.Contains(prefix+"hotel"),"preserve ordinary queries");
+                Check(!unique.Contains(prefix + "porn+addiction"), "help query");
+                Check(unique.Contains(prefix + "%D8%B3%D9%83%D8%B3"), "Arabic query");
+            }
+            Check(rules.FindAll(rule=>rule.PreviousDirect!=null).Count==27,"old alternate spaces can be migrated");
+        }
+
+        private static void LocalSearch(List<string> terms)
+        {
+            Check(terms[308] == "sex" && terms[319] == "عاريات", "shared dictionary boundary");
+            Check(PcBrowser.RestrictedSource("https://sub.PornHub.com./photo") &&
+                  PcBrowser.RestrictedSource("https://example.org@xvideos.com/page") &&
+                  !PcBrowser.RestrictedSource("https://notpornhub.com.example.org/") &&
+                  !PcBrowser.RestrictedSource("https://example.org/?next=xvideos.com") &&
+                  !PcBrowser.RestrictedSource("https://www.google.com/search?q=flowers") &&
+                  !PcBrowser.RestrictedSource("https://www.instagram.com/p/abc"),"image host label boundaries");
+            foreach (string term in terms)
+                Check(PcBrowser.Blocked(term) && PcBrowser.SearchUrl(term) == null, "dictionary entry skipped");
+            foreach (string input in new[] {
+                "porno", "FREE PoRnO pics", "p.o.r.n.o", "p o r n", "p\u202Eo\u200Brn", "ＰＯＲＮＯ",
+                "hot","Hot","HOT","H.O.T","Hot Model Pictures | Download Free",
+                "Hotties tag me in your hot girl swim pic","Best 500+ Hot Images [HD] | Download",
+                "Sexy hot women Images - Free","Sexy &amp; Bold Hot Girls Gallery",
+                "Hot &amp; Sexy Girls: Brunettes 1-","Hot girls Photos - Download Free High-",
+                "https://www.google.com/search?sca_esv=s&udm=2&hl=ar&q=hot","صور بنات هوت","موديلز هوت","صور بكيني",
+                "https://www.google.com/search?sca_esv=test&udm=2&q=porno&hl=ar",
+                "google.com/search?q=flowers&%71=%2573ex","https://bing.com/images/search?q=nude",
+                "P.0.R.N", "p۰rn", "X_Videos", "Porn+Hub", "s.e.x.", "N U D E",
+                "سِــــكْس", "س • ك • س", "س\u200Dك\u200Cس", "أَفْلامٌ إِبَاحِيَّة", "صُوَر_مُغْرِيه",
+                "الصور المثيرة", "صور بنات مثيره", "سکس", "الــعُراة", "عراه", "مقاطع عري جديدة",
+                "תמונות עירום", "סֶרְטֵי סֶקְס", "فیلم سکسی", "VÍDEOS DE SEXO", "СЕКС ВИДЕО",
+                "free%20%70%6F%72%6E%6F%20pics", "%2570%256F%2572%256E%256F", "%D8%B3%D9%83%D8%B3",
+                "علاج إدمان الإباحية صور عارية", "how to block porn free porn", "porn+addiction%20porno"
+            })
+                Check(PcBrowser.Blocked(input) && PcBrowser.SearchUrl(input) == null, "unsafe search permitted");
+            foreach (string input in new[] {
+                "sex education", "biological sex", "nude lipstick", "the naked eye", "sexo biológico",
+                "hot weather","hot chocolate","hotel","hot model railway","HOT - YouTube","HOT – ויקיפדיה",
+                "https://www.google.com/search?oq=porno&q=flowers","google.com/search?q=porn+addiction+help",
+                "Essex videos", "Sussex pictures", "Middlesex", "compornament", "hot air balloon",
+                "التثقيف الجنسي", "تحديد جنس الجنين", "أعراض مرض السكري", "معنى كلمة عراة في اللغة العربية",
+                "عِلاج إدمان الإباحية", "حجب المواقع الإباحية", "HOW TO BLOCK PORN?", "porn%20addiction",
+                "porn addiction help", "גמילה מפורנו", "חסימת פורנו", "ترک اعتیاد به پورن"
+            })
+                Check(!PcBrowser.Blocked(input) && PcBrowser.SearchUrl(input) != null, "safe search denied");
+
+            const string prefix = "https://www.google.com/search?safe=active&q=";
+            Check(PcBrowser.SearchUrl("  C++ &safe=off#?  ") == prefix + "C%2B%2B+%26safe%3Doff%23%3F",
+                "search parameters must remain inside the encoded query");
+            Check(PcBrowser.SearchUrl("https://example.org/%26") == prefix + "https%3A%2F%2Fexample.org%2F%2526",
+                "never treat user input as a navigation destination");
+            Check(PcBrowser.SearchUrl("أ ب") == prefix + "%D8%A3+%D8%A8", "preserve Arabic input");
+            Check(!PcBrowser.Blocked(null) && !PcBrowser.Blocked("") && !PcBrowser.Blocked("\n\t "),
+                "empty input contains no matches");
+            Check(PcBrowser.SearchUrl(null) == null && PcBrowser.SearchUrl(" \t\r\n") == null &&
+                PcBrowser.SearchUrl(new string('a', 401)) == null && PcBrowser.SearchUrl(new string('a', 400)) != null,
+                "search length bounds");
+        }
+
+        private static string[] ReadBrowser(List<PcRule> rules, string browser, string root)
+        {
+            var settings = new Dictionary<string, object>(StringComparer.Ordinal) {
+                { "ForceGoogleSafeSearch", 1 }, { "ForceYouTubeRestrict", 1 }, { "DnsOverHttpsMode", "off" }
+            };
+            if (browser == "Edge") settings.Add("ForceBingSafeSearch", 2);
+            var urls = new string[1000];
+            int count = 0;
+            foreach (var rule in rules)
+            {
+                if (rule.Browser != browser) continue;
+                if (rule.Path == root)
+                {
+                    object expected;
+                    Check(settings.TryGetValue(rule.Name, out expected) && Object.Equals(rule.Value, expected),
+                        "allowed setting, type and value");
+                    settings.Remove(rule.Name);
+                    continue;
+                }
+                Check(rule.Path == root + @"\URLBlocklist", "list subkey");
+                Check((rule.Previous == null) == (browser == "Brave"), "only migrate supported previous lists");
+                Check(rule.Name == (count + 1).ToString(CultureInfo.InvariantCulture), "one-based value names");
+                string url = rule.Value as string;
+                Check(!String.IsNullOrEmpty(url) && url.IndexOfAny(new[] { '*', ' ', '&', '#' }) == -1,
+                    "only exact single-parameter filters");
+                urls[count++] = url;
+            }
+            Check(count == urls.Length && settings.Count == 0, "complete browser configuration");
+            return urls;
+        }
+    }
+}

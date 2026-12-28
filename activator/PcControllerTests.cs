@@ -1,0 +1,466 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Sitr.Activation
+{
+    // Simulate the machine and registry. Do not invoke elevation, DNS or service APIs.
+    internal static class PcControllerTests
+    {
+        private const string Chrome = @"SOFTWARE\Policies\Google\Chrome";
+        private const string Edge = @"SOFTWARE\Policies\Microsoft\Edge";
+        private const string Brave = @"SOFTWARE\Policies\BraveSoftware\Brave";
+        private const string ListKey = @"\URLBlocklist";
+        private const string Google = "ForceGoogleSafeSearch";
+        private const string Video = "ForceYouTubeRestrict";
+
+        private static void Check(bool condition, string test)
+        {
+            if (!condition) throw new Exception("PC controller check failed: " + test);
+        }
+
+        private static void Reject(Action change, string test)
+        {
+            try { change(); }
+            catch (InvalidOperationException) { return; }
+            throw new Exception("PC controller unexpectedly accepted " + test);
+        }
+
+        private static void RejectCode(PcController controller, int code)
+        {
+            try { controller.Change((PcOption)code); }
+            catch (ArgumentException) { return; }
+            throw new Exception("PC controller accepted unsupported code " + code);
+        }
+
+        private sealed class Memory : IPcValues
+        {
+            private readonly Dictionary<string, Dictionary<string, object>> keys =
+                new Dictionary<string, Dictionary<string, object>>(StringComparer.OrdinalIgnoreCase);
+            internal int Writes, FailAt;
+            internal bool SameExternalValue, Drift;
+            internal string RefuseRollback;
+            internal bool RollbackRefused;
+
+            internal Dictionary<string, object> Key(string path)
+            {
+                Dictionary<string, object> key;
+                if (!keys.TryGetValue(path, out key))
+                    keys[path] = key = new Dictionary<string, object>(StringComparer.OrdinalIgnoreCase);
+                return key;
+            }
+            public Dictionary<string, object> Read(string path)
+            {
+                return new Dictionary<string, object>(Key(path), StringComparer.OrdinalIgnoreCase);
+            }
+            public void Add(string path, string name, object value)
+            {
+                Check(!Key(path).ContainsKey(name), "overwriting a prior value");
+                if (path != PcPolicies.Journal && ++Writes == FailAt) {
+                    if (SameExternalValue) Key(path).Add(name, value);
+                    throw new InvalidOperationException("simulated failed policy write");
+                }
+                Key(path).Add(name, value);
+                if (Drift && path == Chrome && name == Google) Key(path)[name] = 0;
+            }
+            public void Forget(string path, string name, object expected)
+            {
+                object current;
+                if (!Key(path).TryGetValue(name, out current) || !Object.Equals(current, expected)) return;
+                if (path != PcPolicies.Journal && name == RefuseRollback && Writes >= FailAt) {
+                    RollbackRefused = true;
+                    throw new InvalidOperationException("simulated rollback failure");
+                }
+                Key(path).Remove(name);
+            }
+            internal int Count { get { return keys.Values.Sum(k => k.Count); } }
+        }
+
+        private sealed class Machine : PcHost
+        {
+            internal PcDns Dns = new PcDns { Exceptions = 3 };
+            internal PcEngine Service;
+            internal string Abort;
+            internal readonly List<string> Calls = new List<string>();
+            private PcDns prior;
+
+            internal override PcDns Read() { return Dns; }
+            internal override PcEngine Engine() { return Service; }
+            internal override void Install()
+            {
+                Check(!Dns.HasRoot && !Dns.Conflict && !Dns.TriplePending, "replacing existing DNS");
+                Calls.Add("family");
+                Dns = new PcDns { Family=true, HasRoot=true, Owned=true, Exceptions=Dns.Exceptions };
+                if (Abort == "family") throw new InvalidOperationException("interrupted install");
+            }
+            internal override void Restore()
+            {
+                Check(Dns.Owned && !Dns.TriplePending, "restoring unowned or active DNS");
+                Calls.Add("restore");
+                Dns = new PcDns { Exceptions=Dns.Exceptions };
+            }
+            internal override void Start()
+            {
+                Check(Service == PcEngine.Absent, "existing service");
+                Calls.Add("start");
+                if (Abort == "concurrent") {
+                    Dns = new PcDns { HasRoot=true, Triple=true, TriplePending=true };
+                    Service = PcEngine.Running;
+                    throw new InvalidOperationException("another installation became active");
+                }
+                Service = PcEngine.FileOnly;
+                if (Abort == "start") throw new InvalidOperationException("failed preflight");
+                Service = Abort == "stopped" ? PcEngine.Stopped : PcEngine.Running;
+            }
+            internal override void SwitchOn()
+            {
+                Check(Service == PcEngine.Running && !Dns.TriplePending, "premature DNS switch");
+                Calls.Add("on");
+                prior = Dns;
+                Dns = new PcDns { TriplePending=true, Owned=prior.Owned, Exceptions=prior.Exceptions };
+                if (Abort == "on") throw new InvalidOperationException("interrupted DNS switch");
+                Dns.Triple = Dns.HasRoot = true;
+            }
+            internal override void SwitchOff()
+            {
+                Check(Dns.TriplePending && prior != null, "restore without saved route");
+                Calls.Add("off");
+                if (Abort == "off") throw new InvalidOperationException("DNS still uses service");
+                Dns = prior;
+                prior = null;
+            }
+            internal override void Remove()
+            {
+                Check(!Dns.TriplePending && !Dns.Triple && !Dns.Conflict, "removing live resolver");
+                Check(Service != PcEngine.Foreign && Service != PcEngine.Absent, "removing unowned service");
+                Calls.Add("remove");
+                Service = PcEngine.Absent;
+            }
+            internal override bool Test()
+            {
+                Check(Dns.Family || (Dns.Triple && Service == PcEngine.Running), "testing before switch");
+                Calls.Add("test");
+                if (Abort == "crash") Service = PcEngine.Stopped;
+                return Abort != "test" && Abort != "off";
+            }
+            internal void Sequence(string expected)
+            {
+                string actual = String.Join(",", Calls);
+                Check(actual == expected, expected + " vs " + actual);
+                Calls.Clear();
+            }
+        }
+
+        private static void Flags()
+        {
+            for (int i = -1; i < 256; i++)
+            {
+                bool valid = i > 0 && i <= 16;
+                Check(PcController.Valid((PcOption)i) == valid, "combination " + i);
+            }
+            var machine = new Machine();
+            var values = new Memory();
+            var controller = new PcController(machine, values);
+            foreach (int code in new[] { Int32.MinValue, -1, 0, 17, 32, 33, 48, 64, 68, 80, 96, Int32.MaxValue })
+                RejectCode(controller, code);
+            Check(values.Count == 0 && machine.Calls.Count == 0, "invalid options must not mutate");
+            var status = new PcStatus { Dns=machine.Dns, Browsers=PcPolicies.Read(values) };
+            Check(status.CanInstall && status.CanStart, "clean machine");
+            status.Dns = null;
+            Check(!status.CanInstall && !status.CanStart, "unreadable DNS");
+            status.Dns = machine.Dns;
+            status.Engine = PcEngine.Foreign;
+            Check(!status.CanStart, "unmanaged service");
+            status.Engine = PcEngine.FileOnly;
+            Check(!status.CanStart, "partial service install");
+            status.Engine = PcEngine.Running;
+            status.Dns = new PcDns { HasRoot=true, Triple=true, TriplePending=true };
+            Check(!status.CanInstall && !status.CanStart, "no changes to active DNS");
+        }
+
+        private static void BrowserPolicies()
+        {
+            var older = new Memory();
+            foreach(var rule in PcBrowser.Rules().Where(r=>r.Previous!=null)) {
+                older.Key(rule.Path)[rule.Name]=rule.Previous;
+                older.Key(PcPolicies.Journal)[rule.Browser+".Url."+rule.Name]=rule.Previous;
+            }
+            Check(PcPolicies.Read(older).OlderWords,"recognize previous search paths");
+            var upgrade = new PcController(new Machine(),older);
+            older.FailAt=200;
+            Reject(()=>upgrade.Change(PcOption.Words),"interrupted word upgrade");
+            Check(older.Count==4000 && (string)older.Key(Chrome+ListKey)["2"]=="bing.com/search?q=porn",
+                  "restore old rules after interruption");
+            upgrade.Change(PcOption.Words);
+            Check(!PcPolicies.Read(older).OlderWords && (string)older.Key(Chrome+ListKey)["4"]=="google.com?q=porno",
+                  "upgrade owned rules to cover image navigation");
+            int writes = older.Writes;
+            upgrade.Change(PcOption.Words);
+            Check(older.Count==6000 && older.Writes==writes, "repeat upgrade keeps all three lists");
+            var machine = new Machine();
+            var values = new Memory();
+            var controller = new PcController(machine, values);
+            values.Key(Chrome)["HomepageLocation"] = "https://example.org/";
+            values.Key(Chrome)[Video] = 2; // Existing strict setting.
+            values.Key(Edge)[Google] = 1; // Equivalent does not imply ownership.
+            controller.Change(PcController.Browser);
+            var state = PcPolicies.Read(values);
+            Check(state.ChromeCount == 1000 && state.EdgeCount == 1000 && state.BraveCount == 1000,
+                "three complete lists");
+            Check(state.Ready == PcOption.None && state.Conflicts == PcOption.None, "all options satisfied");
+            Check(values.Key(PcPolicies.Journal).Count == 3008 && values.Writes == 3008, "claim new policies only");
+            controller.Change(PcController.Browser);
+            Check(values.Writes == 3008, "idempotent repeat");
+            values.Key(Chrome + ListKey)["2"] = "other.example";
+            values.Key(Edge)[Video] = 2;
+            controller.Change(PcController.Browser);
+            Check(values.Writes == 3008 && values.Key(PcPolicies.Journal).Count == 3008,
+                "repeat installation preserves claims and policies");
+            Check((int)values.Key(Chrome)[Video] == 2 && (int)values.Key(Edge)[Video] == 2 &&
+                (int)values.Key(Edge)[Google] == 1 && (string)values.Key(Chrome + ListKey)["2"] == "other.example" &&
+                (string)values.Key(Chrome)["HomepageLocation"] == "https://example.org/", "preserve external changes");
+            machine.Sequence("");
+        }
+
+        private static void AddBraveToExistingInstall()
+        {
+            // Earlier releases stored the two complete word lists plus two scalar
+            // settings. All other existing values belong to the administrator.
+            var values = new Memory();
+            foreach (PcRule r in PcBrowser.Rules().Where(r => r.Browser != "Brave"))
+            {
+                values.Key(r.Path)[r.Name] = r.Value;
+                if (PcPolicies.Group(r) == PcOption.Words)
+                    values.Key(PcPolicies.Journal)[r.Browser + ".Url." + r.Name] = r.Value;
+                else if (r.Name == Google)
+                    values.Key(PcPolicies.Journal)[r.Browser + "." + r.Name] = r.Value;
+            }
+            var before = values.Read(PcPolicies.Journal);
+            var state = PcPolicies.Read(values);
+            Check(before.Count == 2002 && state.ChromeCount == 1000 && state.EdgeCount == 1000 &&
+                state.BraveCount == 0 && !state.OlderWords && state.Ready == PcController.Browser &&
+                state.Additions.Count == 1003 && state.Additions.All(r => r.Browser == "Brave"),
+                "offer only the missing Brave policies");
+            var controller = new PcController(new Machine(), values);
+            values.FailAt = 53;
+            Reject(() => controller.Change(PcOption.Words), "partial Brave installation");
+            Check(values.Count == 4009 && values.Key(Brave + ListKey).Count == 0,
+                "Brave rollback keeps prior installation");
+            controller.Change(PcOption.Words);
+            state = PcPolicies.Read(values);
+            Check(state.BraveCount == 1000 && state.Ready == (PcOption.YouTube | PcOption.Safe)
+                && values.Key(Brave).Count == 0, "word-only installation respects separate choices");
+            var claims = values.Key(PcPolicies.Journal);
+            Check(claims.Count == 3002 && before.All(pair => Object.Equals(claims[pair.Key], pair.Value)),
+                "prior claims are unchanged");
+            Check(values.Writes == 1053 && state.ChromeCount == 1000 && state.EdgeCount == 1000,
+                "Chrome and Edge were not rewritten");
+            values.Key(Brave + ListKey)["70"] = "preserved.example";
+            controller.Change(PcOption.Words);
+            Check(claims.Count == 3002 && values.Key(Brave + ListKey).Count == 1000 &&
+                (string)values.Key(Brave + ListKey)["70"] == "preserved.example",
+                "retain other Brave rules alongside a manually changed value");
+            state = PcPolicies.Read(values);
+            Check((state.Conflicts & PcOption.Words) != 0 && state.BraveCount == 999 &&
+                (state.Ready & PcOption.Words) == 0, "leave a changed Brave blocklist alone");
+        }
+
+        private static void ExistingLists()
+        {
+            var values = new Memory();
+            var machine = new Machine();
+            var controller = new PcController(machine, values);
+            values.Key(Chrome + ListKey)["1"] = "site.example";
+            values.Key(Chrome + @"\URLAllowlist")["1"] = "exception.example";
+            values.Key(Chrome)["ForceGoogleSafeSearch"] = 0;
+            var state = PcPolicies.Read(values);
+            Check(state.HasAllowList && (state.Conflicts & PcOption.Words) != 0 &&
+                (state.Conflicts & PcOption.Safe) != 0, "report pre-existing browser policy");
+            Check(!state.Additions.Any(r => r.Path == Chrome + ListKey), "never fill a foreign list");
+            controller.Change(PcOption.Words | PcOption.Safe);
+            Check(values.Key(Chrome + ListKey).Count == 1 && values.Key(Edge + ListKey).Count == 1000 &&
+                (int)values.Key(Chrome)[Google] == 0, "independent browser additions");
+            Check((string)values.Key(Chrome + @"\URLAllowlist")["1"] == "exception.example" &&
+                (string)values.Key(Chrome + ListKey)["1"] == "site.example",
+                "prior block and allow lists remain");
+            values.Key(Edge + @"\URLBlacklist")["1"] = "old.example";
+            values.Key(Brave + ListKey)["9"] = "prior.example";
+            values.Key(Brave)[Video] = 2;
+            Check(!PcPolicies.Read(values).Additions.Any(r => PcPolicies.Group(r) == PcOption.Words),
+                "custom and legacy lists prevent additions");
+            controller.Change(PcController.Browser);
+            Check((string)values.Key(Edge + @"\URLBlacklist")["1"] == "old.example" &&
+                (int)values.Key(Brave)[Video] == 2 &&
+                (string)values.Key(Brave + ListKey)["9"] == "prior.example", "Brave policies preserved");
+        }
+
+        private static void Rollback()
+        {
+            var concurrent = new Memory { FailAt=1, SameExternalValue=true };
+            Reject(() => new PcController(new Machine(), concurrent).Change(PcOption.YouTube), "concurrent write");
+            Check(concurrent.Count == 1 && (int)concurrent.Key(Chrome)[Video] == 1,
+                "failed add does not confer ownership of an identical external value");
+            var drift = new Memory { Drift=true };
+            Reject(() => new PcController(new Machine(), drift).Change(PcOption.Safe), "changed during write");
+            Check(drift.Count == 1 && (int)drift.Key(Chrome)[Google] == 0,
+                "verify written values and retain changes made by others");
+            var repair = new Memory { FailAt=2 };
+            repair.Key(PcPolicies.Journal)["Chrome."+Google] = 1;
+            Reject(() => new PcController(new Machine(), repair).Change(PcOption.Safe), "incomplete policy repair");
+            Check(repair.Count == 1 && (int)repair.Key(PcPolicies.Journal)["Chrome."+Google] == 1,
+                "a failed repair keeps existing claims for the next attempt");
+            var machine = new Machine();
+            var values = new Memory { FailAt=1100 };
+            var controller = new PcController(machine, values);
+            values.Key(Chrome)[Video] = 2;
+            Reject(() => controller.Change(PcController.Browser | PcOption.Family), "partial list write");
+            machine.Sequence("family,test,restore");
+            Check(!machine.Dns.Owned && values.Count == 1 && (int)values.Key(Chrome)[Video] == 2,
+                "undo both browsers, claims and newly installed family DNS");
+            foreach (var step in new[] { "family", "test" })
+            {
+                machine.Abort = step;
+                Reject(() => controller.Change(PcOption.Family | PcOption.Safe), "family " + step);
+                machine.Sequence(step == "family" ? "family,restore" : "family,test,restore");
+                Check(!machine.Dns.HasRoot && values.Count == 1, "family rollback before browser changes");
+            }
+        }
+
+        private static void PartialRollback()
+        {
+            // Four rules are upgraded before the fifth write fails. The registry
+            // rejects rollback of rule 2 but the other originals must be restored.
+            var values = new Memory { FailAt=5, RefuseRollback="2" };
+            var list = values.Key(Chrome + ListKey);
+            var claims = values.Key(PcPolicies.Journal);
+            var rules = PcBrowser.Rules().Where(r => r.Browser == "Chrome" && r.Previous != null)
+                .Take(6).ToList();
+            foreach (var rule in rules) {
+                list.Add(rule.Name, rule.Previous);
+                claims.Add("Chrome.Url." + rule.Name, rule.Previous);
+            }
+            var controller = new PcController(new Machine(), values);
+            Reject(() => controller.Change(PcOption.Words), "partial upgrade and failed rollback");
+            Check(values.RollbackRefused && values.Count == 12, "retain every claim after rollback failure");
+            foreach (var rule in rules) {
+                object expected = rule.Name == "2" ? rule.Value : rule.Previous;
+                Check(Object.Equals(list[rule.Name], expected) &&
+                    Object.Equals(claims["Chrome.Url." + rule.Name], expected),
+                    "retain old rules and their matching claims " + rule.Name);
+            }
+            values.RefuseRollback = null;
+            controller.Change(PcOption.Words);
+            Check(PcPolicies.Read(values).ChromeCount == 1000, "complete interrupted upgrade on retry");
+        }
+
+        private static void Service()
+        {
+            foreach (string fault in new[] { "start", "stopped", "on", "test", "crash" })
+            {
+                var broken = new Machine { Abort=fault };
+                var api = new PcController(broken, new Memory());
+                Reject(() => api.Change(PcOption.Triple), "triple " + fault);
+                broken.Sequence(fault == "test" || fault == "crash" ? "start,on,test,off,remove" :
+                    fault == "on" ? "start,on,off,remove" : "start,remove");
+                Check(!broken.Dns.TriplePending && broken.Service == PcEngine.Absent, "abort recovery");
+            }
+            foreach (bool owned in new[] { false, true }) {
+                var prior = new PcDns { HasRoot=true, Family=true, Owned=owned, Exceptions=5 };
+                var failed = new Machine { Dns=prior, Abort="test" };
+                var api = new PcController(failed, new Memory());
+                Reject(() => api.Change(PcOption.Triple), "unsuccessful switch from family DNS");
+                failed.Sequence("start,on,test,off,remove");
+                Check(failed.Dns == prior && failed.Dns.Family && failed.Dns.Owned == owned &&
+                    failed.Dns.Exceptions == 5, "preserve earlier family DNS and exceptions");
+            }
+            foreach (string fault in new[] { "off", "concurrent" }) {
+                var interrupted = new Machine { Abort=fault };
+                var api = new PcController(interrupted, new Memory());
+                Reject(() => api.Change(PcOption.Triple), "cannot restore DNS " + fault);
+                interrupted.Sequence(fault == "off" ? "start,on,test,off" : "start");
+                Check(interrupted.Service == PcEngine.Running && interrupted.Dns.Triple, "keep live resolver");
+            }
+            var machine = new Machine();
+            var values = new Memory();
+            var controller = new PcController(machine, values);
+            controller.Change(PcOption.Family | PcOption.Safe);
+            machine.Sequence("family,test");
+            controller.Change(PcOption.Triple);
+            machine.Sequence("start,on,test");
+            var active = machine.Dns;
+            int settings = values.Count;
+            RejectCode(controller, 32);
+            RejectCode(controller, 64);
+            Reject(() => controller.Change(PcOption.Family), "replace active DNS");
+            Reject(() => controller.Change(PcOption.Triple), "replace active service");
+            controller.Change(PcOption.Safe);
+            values.FailAt = values.Writes + 10;
+            Reject(() => controller.Change(PcOption.Words), "browser fault with active service");
+            Check(machine.Dns == active && machine.Dns.Triple && machine.Service == PcEngine.Running &&
+                values.Count == settings && PcPolicies.Read(values).BraveCount == 0, "protect existing installation");
+            machine.Sequence("");
+        }
+
+        private static void Conflicts()
+        {
+            var machine = new Machine();
+            var values = new Memory();
+            var controller = new PcController(machine, values);
+            foreach (var dns in new[] { new PcDns { Conflict=true }, new PcDns { TriplePending=true },
+                new PcDns { Triple=true } })
+            {
+                machine.Dns = dns;
+                Reject(() => controller.Change(PcOption.Family | PcOption.Words), "existing DNS");
+                Reject(() => controller.Change(PcOption.Triple), "conflicting DNS");
+            }
+            machine.Dns = new PcDns { HasRoot=true, Family=true };
+            Reject(() => controller.Change(PcOption.Family), "existing family rule");
+            machine.Service = PcEngine.Foreign;
+            Reject(() => controller.Change(PcOption.Triple), "unowned service");
+            Check(machine.Service == PcEngine.Foreign && machine.Dns.Family && values.Count == 0,
+                "foreign settings untouched");
+            machine.Sequence("");
+        }
+
+        private static void UpdateRecentRules()
+        {
+            var values=new Memory();
+            foreach(var rule in PcBrowser.Rules().Where(r=>r.Path.EndsWith(ListKey,StringComparison.Ordinal))) {
+                object previous=rule.PreviousDirect??rule.Value;
+                values.Key(rule.Path)[rule.Name]=previous;
+                values.Key(PcPolicies.Journal)[rule.Browser+".Url."+rule.Name]=previous;
+            }
+            var state=PcPolicies.Read(values);
+            Check(state.OlderBrowsers.SetEquals(new[]{"Chrome","Edge","Brave"}) && state.Conflicts==PcOption.None &&
+                state.Additions.Count(r=>r.PreviousDirect!=null)==27,"nine image queries per browser");
+            var before=values.Read(PcPolicies.Journal);
+            values.FailAt=11;
+            Reject(()=>PcPolicies.Apply(values,PcOption.Words),"interrupted image rule upgrade");
+            var after=values.Read(PcPolicies.Journal);
+            Check(before.Count==after.Count && before.All(x=>Object.Equals(after[x.Key],x.Value)) &&
+                values.Count==6000,"interrupted 1.8.2 migration preserves previous values");
+            PcPolicies.Apply(values,PcOption.Words);
+            state=PcPolicies.Read(values);
+            Check(!state.OlderWords && state.ChromeCount==1000 && state.EdgeCount==1000 && state.BraveCount==1000,
+                "image rule update complete");
+            foreach(string browser in new[]{Chrome,Edge,Brave}) {
+                var current=values.Key(browser+ListKey);
+                Check((string)current["991"]=="google.com?q=hot" &&
+                    (string)current["1000"]=="google.com?q="+PcBrowser.TestTerm,"retain neutral check");
+            }
+        }
+
+        internal static void Run()
+        {
+            Flags();
+            UpdateRecentRules();
+            BrowserPolicies();
+            AddBraveToExistingInstall();
+            ExistingLists();
+            Rollback();
+            PartialRollback();
+            Service();
+            Conflicts();
+        }
+    }
+}

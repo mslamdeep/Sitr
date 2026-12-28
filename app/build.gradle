@@ -1,0 +1,163 @@
+plugins {
+    id 'com.android.application' version '8.10.1'
+}
+android {
+    namespace 'app.sitr.local'
+    compileSdk 36
+    bundle {
+        language { enableSplit = false }
+    }
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            testLogging { events "passed", "skipped", "failed" }
+            reports.html.required = false
+        }
+    }
+    lint {
+        htmlReport = false
+        xmlReport = false
+        textReport = true
+        textOutput = new File('stdout')
+    }
+    if (System.getenv('SITR_SIGN_STORE') && System.getenv('SITR_KEY_PASSWORD')) {
+        signingConfigs {
+            personal {
+                storeFile file(System.getenv('SITR_SIGN_STORE'))
+                storePassword System.getenv('SITR_KEY_PASSWORD')
+                keyAlias 'sitr'
+                keyPassword System.getenv('SITR_KEY_PASSWORD')
+            }
+        }
+        buildTypes.release.signingConfig = signingConfigs.personal
+    }
+    defaultConfig {
+        applicationId 'app.sitr.local'
+        minSdk 29
+        targetSdk 36
+        versionCode 23
+        versionName '0.8.0'
+    }
+    compileOptions {
+        encoding 'UTF-8'
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// The optional, on-device compatibility mode uses the existing dual-stack engine.
+abstract class SitrTunnelTask extends Exec {
+    @OutputDirectory abstract DirectoryProperty getNativeDir()
+    @OutputDirectory abstract DirectoryProperty getAssetDir()
+}
+def tunnel = tasks.register('buildSitrTunnel', SitrTunnelTask) {
+    inputs.dir 'src/main/tunnel'
+    inputs.file 'buildTunnel.py'
+    nativeDir.set(layout.buildDirectory.dir('generated/tunnel/jniLibs'))
+    assetDir.set(layout.buildDirectory.dir('generated/tunnel/assets'))
+    environment.remove('SITR_SIGN_STORE')
+    environment.remove('SITR_KEY_PASSWORD')
+    commandLine System.getenv('SITR_PYTHON') ?: (System.getProperty('os.name').startsWith('Windows') ? 'python.exe' : 'python3'), 'buildTunnel.py'
+}
+android.sourceSets.main.jniLibs.srcDir(tunnel.flatMap { it.nativeDir })
+android.sourceSets.main.assets.srcDir(tunnel.flatMap { it.assetDir })
+// Android's source-set DSL resolves these providers to paths. Always run the
+// generator, including on a clean tree where no native files exist yet.
+tasks.named('preBuild').configure { dependsOn tunnel }
+
+// The launcher, app shortcuts and Android-managed screens use resource IDs. Build
+// their localized XML from the same catalog as the Java and Windows interfaces.
+def uiLocales = [en:'en',es:'es',fr:'fr',pt:'pt-rBR',de:'de',tr:'tr',id:'in',hi:'hi',ur:'ur',zh:'b+zh+Hans']
+def uiSource = file('src/main/assets/i18n')
+def localizedResources = layout.buildDirectory.dir('generated/i18n/res')
+def uiLabels = tasks.register('generateUiLabels') {
+    inputs.dir uiSource
+    inputs.dir file('src/main/res/values')
+    outputs.dir localizedResources
+    doLast {
+        def rows = { File source ->
+            def list = source.readLines('UTF-8')
+            list.eachWithIndex { line, i ->
+                if (!line.startsWith((i+1).toString()+'\t') || line.split('\t',-1).length!=2 || !line.split('\t',-1)[1].trim())
+                    throw new GradleException("Invalid label in $source.name at line " + (i+1))
+            }
+            list.collect { it.split('\t',2)[1] }
+        }
+        def original = rows(new File(uiSource,'ar.tsv'))
+        def ids = [:]
+        fileTree('src/main/res/values').matching { include '*.xml' }.each { xml ->
+            new XmlSlurper(false,false).parse(xml).string.each { item ->
+                if (item.@translatable.text()!='false') {
+                    def index = original.indexOf(item.text())
+                    if (index < 0) throw new GradleException("Missing Arabic source for " + item.@name.text())
+                    ids[item.@name.text()] = index
+                }
+            }
+        }
+        uiLocales.each { code,qualifier ->
+            def catalog = new File(uiSource,code+'.tsv')
+            if (!catalog.isFile()) throw new GradleException("Missing translation for $code")
+            def translated = rows(catalog)
+            if (original.size()!=translated.size()) throw new GradleException("Incomplete UI catalog for $code")
+            translated.eachWithIndex { phrase,i ->
+                if (phrase.findAll('%[0-9]+[$]s').sort()!=original[i].findAll('%[0-9]+[$]s').sort())
+                    throw new GradleException("Check placeholders in $code at ID "+(i+1))
+            }
+            def dest = new File(localizedResources.get().asFile,'values-'+qualifier+'/interface.xml')
+            dest.parentFile.mkdirs()
+            dest.withWriter('UTF-8') { w ->
+                w.println '<resources>'
+                ids.each { name, index ->
+                    String text = translated[index].replace('&','&amp;').replace('<','&lt;').replace('>','&gt;')
+                        .replace('"','\\"').replace("'","\\'")
+                    w.println '    <string name="'+name+'">'+text+'</string>'
+                }
+                w.println '</resources>'
+            }
+        }
+    }
+}
+android.sourceSets.main.res.srcDir localizedResources
+tasks.named('preBuild').configure { dependsOn uiLabels }
+
+// A Java-only APK would compile and install, but enabling lockdown on it would
+// prevent browsing. Check the packaged artifact before refreshing the installer.
+def signedRelease = android.buildTypes.release.signingConfig?.name == 'personal'
+def verifySitrPackage = tasks.register('verifySitrPackage') {
+    dependsOn 'packageRelease'
+    def apk = layout.buildDirectory.file(signedRelease ?
+            'outputs/apk/release/app-release.apk' : 'outputs/apk/release/app-release-unsigned.apk')
+    inputs.file(apk)
+    doLast {
+        new java.util.zip.ZipFile(apk.get().asFile).withCloseable { archive ->
+            ['arm64-v8a','armeabi-v7a','x86','x86_64'].each { abi ->
+                def so = archive.getEntry("lib/${abi}/libsitr.so")
+                if (!so || so.size <= 0) throw new GradleException("Missing Sitr library for ${abi}")
+            }
+            if (!archive.getEntry('assets/licenses/Go.txt') ||
+                    !archive.entries().any { it.name.startsWith('assets/licenses/gvisor.dev_gvisor@') }) {
+                throw new GradleException('Missing Sitr native dependency notices')
+            }
+        }
+    }
+}
+tasks.matching { it.name == 'assembleRelease' }.configureEach { dependsOn verifySitrPackage }
+
+// A successful signed Windows release refreshes the assistant in the project folder.
+// Keep this off debug/unsigned builds, and never run it as a finalizer of a failed package.
+if (System.getProperty('os.name').startsWith('Windows') && signedRelease) {
+    def refreshActivator = tasks.register('refreshSitrActivator', Exec) {
+        dependsOn verifySitrPackage
+        workingDir rootDir
+        environment.remove('SITR_SIGN_STORE')
+        environment.remove('SITR_KEY_PASSWORD')
+        commandLine new File(System.getenv('SystemRoot'), 'System32/WindowsPowerShell/v1.0/powershell.exe'),
+                '-NoProfile', '-NonInteractive', '-File', rootProject.file('activator/build.ps1'), '-Test', '-SyncDesktop'
+    }
+    tasks.matching { it.name == 'assembleRelease' }.configureEach { dependsOn refreshActivator }
+}
+dependencies {
+    implementation 'com.google.zxing:core:3.5.3'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
+}

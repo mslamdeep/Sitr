@@ -1,0 +1,1388 @@
+1	Can't identify the device. Disconnect other devices and check again.
+2	Couldn't connect. Close other phone management apps and check Google's tools.
+3	The phone didn't finish connecting. Unplug it, reconnect it and check again.
+4	The device changed or disconnected. Reconnect and check again.
+5	Couldn't verify Google's tools. Select an official copy of the Android tools.
+6	The phone took too long to respond. Review the permission request and check again.
+7	The connection tool timed out. Check the phone's status again.
+8	Sitr requires Android 10 or later.
+9	Switch to the primary user and check again.
+10	Can't confirm support for device management. Check with the manufacturer or your IT administrator.
+11	Sitr's version hasn't been checked. Check again.
+12	The phone has a newer version than the assistant. Update the assistant on your computer. We won't install an older version.
+13	Couldn't verify the app file. Use the latest official assistant and keep the app on your phone.
+14	Couldn't verify the current administrator. Check again.
+15	Contact your device administrator. Leave the current management settings in place.
+16	Sitr manages this device but isn't available to this user. Check the management settings.
+17	The extra profile may be Secure Folder. Deleting it could erase its contents.
+18	This device appears to have a work profile. Contact the organization that manages it before making changes.
+19	There's another user or profile. Don't delete their data.
+20	Couldn't count users. Switch to the primary user and check again.
+21	Couldn't verify the number of accounts. Activation stopped.
+22	Accounts may prevent Sitr from becoming the administrator. Check sync and recovery settings without deleting any accounts or data.
+23	The device status changed. Review it and check again.
+24	Couldn't read the phone's status. Unlock it and check the debugging permission.
+25	Couldn't verify the current session. Unlock the phone and check again.
+26	This phone uses an always-on VPN that may bypass blocking. Sitr won't change another app's settings.
+27	The current VPN may bypass blocking. Disconnect it to test your regular network.
+28	Couldn't check the VPN connection. An active VPN may bypass blocking.
+29	Wait for the phone to finish starting up, then unlock it.
+30	Couldn't determine the Android version.
+31	Open Settings on your phone and search for “Manage accounts” to view them only.
+32	The bundled Sitr file is missing.
+33	Couldn't verify the integrity of the Sitr file. Installation stopped.
+34	The phone has a newer version. Update the assistant on your computer and keep the app on your phone.
+35	The signature or version differs. Keep the app and use a compatible assistant.
+36	The phone doesn't have enough storage to install Sitr.
+37	The phone denied installation. Review the permission request without turning off security features.
+38	Couldn't confirm installation. Check the phone and try again. We didn't request any change to device management.
+39	Accounts prevented activation. Don't delete them or clear app data.
+40	Review users and work profiles without deleting any data.
+41	This device already has an administrator. Check again to see transfer options.
+42	Android blocked activation after device setup. Don't reset your phone.
+43	Android hasn't confirmed Sitr as the device owner. Check again before retrying.
+44	Verifying the selected device…
+45	Updating Sitr to
+46	Installing Sitr
+47	The device status changed or the app couldn't be verified. We didn't request any change to device management.
+48	Asking Android to make Sitr the device owner…
+49	Checking Android's device management records…
+50	Opening Sitr on the phone…
+51	Sitr Assistant is already open. Select it on the taskbar to return to its window.
+52	Sitr
+53	Get your Android phone ready
+54	1
+55	Tap “Build number” 7 times
+56	Under “About phone”
+57	2
+58	Turn on USB debugging
+59	Under “Developer options”
+60	3
+61	Connect the data cable
+62	Unlock the phone and tap “Allow”.
+63	Use a cable that supports file transfers. If the permission prompt doesn't appear, open the USB notification, choose “File transfer” and reconnect.
+64	Ready to install or update.
+65	Help
+66	Connection help
+67	Can't find Developer options?
+68	Enable them under “About phone”
+69	Phone only charging?
+70	Choose “File transfer” in the USB notification.
+71	If the option doesn't appear, try another data cable or USB port.
+72	No permission prompt?
+73	Unlock your phone and reconnect the cable.
+74	Make sure USB debugging is on. Leave “OEM unlocking” unchanged.
+75	On Samsung phones, review the “Auto Blocker” alert if it appears. Don't turn off protection by default.
+76	USB drivers from device manufacturers
+77	Transfer management from Andoff
+78	Enroll a new device with a QR code
+79	For a work device, contact your administrator. Don't delete your accounts or Secure Folder.
+80	Check connection
+81	Start
+82	Enroll a new device
+83	For eligible devices on the initial welcome screen. No USB debugging required.
+84	Don't reset your current phone. If enrollment fails, Android may ask you to wipe the new device.
+85	Prepare the app link
+86	A direct HTTPS link to the signed Sitr file.
+87	The APK must match the version installed on the other phone.
+88	Generate the code on the other phone
+89	In Sitr, open “Device management” and choose “Set up a QR code for a new device”.
+90	Enter the link and wait for confirmation that the app file matches before displaying the code.
+91	Scan the code with the new device
+92	Tap the same spot on the welcome screen 6 times.
+93	Connect to Wi-Fi if prompted. The device may reject an unapproved administrator. Check device ownership in Sitr after enrollment.
+94	Review Sitr's name and permissions before you agree.
+95	Back
+96	Set up the connection tool
+97	You'll need to set up Google's tools once on this computer.
+98	Download the Windows tools
+99	Choose SDK Platform-Tools for Windows.
+100	Open Google's website, select “Download SDK Platform-Tools for Windows” and review the terms.
+101	Choose the file
+102	Select the ZIP file without extracting it, or select adb.exe.
+103	Look in Downloads for the ZIP file. If you already installed the Android tools, select adb.exe in the platform-tools folder.
+104	Search this computer again
+105	Open Google's website
+106	Choose file
+107	Choose Google's Android tools
+108	Verifying Google's tools
+109	Looking for the connection tool
+110	Looking for connected devices
+111	Couldn't check the connection
+112	Check wireless debugging and make sure the phone and computer are on the same network. If pairing was lost, tap “Forget” on the phone and pair again.
+113	Unlock the phone and check the debugging permission.
+114	Check again
+115	Pair again
+116	Choose tools
+117	Waiting for the phone to connect
+118	We check the connection automatically every 3 seconds.
+119	Connect a data cable
+120	Unlock the phone and choose “File transfer” if available.
+121	Turn on USB debugging and tap “Allow”
+122	If the phone doesn't appear, check the cable and permission or connect wirelessly.
+123	Connect wirelessly
+124	Choose your device
+125	We check the system, device management and the number of accounts and users without showing account names.
+126	Test emulator
+127	Phone
+128	Another device has the same name and serial number ending. Disconnect other devices and check again.
+129	Emulator check only.
+130	Match the model and the last 4 characters of the serial number.
+131	On the phone  →  Allow USB debugging  →  Allow. Waiting for your approval.
+132	Update Google's tools and check again.
+133	Unlock the phone and reconnect the cable.
+134	Check emulator
+135	Check this phone
+136	Check phone
+137	Update Google's tools
+138	If you're unsure which device to choose, disconnect the other phones and check again.
+139	Checking device readiness
+140	Selected phone
+141	•   Android
+142	None
+143	Another administrator or work profile
+144	Couldn't verify
+145	Not checked
+146	Up to date ·
+147	Installed
+148	· Available
+149	Phone version is newer than the assistant's
+150	Not installed
+151	Ready to install ·
+152	Version mismatch or unable to verify
+153	Couldn't activate
+154	Review the management request
+155	Review the management transfer
+156	Sitr update available
+157	Sitr is up to date
+158	You'll give Sitr full control of the device. Once you confirm on the phone, Sitr will set up the family filter, lock its settings and prevent removal of Sitr until you lift restrictions with your code.
+159	Sitr will verify Andoff's identity. Start the transfer in Andoff. Restrictions may carry over. Don't tap Revoke.
+160	Sitr will remain the device administrator. Check protection after the update.
+161	Check browsing and blocking on your phone.
+162	A third-party VPN may bypass blocking.
+163	Review VPN on phone
+164	Sitr app
+165	Version not checked yet
+166	Choose another device
+167	Device management
+168	Available
+169	Unconfirmed
+170	We'll check whether the phone supports device management, then verify the current owner.
+171	Current administrator
+172	Accounts
+173	None
+174	on device
+175	Users
+176	Primary user only
+177	Additional profiles
+178	Unconfirmed
+179	Available version
+180	. After installing or updating, you can use your code on the phone to select the triple check and keyword filter.
+181	We haven't changed your phone. Don't reset it.
+182	View accounts
+183	Review profiles and users
+184	Install Sitr
+185	Update Sitr
+186	Open Sitr
+187	and make it the device owner
+188	Make Sitr the device owner
+189	and monitor setup for 15 minutes without sending the code
+190	and automatically turn off USB debugging after successful setup
+191	I own this phone or am authorized to manage it. I agree to
+192	enable Sitr device management
+193	and open it
+194	Finish setting up protection on the phone after you approve.
+195	Checking the device again
+196	Verification incomplete
+197	Sitr may already be installed. Check again. Don't remove the administrator or delete its data.
+198	Check device again
+199	Owner not verified.
+200	Only the current administrator can start a transfer.
+201	If Andoff owns the device and supports transfers, just install Sitr. USB debugging isn't required.
+202	Open Sitr
+203	Start activation, write the code on paper and confirm that you want to open Andoff.
+204	Once Andoff is verified, choose “Confirm with code and open Andoff”.
+205	Review the transfer in Andoff
+206	Open Transfer ownership and paste the component into Component-Name.
+207	In advanced mode, choose Protection Features, then General, then Transfer ownership.
+208	Stop if you can't verify Sitr or find the transfer option. Restrictions may carry over, and you may not be able to reverse the transfer. Don't tap Revoke or uninstall Andoff.
+209	Verify ownership
+210	In Sitr, tap “Check ownership again” before activation.
+211	If a restriction carried over from the previous administrator, open “Review device management” in Sitr and use your code to confirm its removal.
+212	To install Sitr from your computer, go back to the start.
+213	Finish
+214	Keep your phone unlocked and connected. Review any permission requests.
+215	Couldn't complete this step. Check the connection and Google's tools, then try again.
+216	Under “Wireless debugging”, select this computer, tap “Forget” and turn off debugging.
+217	Turn off USB debugging in Developer options, then unplug the cable.
+218	Stopping setup monitoring…
+219	Couldn't confirm disconnection. Tap “Forget” for this computer and turn off wireless debugging on your phone.
+220	Finish setup on your phone
+221	I removed this computer from paired devices and turned off wireless debugging.
+222	I turned off USB debugging on the phone.
+223	Rebuild protection
+224	Opens a confirmation prompt in Sitr to set up the filter again. Enter the code only on the phone.
+225	Developer options
+226	Opens settings on your phone so you can turn off debugging manually when you're done.
+227	New session
+228	We'll check the phone again and ask for your approval.
+229	Check another device
+230	Phone connection
+231	Monitoring ended
+232	Connected
+233	Checking
+234	Up to date ·
+235	Device owner
+236	Protection code
+237	Ready
+238	Update needed
+239	Waiting for code creation
+240	Couldn't verify
+241	Family filter
+242	Verifying
+243	Settings from an earlier version
+244	Previous always-on Sitr connection
+245	Needs rebuilding
+246	Restriction from previous administrator
+247	Incomplete restrictions
+248	Third-party VPN connection
+249	Settings locked
+250	Locked, connection unconfirmed
+251	Awaiting activation
+252	Sitr locks the filter settings on your phone. Check the website test results to make sure blocking works on your network.
+253	Website filtering
+254	Bypass detected
+255	Test failed
+256	Passed on current network
+257	No confirmed result
+258	Keyword filter
+259	Off
+260	Rules saved
+261	Update rules with your code
+262	Review rules on the phone
+263	Another blocking policy
+264	Couldn't check
+265	Optional. Open “Search keyword filter” in Sitr on your phone to enable it with your code or review browsers. Rules saved in Android may not apply to every browser.
+266	Wireless debugging
+267	USB debugging
+268	Off
+269	Checking and turning off
+270	Confirmed by you on the phone
+271	Check on the phone
+272	Turn off automatically after successful setup
+273	Turn off manually when done
+274	Keep the cable connected until we verify protection and turn off USB debugging.
+275	Android confirmed USB debugging is off. Unplug the cable now.
+276	Couldn't confirm USB debugging is off. Check that it's off in Developer options before unplugging the cable.
+277	Checking the phone and Sitr version…
+278	Checking Sitr's status on the phone…
+279	Start a new session to review the phone's status.
+280	The last check passed before the connection dropped.
+281	The current status is uncertain. Losing the connection doesn't confirm debugging is off.
+282	Couldn't verify Sitr's version and device ownership. Check the phone again.
+283	Start a new session to check again and give your approval.
+284	Waiting for a confirmed result from Sitr.
+285	Confirm on the phone if prompted, then wait for the result.
+286	On the phone, confirm with the code you wrote down, then wait for the browsing and blocking tests.
+287	Couldn't confirm the prompt opened. Open Sitr on the phone and choose “Rebuild protection”.
+288	Update the keyword filter with your code on the phone.
+289	Open “Search keyword filter” in Sitr on the phone and review its status.
+290	Preparing to turn off USB debugging.
+291	Open Settings and search for “Developer options”.
+292	Complete the getting started guide if it appears, then
+293	Open Sitr, then
+294	choose “Create protection code”. Write it on paper and confirm it. Don't photograph or share it.
+295	Couldn't verify the protection code. Check Sitr on the phone. The computer won't ask for your code.
+296	Tap “Rebuild protection”. Write the new code on paper, then enter the previous and new codes on the phone.
+297	Tap “Rebuild protection” to set up the family filter, then confirm on the phone with the code you wrote down. Your data will be preserved.
+298	Choose “Change protection code” in Sitr. Write the new code on paper, then enter the previous and new codes on the phone.
+299	Open “Review device management” in Sitr and use your code to confirm removal of the previous administrator's restriction.
+300	A third-party VPN may bypass blocking. Disconnect it and check again in Sitr on your regular network.
+301	Review the issue in Sitr. Don't rely on blocking until the test passes.
+302	Choose “Turn on website blocking” on the phone and wait for the browsing and blocking tests.
+303	Couldn't confirm the filter connection. Check your internet connection and try again. If you can't browse, choose “Review device management”, then “Lift Sitr restrictions with code”.
+304	Sitr is checking the network. Wait for the result.
+305	Open Sitr and tap “Check protection” on your current network.
+306	We recorded your confirmation for this session only. Check blocking in Sitr after disconnecting.
+307	Finishing phone setup
+308	Phone setup complete
+309	Check USB debugging
+310	Opening confirmation on the phone
+311	Review keyword filter
+312	Protection check passed
+313	Monitoring session ended
+314	Verifying on the phone
+315	Live monitoring stopped
+316	Review protection settings
+317	You confirmed the debugging status. It wasn't checked automatically.
+318	Disconnection alone doesn't confirm debugging is off.
+319	Enter the code only on your phone.
+320	Sitr will try to turn off USB debugging once setup is complete.
+321	Couldn't verify Google's tools. Choose the official Platform-Tools package for Windows.
+322	The tools package is incomplete or unsafe. Choose the original ZIP file from Google.
+323	Select adb.exe or the Platform-Tools ZIP file.
+324	Couldn't open the tools. Choose a valid local file from Google.
+325	Choose a file on a local drive.
+326	The saved tools folder is unsafe. Choose another copy from Google.
+327	Prepare phone
+328	Review request
+329	Verify protection
+330	4
+331	Scroll to read the device details and alerts before approving.
+332	Learn more
+333	Protection assistant
+334	Phone protection
+335	Computer protection
+336	Install or update Sitr on Android
+337	Turn on Sitr filtering on Windows
+338	4 steps
+339	3 steps
+340	Connect your phone by cable or Wi-Fi, then review the installation or update request.
+341	Check your Windows settings, choose the protection to add and test blocking.
+342	Assistant version
+343	Which device do you want to protect?
+344	You'll review and approve the settings before installation.
+345	Setup complete
+346	Phone   •
+347	/4
+348	, current step
+349	, reviewed
+350	Choose a cable or wireless connection and follow the steps on your phone.
+351	We'll identify your phone and check Sitr's version and device management permissions.
+352	Verify the phone and the requested action before approving.
+353	Finish setting up protection on the phone and verify the result before disconnecting.
+354	We'll show your current blocking settings in Windows and your browsers.
+355	Choose what to add and review how the settings will affect your computer before installing.
+356	Test website blocking and SafeSearch, then try your browser.
+357	Sitr   |   Phone and computer protection
+358	Choose device
+359	Image search with Sitr
+360	Wait for the operation to finish before closing the window.
+361	Review the device details and alerts above before approving.
+362	Review the details and approve if this is the right device.
+363	Scroll to review the remaining details before approving.
+364	Retry
+365	Go back
+366	Drivers
+367	Show pairing code
+368	6-digit code
+369	My phone is paired
+370	Couldn't open the browser. Check your default browser settings in Windows.
+371	The image source list is unavailable.
+372	The image source list is invalid.
+373	The image source list is empty.
+374	The search list is missing from Sitr Assistant.
+375	The search list is incomplete.
+376	The image screening list is incomplete.
+377	Empty search query.
+378	Invalid number of search queries. Browser policies weren't prepared.
+379	Couldn't confirm DNS was restored. We kept the service running to avoid losing connectivity.
+380	Service settings changed. Check again first.
+381	The local Sitr service didn't start.
+382	Blocking and SafeSearch tests failed. We rolled back the triple check.
+383	Found an existing DNS policy. Check again.
+384	DNS and SafeSearch tests failed. We removed the new Sitr rule.
+385	Protection stays on after you close the assistant. Sitr doesn't let you turn it off in the app.
+386	Install SitrFamilyDNS, start it with Windows and route public DNS through it. The service sends encrypted domain names to CleanBrowsing, Cloudflare Family and AdGuard Family. Ads and trackers may be blocked. Browsing may stop if the service stops. Private DNS exceptions will stay in place.
+387	Sitr will install the selected protection for all users of this computer and keep other administrator policies in place.
+388	• Route public DNS to CleanBrowsing Family. Domain names may be sent unencrypted.
+389	• Enforce SafeSearch on Google and Bing where available and use system DNS in Brave, Chrome and Edge.
+390	• Add missing keyword rules in Brave, Chrome and Edge and update existing Sitr rules.
+391	• Turn on Moderate Restricted Mode for YouTube in Brave, Chrome and Edge.
+392	Sitr  •  Computer protection
+393	Continue?
+394	Couldn't complete the change. Review the service and policy status on the Computer protection page.
+395	Sitr Images
+396	Couldn't open the Sitr gallery. Make sure Microsoft Edge WebView2 Runtime is installed and up to date.
+397	Open Sitr without administrator privileges to use the image gallery.
+398	Close
+399	Preparing image screening on this computer…
+400	Couldn't confirm Windows applied Sitr's filter. Review protection status.
+401	Couldn't remove Sitr's rule. Review protection status.
+402	Couldn't confirm the triple filter is running on Windows.
+403	Triple filter settings weren't fully restored. Keep the Sitr service running.
+404	Couldn't read the Windows domain name policy.
+405	Couldn't confirm that Sitr's local rule matches.
+406	Wait for the domain name policy update to finish and try again.
+407	Windows took too long to respond. Check protection status again.
+408	Couldn't verify the Windows domain name policy or carry out the request safely.
+409	Check computer
+410	Choose protection
+411	Working on this computer
+412	With Windows administrator approval
+413	Computer   •
+414	of 3   •
+415	Checking your computer
+416	Reviewing protection status
+417	Checking Windows settings and search rules in Brave, Chrome and Edge.
+418	Couldn't check the computer
+419	Couldn't read the settings. Check Windows permissions and try again.
+420	Confirm installation
+421	Review the Windows prompt and protection details in the Sitr window before approving.
+422	Installation didn't start. Protection settings are unchanged.
+423	Couldn't get Windows administrator permission. Installation didn't start.
+424	Another protection request is in progress. Wait for it to finish.
+425	Installation incomplete. Review the status below before trying again.
+426	Blocking and SafeSearch tests passed with the triple check.
+427	Reopen your browsers to apply the new rules, then test your browser.
+428	Website blocking and SafeSearch tests passed.
+429	Testing website blocking
+430	Checking browsing, SafeSearch and test domain blocking without opening any pages.
+431	Website blocking and Google SafeSearch tests passed over DNS.
+432	Couldn't verify both blocking and SafeSearch. Check your connection and test again.
+433	Keywords
+434	1,000 rules
+435	Update available
+436	Not configured
+437	Incomplete list
+438	Test
+439	Couldn't open
+440	for testing.
+441	We'll open a safe test query. An administrator block message means the test passed. If results appear, reopen your browser and try again.
+442	Search with Sitr
+443	Keyword screening
+444	Sitr checks your query on this computer before sending it to your chosen search engine.
+445	Search query
+446	Sitr checks images only in the gallery. Screening can make mistakes.
+447	Opens Google in your browser. The search engine may save your query.
+448	Enter a search query.
+449	Sitr blocked this query before sending it. Try a different search.
+450	Screened Bing images
+451	Image screening
+452	Sitr reviews each image's source and description and checks the image on your computer. If the check fails, the image stays hidden.
+453	Google Search
+454	Sitr checks your query, then opens the results in an external browser.
+455	Press Enter to search for screened images.
+456	Computer check results
+457	All Windows users
+458	Website filter
+459	Couldn't check DNS
+460	Triple check active
+461	Triple check needs review
+462	Existing DNS policy
+463	Sitr family filter
+464	Available to install
+465	The triple check service starts with Windows and checks domain names over HTTPS.
+466	DNS checks website names. Test blocking to make sure the filter responds on your network.
+467	SafeSearch
+468	Saved
+469	Different existing policy
+470	Browsers enforce SafeSearch on Google and Bing where available.
+471	Some rules are missing
+472	The rules cover direct search links in Brave, Chrome and Edge. Results that change within a page may get through.
+473	YouTube restrictions
+474	Optional
+475	Enforces Moderate Restricted Mode in browsers even when YouTube is exempt from the website filter.
+476	We'll keep other browser policies in place. Some websites may remain accessible.
+477	Couldn't check DNS. You can still configure browsers separately.
+478	Couldn't confirm the triple check is working. Check again. If the problem persists, contact your Windows administrator.
+479	We won't replace a DNS rule or service whose ownership we can't verify.
+480	Some websites may bypass screening due to DNS exceptions (
+481	Domain names are sent encrypted to CleanBrowsing, Cloudflare Family and AdGuard Family.
+482	Complete protection setup
+483	Review update
+484	Test website blocking
+485	Test websites
+486	We check test domain blocking and SafeSearch over DNS without opening pages. Use the browser button to test keywords.
+487	More options
+488	Check settings again
+489	Choose a browser to test keywords. A block message means the test passed.
+490	The website test doesn't cover search keywords.
+491	We haven't changed your computer settings.
+492	Changes apply to all Windows users.
+493	Family filter via CleanBrowsing Family
+494	Routes DNS to the family filter in Windows. Domain names may be sent unencrypted.
+495	Install family filter
+496	Domain names may be sent unencrypted.
+497	Update search keyword filter
+498	Search keyword filter
+499	Blocks 321 phrases in Google and Bing search links. Image screening is only available in Sitr.
+500	Update keyword filter
+501	Install keyword filter
+502	SafeSearch via Windows DNS
+503	Turns on SafeSearch in Brave, Chrome and Edge and uses Windows DNS settings.
+504	Install SafeSearch
+505	YouTube restrictions  •  Optional
+506	Enforces Moderate Restricted Mode in browsers even when YouTube is exempt from DNS filtering.
+507	Install YouTube restrictions
+508	Install selected
+509	The triple check is optional and independent
+510	A service that starts with Windows and sends encrypted domain names to CleanBrowsing, Cloudflare Family and AdGuard Family. It may also block ads.
+511	Install triple check
+512	Some rules may not apply to an Edge profile linked to a Microsoft account.
+513	Administrator permission required. You can't turn off protection in the assistant.
+514	Found another service or file with the same name. We left it unchanged.
+515	Invalid Sitr service path.
+516	Service version mismatch. Ask your Windows administrator to verify the Sitr service.
+517	Couldn't confirm that all three providers were connected and the service was running. We didn't route DNS to it.
+518	Couldn't ensure the service would restart.
+519	The screening service changed. We didn't remove it.
+520	Other services depend on Sitr. We didn't stop them.
+521	Couldn't roll back the incomplete installation. Check protection again.
+522	Browser policy changed. Check again.
+523	Sitr's rule wasn't removed.
+524	Couldn't confirm the browser setting was saved.
+525	Rule update incomplete. Check protection again to verify the settings.
+526	About phone
+527	USB debugging
+528	In Settings, open “About phone”. On Samsung, open “Software information”. Tap “Build number” 7 times. If Developer options is already visible, go to the next step.
+529	Go back to Settings and open “Developer options” at the bottom of the list or under “System”. Turn on USB debugging temporarily and allow only this computer.
+530	In Settings, open “Developer options”. Turn on wireless debugging, then tap its name to see both pairing methods. Use a private network you trust.
+531	Where can I find it?
+532	Show steps for
+533	View the steps here or choose a connected, authorized phone to open the setting on it.
+534	Checking the phone connection
+535	Choose a phone
+536	We'll only open the settings page. You decide whether to turn on debugging.
+537	Open “
+538	Open setting on
+539	Show steps in phone settings
+540	Opening Settings on the phone
+541	Software information
+542	Continue on your phone
+543	Opened “
+544	” on the selected phone.
+545	On Samsung, open “Software information”.
+546	Tap “Build number” 7 times and enter your phone's unlock code if prompted.
+547	Turn on “USB debugging”, connect the data cable and authorize the trusted computer.
+548	Turn on “Wireless debugging” and tap its name.
+549	Choose the same pairing method on the phone and computer.
+550	Back to connection
+551	Can't see Developer options?
+552	Sitr won't change Developer options for you.
+553	Couldn't open the setting automatically. Follow the steps on the phone.
+554	Open Settings
+555	Choose “About phone” at the bottom of the list.
+556	You can also search Settings for “About phone”.
+557	Find “Build number”
+558	On Samsung, open “Software information” first.
+559	In English, look for Build number under Software information.
+560	Tap 7 times
+561	Enter your phone's unlock code if prompted.
+562	Tap Build number until the phone confirms developer mode is on, then go back to Settings.
+563	Next · Wireless debugging
+564	Next · USB debugging
+565	Already see Developer options? Go straight to the next step.
+566	Open “Developer options”
+567	At the bottom of Settings or under “System”.
+568	If you can't see it, select “Can't see Developer options?” at the bottom of the window.
+569	Turn on “USB debugging”
+570	You'll find it under “Debugging”.
+571	Unlock your phone and tap “Allow”, then select “Check phone” here.
+572	If there's no permission prompt, try another data cable and choose “File transfer” in the USB notification.
+573	Turn on wireless debugging
+574	Connect both devices to the same Wi-Fi network and tap the setting's name.
+575	Choose a pairing method
+576	Use the scanner in Settings or a 6-digit code.
+577	Choose “Pair device with QR code” under Wireless debugging. If using digits, keep the pairing window open on your phone.
+578	Turn on debugging temporarily and only with a computer you trust.
+579	Debugging grants extensive permissions. Only allow a computer you trust.
+580	Last step “
+581	”. Hover over the icons for details.
+582	Start in your phone's Settings. Hover over or select the icons for details.
+583	3 steps left
+584	2 steps left
+585	1 step left
+586	Last step
+587	Automatic checks stopped. Choose “Check again” to continue.
+588	Monitoring stopped. Check the connection to the same device and try again. Your approval won't carry over to another device.
+589	Checking the wireless connection
+590	Couldn't confirm the phone is connected. Pair again.
+591	Disconnecting this phone
+592	Verify disconnection
+593	Couldn't confirm disconnection. Under “Wireless debugging”, select this computer, tap “Forget” and turn off debugging.
+594	Try again
+595	Manage accounts
+596	Settings  →  Accounts and backup  →  Manage accounts
+597	Settings  →  Passwords and accounts
+598	Secure Folder
+599	Work profile
+600	Search Settings for “
+601	”. Contact the profile administrator before making changes.
+602	Virtual private network (VPN)
+603	Connections  →  More connection settings  →  VPN
+604	Network & internet  →  VPN
+605	Check your phone
+606	Open Settings manually.
+607	Checking readiness automatically
+608	We'll return to the results when the status changes. We won't install anything without your approval.
+609	Don't delete any accounts or profiles. Enrolling a new device may be a better option.
+610	Don't change settings enforced by another administrator.
+611	We check every 8 seconds for up to 10 minutes.
+612	The phone session changed. Verify the device and check again.
+613	Wireless
+614	USB cable
+615	For Android 11 or later. Use the wireless debugging scanner or a 6-digit pairing code.
+616	Connect your phone with a data cable and authorize a trusted computer.
+617	This computer
+618	Open Wireless debugging
+619	Tap its name in Developer options.
+620	Choose “Pair device with QR code”
+621	Scan the code only with the scanner in Settings.
+622	Android phone
+623	Already connected  ·
+624	Already connected via Wi-Fi
+625	Match the address  ·
+626	Match the pairing port  ·
+627	Enter code
+628	Paired phones
+629	Keep both devices on the same Wi-Fi network.
+630	Code for pairing this computer with the phone. A 6-digit code is also available.
+631	Couldn't display the code. Try pairing with digits.
+632	Choose your phone from the list.
+633	If it doesn't appear, check the network and pair again with a QR code or digits.
+634	Choose “Pair device with pairing code”
+635	Keep the digits visible and choose your phone here.
+636	Enter the 6 digits in the assistant. If the code expires, reopen the pairing window on your phone.
+637	Looking for a previously connected phone…
+638	Waiting for the QR code scan…
+639	Waiting for the pairing window to open on the phone…
+640	Verify your phone's name before checking.
+641	Pairing grants this computer debugging access.
+642	Only enter the code on a computer you trust.
+643	The pairing code expired. Display a new code when your phone is ready.
+644	Stopped searching for phones. Open the pairing window and search again.
+645	Remaining
+646	Couldn't discover phones. Check the Wi-Fi network and Android tools.
+647	Checking the network connection again…
+648	More than one phone appeared for this code. Display a new code for just one phone.
+649	Verifying the selected phone
+650	Pairing the phone with this computer
+651	Enter pairing code
+652	Keep the pairing window open on your phone.
+653	Pairing address  ·
+654	The 6 digits shown on your phone
+655	One-time code. Don't share it with anyone.
+656	Pair and check phone
+657	Enter the 6 pairing digits exactly as shown on your phone.
+658	Reconnect wirelessly
+659	Open “Wireless debugging” on the phone. If it's already connected, it will appear in the list.
+660	New QR code
+661	Search again
+662	Can't see your phone?
+663	Check Wi-Fi
+664	Use the same private network for both devices.
+665	Guest networks may prevent devices from discovering each other.
+666	Show Developer options
+667	From “About phone”
+668	Open the pairing scanner
+669	Show the 6 digits
+670	Wireless debugging, then “Pair device with QR code”
+671	Wireless debugging, then “Pair device with pairing code”
+672	No shared network?
+673	Try a password-protected Windows hotspot.
+674	If your computer supports a hotspot, connect your phone to it, then return to Sitr and try again.
+675	Windows hotspot settings
+676	Open Windows Settings, go to Network & internet and choose Mobile hotspot if available.
+677	Enter phone address manually
+678	If the network blocks device discovery, use a data cable.
+679	Use cable
+680	Multiple addresses appeared for this pairing code. Display a new code and scan it with one phone.
+681	Pairing details changed. Choose your phone again or scan a new code.
+682	Couldn't match the connection to your selected phone. Turn off wireless debugging and pair again, or use a cable.
+683	Couldn't identify the secure connection address. Check the address and make sure the network allows device discovery, or use a cable.
+684	This phone is already connected. If you've finished your earlier work, select this computer on your phone, tap “Forget” and try again.
+685	Couldn't confirm pairing. Scan a new QR code with your phone.
+686	Couldn't confirm pairing. Open the pairing window on your phone and use the new code.
+687	Scan a new QR code.
+688	Close the previous connection first.
+689	Set up a wireless connection
+690	Android 11 or later  •  Connect both devices to the same private Wi-Fi network.
+691	Tap the name “Wireless debugging”
+692	Choose pairing by QR code or digits.
+693	Choose the same method here and on your phone. If using digits, keep the 6-digit code window open on your phone.
+694	Use the wireless debugging scanner. The regular camera doesn't support pairing.
+695	Setting up the wireless connection
+696	Example port
+697	Example full address
+698	Manual pairing
+699	Enter the address to select a specific phone. The network must allow device discovery.
+700	Open “Wireless debugging”
+701	Enter the “IP address & port” from this page
+702	Use a computer you trust. Debugging grants access to your phone.
+703	Continue
+704	Enter the full private network address and port as shown in the example, or use a cable.
+705	Verifying the phone address
+706	Pair this computer
+707	Tap “Pair device with pairing code”
+708	Keep the window open. Enter the digits after
+709	: followed by the pairing code.
+710	Pairing port
+711	6-digit pairing code
+712	When finished, select this computer, tap “Forget” and turn off wireless debugging.
+713	Enter only the new pairing port from the code window. It differs from the connection port.
+714	Enter the temporary 6-digit pairing code from the phone.
+715	Matching the phone and verifying permission
+716	5
+717	4 steps left
+718	One step left
+719	Can't activate from here
+720	Review activation methods
+721	Previous
+722	How will you connect your phone to the computer?
+723	Samsung
+724	Connect by cable
+725	Other activation methods
+726	Build number
+727	Open “About phone”
+728	I can see Developer options
+729	Allow the cable connection
+730	USB debugging
+731	Open Wi-Fi settings
+732	Open Developer options
+733	I've turned on wireless debugging
+734	I've turned on debugging
+735	Pair the computer with the phone
+736	Authorize the trusted computer
+737	Pair device with QR code
+738	Allow
+739	My phone appeared in the assistant
+740	Waiting for check results
+741	No recent result received. Check the phone connection, then check again in the assistant on your computer.
+742	Activation paused
+743	The assistant connected. Review the results on your computer.
+744	Check ownership again
+745	Android hasn't confirmed management access yet. Review the assistant's results.
+746	After deactivating the device administrator, you can uninstall Sitr in Settings.
+747	Uninstalling the app stops its local filter.
+748	Step 2 of 2  ·  Assignment result
+749	After Android setup
+750	Couldn't verify the Android request, Sitr's signature or device owner privileges. Sitr didn't approve completing setup.
+751	Sitr is now the device owner
+752	Sitr verified that Android assigned it as the device owner. Continuing only confirms this assignment.
+753	Open Sitr, create a protection code and keep it somewhere safe. Turn on blocking and test the network before locking system settings.
+754	Continuing won't change DNS settings, start a VPN or automatically create a protection code.
+755	I understand, continue Android setup
+756	Only use a computer you trust. You turn on debugging in your phone settings.
+757	Show Developer options
+758	Wireless connections require Android 11 or later and Wi-Fi support. Try a cable.
+759	Show all connection steps
+760	Make sure debugging is off when you're done. If you connected wirelessly, tap “Forget” for the computer.
+761	Couldn't open the page. Open Settings and follow the steps manually.
+762	Checking the filter
+763	• Fallback 443
+764	• Encrypted 853
+765	Waiting for the triple check to connect
+766	Waiting for a confirmed connection to the family filter. Browsing may stop temporarily.
+767	• Triple check
+768	• CleanBrowsing Family Filter
+769	Sitr • Local protection
+770	Sitr connection
+771	Couldn't confirm the transfer request. Make sure you have a protection code, then choose “Check ownership again”.
+772	Couldn't save your consent on this device. Try again.
+773	Sitr received a management transfer notification while your consent was valid.
+774	Android confirmed the management transfer, but we couldn't match it to a prior request on this device. Review restrictions before changing them.
+775	Sitr was registered as the device administrator during initial setup.
+776	Sitr Assistant on Windows verified device ownership.
+777	Device management confirmed. Check protection in Sitr to make sure blocking works.
+778	Step 1 of 2  ·  Choose management
+779	What does full management mean?
+780	Couldn't verify Sitr's version or the device administrator's identity. Sitr didn't send a selection to Android.
+781	Android didn't offer full management for this device. Sitr won't create a work profile instead.
+782	Full device management
+783	Continue only if you own this device or have the owner's permission to manage it fully.
+784	Device management lets Sitr lock network settings and prevent standard uninstallation. Removing management later may require wiping the device.
+785	After you approve, Sitr will verify its administrator status. Once setup is complete, open Sitr to create a protection code, turn on blocking and test it.
+786	I agree to let Sitr fully manage this device
+787	Couldn't complete setup
+788	Sitr didn't enable blocking or lock network settings at this step. If Android blocked enrollment, contact your organization's administrator.
+789	Sitr  ·  Android setup
+790	Protection status
+791	If you cancel after setup starts, Android may ask you to wipe the device. Read the system message before deciding.
+792	Return to the setup wizard without approving
+793	Couldn't start image screening. Images remain hidden.
+794	Protection details
+795	DNS settings
+796	App protection
+797	Network check
+798	Check protection
+799	Search with Sitr • Image screening
+800	Triple check
+801	Fallback connection
+802	Review device management
+803	Protection code changed.
+804	Test for blocking bypasses
+805	Enable network alerts
+806	Getting started
+807	Privacy and protection limits
+808	End Sitr management
+809	Sitr  •  Version
+810	How does blocking work?
+811	In standard mode, Android sends encrypted website names to CleanBrowsing via Private DNS. Sitr doesn't save your browsing history.
+812	When enabled, app connections go through a local VPN. Encrypted DNS queries go to the family filter on port 853 or over HTTPS on port 443. Sitr doesn't send your connection content to a VPN server. Android may use mobile data if Wi-Fi is unavailable.
+813	Optional triple check
+814	Sitr also queries Cloudflare Family and AdGuard Family about domain names over HTTPS. It keeps decisions in memory for 30 seconds without recording browsing history. It doesn't read search text from encrypted connections.
+815	Optional keyword filter
+816	Choose which of Brave, Chrome and Edge receive rules. Sitr doesn't monitor your screen or keyboard. “Search with Sitr” checks the query on your phone first.
+817	When you choose Bing images, Bing receives approved queries and may retain them. Sitr compares each image source against a local domain list and checks the description and thumbnail on your phone. Classification can make mistakes and only covers Sitr Images.
+818	What does the check verify?
+819	We test blocking on a safe domain, Google SafeSearch and YouTube Moderate Restricted Mode. We request small files from Google and Mozilla to check that browsing works. The basic test doesn't verify every additional provider's response or whether keyword rules apply. Test each browser under “Search keyword filter”.
+820	What are the limits of blocking?
+821	Some apps can use their own DNS or a VPN to bypass blocking.
+822	If you lose internet access
+823	Open Network check. Sitr checks Wi-Fi even when you're using mobile data. If it can't verify the filter on either connection, try a trusted network.
+824	How do I turn off protection?
+825	Choose “Review device management”, then “Lift Sitr restrictions with code”. To end device ownership, choose “End Sitr management”. There's no master code or remote recovery.
+826	Standard administrator
+827	Unmanaged
+828	Now
+829	1 minute ago
+830	2 minutes ago
+831	About
+832	minutes ago
+833	Local Sitr connection
+834	We detected a way around blocking
+835	Verifying…
+836	Couldn't verify Sitr's identity
+837	Protection is off
+838	Review previous restrictions
+839	Create your protection code
+840	Finish updating protection
+841	Review device protection
+842	Finish setting up Sitr
+843	Checking protection after the update
+844	Checking protection
+845	Website blocking is on
+846	The check found an issue
+847	Protection unconfirmed
+848	An encrypted request reached another server and returned the test domain's address. Some apps may bypass the filter.
+849	Keep Sitr open while we verify the settings.
+850	Check the signed version before continuing activation.
+851	Sitr needs full device management to block pornographic websites and lock settings. Review the activation methods.
+852	You'll need the code to change or turn off protection. Keep it somewhere safe before continuing.
+853	The previous device administrator still restricts DNS settings. Review the restriction before starting Sitr.
+854	Couldn't verify the code record. Review device management without clearing data.
+855	Android is still selecting Sitr's previous connection. Confirm with your code to remove it and enable blocking on your regular network.
+856	Found saved settings from the previous version. Confirm with your code to set up website blocking on your regular network.
+857	The previous filter is still configured. Choose “Rebuild protection” and confirm with your code to enable the family filter and YouTube restrictions.
+858	Couldn't fully verify the fallback connection. Verify again with your code or review device management.
+859	Review Sitr's settings and restore missing restrictions with the code you wrote down. Device management and your data will stay unchanged.
+860	Sitr will set up the family filter and test browsing and blocking before locking DNS settings.
+861	Connect to Wi-Fi or turn on mobile data and check again.
+862	Couldn't confirm the local filter connection. Browsing may stop until Sitr reaches the family filter server. Check your network.
+863	A third-party VPN may bypass the filter. Disconnect it and check again.
+864	Finish signing in to the network and check again.
+865	Android couldn't confirm the encrypted connection. Review the Wi-Fi test results or try another network.
+866	Check your protection code on the phone before relying on blocking.
+867	Couldn't track network changes. Reopen Sitr and check protection again.
+868	Checking blocking, SafeSearch and internet access without opening any blocked content.
+869	Update check complete. You can rebuild protection if needed.
+870	Network check result only
+871	Checking the network without turning on protection…
+872	No internet connection.
+873	On Android 10, Sitr prevents uninstallation but may not prevent force stops or data deletion.
+874	Device status
+875	Identity unconfirmed
+876	Limited access
+877	Not activated
+878	Possible bypass
+879	Check passed
+880	Review check
+881	DNS settings locked
+882	Off
+883	Previous filter
+884	Local filter locked
+885	Locked
+886	Previous setting
+887	Previous restriction
+888	Unlocked
+889	Prevent uninstall and force stop
+890	Prevent uninstall only
+891	Incomplete
+892	In the background
+893	When Sitr opens
+894	On demand
+895	Start activating protection
+896	Create protection code
+897	Turn on website blocking
+898	Checking…
+899	Confirm code   •   Set up blocking   •   Check connection
+900	1 of 4   •   Device management   •   3 steps left
+901	2 of 4   •   Protection code   •   2 steps left
+902	3 of 4   •   Turn on protection   •   1 step left
+903	4 of 4   •   Verify protection
+904	Change protection code
+905	Checking network…
+906	Check network only
+907	Manage fallback connection
+908	Manage triple check
+909	Enable triple check
+910	Manage search keyword filter
+911	Enable search keyword filter
+912	OK
+913	Cancel
+914	Can an app bypass blocking?
+915	Sitr sends one request to Google's encrypted DNS server for the address of the safe test domain badexample.com. The provider may see your IP address if the request reaches it. We won't open the website or change settings.
+916	Run test
+917	No active network.
+918	The network changed. Check again.
+919	We detected a way around blocking
+920	No address received for the test domain
+921	A separate HTTPS connection retrieved the test domain's address. Some apps can bypass the filter.
+922	Google's server may be blocked or unavailable. This result doesn't prove that all bypasses are blocked.
+923	Confirm consent to transfer
+924	Your consent is stored locally for 15 minutes. You may not be able to switch back to the previous administrator.
+925	The time limit expired or management status changed. Check ownership again.
+926	Couldn't open Andoff. Reopen the activation guide to review the component and continue manually.
+927	Lift Sitr restrictions
+928	The network and app locks will be lifted and network checks will stop. Sitr will remain the device administrator until you choose “End Sitr management”.
+929	Restrictions lifted. Sitr remains the device owner.
+930	The connection setting will stay on Automatic after unlocking.
+931	Keyword filter is off
+932	Sitr rules are missing from Android
+933	Rules need updating
+934	Rules match in Android
+935	Another blocking policy exists
+936	Couldn't check rules
+937	Keyword filter in
+938	The website filter alone doesn't block search keywords. Choose a browser, enable its rules with your code and test blocking.
+939	•  Not installed or disabled
+940	Rules saved, browser unavailable
+941	The rules don't cover the Google app, Samsung Internet or other browsers. Choose “Search with Sitr” to check queries on your phone.
+942	The rules block specific phrases in Google and Bing search links. Results that change within a page may still appear. Sitr doesn't check the images themselves.
+943	Update rules with your code to block searches for hot on its own. Phrases like hot weather will still be allowed.
+944	Couldn't find the rules Sitr saved. Reapply them with your code.
+945	Sitr won't change the existing blocklist. Review browser policies.
+946	Reopen this screen to try again.
+947	Sitr verified 1,000 rules in Android. Test how the browser responds in a new tab.
+948	Test keyword blocking
+949	Enable rules
+950	Update rules
+951	Reapply rules
+952	with code
+953	Browser unavailable. Install or enable it and check again.
+954	Turn off filter with code
+955	Turn off filter
+956	Sitr will save search phrase blocking rules for this browser only. Some harmless phrases may be blocked.
+957	Sitr will remove its rules from this browser only. Other browsers' rules and website filtering will stay unchanged.
+958	in
+959	Search rule status changed. Review the rules again.
+960	We turned off the keyword filter in
+961	only.
+962	Sitr sends encrypted domain names to CleanBrowsing, Cloudflare Family and AdGuard Family. If any provider explicitly blocks a domain, Sitr blocks it. Ads and trackers may also be blocked.
+963	CleanBrowsing still provides DNS answers and SafeSearch. If an additional provider is slow, the main filter keeps working. If the main filter is unavailable, browsing may stop. This option doesn't screen images within pages.
+964	Turn off triple check
+965	Connection privacy
+966	If the connection fails
+967	Turn off with code
+968	Turning off the triple check leaves the local connection and CleanBrowsing filter on.
+969	Turn off with code
+970	Enable with code
+971	We didn't change your server. This mode requires Automatic DNS or the CleanBrowsing Family server.
+972	Triple check and fallback connection
+973	Encrypted fallback connection
+974	Domain screening
+975	Same family filter
+976	Sitr checks blocking, SafeSearch and YouTube restrictions. If port 853 is unavailable, it switches to HTTPS on port 443 and retries the first connection later.
+977	Consent to an always-on local VPN
+978	App connections pass through Sitr on your phone.
+979	Website names are sent encrypted to CleanBrowsing.
+980	We don't send your browsing activity to a VPN server or keep a log.
+981	Connection lock
+982	Sitr locks VPN and DNS settings and prevents app removal and force stops. Once the lock is confirmed, it sets Private DNS to “Automatic” so Android uses the local resolver. If the filter stops, internet access may be unavailable until it reconnects or you unlock the phone after restarting.
+983	Before you continue
+984	You can't run another VPN at the same time. Android exempts some system services from the lock, and apps may use their own servers. Charges may apply if your phone switches to mobile data.
+985	Control with your code
+986	To turn off this mode and lift restrictions, choose “Review device management”, then “Lift Sitr restrictions with code”. Keep your code off the phone.
+987	Verify again with code
+988	Agree and continue with code
+989	Confirm triple check and fallback connection
+990	Confirm fallback connection
+991	Checking both filter connections and the connection lock. This may take about a minute.
+992	Sitr couldn't read the connection setting safely. Nothing changed. Try again.
+993	Sitr will replace the previous filter with CleanBrowsing Family and save the original connection setting for when you unlock it.
+994	Sitr will remove any remaining connection from the old version and set up CleanBrowsing Family on your regular network. It won't restart the VPN.
+995	Sitr checks the CleanBrowsing Family server, DNS settings lock and app protection. It restores missing restrictions and leaves working settings unchanged.
+996	What will change?
+997	What will stay the same?
+998	Sitr management, your accounts and your data will be preserved. Enter the code you wrote down only on the phone.
+999	Before confirming success
+1000	We'll test browsing and blocking. If the server is unreachable, browsing may stop. Try another network or lift restrictions with your code.
+1001	Continue with code
+1002	Your previous server will be saved on the phone and restored when you unlock settings.
+1003	If settings are unlocked or setup can't finish, the mode will switch to Automatic instead of Off.
+1004	Before turning on website blocking
+1005	Your regular network
+1006	Your phone will use Wi-Fi or mobile data directly, without a tunnel or a change to your IP address.
+1007	Website blocking
+1008	Sitr sets Private DNS to CleanBrowsing Family. The filter receives encrypted website names.
+1009	Apps using a VPN or their own DNS may bypass it.
+1010	Settings lock
+1011	Once the test passes, Sitr locks DNS settings and prevents uninstallation. Android 10 may still allow force stops or data deletion.
+1012	Once the test passes, Sitr locks DNS settings and prevents uninstallation, force stops and data deletion.
+1013	The code you wrote down
+1014	Browsing may stop if a new network blocks access to the server. Switch networks or lift restrictions with your code. Sitr can alert you if you allow notifications.
+1015	Agree and continue
+1016	Confirm protection rebuild
+1017	Confirm website blocking
+1018	Activation status changed. Try again.
+1019	Permission expired. Activate again with your code.
+1020	Checking restrictions and testing browsing and blocking. Keep Sitr open.
+1021	Testing browsing and blocking before locking DNS settings. Keep Sitr open.
+1022	Lift previous DNS restriction
+1023	You'll be able to change DNS unless another administrator enforces it. The current server address and other restrictions will stay the same.
+1024	Open Sitr's notification settings in Android Settings.
+1025	Monitoring didn't start. Check notification permission.
+1026	Protection will stop, and restrictions from a previous administrator may be lifted. The previous administrator won't return automatically, and enrolling again may require a new device.\n\nSitr won't erase your data. Android reserves this action for testing, and your device may reject it.
+1027	Confirm ending management
+1028	Enter your protection code to end Sitr management and stop website blocking and network checks.
+1029	Couldn't confirm Sitr management.
+1030	Sitr no longer manages this device.
+1031	Couldn't complete the request. Check management and connection status.
+1032	Both additional providers responded in the last minute
+1033	Only Cloudflare responded among the additional providers
+1034	Only AdGuard responded among the additional providers
+1035	No recent confirmation of connectivity to the additional providers
+1036	The network changed during the test. Check again.
+1037	Some DNS answers didn't arrive. Check your internet connection and try again.
+1038	An active VPN may use a different server. We can't verify blocking while it's on.
+1039	We received blocking responses but couldn't load both test pages over a secure connection. Check browsing and try again.
+1040	The phone didn't connect to the encrypted filtering server on this network. Check your connection or try another network.
+1041	Android hasn't confirmed internet access on this network. Check your connection and try again.
+1042	Finish signing in to Wi-Fi and check again.
+1043	No active network to check.
+1044	The test domain wasn't blocked on the current network. Check again.
+1045	The test domain was blocked, but we couldn't verify Google SafeSearch.
+1046	The test domain was blocked, but we couldn't verify YouTube Moderate Restricted Mode on the family filter.
+1047	The test domain was blocked. The DNS check confirmed Google SafeSearch and YouTube Moderate Restricted Mode.
+1048	Sitr component name
+1049	Sitr certificate fingerprint (SHA-256)
+1050	Android confirmed Sitr is the device owner
+1051	Review network and app restrictions. Previous administrator restrictions may still apply. Sitr doesn't remove them automatically.
+1052	Create a protection code and keep it somewhere safe. You'll need it to lift restrictions.
+1053	Existing DNS settings lock
+1054	To turn on website blocking, review the DNS server first, then lift the previous restriction with your code. The server address will stay the same.
+1055	Lift previous DNS restriction with code
+1056	Settings locked. Check protection to make sure blocking works on your network.
+1057	Rebuild protection with the code you wrote down to restore missing settings. Sitr management and phone data will be preserved.
+1058	Sitr tests website blocking on your network, then locks DNS settings with your code.
+1059	Lift Sitr restrictions with code
+1060	Transfer management from Andoff to Sitr
+1061	Sitr verified both app signatures. Andoff manages the device and is the only app that can start the transfer.
+1062	Don't uninstall Andoff or tap “Revoke”.
+1063	1. Review what will change
+1064	Andoff may unlock settings and allow factory resets. Restrictions may transfer to Sitr, and you may not be able to return to Andoff.
+1065	Continue only if you own the device and are authorized to transfer management. Stop if you rely on other restrictions.
+1066	2. Verify Sitr's identity
+1067	Verify the source of the Sitr file and match its signature fingerprint before transferring. Andoff may not display the fingerprint.
+1068	3. Complete the transfer in Andoff
+1069	In the version we tested, enable “Turn on advanced mode” in Settings if needed. Open “Protection Features”, then “General”, then “Transfer ownership”.
+1070	Read the warning and paste the component name into “Component-Name”. Verify the app name is “Sitr”, then approve and return to Sitr.
+1071	Stop if the transfer option is missing or you can't verify the identity. Standard administrator access isn't enough.
+1072	Create a protection code first
+1073	Android hasn't confirmed the transfer yet. Your consent in Sitr is valid for 15 minutes after you confirm the code. Canceling it or letting it expire won't stop a transfer started by Andoff.
+1074	Copy component and open Andoff
+1075	Cancel local consent
+1076	When you confirm with your code, Sitr will copy the component name and open Andoff. You'll decide whether to transfer there.
+1077	Confirm with code and open Andoff
+1078	Couldn't verify Andoff version
+1079	An app named Andoff manages this device. Sitr couldn't verify its signature or management component, so it won't open a transfer request. Keep current management in place.
+1080	Sitr manages only the work profile
+1081	Protecting blocking settings requires full device management. Sitr's current permissions cover only the work profile.
+1082	Set up this phone
+1083	No administrator able to transfer management from this phone was found. Sitr Assistant on Windows can check whether activation is possible without wiping your data.
+1084	If your phone has an administrator that isn't shown here, ask them to start the transfer if supported.
+1085	Another app manages this device
+1086	Only the current administrator can start the transfer if it supports transfers and verifies Sitr's signature. Match the component name and certificate fingerprint with the device administrator before approving.
+1087	Couldn't verify Sitr or device management
+1088	Make sure the original signed version is installed and device management services are available, then try again.
+1089	Setting up another device?
+1090	Generate the code here and scan it with the new device's camera during initial setup. You'll need a direct link to the signed version, and Android must accept Sitr as device administrator. Management of this phone won't change.
+1091	Set up a QR code for a new device
+1092	A random code in three groups. Write the letters and numbers from left to right.
+1093	A tip for protecting yourself
+1094	Write your protection code on paper and store it somewhere safe, away from everyday reach. Keep it off your phone so it's harder to turn off protection on impulse, but you can still get to it when needed.
+1095	I've stored my protection code somewhere safe
+1096	Confirm protection code
+1097	You already have a saved code. Choose “Change protection code”.
+1098	First enter your current code from the paper. A new code won't appear until it's verified.
+1099	Take the time to write the code on paper. Don't take a screenshot.
+1100	Write all 12 characters from left to right. The code will disappear when you continue or leave the app.
+1101	You have 3 minutes to confirm the new code. Your current code stays valid until you save.
+1102	The code won't be saved until you enter it from the paper. There's no recovery code.
+1103	Enter the code you wrote down
+1104	Enter 12 characters without spaces. Lowercase English letters automatically become uppercase.
+1105	Current code
+1106	New code from the paper
+1107	Protection code from the paper
+1108	Verify code
+1109	Hide code and continue
+1110	Confirm and continue
+1111	Confirm
+1112	Write the code on paper first, then confirm you've stored it somewhere safe.
+1113	Save code
+1114	Enter your current code without spaces. Previous numeric codes still work.
+1115	The code doesn't match the one Sitr showed. Check the paper and try again.
+1116	Confirm you've stored the code somewhere safe.
+1117	Update the protection code first.
+1118	Couldn't verify the code.
+1119	Couldn't verify the code on this device.
+1120	New protection code
+1121	Permission to change the code expired. Enter your current code again.
+1122	Couldn't accept this code. Cancel and request a new random code.
+1123	You already have a saved code. Choose “Change protection code” to change it.
+1124	The codes are identical. Cancel and request a new code.
+1125	Couldn't update the attempt count. Try again.
+1126	Couldn't save the code. Try again.
+1127	Couldn't update the waiting period. Try again later.
+1128	Couldn't read the protection code.
+1129	Create a protection code first.
+1130	Try again in
+1131	seconds.
+1132	Couldn't save the attempt count.
+1133	Incorrect code.
+1134	Check the code and try again.
+1135	Finish setting up the fallback connection and verify its lock first.
+1136	Couldn't save the triple check preference.
+1137	Finish setting up protection before changing the search filter.
+1138	The fallback connection requires Android 11, Sitr management and a protection code.
+1139	Protection status changed. Check again and resubmit your request.
+1140	Couldn't confirm the connection lock. Review Sitr management before reactivating.
+1141	The device's server changed. Sitr won't replace it.
+1142	Finish setting up your current Sitr protection first.
+1143	This option requires Automatic DNS or the current family server. We haven't changed your provider.
+1144	A VPN or restriction is already in place. Sitr won't replace it.
+1145	Couldn't verify the filter on ports 853 and 443 over a stable connection. Protection is unchanged.
+1146	The network or settings changed. Try again.
+1147	Android didn't confirm the protection locks.
+1148	Couldn't save connection status.
+1149	Connection settings changed before activation.
+1150	Couldn't restore the previous DNS mode. Review Sitr management.
+1151	Couldn't verify the always-on VPN and blocking of connections outside it.
+1152	The local family filter connection isn't ready. Check the network and try again.
+1153	Couldn't use Sitr's local resolver. Check connection settings.
+1154	Couldn't verify connection protection. Try again with your code.
+1155	Browsing and blocking didn't both pass. Check the fallback connection again or review device management with your code.
+1156	Couldn't process the request in the background. Try again.
+1157	Enable device management first. This option requires Sitr to be the device owner.
+1158	Couldn't save device management changes. Try again.
+1159	Couldn't record the restriction removal. Check management status and try again.
+1160	Couldn't allow force stops and data deletion for Sitr. Review device management restrictions.
+1161	This setting is already locked. Sitr won't change the existing restriction.
+1162	Lift previous Sitr restrictions with your code before reactivating.
+1163	Review Sitr management to finish restoring network settings.
+1164	The previous operation didn't finish. Review device management before continuing.
+1165	Sitr found no previous DNS restriction matching the blocking settings.
+1166	The DNS settings lock changed. Review settings before continuing.
+1167	Android didn't confirm app protection.
+1168	Couldn't save the previous DNS lock settings.
+1169	Sitr found no previous DNS restriction it could lift.
+1170	Couldn't lift the previous DNS restriction. Review device management.
+1171	Activate again and approve the filtering server setup.
+1172	Android didn't confirm removal of the previous connection lock. Try again with your code.
+1173	Couldn't lift the previous restriction. Try again with your code.
+1174	Couldn't record the switch to DNS protection.
+1175	The connection setting changed during activation. Try again.
+1176	Couldn't save the previous connection setting.
+1177	Couldn't connect to the encrypted filtering server. This network may block it. Try another network.
+1178	Android didn't confirm the filtering server setup. We didn't enable the lock.
+1179	Browsing and blocking didn't both pass. Check the network and try again.
+1180	Android didn't confirm the DNS lock and app protection.
+1181	Device settings changed during the check. Try again.
+1182	Couldn't record completion of family filter setup. Try again.
+1183	Management status changed. Activate again in Sitr.
+1184	Connection settings changed. Activate again.
+1185	Temporarily disconnect the third-party VPN to test the phone's regular network.
+1186	DNS settings are already restricted. Review device management.
+1187	Another VPN exists. We left its settings unchanged.
+1188	Check the fallback connection again from the Sitr screen.
+1189	No previous Sitr settings remain. Review device management.
+1190	Connection settings changed. Confirm the rebuild again.
+1191	Another VPN is connected or the lock is unconfirmed. Check your connection and try again.
+1192	There's an existing DNS restriction outside Sitr's control. Review device management.
+1193	The DNS server changed outside Sitr. Review device management before reactivating.
+1194	Make sure the phone is on a regular network, then rebuild protection.
+1195	The DNS restriction changed during the rebuild. Review device management.
+1196	Connection restoration incomplete. Review device management and try again with your code.
+1197	Activation incomplete. Some restrictions may remain. Open “Review device management” and choose “Lift Sitr restrictions with code”.
+1198	Couldn't save the request to lift restrictions. Try again.
+1199	Couldn't lift the restriction on network settings. Try again.
+1200	Couldn't allow Sitr to be uninstalled. Review device management restrictions.
+1201	Couldn't save the result of lifting restrictions. Try again.
+1202	Couldn't reset Private DNS to “Automatic”. Try again.
+1203	Couldn't restore the previous network server. Check your internet connection and try again.
+1204	Review the previous DNS restriction and lift it with your code in a separate step before ending Sitr management.
+1205	Android didn't allow Sitr management to end. Sitr remains the device owner.
+1206	The link redirects. Enter the final APK file address directly.
+1207	The server requires download permission. The Android setup wizard needs a public link that doesn't require sign-in.
+1208	File not found on the server. Check the file name and path.
+1209	The server returned an incomplete file. Check the hosting settings.
+1210	This link points to a web page. Use a direct download link to the APK file.
+1211	File size differs. Use the same APK file you used to install Sitr here.
+1212	The server recompresses the file. Configure it to serve the original APK file directly.
+1213	Couldn't verify Sitr's signature or the device administrator's identity. This version can't generate a code.
+1214	We haven't checked the link yet. The download starts only after you approve.
+1215	QR code for a new device
+1216	Display the code here and scan it with the new phone during initial setup. This phone's settings will stay unchanged.
+1217	Check enrollment eligibility
+1218	Use a test device with no data and the owner's consent to full management. Don't reset your personal phone.
+1219	Google blocks enterprise enrollment with an unapproved administrator. We haven't confirmed Sitr's approval. Verify it before scanning the code.
+1220	On Samsung, use the Android setup wizard. Knox Mobile Enrollment requires a separate code from the organization.
+1221	Prepare the installation link
+1222	Paste an HTTPS link to the signed version of Sitr installed here. It must end in .apk and download the same file directly, without sign-in or redirects.
+1223	Sitr doesn't upload any files. Anyone who scans the code can see the link. Keep personal data and access tokens out of it.
+1224	Direct download link
+1225	Review link
+1226	Stop verification
+1227	Verification stopped. No code generated.
+1228	Paste the link again to verify it. We didn't save the link or code.
+1229	Scan the code with the new phone
+1230	Tap the same spot on the welcome screen 6 times. Connect to Wi-Fi if prompted and point the camera at the code.
+1231	Welcome  ·  6 taps
+1232	The code asks to keep system apps enabled. Support varies by device.
+1233	Don't replace the file on the server. If it changes, Android may ask you to wipe the test device.
+1234	Make sure the full management request names Sitr. If Android blocks installation, stop and contact your organization's administrator.
+1235	After setup, open Sitr and create your protection code, then turn on blocking and test it.
+1236	Step
+1237	of 3,
+1238	Installed version
+1239	The installation file must match exactly
+1240	Allow downloading the file for verification?
+1241	Sitr will connect to the server
+1242	. The server will see your IP address and the file path.
+1243	Sitr compares the SHA-256 fingerprints of both files in memory without saving or installing the file. Sitr rejects redirects.
+1244	Matching files don't guarantee Google approval or successful enrollment.
+1245	Download and check
+1246	Checking the signature and comparing files…
+1247	Verification timed out. No code generated.
+1248	This version is split across several files. The code requires a single APK file.
+1249	Couldn't read the installed APK file. A single file of up to 64 MB is required.
+1250	Couldn't download the entire file. Check your network and the link, then try again.
+1251	The file doesn't match the Sitr version installed here. No code generated.
+1252	Couldn't generate the code. Check the link and try again.
+1253	Both file fingerprints match. The code is ready. Device enrollment hasn't started yet.
+1254	Couldn't establish a secure connection to the server. Check the website certificate.
+1255	The server timed out. No code generated.
+1256	Verification stopped when you left the page. Run it again if needed.
+1257	The code was hidden when you left the page. Verify again to display it.
+1258	QR code to set up Sitr on a new test device
+1259	No network available
+1260	Wi-Fi
+1261	Mobile data
+1262	Current network
+1263	The test found a blocking issue
+1264	Blocking test passed
+1265	Couldn't confirm blocking
+1266	Couldn't prepare the search list within the browser's limits.
+1267	Couldn't process the browser request in the background.
+1268	Couldn't verify that Sitr manages the device.
+1269	Configuring search requires Sitr to be a trusted device owner.
+1270	Couldn't save search filter status. Try again.
+1271	Couldn't read settings for
+1272	. Try again.
+1273	Couldn't save settings for
+1274	. Review device management.
+1275	Install
+1276	and enable it first.
+1277	Another blocking policy exists in
+1278	. Sitr left it unchanged.
+1279	Android didn't confirm that search rules were saved in
+1280	Some rules may remain in
+1281	. Check again with your code.
+1282	Android didn't confirm removal of the filter for
+1283	. Try again with your code.
+1284	We'll open an image search with a safe test query in
+1285	. “Blocked by your administrator” confirms the link was blocked. To test private browsing, copy the link into a new private tab. If results appear, restart your browser and test again.
+1286	Test filter for
+1287	Copy link
+1288	Open test
+1289	Sitr checks your query first. Choose Bing images to screen each image on your phone before displaying it, or open Google Search in your browser.
+1290	Enter your search query
+1291	Your chosen search engine receives the query and may save it. Image screening only works in Sitr and can make mistakes.
+1292	Couldn't open the browser. Make sure it's available and try again.
+1293	Blocking alerts
+1294	Sitr • Network check
+1295	Checking blocking on this network.
+1296	Checking blocking
+1297	Local Sitr connection unconfirmed
+1298	Some apps may bypass blocking.
+1299	Couldn't monitor some changes.
+1300	Sitr •
+1301	Sitr • Check Wi-Fi connection
+1302	Last alert •
+1303	You're using mobile data. Charges may apply.
+1304	Wi-Fi couldn't reach Sitr's filter on port 853. The encrypted test passed on port 443.
+1305	Turn on “Fallback connection” to let apps use it.
+1306	Ask your network administrator to allow the family filter on TCP port 853.
+1307	Couldn't verify the family filter over Wi-Fi on port 853 or 443. Try a trusted network and check again.
+1308	The filtering server responded on port 853. Android hasn't confirmed internet access over Wi-Fi yet.
+1309	Use a direct HTTPS link to an .apk file on a public domain, without parameters or login details.
+1310	Triple check • %1$s
+1311	Sitr uses full device management to lock network settings and protect the app. Standard administrator access isn't enough.
+1312	Skip guide
+1313	Next
+1314	View activation methods
+1315	Continue setup
+1316	Step %1$s of 4
+1317	Welcome to Sitr
+1318	Sitr's family filter blocks pornographic and harmful websites and enforces SafeSearch. It can't guarantee blocking all pornographic content in social media apps.
+1319	CleanBrowsing Family Filter
+1320	Blocks pornographic and harmful websites and known phishing and proxy sites. It may block entire sites that mix general and adult content.
+1321	Enforces SafeSearch on Google and Bing and Moderate Restricted Mode on YouTube. Some videos and comments may be hidden.
+1322	Blocking works at the website level. It can't guarantee blocking all pornographic content in social media apps. It doesn't screen individual images or posts.
+1323	Private DNS guide
+1324	Sitr configures the filter automatically during activation. If “Rebuild protection” appears after an update, confirm with the code you wrote down.
+1325	Manual setup on Android
+1326	1. Copy the server name below.
+1327	2. Search Settings for “Private DNS”. On Samsung, open “Connections”, then “More connection settings”.
+1328	3. Choose “Private DNS provider hostname”, paste the name and tap “Save”.
+1329	Manual setup doesn't lock settings. If Sitr locked the option, use “Rebuild protection” on the home screen.
+1330	Copy DNS address
+1331	Server name copied
+1332	Couldn't copy. Select the server name and copy it manually.
+1333	Installing the app alone doesn't enable protection. We'll explain what you need before you begin.
+1334	You can open “Getting started” from the home screen anytime without changing your settings.
+1335	Who manages your device?
+1336	Sitr needs full phone management to lock blocking settings. The standard permissions screen can't grant this access.
+1337	On your current phone, use the Windows assistant or transfer management from the current administrator if supported. For a new device, you can set up a QR code.
+1338	Another app manages this phone. After the guide, check whether you can transfer management from the phone before using a computer. Don't remove the current administrator.
+1339	Set up connection
+1340	Activate from Windows
+1341	Open Sitr-Activator.exe on a computer you trust. Choose how to connect this phone.
+1342	Accounts or work profiles may prevent activation. Don't delete your data or reset your phone.
+1343	An additional profile on this phone may prevent activation. Leave it in place so the assistant can check readiness.
+1344	From “About phone”, open “Software information”. Tap “Build number” 7 times in a row. Confirm your screen lock if prompted, then return to Sitr.
+1345	In “About phone”, tap “Build number” 7 times in a row. You may find it under “Software information”. Confirm your screen lock if prompted, then return to Sitr.
+1346	In “Developer options”, temporarily enable “USB debugging”, then return to Sitr. Leave the other options unchanged.
+1347	On the computer, choose “Phone protection”, then “USB cable”. Connect a data cable and unlock your phone. Match the computer fingerprint if shown and tap “Allow” without selecting “Always allow”. Then select “Check phone” on the computer.
+1348	Connect the phone and computer to the same private Wi-Fi network. In “Developer options”, temporarily enable “Wireless debugging”, then tap its name.
+1349	On the computer, choose “Phone protection”, then “Wireless”. If your phone appears under connected devices, select it directly.
+1350	Under “Wireless debugging”, choose “Pair device with QR code” and scan the pairing code in Sitr Assistant on the computer.
+1351	Or choose “6-digit code” on the computer, then “Pair device with pairing code” on the phone. Match the port, choose your phone and enter the 6 digits only in the assistant.
+1352	Check the reason in the assistant. Don't delete any accounts or profiles. After resolving the issue, choose “Check again” on the computer if it doesn't update automatically.
+1353	Verify the phone and review the result. If activation is available and you're authorized to manage the phone, read the consent statement, check the box and choose “Enable Sitr device management”.
+1354	Once the assistant finishes, turn off debugging and disconnect the cable. If you used Wi-Fi, select “Forget” for the computer under paired devices before turning off wireless debugging.
+1355	Once the assistant finishes, tap the computer's name under “Paired devices”, choose “Forget” and turn off wireless debugging. Finish setting up protection and test blocking.
+1356	Step %1$s of 5
+1357	%1$s · Android %2$s
+1358	This phone's policy blocks debugging. Ask the device administrator if management transfer is available. Don't remove accounts or work profiles.
+1359	You're in a work profile. Open Sitr from the phone owner's personal profile. Leave the work profile and its data intact.
+1360	Samsung's “Auto Blocker” may prevent a cable connection. Don't change security settings if the connection fails.
+1361	Android confirmed Sitr owns this device. This lets Sitr lock network settings and protect the app from removal.
+1362	Review blocking status on the home screen. Management access alone doesn't prove the filter works.
+1363	Save your protection code
+1364	Sitr generates a random 12-character code with numbers and uppercase English letters. Write it on paper and don't take a screenshot. Enter it from the paper to confirm. Lowercase letters automatically become uppercase. Keep the paper away from your phone.
+1365	Sitr sets Private DNS to the family filter without starting a VPN. Once you confirm the code, Sitr tests browsing and blocking before locking settings.
+1366	Make sure blocking works
+1367	Tap “Check protection” to verify browsing, blocking, SafeSearch and YouTube Moderate Restricted Mode on your network.
+1368	Some apps may bypass the filter. Use “Test for blocking bypasses” to check one encrypted connection. The test can't guarantee all routes are blocked.
+1369	Screening progress
+1370	Image results
+1371	Image screening on phone
+1372	Preparing to screen images. They stay hidden until screening is complete.
+1373	Bing thumbnails. We show only the version Sitr screened. Automated screening can make mistakes.
+1374	Enlarge screened image
+1375	No images available to screen. Try another query.
+1376	Awaiting screening
+1377	Blocked by Sitr
+1378	Screened
+1379	of
+1380	Couldn't screen images. They remain hidden. Try again.
+1381	Shown
+1382	·  Blocked
+1383	·  Couldn't screen
+1384	Couldn't load results safely. Check your connection and try again.
+1385	Image screening on computer
+1386	Language
+1387	App language
+1388	Assistant language
