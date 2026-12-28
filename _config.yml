@@ -1,0 +1,14 @@
+title: Sitr
+baseurl: "/Sitr"
+exclude:
+  - app
+  - activator
+  - README.md
+  - BUILD.md
+  - LICENSE
+  - settings.gradle
+  - gradle.properties
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor

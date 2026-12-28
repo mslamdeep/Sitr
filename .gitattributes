@@ -1,4 +1,5 @@
 * text=auto eol=lf
+*.woff2 binary
 activator/releases.csv text eol=crlf
 app/src/main/assets/vision/vision.js linguist-vendored
 app/src/main/assets/vision/blocked.hosts linguist-vendored

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="orbit">
+      <circle cx="90" cy="50" r="45" fill="#e0f9ef"/>
+      <ellipse cx="90" cy="50" rx="68" ry="26" transform="rotate(-17 90 50)" fill="none" stroke="#8cd9c0" stroke-dasharray="2 4" stroke-linecap="round"/>
+      <ellipse cx="90" cy="85" rx="43" ry="4" fill="#0b705c" opacity=".11"/>
+      <circle cx="33" cy="72" r="2.7" fill="#32bf94"/>
+      <circle cx="142" cy="24" r="2.3" fill="#ffbf51"/>
+    </g>
+    <path id="twinkle" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8"/>
+  </defs>
+
+  <symbol id="start" viewBox="0 0 180 100">
+    <use href="#orbit"/>
+    <use href="#twinkle" x="34" y="28" fill="#f4b54a"/>
+    <g stroke="#0b4540" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M76 67h20l2 11 8 3v3H66v-3l8-3Z" fill="#98ddc7"/>
+      <rect x="44" y="17" width="84" height="53" rx="6" fill="#0b4540"/>
+      <rect x="48" y="21" width="76" height="42" rx="3" fill="#19af90" stroke="none"/>
+      <path d="M48 49V24Q48 21 51 21H110C85 27 84 49 48 49Z" stroke="none" fill="#54d7b2"/>
+      <path d="M81 27q8 5 15 5v9q0 10-15 17-15-7-15-17v-9q7 0 15-5Z" fill="#baffd6" stroke="none"/>
+      <path d="M81 27q8 5 15 5v9q0 10-15 17Z" fill="#6eeab9" stroke="none"/>
+      <path d="m75 42 4 4 8-9" fill="none" stroke-width="3.6"/>
+      <path d="m108 49 27 12-11 4 10 12-7 6-10-13-6 9Z" fill="#ffc45c"/>
+      <path d="m103 44-4-4m11 1 1-6m-11 16-5 1" stroke="#fff"/>
+    </g>
+  </symbol>
+
+  <symbol id="connect" viewBox="0 0 180 100">
+    <use href="#orbit"/>
+    <use href="#twinkle" x="41" y="29" fill="#26b690"/>
+    <path d="M79 79c4 22 47 16 47-12" stroke="#e89d2c" stroke-width="5" fill="none"/>
+    <path d="M79 78c4 22 47 16 47-12" stroke="#ffce69" stroke-width="2" fill="none"/>
+    <g stroke="#0b4540" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-10 73 46)">
+        <rect x="53" y="10" width="40" height="69" rx="8" fill="#0b4540"/>
+        <rect x="56" y="13" width="34" height="63" rx="6" fill="#63e2b5" stroke="none"/>
+        <path d="M56 47C68 44 73 26 90 24V70Q90 76 84 76H62Q56 76 56 70Z" fill="#18ac8d" stroke="none"/>
+        <path d="M68 17h10"/>
+        <path d="M67 71h12" stroke="#d6fff0"/>
+        <path d="M62 40q11-10 22 0m-18 5q7-6 14 0" fill="none" stroke-width="3.2"/>
+        <circle cx="73" cy="50" r="2.6" fill="#0b4540" stroke="none"/>
+        <rect x="68" y="78" width="10" height="6" rx="1.5" fill="#ffc45c" stroke-width="1.7"/>
+      </g>
+      <path d="M119 45V32h14v13" fill="#ecfff8"/>
+      <path d="M123.5 37v2m5-2v2" stroke-width="1.9"/>
+      <rect x="116" y="44" width="20" height="22" rx="4" fill="#ffc45c"/>
+      <path d="M126 51v8m-4-4h8" stroke-width="2.1"/>
+      <path d="m113 26-4-5m16 2v-6" stroke="#14a981"/>
+    </g>
+  </symbol>
+
+  <symbol id="code" viewBox="0 0 180 100">
+    <use href="#orbit"/>
+    <use href="#twinkle" x="42" y="30" fill="#f4b54a"/>
+    <g stroke="#0b4540" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(-8 83 49)">
+        <path d="M57 21h55v64H57Z" fill="#5dcda9"/>
+        <path d="M53 16h42l13 13v51H53Z" fill="#fbfffc"/>
+        <path d="M95 16v13h13Z" fill="#8be7c4"/>
+        <path d="M64 32h19M64 60h22M64 68h14" stroke="#7ecbb4" stroke-width="3"/>
+        <path d="M65 46h.1m8.9 0h.1m8.9 0h.1m8.9 0h.1" stroke-width="5.5"/>
+      </g>
+      <g transform="rotate(32 117 36)">
+        <path d="M112 11q0-4 5-4t5 4v42l-5 11-5-11Z" fill="#ffc45c"/>
+        <path d="M112 16h10m-10 37h10"/>
+      </g>
+      <path d="M110 65v-6a10 10 0 0 1 20 0v6" fill="none" stroke-width="4.5"/>
+      <rect x="104" y="62" width="32" height="23" rx="5" fill="#52dcad"/>
+      <path d="M120 72v5" stroke-width="3.4"/>
+      <circle cx="120" cy="72" r="3.3" fill="#0b4540" stroke="none"/>
+    </g>
+  </symbol>
+
+  <symbol id="settings" viewBox="0 0 180 100">
+    <use href="#orbit"/>
+    <use href="#twinkle" x="40" y="30" fill="#f4b54a"/>
+    <g stroke="#0b4540" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="54" y="22" width="74" height="58" rx="7" fill="#5dcda9"/>
+      <rect x="50" y="17" width="74" height="58" rx="7" fill="#fbfffc"/>
+      <path d="M63 32h48M63 46h48M63 60h48"/>
+      <circle cx="76" cy="32" r="5.3" fill="#52dcad"/>
+      <circle cx="99" cy="46" r="5.3" fill="#ffc45c"/>
+      <circle cx="82" cy="60" r="5.3" fill="#52dcad"/>
+      <circle cx="121" cy="69" r="18" fill="#15a582"/>
+      <path d="m112 69 6 6 12-13" stroke-width="4.6" stroke="#fff" fill="none"/>
+    </g>
+  </symbol>
+
+  <symbol id="test" viewBox="0 0 180 100">
+    <use href="#orbit"/>
+    <use href="#twinkle" x="122" y="21" fill="#20b78e"/>
+    <use href="#twinkle" x="42" y="61" fill="#f4b54a"/>
+    <g stroke="#0b4540" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m101 57 14 14" stroke-width="9"/>
+      <path d="m108 72 11-11 17 16q4 4-1 9l-2 2q-4 4-8 0Z" fill="#ffc45c"/>
+      <path d="m117 69 14 13" stroke="#ffe59f"/>
+      <circle cx="81" cy="42" r="31" fill="#5ddbb3"/>
+      <circle cx="81" cy="42" r="24.5" fill="#f7fffc" stroke-width="2"/>
+      <path d="M60 55Q85 52 99 26A24 24 0 0 1 60 55Z" fill="#c2f8e2" stroke="none"/>
+      <path d="m69 42 8 8 16-17" fill="none" stroke="#008565" stroke-width="5"/>
+    </g>
+  </symbol>
+</svg>
