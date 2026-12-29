@@ -173,19 +173,74 @@ function Get-SitrWebViewSdk {
     } finally {$algorithm.Dispose()}
 }
 $sourceNames='Assistant.cs','Layout.cs','FollowUp.cs','GoogleTools.cs','Activation.cs','AndroidFacts.cs','Smart.cs','Wireless.cs','WifiPicker.cs','PairingQr.cs','SettingsLinks.cs','PcBrowser.cs','PcSettings.cs','PcNetwork.cs','PcService.cs','PcController.cs','PcPage.cs','PcImages.cs','PcImageResults.cs'
-$sourceNames+='I18n.cs'
+$sourceNames+='I18n.cs','DesktopText.cs'
 $files=@($sourceNames | ForEach-Object { Join-Path $PSScriptRoot $_ })
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase,System.Xaml,System.IO.Compression
+function Get-SitrFrameworkRefs {
+    # Compile against the Windows 10 API surface, even on machines with .NET 4.8.1.
+    $id='microsoft.netframework.referenceassemblies.net48'
+    $version='1.0.3'
+    $cache=Join-Path $env:USERPROFILE ".nuget\packages\.sitr-net48\$version"
+    [void][IO.Directory]::CreateDirectory($cache)
+    $package=Join-Path $cache "$id.$version.nupkg"
+    if(Test-Path -LiteralPath $package) { $bytes=[IO.File]::ReadAllBytes($package) }
+    else {
+        $client=[Net.WebClient]::new()
+        try { $bytes=$client.DownloadData("https://api.nuget.org/v3-flatcontainer/$id/$version/$id.$version.nupkg") }
+        finally { $client.Dispose() }
+    }
+    $sum=(Get-FileHash -InputStream ([IO.MemoryStream]::new($bytes)) -Algorithm SHA256).Hash
+    if($sum -ne '8a7e348538e7eb91351696911689f49e3d4f63f8bab517432bbe159b8b1104a2'){ throw 'Invalid .NET 4.8 reference package.' }
+    if(!(Test-Path -LiteralPath $package)){[IO.File]::WriteAllBytes($package,$bytes)}
+    $zip=[IO.Compression.ZipArchive]::new([IO.MemoryStream]::new($bytes),'Read')
+    try {
+        foreach ($name in 'mscorlib','System','System.Core','System.Xaml','WindowsBase','PresentationCore','PresentationFramework','System.IO.Compression','System.ServiceProcess','System.Xml','System.Drawing') {
+            $path=Join-Path $cache "$name.dll"
+            $entry=$zip.GetEntry("build/.NETFramework/v4.8/$name.dll").Open()
+            try {
+                if (![IO.File]::Exists($path)) {
+                    $output=[IO.File]::Open($path,'CreateNew','Write','None')
+                    try { $entry.CopyTo($output) } finally { $output.Dispose() }
+                } elseif((Get-FileHash -InputStream $entry).Hash -ne (Get-FileHash -LiteralPath $path).Hash) {
+                    throw "Cached reference mismatch for $name."
+                }
+            } finally { $entry.Dispose() }
+            $path
+        }
+    } finally { $zip.Dispose() }
+}
+function Get-SitrWebViewSetup {
+    # Microsoft permits bundling the Evergreen bootstrapper. The image gallery
+    # can offer it on machines missing the runtime without requiring IT tools.
+    $cache=Join-Path $env:USERPROFILE '.nuget\packages\.sitr-webview2\evergreen'
+    [void][IO.Directory]::CreateDirectory($cache)
+    $setup=Join-Path $cache 'MicrosoftEdgeWebview2Setup.exe'
+    $sha='63E5BF691A7EF836950A28AB98DCA63A0572BDADABE15A69588E61CF7F1812A1'
+    if(!(Test-Path -LiteralPath $setup)) {
+        $client=[Net.WebClient]::new()
+        try { $bytes=$client.DownloadData('https://msedge.sf.dl.delivery.mp.microsoft.com/filestreamingservice/files/63f5c9e2-3ccf-47c3-88cc-36a62477a1c5/MicrosoftEdgeWebview2Setup.exe') }
+        finally { $client.Dispose() }
+        if((Get-FileHash -InputStream ([IO.MemoryStream]::new($bytes))).Hash -ne $sha){throw 'Unexpected WebView2 setup digest.'}
+        [IO.File]::WriteAllBytes($setup,$bytes)
+    }
+    $signature=Get-AuthenticodeSignature -LiteralPath $setup
+    if ((Get-FileHash -LiteralPath $setup).Hash -ne $sha -or $signature.Status -ne 'Valid' -or
+         $signature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation(,|$)') {
+        throw 'WebView2 installer signature verification failed.'
+    }
+    return $setup
+}
 $webSdk=Get-SitrWebViewSdk
+$webSdk.Setup=Get-SitrWebViewSetup
 $webResources=foreach($part in $webSdk.Keys){"/resource:$($webSdk[$part]),Sitr.Web.$part"}
-$lib=@([Windows.Window].Assembly.Location,[Windows.Media.DrawingVisual].Assembly.Location,[Windows.DependencyObject].Assembly.Location,[System.Xaml.XamlReader].Assembly.Location,'System.IO.Compression.dll','System.Core.dll','System.dll','System.ServiceProcess.dll')
+$lib=@(Get-SitrFrameworkRefs)
 $lib+=@($webSdk.Core,$webSdk.Wpf)
 if ($Test) {
     $testInputs=@($files)+@((Join-Path $PSScriptRoot 'ActivationTests.cs'),(Join-Path $PSScriptRoot 'AndroidFactsTests.cs'),(Join-Path $PSScriptRoot 'WirelessTests.cs'))
     $testInputs+=@('PcBrowserTests','PcNetworkTests','PcControllerTests','PcImageResultsTests' | ForEach-Object { Join-Path $PSScriptRoot ($_.ToString()+'.cs') })
     $cp=New-Object System.CodeDom.Compiler.CompilerParameters
     $cp.GenerateInMemory=$true
-    $cp.CompilerOptions='/codepage:65001 /resource:"'+$apk+'",Sitr.apk /resource:"'+$catalog+'",Sitr.releases /resource:"'+$dictionary+'",Sitr.terms /resource:"'+$resolver+'",Sitr.dns'
+    $cp.CompilerOptions='/nostdlib+ /codepage:65001 /resource:"'+$apk+'",Sitr.apk /resource:"'+$catalog+'",Sitr.releases /resource:"'+$dictionary+'",Sitr.terms /resource:"'+$resolver+'",Sitr.dns'
     foreach($part in $webSdk.Keys){$cp.CompilerOptions+=' /resource:"'+$webSdk[$part]+'",Sitr.Web.'+$part}
     foreach($ref in $lib){[void]$cp.ReferencedAssemblies.Add($ref)}
     $compiler=New-Object Microsoft.CSharp.CSharpCodeProvider
@@ -222,9 +277,11 @@ if($SyncDesktop -and (Test-Path -LiteralPath $release)){
 foreach($item in @(Get-Process -Name Sitr-Activator -ErrorAction SilentlyContinue)){
     if($item.Path -in $targets){throw 'Close the running Sitr Activator and rebuild to refresh its embedded Android app.'}
 }
-$stage=Join-Path (Split-Path -Parent $OutputFile) ("sitr-compile-"+[guid]::NewGuid().ToString('N')+".exe")
+$buildDir=Join-Path (Split-Path -Parent $OutputFile) ("sitr-compile-"+[guid]::NewGuid().ToString('N'))
+$stage=Join-Path $buildDir 'Sitr-Activator.exe'
 $icon=Join-Path ([IO.Path]::GetTempPath()) ("sitr-icon-"+[guid]::NewGuid().ToString('N')+".ico")
 try {
+    [void][IO.Directory]::CreateDirectory($buildDir)
     # Use the Android launcher's own paths for the Windows application icon.
     $v=[Windows.Media.DrawingVisual]::new()
     $dc=$v.RenderOpen()
@@ -239,24 +296,41 @@ try {
         $dc.DrawGeometry($fill,$pen,[Windows.Media.Geometry]::Parse($part.pathData))
     }
     $dc.Close()
-    $image=[Windows.Media.Imaging.RenderTargetBitmap]::new(96,96,96,96,[Windows.Media.PixelFormats]::Pbgra32)
-    $image.Render($v)
-    $stream=[IO.MemoryStream]::new()
-    $png=[Windows.Media.Imaging.PngBitmapEncoder]::new()
-    $png.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($image))
-    $png.Save($stream)
+    # Explorer, high-DPI taskbars and Alt+Tab all request different sizes.
+    $sizes=@(16,20,24,32,40,48,64,96,128,256)
+    $frames=@{}
+    foreach($size in $sizes) {
+        $v.Transform=[Windows.Media.ScaleTransform]::new(($size/96.0),($size/96.0))
+        $image=[Windows.Media.Imaging.RenderTargetBitmap]::new($size,$size,96,96,[Windows.Media.PixelFormats]::Pbgra32)
+        $image.Render($v)
+        $stream=[IO.MemoryStream]::new()
+        try {
+            $png=[Windows.Media.Imaging.PngBitmapEncoder]::new()
+            $png.Frames.Add([Windows.Media.Imaging.BitmapFrame]::Create($image))
+            $png.Save($stream)
+            $frames[$size]=$stream.ToArray()
+        } finally { $stream.Dispose() }
+    }
     $writer=[IO.BinaryWriter]::new([IO.File]::Open($icon,[IO.FileMode]::CreateNew))
     try{
-        $writer.Write([byte[]](0,0,1,0,1,0,96,96,0,0,1,0,32,0))
-        $writer.Write([int]$stream.Length);$writer.Write([int]22);$writer.Write($stream.ToArray())
-    }finally{$writer.Dispose();$stream.Dispose()}
+        $writer.Write([byte[]](0,0,1,0,$sizes.Count,0))
+        $offset=6+16*$sizes.Count
+        foreach($size in $sizes){
+            $side=$size % 256
+            $writer.Write([byte[]]($side,$side,0,0,1,0,32,0))
+            $writer.Write([int]$frames[$size].Length)
+            $writer.Write([int]$offset)
+            $offset+=$frames[$size].Length
+        }
+        foreach($size in $sizes){ $writer.Write([byte[]]$frames[$size]) }
+    }finally{$writer.Dispose()}
     $refs=$lib | ForEach-Object {"/reference:$_"}
     $manifest=Join-Path $PSScriptRoot 'activator.manifest'
-    & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /codepage:65001 /optimize+ /platform:anycpu "/win32manifest:$manifest" "/win32icon:$icon" "/resource:$apk,Sitr.apk" "/resource:$catalog,Sitr.releases" "/resource:$dictionary,Sitr.terms" "/resource:$resolver,Sitr.dns" "/out:$stage" @webResources @refs @files
+    & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /noconfig /nostdlib+ /target:winexe /codepage:65001 /optimize+ /platform:anycpu "/win32manifest:$manifest" "/win32icon:$icon" "/resource:$icon,Sitr.icon" "/resource:$apk,Sitr.apk" "/resource:$catalog,Sitr.releases" "/resource:$dictionary,Sitr.terms" "/resource:$resolver,Sitr.dns" "/out:$stage" @webResources @refs @files
     if ($LASTEXITCODE -ne 0){throw 'Windows build failed'}
     Protect-SitrWindowsBinary $stage
     $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($stage))
-    $resources=@{'Sitr.terms'=$dictionary;'Sitr.dns'=$resolver}
+    $resources=@{'Sitr.terms'=$dictionary;'Sitr.dns'=$resolver;'Sitr.icon'=$icon;'Sitr.releases'=$catalog}
     foreach($part in $webSdk.Keys){$resources["Sitr.Web.$part"]=$webSdk[$part]}
     foreach($item in $resources.GetEnumerator()){
         $data=$assembly.GetManifestResourceStream($item.Key)
@@ -275,6 +349,7 @@ try {
     if($activation.GetField('Digest',$fields).GetValue($null) -ne $hash -or
        $activation.GetField('VersionCode',$fields).GetValue($null) -ne $code -or
        $activation.GetField('Version',$fields).GetValue($null) -ne $version){throw 'Embedded version mismatch.'}
+    if($Test) { & (Join-Path $PSScriptRoot 'Test-WindowsPackage.ps1') -Executable $stage }
     $expected=(Get-FileHash -LiteralPath $stage -Algorithm SHA256).Hash
     if($SyncDesktop -and !(Test-Path -LiteralPath $release)){
         [IO.File]::Copy($apk,$release,$false)
@@ -290,6 +365,7 @@ try {
     }
 } finally {
     if (Test-Path -LiteralPath $stage -PathType Leaf) { Remove-Item -LiteralPath $stage }
+    if ([IO.Directory]::Exists($buildDir)) { [IO.Directory]::Delete($buildDir, $false) }
     if (Test-Path -LiteralPath $icon -PathType Leaf) { Remove-Item -LiteralPath $icon }
 }
 } finally {

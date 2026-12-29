@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Reflection;
+using System.Security.AccessControl;
 using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
@@ -19,9 +21,9 @@ namespace Sitr.Activation
     {
         private static string Title { get { return I18n.T("صور سِتر"); } }
         private static string Unavailable { get { return I18n.T("تعذّر فتح معرض سِتر. تحقّق من تثبيت Microsoft Edge WebView2 Runtime وتحديثه."); } }
-        private static bool registered;
+        private static bool registered, setupRunning;
 
-        internal static void Open(Window owner, string query)
+        internal static async void Open(Window owner, string query)
         {
             try {
                 using (var user = WindowsIdentity.GetCurrent()) {
@@ -30,11 +32,19 @@ namespace Sitr.Activation
                         return;
                     }
                 }
-                if (PcBrowser.SearchUrl(query) == null) return;
+                if (setupRunning || PcBrowser.SearchUrl(query) == null) return;
                 RegisterSdk();
-                ShowGallery(owner, query.Trim());
+                if (TryShowGallery(owner, query.Trim())) return;
+                if (MessageBox.Show(owner, DesktopText.WebSetup, Title, MessageBoxButton.YesNo,
+                        MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+                setupRunning = true;
+                try {
+                    // Never keep or resubmit the search on behalf of the user after installation.
+                    query = null;
+                    if (!await Task.Run(() => RunSetup())) throw new InvalidOperationException();
+                } finally { setupRunning = false; }
             } catch (Exception) {
-                MessageBox.Show(owner, Unavailable, Title);
+                if (owner.IsVisible) MessageBox.Show(owner, Unavailable, Title);
             }
         }
 
@@ -64,10 +74,66 @@ namespace Sitr.Activation
         }
 
         [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-        private static void ShowGallery(Window owner, string query)
+        private static bool TryShowGallery(Window owner, string query)
         {
-            Gallery.EnsureLoader();
+            try { Gallery.EnsureLoader(); }
+            catch (WebView2RuntimeNotFoundException) { return false; }
             new Gallery(owner, query).ShowDialog();
+            return true;
+        }
+
+        private static bool LocalFolder(string path)
+        {
+            if (String.IsNullOrEmpty(path) || !Path.IsPathRooted(path) || path.StartsWith(@"\\") ||
+                new DriveInfo(Path.GetPathRoot(path)).DriveType != DriveType.Fixed) return false;
+            for (var dir = new DirectoryInfo(path); dir != null; dir = dir.Parent)
+                if (!dir.Exists || (dir.Attributes & FileAttributes.ReparsePoint) != 0) return false;
+            return true;
+        }
+
+        // The build verifies Microsoft's signature. Only run the identical embedded
+        // bootstrapper, from a private directory, without arguments or elevation.
+        private static bool RunSetup()
+        {
+            var bytes = Resource("Setup");
+            var root = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+            if (!LocalFolder(root) || bytes.Length == 0) return false;
+            var folder = Path.Combine(root, "Sitr-WebView2-" + Guid.NewGuid().ToString("N"));
+            var file = Path.Combine(folder, "MicrosoftEdgeWebview2Setup.exe");
+            var acl = new DirectorySecurity();
+            acl.SetAccessRuleProtection(true, false);
+            using (var identity = WindowsIdentity.GetCurrent())
+                acl.AddAccessRule(new FileSystemAccessRule(identity.User, FileSystemRights.FullControl,
+                    InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit,
+                    PropagationFlags.None, AccessControlType.Allow));
+            if (Directory.Exists(folder)) return false;
+            Directory.CreateDirectory(folder, acl);
+            bool created = false;
+            try {
+                if (!LocalFolder(folder)) return false;
+                using (var output = File.Open(file, FileMode.CreateNew, FileAccess.Write, FileShare.None)) {
+                    created = true;
+                    output.Write(bytes, 0, bytes.Length);
+                }
+                using (var input = File.Open(file, FileMode.Open, FileAccess.Read, FileShare.Read))
+                using (var reader = new BinaryReader(input)) {
+                    if (!LocalFolder(folder) || (File.GetAttributes(file) & FileAttributes.ReparsePoint) != 0 ||
+                        input.Length != bytes.Length || !reader.ReadBytes(bytes.Length).SequenceEqual(bytes)) return false;
+                    using (var setup = Process.Start(new ProcessStartInfo(file) {
+                        WorkingDirectory = folder, UseShellExecute = false
+                    })) {
+                        setup.WaitForExit();
+                        return setup.ExitCode == 0;
+                    }
+                }
+            } finally {
+                try {
+                    if (LocalFolder(folder)) {
+                        if (created) File.Delete(file);
+                        Directory.Delete(folder, false);
+                    }
+                } catch (IOException) { } catch (UnauthorizedAccessException) { }
+            }
         }
 
         private static Dictionary<string, byte[]> Assets()
@@ -101,7 +167,7 @@ namespace Sitr.Activation
                 "Content-Security-Policy: frame-ancestors 'none'; frame-src 'none'; worker-src 'none'\r\n";
             private static readonly string Home = Path.Combine(
                 Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Sitr", "Images");
-            private static bool loaded;
+            private static bool loaderPathSet;
             private readonly WebView2 view;
             private readonly TextBlock status;
             private readonly string query;
@@ -113,7 +179,6 @@ namespace Sitr.Activation
             // keep it locked against writes while the SDK loads the verified bytes.
             internal static void EnsureLoader()
             {
-                if (loaded) return;
                 var arch = !Environment.Is64BitProcess ? "x86" :
                     Environment.GetEnvironmentVariable("PROCESSOR_ARCHITECTURE") == "ARM64" ? "arm64" : "x64";
                 var bytes = Resource(arch);
@@ -128,9 +193,13 @@ namespace Sitr.Activation
                 using (var reader = new BinaryReader(file)) {
                     if (file.Length != bytes.Length || !reader.ReadBytes(bytes.Length).SequenceEqual(bytes))
                         throw new InvalidDataException();
-                    CoreWebView2Environment.SetLoaderDllFolderPath(folder);
+                    // A missing runtime still loads WebView2Loader.dll. Its path
+                    // cannot be set again when the user retries after setup.
+                    if (!loaderPathSet) {
+                        CoreWebView2Environment.SetLoaderDllFolderPath(folder);
+                        loaderPathSet = true;
+                    }
                     CoreWebView2Environment.GetAvailableBrowserVersionString();
-                    loaded = true;
                 }
             }
 

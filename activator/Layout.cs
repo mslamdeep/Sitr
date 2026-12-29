@@ -148,7 +148,8 @@ namespace Sitr.Activation
             ToolTipService.SetInitialShowDelay(control,280);
             ToolTipService.SetBetweenShowDelay(control,100);
             ToolTipService.SetShowDuration(control,24000);
-            ToolTipService.SetShowsToolTipOnKeyboardFocus(control,true);
+            // WPF 4.8 uses the target framework's keyboard tooltip defaults.
+            // Calling the 4.8.1-only setter prevents the first window from opening.
             AutomationProperties.SetHelpText(control,detail);
             control.Unloaded+=(s,e)=>tip.IsOpen=false;
         }
@@ -567,12 +568,21 @@ namespace Sitr.Activation
         internal AssistantWindow():this(false) {}
         internal AssistantWindow(bool desktop) {
             Title=I18n.T("سِتر   |   حماية الهاتف والحاسوب");
+            using (var stream = typeof(AssistantWindow).Assembly.GetManifestResourceStream("Sitr.icon")) {
+                if (stream != null) {
+                    var icon = new System.Windows.Media.Imaging.IconBitmapDecoder(stream,
+                        System.Windows.Media.Imaging.BitmapCreateOptions.PreservePixelFormat,
+                        System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
+                    Icon = icon.Frames.OrderByDescending(frame => frame.PixelWidth).First();
+                }
+            }
             FontFamily=new FontFamily("Dubai, Segoe UI, Tahoma");
             Language=XmlLanguage.GetLanguage(I18n.Tag);
             WindowStartupLocation=WindowStartupLocation.CenterScreen;
             FlowDirection=I18n.Direction;
             var room=SystemParameters.WorkArea;
-            Width=Math.Min(1100,room.Width-16);Height=Math.Min(734,room.Height-16);
+            Width=room.Width>16?Math.Min(1100,room.Width-16):900;
+            Height=room.Height>16?Math.Min(734,room.Height-16):640;
             MinWidth=Math.Min(700,Width);MinHeight=Math.Min(500,Height);
             UseLayoutRounding=true; Background=BrushOf(Paper);
             TextOptions.SetTextFormattingMode(this,TextFormattingMode.Ideal);

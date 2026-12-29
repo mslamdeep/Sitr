@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
+using System.Net;
+using System.Net.Cache;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
@@ -19,6 +21,10 @@ namespace Sitr.Activation
             "FBDD4B8E9646DF7C8BFBEFAE742727FEB0EC23A364C33885DE62DAB86AF902A5"
         };
         private const int MiB = 1024 * 1024;
+        private const int ArchiveLimit = 64 * MiB;
+        // Keep the one-click path at the same release as the three component pins.
+        private const string OfficialUrl = "https://dl.google.com/android/repository/platform-tools_r37.0.4-win.zip";
+        private const string OfficialDigest = "03970B47FA3FA4115287C1ED1A47226BBEE4D7AF467ABF42B31DDCDBAC02722A";
         private static string InvalidTools { get { return I18n.T("تعذّر التحقّق من أدوات Google. اختر حزمة Platform Tools الرسمية لويندوز."); } }
         private static string InvalidArchive { get { return I18n.T("حزمة الأدوات ناقصة أو غير آمنة. اختر ملف ZIP الأصلي من Google."); } }
 
@@ -69,6 +75,59 @@ namespace Sitr.Activation
             return null;
         }
 
+        // Called only after the user explicitly accepts Google's terms. Discovery never downloads.
+        internal static string DownloadOfficial()
+        {
+            try
+            {
+                var request = (HttpWebRequest)WebRequest.Create(OfficialUrl);
+                request.AllowAutoRedirect = false;
+                request.CachePolicy = new RequestCachePolicy(RequestCacheLevel.NoCacheNoStore);
+                request.Timeout = 12000;
+                request.ReadWriteTimeout = 8000;
+                request.Headers[HttpRequestHeader.AcceptEncoding] = "identity";
+                using (var deadline = new System.Threading.Timer(_ => request.Abort(), null, 45000, -1))
+                using (var response = (HttpWebResponse)request.GetResponse())
+                {
+                    long size = response.ContentLength;
+                    if (response.StatusCode != HttpStatusCode.OK || size == 0 || size > ArchiveLimit)
+                        throw new InvalidDataException();
+                    using (var input = response.GetResponseStream())
+                    using (var data = new MemoryStream(size > 0 ? (int)size : 0))
+                    {
+                        byte[] buffer = new byte[65536];
+                        int count;
+                        while ((count = input.Read(buffer, 0, buffer.Length)) != 0)
+                        {
+                            if (data.Length + count > ArchiveLimit) throw new InvalidDataException();
+                            data.Write(buffer, 0, count);
+                        }
+                        if (size >= 0 && data.Length != size) throw new InvalidDataException();
+                        data.Position = 0;
+                        return ImportArchive(data, OfficialDigest);
+                    }
+                }
+            }
+            catch (WebException e)
+            {
+                if (e.Response != null) e.Response.Close();
+                throw new InvalidOperationException(InvalidTools);
+            }
+            catch (Exception) { throw new InvalidOperationException(InvalidTools); }
+        }
+
+        private static string ImportArchive(Stream input, string expectedDigest)
+        {
+            if (input.Length == 0 || input.Length > ArchiveLimit)
+                throw new InvalidOperationException(InvalidArchive);
+            string id = Digest(input);
+            if (expectedDigest != null && id != expectedDigest)
+                throw new InvalidOperationException(InvalidArchive);
+            input.Position = 0;
+            using (var zip = new ZipArchive(input, ZipArchiveMode.Read))
+                return Import(Entries(zip), id);
+        }
+
         internal static string Select(string file)
         {
             try
@@ -84,14 +143,7 @@ namespace Sitr.Activation
                 if (!SafeParents(Path.GetDirectoryName(path)) || !RegularFile(path))
                     throw new InvalidOperationException(InvalidArchive);
                 using (FileStream input = File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read))
-                {
-                    if (input.Length == 0 || input.Length > 64L * MiB)
-                        throw new InvalidOperationException(InvalidArchive);
-                    string id = Digest(input);
-                    input.Position = 0;
-                    using (ZipArchive zip = new ZipArchive(input, ZipArchiveMode.Read))
-                        return Import(Entries(zip), id);
-                }
+                    return ImportArchive(input, null);
             }
             catch (InvalidOperationException) { throw; }
             catch (Exception e)

@@ -10,13 +10,35 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("مساعد حماية سِتر")]
 [assembly: System.Reflection.AssemblyProduct("Sitr Activator")]
-[assembly: System.Reflection.AssemblyVersion("1.15.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.16.0.0")]
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace Sitr.Activation
 {
     internal static class Program
     {
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet=System.Runtime.InteropServices.CharSet.Unicode,
+            ExactSpelling=true)]
+        private static extern int MessageBoxW(IntPtr owner, string text, string caption, uint type);
+
+        // This path must work even when WPF cannot initialize. No device data or
+        // filesystem paths are included in the diagnostic shown to the user.
         [STAThread] public static void Main(string[] args) {
+            try {
+                Run(args);
+            } catch(Exception ex) {
+                Environment.ExitCode=1;
+                var cause=ex.GetBaseException();
+                string id=cause.GetType().Name+" (0x"+cause.HResult.ToString("X8")+")";
+                MessageBoxW(IntPtr.Zero,
+                    "تعذّر تشغيل سِتر. تأكّد من تحديث ويندوز وتوفّر ‎.NET Framework 4.8‎ أو أحدث. أرسل رمز الخطأ للدعم إن تكرر.\n\n"+
+                    "Sitr could not run. Check Windows Update and .NET Framework 4.8 or later. If this continues, report this code.\n\n"+
+                    id,"Sitr "+typeof(Program).Assembly.GetName().Version.ToString(3),0x10);
+            }
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        private static void Run(string[] args) {
             bool desktop=args.Length==1 && args[0]=="--pc";
             if(args.Length!=0 && !desktop) {
                 Environment.ExitCode=PcController.Confirm(args);
@@ -82,11 +104,17 @@ namespace Sitr.Activation
         private void Tools(string error) {
             Page(1,I18n.T("جهّز أداة الاتصال"),I18n.T("تحتاج إلى أدوات Google مرة واحدة على هذا الكمبيوتر."));
             if (!String.IsNullOrEmpty(error)) Tip(error,true);
-            Step(I18n.T("١"),I18n.T("نزّل أدوات ويندوز"),I18n.T("اختر SDK Platform-Tools لنظام Windows."),"download",I18n.T("افتح موقع Google واختر Download SDK Platform-Tools for Windows ثم راجع الشروط."));
-            Step(I18n.T("٢"),I18n.T("اختر الملف"),I18n.T("اختر ملف ZIP كما هو أو حدّد adb.exe."),"file",I18n.T("ستجد ملف ZIP في التنزيلات. إذا سبق تثبيت أدوات أندرويد اختر adb.exe من مجلد platform-tools."));
+            Step(I18n.T("١"),I18n.T("نزّل أدوات ويندوز"),DesktopText.ToolsInfo,"download");
+            Link(DesktopText.Terms,()=>Browse("https://developer.android.com/studio/terms"));
+            Step(I18n.T("٢"),DesktopText.Manual,I18n.T("اختر ملف ZIP كما هو أو حدّد adb.exe."),"file");
             Link(I18n.T("إعادة البحث على الكمبيوتر"),ContinueTools);
-            ActionButton(I18n.T("فتح موقع Google"),delegate { Browse(Download); },true);
+            Link(I18n.T("فتح موقع Google"),()=>Browse(Download));
+            ActionButton(DesktopText.Accept,GetTools,true);
             ActionButton(I18n.T("اختيار الملف"),PickTools,false); ActionButton(I18n.T("رجوع"),Intro,false);
+        }
+        private void GetTools() {
+            Run(1,I18n.T("جارٍ التحقق من أدوات Google"),GoogleTools.DownloadOfficial,
+                path=>{toolsPath=path;ContinueTools();},message=>Tools(DesktopText.DownloadError));
         }
         private void PickTools() {
             var picker=new OpenFileDialog {Title=I18n.T("اختر أدوات أندرويد من Google"),Filter="Android Platform Tools|*.zip;adb.exe",Multiselect=false,CheckFileExists=true};
