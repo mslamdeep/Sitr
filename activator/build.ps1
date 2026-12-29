@@ -121,7 +121,7 @@ try {
     }
     if($phrases.Count -ne 320){throw 'Verify the shared search dictionary and browser rule limits.'}
     # Additional caption matchers have no effect on the stable numbering of browser policies.
-    $photo=foreach($name in 'PHOTO_EXACT','PHOTO_PHRASES'){
+    $photo=foreach($name in 'PHOTO_EXACT','PHOTO_PHRASES','PHOTO_CONTEXT','PHOTO_NEUTRAL'){
         $section=[regex]::Match($source,('(?s)\b'+$name+'\s*=\s*\{(.*?)\};'))
         if(!$section.Success){throw 'Missing image search vocabulary'}
         '@'+$name
@@ -266,6 +266,10 @@ function Get-SitrWebViewSetup {
 $webSdk=Get-SitrWebViewSdk
 $webSdk.Setup=Get-SitrWebViewSetup
 $webResources=foreach($part in $webSdk.Keys){"/resource:$($webSdk[$part]),Sitr.Web.$part"}
+$sourceRules=Join-Path $PSScriptRoot 'resolver\lists\vision\suggestive.hosts'
+$webResources+="/resource:$sourceRules,Sitr.sites"
+$wordmark=Join-Path $root 'site\wordmark.png'
+$webResources+="/resource:$wordmark,Sitr.wordmark"
 $lib=@(Get-SitrFrameworkRefs)
 $lib+=@($webSdk.Core,$webSdk.Wpf)
 if ($Test) {
@@ -274,6 +278,8 @@ if ($Test) {
     $cp=New-Object System.CodeDom.Compiler.CompilerParameters
     $cp.GenerateInMemory=$true
     $cp.CompilerOptions='/nostdlib+ /codepage:65001 /resource:"'+$apk+'",Sitr.apk /resource:"'+$catalog+'",Sitr.releases /resource:"'+$dictionary+'",Sitr.terms /resource:"'+$resolver+'",Sitr.dns'
+    $cp.CompilerOptions+=' /resource:"'+$sourceRules+'",Sitr.sites'
+    $cp.CompilerOptions+=' /resource:"'+$wordmark+'",Sitr.wordmark'
     foreach($part in $webSdk.Keys){$cp.CompilerOptions+=' /resource:"'+$webSdk[$part]+'",Sitr.Web.'+$part}
     foreach($ref in $lib){[void]$cp.ReferencedAssemblies.Add($ref)}
     $compiler=New-Object Microsoft.CSharp.CSharpCodeProvider
@@ -318,25 +324,23 @@ $stage=Join-Path $buildDir 'Sitr-Activator.exe'
 $icon=Join-Path ([IO.Path]::GetTempPath()) ("sitr-icon-"+[guid]::NewGuid().ToString('N')+".ico")
 try {
     [void][IO.Directory]::CreateDirectory($buildDir)
-    # Use the Android launcher's own paths for the Windows application icon.
-    $v=[Windows.Media.DrawingVisual]::new()
-    $dc=$v.RenderOpen()
-    [xml]$vector=[IO.File]::ReadAllText((Join-Path $root 'app\src\main\res\drawable\ic_sitr.xml'))
-    foreach($part in $vector.vector.path){
-        $fill=[Windows.Media.BrushConverter]::new().ConvertFromString($part.fillColor)
-        $pen=$null
-        if($part.strokeColor){
-            $pen=[Windows.Media.Pen]::new([Windows.Media.BrushConverter]::new().ConvertFromString($part.strokeColor),[double]$part.strokeWidth)
-            $pen.LineJoin='Round';$pen.StartLineCap='Round';$pen.EndLineCap='Round'
-        }
-        $dc.DrawGeometry($fill,$pen,[Windows.Media.Geometry]::Parse($part.pathData))
+    # Derive every ICO frame from the same transparent shield used on the site.
+    $markStream=[IO.File]::OpenRead((Join-Path $root 'site\mark.png'))
+    try {
+        $shield=[Windows.Media.Imaging.PngBitmapDecoder]::new($markStream,'PreservePixelFormat','OnLoad').Frames[0]
+    } finally { $markStream.Dispose() }
+    if($shield.PixelWidth -ne $shield.PixelHeight -or $shield.PixelWidth -lt 256) {
+        throw 'Sitr needs a square shield image of at least 256 pixels.'
     }
-    $dc.Close()
     # Explorer, high-DPI taskbars and Alt+Tab all request different sizes.
     $sizes=@(16,20,24,32,40,48,64,96,128,256)
     $frames=@{}
     foreach($size in $sizes) {
-        $v.Transform=[Windows.Media.ScaleTransform]::new(($size/96.0),($size/96.0))
+        $v=[Windows.Media.DrawingVisual]::new()
+        [Windows.Media.RenderOptions]::SetBitmapScalingMode($v,'HighQuality')
+        $dc=$v.RenderOpen()
+        try { $dc.DrawImage($shield,[Windows.Rect]::new(0,0,$size,$size)) }
+        finally { $dc.Close() }
         $image=[Windows.Media.Imaging.RenderTargetBitmap]::new($size,$size,96,96,[Windows.Media.PixelFormats]::Pbgra32)
         $image.Render($v)
         $stream=[IO.MemoryStream]::new()
@@ -369,6 +373,8 @@ try {
     if ($publisher) { Protect-SitrWindowsBinary $stage $publisher $signTool }
     $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($stage))
     $resources=@{'Sitr.terms'=$dictionary;'Sitr.dns'=$resolver;'Sitr.icon'=$icon;'Sitr.releases'=$catalog}
+    $resources['Sitr.sites']=$sourceRules
+    $resources['Sitr.wordmark']=$wordmark
     foreach($part in $webSdk.Keys){$resources["Sitr.Web.$part"]=$webSdk[$part]}
     foreach($item in $resources.GetEnumerator()){
         $data=$assembly.GetManifestResourceStream($item.Key)

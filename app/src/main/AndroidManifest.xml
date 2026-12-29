@@ -20,7 +20,8 @@
         android:label="@string/app_name"
         android:allowBackup="false" android:fullBackupContent="false"
         android:dataExtractionRules="@xml/extraction"
-        android:icon="@drawable/ic_sitr"
+        android:icon="@mipmap/ic_sitr_launcher"
+        android:roundIcon="@mipmap/ic_sitr_launcher"
         android:theme="@style/SitrTheme"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false">

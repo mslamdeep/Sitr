@@ -17,6 +17,9 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.pm.Signature;
 import android.content.pm.SigningInfo;
+import android.graphics.drawable.AdaptiveIconDrawable;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.os.Looper;
 import android.os.Process;
 import android.os.PersistableBundle;
@@ -29,6 +32,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
+import org.robolectric.annotation.GraphicsMode;
 import org.robolectric.annotation.Implementation;
 import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowSystemClock;
@@ -104,6 +108,35 @@ public class EnrollmentTest {
         AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
         assertTrue(dialog.isShowing());
         return dialog.getWindow().getDecorView();
+    }
+
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    @Test public void launcherAndShortcutsUseTheSameInsetShield() throws Exception {
+        assertEquals(R.mipmap.ic_sitr_launcher, app.getApplicationInfo().icon);
+        AdaptiveIconDrawable icon = (AdaptiveIconDrawable) app.getDrawable(R.mipmap.ic_sitr_launcher);
+        assertNotNull(icon.getBackground());
+        InsetDrawable foreground = (InsetDrawable) icon.getForeground();
+        foreground.setBounds(0, 0, 108, 108);
+        BitmapDrawable shield = (BitmapDrawable) foreground.getDrawable();
+        assertEquals(2 * 54, shield.getBounds().left + shield.getBounds().right);
+        assertTrue(shield.getBounds().width() >= 64 && shield.getBounds().width() <= 68);
+        assertEquals(shield.getBitmap().getWidth(), shield.getBitmap().getHeight());
+        assertTrue(shield.getBitmap().hasAlpha());
+        assertEquals(0, android.graphics.Color.alpha(shield.getBitmap().getPixel(0, 0)));
+        assertTrue(android.graphics.Color.alpha(shield.getBitmap().getPixel(
+                shield.getBitmap().getWidth() / 2, shield.getBitmap().getHeight() / 2)) > 240);
+        if (android.os.Build.VERSION.SDK_INT >= 33) assertNotNull(icon.getMonochrome());
+        int count = 0;
+        try (var xml = app.getResources().getXml(R.xml.search_shortcuts)) {
+            while (xml.next() != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
+                if (xml.getEventType() != org.xmlpull.v1.XmlPullParser.START_TAG
+                        || !"shortcut".equals(xml.getName())) continue;
+                assertEquals(R.mipmap.ic_sitr_launcher, xml.getAttributeResourceValue(
+                        "http://schemas.android.com/apk/res/android", "icon", 0));
+                count++;
+            }
+        }
+        assertEquals(2, count);
     }
 
     @Test public void connectionMenuAndLauncherWorkBeforeAndAfterEnrollment() throws Exception {

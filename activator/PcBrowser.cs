@@ -5,6 +5,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Sitr.Activation
 {
@@ -37,11 +38,25 @@ namespace Sitr.Activation
             // Keep one neutral search for a user-initiated, end-to-end browser check.
             urls[Limit-1]="google.com?q="+TestTerm;
             var direct=new List<string>(urls);
-            // Preserve the first 990 rules and the neutral test. The last nine
-            // alternate encodings are replaced by whole-query variants only.
+            // Keep the historical slot values above for conditional upgrades.
+            // The first 960 entries and the last ten remain stable.
             int slot=Limit-1-3*Prefixes.Length;
             foreach(string token in new[]{"hot","Hot","HOT"})
                 foreach(string prefix in Prefixes)urls[slot++]=prefix+token;
+            // Reuse only selected case variants. Keep all lowercase terms on
+            // every engine and scope mixed sites to specific photo searches.
+            var photoRules=new Queue<string>();
+            foreach(string term in new[]{"hot girl","Hot Girls","HOT GIRLS","hot girls photos",
+                "lingerie photoshoot","women in lingerie","نساء بملابس داخلية","جلسات تصوير مثيرة","بنات بلباس داخلي"})
+                photoRules.Enqueue(Prefixes[0]+Encode(term));
+            photoRules.Enqueue(Prefixes[0]+"hot%20girls");
+            photoRules.Enqueue("unsplash.com/s/photos/hot-girl");
+            photoRules.Enqueue("pexels.com/search/hot%20girl");
+            foreach(string token in new[]{"XXX","Xxx","Sex","SEXY","Sexy"})
+                foreach(string prefix in Prefixes) {
+                    if(prefix==Prefixes[0] && (token=="XXX" || token=="SEXY" || token=="Sexy"))continue;
+                    urls[direct.IndexOf(prefix+token)]=photoRules.Dequeue();
+                }
             var result = new List<PcRule>(3 * urls.Count + 10);
             AddBrowser(result, "Chrome", @"SOFTWARE\Policies\Google\Chrome", urls,previous,direct);
             AddBrowser(result, "Edge", @"SOFTWARE\Policies\Microsoft\Edge", urls,previous,direct);
@@ -95,7 +110,9 @@ namespace Sitr.Activation
             try
             {
                 input=input.Trim();
-                if(RestrictedSource(input))return true;
+                string path;
+                SourceKind source = ClassifySource(input, out path);
+                if(source == SourceKind.Block || (source == SourceKind.Context && PhotoCue(path)))return true;
                 // A pasted query may already be encoded. Decode only for matching.
                 // The destination always receives the user's text as one literal q value.
                 for (int depth = 0; depth <= 2; depth++)
@@ -150,27 +167,74 @@ namespace Sitr.Activation
             return set;
         }
 
+        internal enum SourceKind { Other, Context, Block }
+        private static readonly Lazy<Dictionary<string,SourceKind>> PhotoSites =
+            new Lazy<Dictionary<string,SourceKind>>(ReadPhotoSites);
+
+        private static Dictionary<string,SourceKind> ReadPhotoSites()
+        {
+            const string label = @"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?";
+            var rule = new Regex(@"\A(block|context) (" + label + @"(?:\." + label + @")+)\z");
+            var sites = new Dictionary<string,SourceKind>(StringComparer.OrdinalIgnoreCase);
+            using (var input = typeof(PcBrowser).Assembly.GetManifestResourceStream("Sitr.sites"))
+            using (var reader = new StreamReader(input, new UTF8Encoding(false,true)))
+            {
+                string line;
+                while ((line = reader.ReadLine()) != null)
+                {
+                    if (line.Length == 0 || line[0] == '#') continue;
+                    Match match = rule.Match(line);
+                    string host = match.Groups[2].Value;
+                    if (!match.Success || host.Length > 253 || sites.ContainsKey(host))
+                        throw new InvalidDataException("قاعدة مصدر صور غير صالحة.");
+                    sites.Add(host, match.Groups[1].Value == "block" ? SourceKind.Block : SourceKind.Context);
+                }
+            }
+            if (sites.Count == 0) throw new InvalidDataException("قائمة مصادر الصور فارغة.");
+            return sites;
+        }
+
         internal static bool RestrictedSource(string text)
         {
-            if (String.IsNullOrEmpty(text) || text.Length>4096 || text.IndexOf('.')<1) return false;
+            string path;
+            return ClassifySource(text, out path) == SourceKind.Block;
+        }
+
+        internal static SourceKind ClassifySource(string text, out string path)
+        {
+            path = null;
+            if (String.IsNullOrEmpty(text) || text.Length>4096 || text.IndexOf('.')<1) return SourceKind.Other;
             Uri source;
             if(!text.StartsWith("https://",StringComparison.OrdinalIgnoreCase) &&
                !text.StartsWith("http://",StringComparison.OrdinalIgnoreCase))
             {
                 if(text.StartsWith("//",StringComparison.Ordinal))text="https:"+text;
                 else if(text.IndexOfAny(new[]{' ','\n','\t','\r',':'})<0)text="https://"+text;
-                else return false;
+                else return SourceKind.Other;
             }
-            if(!Uri.TryCreate(text,UriKind.Absolute,out source) || source.HostNameType!=UriHostNameType.Dns)return false;
+            if(!Uri.TryCreate(text,UriKind.Absolute,out source) || source.HostNameType!=UriHostNameType.Dns)return SourceKind.Other;
+            path = source.AbsolutePath;
             string host=source.IdnHost.TrimEnd('.');
+            SourceKind kind = SourceKind.Other;
             int start=0;
             while(start<host.Length) {
-                if(ImageHosts.Value.Contains(host.Substring(start)))return true;
+                string suffix = host.Substring(start);
+                if(ImageHosts.Value.Contains(suffix))return SourceKind.Block;
+                if(kind == SourceKind.Other) PhotoSites.Value.TryGetValue(suffix, out kind);
                 int dot=host.IndexOf('.',start);
                 if(dot<0)break;
                 start=dot+1;
             }
-            return false;
+            return kind;
+        }
+
+        internal static bool PhotoCue(string value)
+        {
+            if (String.IsNullOrEmpty(value)) return false;
+            if (value.Length > 4096) return true;
+            try { return SearchWords.PhotoCue(" " + NormalizeQuery(Decode(Decode(value))) + " "); }
+            catch (ArgumentException) { return true; }
+            catch (UriFormatException) { return true; }
         }
 
         private static readonly System.Text.RegularExpressions.Regex SearchAddress =
@@ -227,6 +291,8 @@ namespace Sitr.Activation
             private const int ExactCount = 12;
             private static readonly HashSet<string> Phrases = new HashSet<string>(StringComparer.Ordinal);
             private static readonly HashSet<string> Exact = new HashSet<string>(StringComparer.Ordinal);
+            private static readonly HashSet<string> Context = new HashSet<string>(StringComparer.Ordinal);
+            private static readonly HashSet<string> Neutral = new HashSet<string>(StringComparer.Ordinal);
             internal static readonly HashSet<string> Help = new HashSet<string>(StringComparer.Ordinal);
             private static readonly int Longest;
 
@@ -251,16 +317,29 @@ namespace Sitr.Activation
                         }
                         if (reader.ReadLine() != "@PHOTO_EXACT") throw new InvalidDataException("قائمة فحص الصور ناقصة.");
                         string term;
-                        bool captions=false;
+                        string section = "@PHOTO_EXACT";
                         while ((term=reader.ReadLine())!=null)
                         {
-                            if (term=="@PHOTO_PHRASES"){captions=true;continue;}
-                            string key=String.Concat(Tokens(NormalizeQuery(term)));
-                            if (key.Length==0)throw new InvalidDataException("عبارة بحث فارغة.");
-                            if(!captions)Exact.Add(key);
-                            else {Phrases.Add(key);Longest=Math.Max(Longest,key.Length);}
+                            if (term.StartsWith("@", StringComparison.Ordinal))
+                            {
+                                if ((section == "@PHOTO_EXACT" && term == "@PHOTO_PHRASES") ||
+                                    (section == "@PHOTO_PHRASES" && term == "@PHOTO_CONTEXT") ||
+                                    (section == "@PHOTO_CONTEXT" && term == "@PHOTO_NEUTRAL"))
+                                { section = term; continue; }
+                                throw new InvalidDataException("ترتيب قائمة فحص الصور غير صالح.");
+                            }
+                            string normalized = NormalizeQuery(term);
+                            if (normalized.Length==0)throw new InvalidDataException("عبارة بحث فارغة.");
+                            if (section == "@PHOTO_CONTEXT") Context.Add(" " + normalized + " ");
+                            else if (section == "@PHOTO_NEUTRAL") Neutral.Add(" " + normalized + " ");
+                            else
+                            {
+                                string key = String.Concat(Tokens(normalized));
+                                if (section == "@PHOTO_EXACT") Exact.Add(key);
+                                else { Phrases.Add(key); Longest = Math.Max(Longest,key.Length); }
+                            }
                         }
-                        if(!captions || !Exact.Contains("hot") || !Phrases.Contains("hotimages"))
+                        if(Context.Count==0 || Neutral.Count==0 || !Exact.Contains("hot") || !Phrases.Contains("hotimages"))
                             throw new InvalidDataException("قائمة فحص الصور ناقصة.");
                     }
                 }
@@ -285,6 +364,13 @@ namespace Sitr.Activation
                     else if (word.Length >= 5 && word.StartsWith("ال", StringComparison.Ordinal)) parts[i] = word.Substring(2);
                 }
                 return parts;
+            }
+
+            internal static bool PhotoCue(string text)
+            {
+                foreach (string word in Neutral) if (text.Contains(word)) return false;
+                foreach (string word in Context) if (text.Contains(word)) return true;
+                return false;
             }
 
             internal static bool Match(string normalized)
@@ -326,7 +412,7 @@ namespace Sitr.Activation
                     }
                 }
             }
-            if (values.Count < 320 || values.Count > Limit / Prefixes.Length)
+            if (values.Count != 320)
                 throw new InvalidOperationException(I18n.T("عدد عبارات البحث غير صالح. لم تُجهّز سياسات المتصفّح."));
 
             // Each literal gets three rules before

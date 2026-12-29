@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Documents;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using System.Windows.Media.Animation;
 
 namespace Sitr.Activation
@@ -173,15 +174,21 @@ namespace Sitr.Activation
             };
             return button;
         }
-        private static FrameworkElement Shield(int size) {
-            var mark = new Grid { Width=46, Height=49, FlowDirection=FlowDirection.LeftToRight };
-            mark.Children.Add(Vector(46,49,"M23 1 Q34 7 43 8 V21 Q43 37 23 48 Q3 37 3 21 V8 Q14 7 23 1 Z",Mint,null,0));
-            mark.Children.Add(Vector(46,49,"M23 1 Q34 7 43 8 V21 Q43 37 23 48 Z","#49C899",null,0));
-            mark.Children.Add(Vector(46,49,"M13 24 L20 31 34 16",null,Pine,4));
-            return new Viewbox { Width=size, Height=size, Child=mark, FlowDirection=FlowDirection.LeftToRight };
+        private Image Shield(int size) {
+            var mark = new Image { Source=Icon, Width=size, Height=size, Stretch=Stretch.Uniform,
+                FlowDirection=FlowDirection.LeftToRight, IsHitTestVisible=false };
+            RenderOptions.SetBitmapScalingMode(mark,BitmapScalingMode.HighQuality);
+            return mark;
+        }
+        private void AddDeviceShield(Canvas art) {
+            var shield=Shield(118);
+            // A light edge keeps the dark parts of the mark distinct from the screens.
+            shield.Effect=new System.Windows.Media.Effects.DropShadowEffect {
+                Color=BrushOf("#D8FFF0").Color, BlurRadius=5, ShadowDepth=0, Opacity=0.95 };
+            ((Canvas)art.FindName("Badge")).Children.Add(shield);
         }
         // Fixed vector coordinates keep the cable and the handset crisp on high-DPI displays.
-        private static Viewbox PhoneArt() {
+        private Viewbox PhoneArt() {
             var image=(Canvas)XamlReader.Parse(@"
 <Canvas xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'
         xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' Width='306' Height='257'
@@ -194,9 +201,6 @@ namespace Sitr.Activation
     <LinearGradientBrush x:Key='glass' StartPoint='0.1,0' EndPoint='0.9,1'>
       <GradientStop Color='#59DEC0' Offset='0'/><GradientStop Color='#078773' Offset='0.5'/>
       <GradientStop Color='#074F4A' Offset='1'/>
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key='leaf' StartPoint='0,0' EndPoint='0.7,1'>
-      <GradientStop Color='#F0FFF3' Offset='0'/><GradientStop Color='#99F5C8' Offset='1'/>
     </LinearGradientBrush>
     <LinearGradientBrush x:Key='wire' StartPoint='0,0' EndPoint='0,1'>
       <GradientStop Color='#FFE4AE' Offset='0'/><GradientStop Color='#EEAC53' Offset='1'/>
@@ -233,14 +237,8 @@ namespace Sitr.Activation
     <Path Data='M133 190 H163' StrokeThickness='2.6' Stroke='#8CD8BD' StrokeStartLineCap='Round' StrokeEndLineCap='Round'/>
     <Rectangle x:Name='Connector' Canvas.Left='140' Canvas.Top='201' Width='16' Height='8' RadiusX='2' RadiusY='2' Fill='{StaticResource wire}'/>
   </Canvas>
-  <Canvas>
-    <Canvas.RenderTransform><RotateTransform Angle='8' CenterX='122' CenterY='120'/></Canvas.RenderTransform>
-    <Path Fill='#550C403B' Data='M125 74 Q147 87 171 91 V118 C171 155 151 172 125 184 C99 172 79 155 79 118 V91 Q102 87 125 74Z'/>
-    <Path Fill='#37B28A' Data='M119 65 Q141 78 165 82 V109 C165 146 145 163 119 175 C93 163 73 146 73 109 V82 Q96 78 119 65Z'/>
-    <Path Fill='{StaticResource leaf}' Stroke='#D7FFF2' StrokeThickness='1.6' Data='M116 61 Q138 74 162 78 V105 C162 142 142 159 116 171 C90 159 70 142 70 105 V78 Q93 74 116 61Z'/>
-    <Path Fill='#70E5B2' Data='M116 62 Q138 75 161 79 V105 C161 141 141 158 116 170 Z'/>
-    <Path Data='M116 70 Q136 81 154 84 V105 Q154 144 116 162 Q78 144 78 105 V84 Q96 81 116 70Z' Stroke='#800B926D' StrokeThickness='1'/>
-    <Path Data='M96 113 L110 127 137 98' Stroke='#06493E' StrokeThickness='9' StrokeLineJoin='Round' StrokeStartLineCap='Round' StrokeEndLineCap='Round'/>
+  <Canvas x:Name='Badge' Canvas.Left='57' Canvas.Top='57'>
+    <Canvas.RenderTransform><RotateTransform Angle='8' CenterX='59' CenterY='59'/></Canvas.RenderTransform>
   </Canvas>
   <Canvas x:Name='Plug'>
     <Canvas.RenderTransform><RotateTransform Angle='-8' CenterX='241' CenterY='166'/></Canvas.RenderTransform>
@@ -258,14 +256,33 @@ namespace Sitr.Activation
     <Ellipse Canvas.Left='226.5' Canvas.Top='193' Width='6' Height='6' Fill='#FFC77F'/>
   </Canvas>
 </Canvas>");
+            AddDeviceShield(image);
             return new Viewbox { Child=image, Stretch=Stretch.Uniform, MaxWidth=348, MaxHeight=293,
                 FlowDirection=FlowDirection.LeftToRight, VerticalAlignment=VerticalAlignment.Center };
         }
-        private static Grid Brand(bool small) {
+        private static readonly Lazy<ImageSource> Wordmark = new Lazy<ImageSource>(() => {
+            using(var stream=typeof(AssistantWindow).Assembly.GetManifestResourceStream("Sitr.wordmark")) {
+                var source=BitmapFrame.Create(stream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
+                source.Freeze();
+                return source;
+            }
+        });
+        private Grid Brand(bool small) {
             var group = Columns(0);
-            var mark = Shield(small?27:42);
+            var mark = PanelBox(small ? Paper : Soft, 13);
+            mark.VerticalAlignment=VerticalAlignment.Center;
+            mark.Padding=new Thickness(small ? 0 : 4);
+            mark.Child=Shield(small ? 38 : 40);
             var label = new StackPanel { Orientation=Orientation.Horizontal,VerticalAlignment=VerticalAlignment.Center };
-            var name=Txt(I18n.T("سِتر"),small?24:34,small?Pine:White,true);name.Margin=new Thickness(11,0,0,0);
+            var name=new Border {
+                Width=small?51:57, Height=small?34:38,
+                FlowDirection=FlowDirection.LeftToRight, VerticalAlignment=VerticalAlignment.Center,
+                Background=BrushOf(small?Pine:White),
+                OpacityMask=new ImageBrush(Wordmark.Value) { Stretch=Stretch.Uniform },
+                Margin=I18n.Rtl?new Thickness(0,0,7,0):new Thickness(7,0,0,0)
+            };
+            RenderOptions.SetBitmapScalingMode(name,BitmapScalingMode.HighQuality);
+            AutomationProperties.SetName(name,I18n.T("سِتر"));
             label.Children.Add(name);
             var line=PanelBox(small?BorderColor:"#40736C",0);line.Width=1;line.Height=small?18:24;line.Margin=new Thickness(13,0,13,0);
             label.Children.Add(line);
@@ -297,7 +314,7 @@ namespace Sitr.Activation
                 </ControlTemplate.Triggers>
               </ControlTemplate>");
         }
-        private static Button DeviceChoice(bool phone,ControlTemplate template,Action select) {
+        private Button DeviceChoice(bool phone,ControlTemplate template,Action select) {
             string title=phone?I18n.T("حماية الهاتف"):I18n.T("حماية الحاسوب");
             string description=phone?I18n.T("تثبيت سِتر أو تحديثه على أندرويد"):I18n.T("تفعيل فلتر سِتر على ويندوز");
             string count=phone?I18n.T("٤ خطوات"):I18n.T("٣ خطوات");
@@ -328,7 +345,12 @@ namespace Sitr.Activation
             info.Margin=new Thickness(20,15,20,20);
             var labels=new StackPanel { VerticalAlignment=VerticalAlignment.Center };
             labels.Children.Add(Txt(title,26,Ink,true));
-            labels.Children.Add(Txt(description,16,Muted,false));
+            var detail=Txt(description,16,Muted,false);
+            labels.Children.Add(detail);
+            if(!phone) {
+                desktopFilterHint=detail;
+                desktopDefaultText=description;
+            }
             var arrow=PanelBox(Green,21);
             arrow.Height=arrow.Width=42;
             arrow.Margin=new Thickness(0,0,10,0);
@@ -632,6 +654,10 @@ namespace Sitr.Activation
             var surface=new Grid();
             surface.Children.Add(shell);
             devicePicker=BuildPicker();
+            devicePicker.IsVisibleChanged+=(s,e)=>{
+                if(devicePicker.IsVisible)RefreshDesktopFilterHint();
+            };
+            Activated+=(s,e)=>{if(devicePicker.IsVisible)RefreshDesktopFilterHint();};
             surface.Children.Add(devicePicker);
             surface.SizeChanged+=(s,e)=>{
                 bool small=e.NewSize.Width<820 || e.NewSize.Height<550;
@@ -835,7 +861,7 @@ namespace Sitr.Activation
                 Margin=new Thickness(0,2,link?0:6,0) };
             AutomationProperties.SetName(b,text);
             string glyph = text==I18n.T("اختيار الجهاز")?"devices":text==I18n.T("الاتصال لاسلكيًا")?"wifi":text==I18n.T("بحث الصور عبر سِتر")?"search":text==I18n.T("إعادة بناء الحماية")?"shield":text.Contains(I18n.T("مساعدة"))?"help":
-                text==I18n.T("خيارات المطوّر")?"code":text.Contains(I18n.T("إعادة"))?"refresh":
+                text==I18n.T("خيارات المطوّر")?"code":text==DesktopText.UpdateSites || text==I18n.T("تحديث فلتر الكلمات") || text.Contains(I18n.T("إعادة"))?"refresh":
                 text.Contains(I18n.T("رجوع")) || text.Contains(I18n.T("البداية")) || text.Contains(I18n.T("العودة"))?"back":text.Contains("Google")||text.Contains(I18n.T("تعريفات"))?"external":
                 text.Contains("Andoff")?"transfer":text.Contains("QR") || text==I18n.T("إظهار رمز الإقران")?"qr":
                 text==I18n.T("رمز من ٦ أرقام")?"code":text==I18n.T("هاتفي مقترن")?"phone":text==I18n.T("اختيار الملف")?"file":

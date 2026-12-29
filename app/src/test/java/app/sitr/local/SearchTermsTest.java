@@ -10,6 +10,23 @@ import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertEquals;
 
 public final class SearchTermsTest {
+    @Test public void suggestivePhotoPhrasesAndMixedSiteCuesHaveDifferentScope() {
+        for (String query : new String[]{"جلسات تصوير جنسية", "جلسة تصوير إيحائية", "نساء بلباس داخلي",
+                "صور نساء بالملابس الداخلية", "عارضات بملابس داخلية", "hot girls", "Hot Girls Photos",
+                "Sexy hot girls Photos - Download Free", "lingerie photo shoot", "women in lingerie",
+                "boudoir photography", "https://google.com/search?udm=2&q=lingerie%2520photoshoot",
+                "צילומי בודואר", "photos en lingerie"}) assertTrue(query, SearchTerms.blocked(query));
+        for (String text : new String[]{"collection of lace underwear", "مجموعة ملابس داخلية", "bikini collection"}) {
+            assertTrue(text, SearchTerms.photoCue(text));
+            assertFalse(text, SearchTerms.blocked(text));
+        }
+        for (String text : new String[]{"underwear size chart", "lingerie sewing pattern", "hot chocolate",
+                "hot model railway", "جدول المقاسات للملابس الداخلية", "جلسة تصوير عائلية", "علاج إدمان الإباحية"}) {
+            assertFalse(text, SearchTerms.photoCue(text));
+            assertFalse(text, SearchTerms.blocked(text));
+        }
+    }
+
     @Test public void exportedTermsAreUniqueLiteralAndRecognized() {
         List<String> terms = SearchTerms.phrases();
         assertTrue(terms.contains("porno"));

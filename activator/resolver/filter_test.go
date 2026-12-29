@@ -7,6 +7,7 @@ import (
 	"errors"
 	"os"
 	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -150,6 +151,48 @@ func fixed(v decision) exchange {
 
 func fakeFilter(p, a, b exchange) *familyFilter {
 	return &familyFilter{primary: p, extra: [2]supplemental{{ask: a}, {ask: b}}}
+}
+
+func TestDedicatedHostsStayLocal(t *testing.T) {
+	for _, line := range strings.Split(suggestiveHosts, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 0 || strings.HasPrefix(fields[0], "#") {
+			continue
+		}
+		if len(fields) != 2 || (fields[0] != "block" && fields[0] != "context") {
+			t.Fatalf("invalid source rule %q", line)
+		}
+		for _, name := range []string{fields[1], "cdn." + fields[1]} {
+			q, err := parseQuery(domainQuestion(name))
+			if err != nil || q.blockedLocally() != (fields[0] == "block") {
+				t.Fatalf("unexpected local DNS policy for %s (%s)", name, fields[0])
+			}
+		}
+	}
+	noNetwork := func(context.Context, []byte) ([]byte, decision, error) {
+		t.Error("locally blocked question reached a provider")
+		return nil, unknown, errDNS
+	}
+	filter := fakeFilter(noNetwork, noNetwork, noNetwork)
+	for _, host := range []string{"microbikini.co", "x.CDN.MicroBikini.CO", "_https._tcp.microbikini.co"} {
+		for _, kind := range []uint16{1, 28, 64, 65, 255, 16} {
+			q := domainQuestion(host)
+			q[0], q[1], q[3] = 0x98, 0x76, 0x10
+			binary.BigEndian.PutUint16(q[len(q)-4:], kind)
+			got, err := filter.resolve(context.Background(), sampleOPT(q))
+			if err != nil || !bytes.Equal(got, denied(q, len(q))) {
+				t.Fatalf("expected local NXDOMAIN for %s type %d, got %x %v", host, kind, got, err)
+			}
+		}
+	}
+	pass := fakeFilter(fixed(allowed), fixed(allowed), fixed(allowed))
+	for _, host := range []string{"unsplash.com", "images.unsplash.com", "notmicrobikini.co", "microbikini.co.example.org"} {
+		q := domainQuestion(host)
+		got, err := pass.resolve(context.Background(), q)
+		if err != nil || !bytes.Equal(got, sampleReply(q)) {
+			t.Fatalf("expected normal resolution for %s, got %x %v", host, got, err)
+		}
+	}
 }
 
 func TestFilterPolicy(t *testing.T) {

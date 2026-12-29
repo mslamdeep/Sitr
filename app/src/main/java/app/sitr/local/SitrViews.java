@@ -14,6 +14,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -56,6 +57,24 @@ final class SitrViews {
         view.setOrientation(horizontal ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
         view.setGravity(Gravity.CENTER_VERTICAL | Gravity.START);
         return view;
+    }
+
+    void brand(LinearLayout parent, int size) {
+        LinearLayout group = layout(true);
+        ImageView shield = new ImageView(context);
+        shield.setImageResource(R.drawable.ic_sitr);
+        shield.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        group.addView(shield, dp(size), dp(size));
+        ImageView name = new ImageView(context);
+        name.setImageResource(R.drawable.sitr_wordmark);
+        name.setContentDescription(context.getString(R.string.app_name));
+        name.setAdjustViewBounds(true);
+        if (night) name.setImageTintList(ColorStateList.valueOf(tint(INK)));
+        LinearLayout.LayoutParams letters = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, dp(size-3));
+        letters.setMarginStart(dp(4));
+        group.addView(name, letters);
+        parent.addView(group, new LinearLayout.LayoutParams(0, dp(size), 1f));
     }
 
     void add(LinearLayout parent, View child, int space) {

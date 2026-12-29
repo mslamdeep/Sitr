@@ -159,20 +159,40 @@ final class MultiDns implements Closeable {
         } catch(NoSuchAlgorithmException impossible) { throw new AssertionError(impossible); }
     }
 
-    // Send neither the original ID nor EDNS client information to the additional providers.
-    static byte[] domainQuestion(byte[] raw) {
+    private static int domainEnd(byte[] raw) {
         int p=12, labels=0;
         while(p<raw.length && raw[p]!=0) {
             int n=raw[p++]&255;
-            if(n>63 || p+n>raw.length || p+n>266)return null;
+            if(n>63 || p+n>raw.length || p+n>266)return -1;
             for(int i=p;i<p+n;i++) {
                 int b=raw[i]&255;
                 if(!(b>='0' && b<='9' || b>='a' && b<='z' || b>='A' && b<='Z' || b=='-' || b=='_'))
-                    return null;
+                    return -1;
             }
             p+=n; labels++;
         }
-        if(labels<2 || p+5>raw.length || raw[p+3]!=0 || raw[p+4]!=1)return null;
+        return labels<2 || p+5>raw.length || raw[p+3]!=0 || raw[p+4]!=1 ? -1 : p;
+    }
+
+    // All IN types, even those that never trigger supplemental DNS checks.
+    static byte[] localDenial(byte[] raw, SuggestiveHosts sites) {
+        int p=domainEnd(raw);
+        if(p<0)return null;
+        String domain=host(raw);
+        // DNS service labels such as _https._tcp are not part of the web hostname.
+        int service=domain.lastIndexOf('_');
+        if(service>=0) {
+            int dot=domain.indexOf('.',service);
+            if(dot<0)return null;
+            domain=domain.substring(dot+1);
+        }
+        return sites.blocksDomain(domain) ? denied(raw,p+5) : null;
+    }
+
+    // Send neither the original ID nor EDNS client information to the additional providers.
+    static byte[] domainQuestion(byte[] raw) {
+        int p=domainEnd(raw);
+        if(p<0)return null;
         int type=((raw[p+1]&255)<<8)|(raw[p+2]&255);
         if(type!=1 && type!=28 && type!=64 && type!=65 && type!=255)return null;
         byte[] out=new byte[p+5];

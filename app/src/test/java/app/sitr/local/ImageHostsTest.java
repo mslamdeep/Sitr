@@ -42,6 +42,25 @@ public class ImageHostsTest {
             assertThrows(IOException.class, () -> read(invalid));
     }
 
+    @Test public void mixedSourceRulesAreStrictAndLeaveGeneralSitesAvailable() throws IOException {
+        for (String invalid : new String[]{"", "# header\n", "allow unsplash.com", "block bad..example",
+                "context *.example", "context shop.com\nblock shop.com", "block -bad.example"})
+            assertThrows(IOException.class, () -> SuggestiveHosts.read(
+                    new ByteArrayInputStream(invalid.getBytes(StandardCharsets.UTF_8))));
+        AssetManager assets = RuntimeEnvironment.getApplication().getAssets();
+        SuggestiveHosts sites = SuggestiveHosts.load(assets);
+        assertSame(sites, SuggestiveHosts.load(assets));
+        assertTrue(sites.blocksDomain("img.MICROBIKINI.co."));
+        assertFalse(sites.blocksDomain("notmicrobikini.co"));
+        assertFalse(sites.blocksDomain("microbikini.co.example.org"));
+        ImageHosts hosts = ImageHosts.load(assets);
+        for (String host : new String[]{"images.unsplash.com", "istockphoto.com", "pinterest.com",
+                "pexels.com", "magnific.com", "www.youtube.com"}) {
+            assertFalse(sites.blocksDomain(host));
+            assertEquals(host, SuggestiveHosts.Kind.CONTEXT, hosts.classify("https://" + host + "/photos"));
+        }
+    }
+
     @Test public void galleryLoadsAndUsesTheBundledListOffline() throws IOException {
         AssetManager assets = RuntimeEnvironment.getApplication().getAssets();
         ImageHosts hosts = ImageHosts.load(assets);

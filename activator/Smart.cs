@@ -95,6 +95,9 @@ namespace Sitr.Activation
                 update.Visibility=offered==null?Visibility.Collapsed:Visibility.Visible;
                 string message=phone==null ? initial : phone.Device.Label+"   •   "+PackageLabel(phone,false);
                 if(notice.Text!=message)notice.Text=message;
+                bool pending=phone!=null && phone.FilterUpdatePending;
+                notice.FontWeight=pending?FontWeights.Bold:FontWeights.Normal;
+                notice.Foreground=BrushOf(pending?"#804309":"#145747");
             },limited:false,immediate:true);
         }
 

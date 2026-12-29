@@ -65,7 +65,14 @@ namespace Sitr.Activation
                 Check(!unique.Contains(prefix + "porn+addiction"), "help query");
                 Check(unique.Contains(prefix + "%D8%B3%D9%83%D8%B3"), "Arabic query");
             }
-            Check(rules.FindAll(rule=>rule.PreviousDirect!=null).Count==27,"old alternate spaces can be migrated");
+            foreach (string query in new[]{"XXX","Sexy","SEXY","hot girl","Hot Girls","HOT GIRLS","hot girls photos",
+                "lingerie photoshoot","women in lingerie","نساء بملابس داخلية","جلسات تصوير مثيرة","بنات بلباس داخلي"})
+                Check(unique.Contains("google.com?q="+PcBrowser.Encode(query)), "photo query and common case coverage");
+            Check(unique.Contains("google.com?q=hot%20girls") &&
+                unique.Contains("unsplash.com/s/photos/hot-girl") && unique.Contains("pexels.com/search/hot%20girl") &&
+                !unique.Contains("unsplash.com") && !unique.Contains("pexels.com") &&
+                !unique.Contains("google.com?q=lingerie"), "narrow photo searches only");
+            Check(rules.FindAll(rule=>rule.PreviousDirect!=null).Count==63,"historical rule slots can be migrated");
         }
 
         private static void LocalSearch(List<string> terms)

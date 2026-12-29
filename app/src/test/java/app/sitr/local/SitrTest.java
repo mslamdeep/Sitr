@@ -342,7 +342,11 @@ public class SitrTest {
         try {
             shadowOf(Looper.getMainLooper()).idle();
             View content = controller.get().findViewById(android.R.id.content);
-            assertNotNull(findText(content, "سِتر"));
+            var brand = new java.util.ArrayList<View>();
+            content.findViewsWithText(brand, "سِتر", View.FIND_VIEWS_WITH_CONTENT_DESCRIPTION);
+            assertTrue(brand.stream().anyMatch(v -> v instanceof android.widget.ImageView
+                    && "سِتر".contentEquals(v.getContentDescription())
+                    && ((android.widget.ImageView) v).getDrawable() != null));
             assertNoWeakMode(content);
             assertNull(findText(content, "تفعيل حجب المواقع"));
             assertNull(findText(content, "تغيير رمز الحماية"));

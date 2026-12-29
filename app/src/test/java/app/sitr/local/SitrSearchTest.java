@@ -9,6 +9,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
 import static org.junit.Assert.*;
@@ -18,11 +19,18 @@ import static org.robolectric.Shadows.shadowOf;
 @Config(sdk={29,36})
 public class SitrSearchTest {
     @Test public void literalUrlInputDoesNotChangeDestinationOrSafety() {
-        assertNull(SitrSearch.destination("  "));
-        assertNull(SitrSearch.destination("صور مثيرة"));
-        assertNull(SitrSearch.destination("Movie p.o.r.n reviews"));
+        var assets = RuntimeEnvironment.getApplication().getAssets();
+        assertNull(SitrSearch.destination(assets,"  "));
+        assertNull(SitrSearch.destination(assets,"صور مثيرة"));
+        assertNull(SitrSearch.destination(assets,"Movie p.o.r.n reviews"));
+        assertNull(SitrSearch.destination(assets,"cdn.microbikini.co"));
+        assertNull(SitrSearch.destination(assets,"https://microbikini.co/"));
+        assertNull(SitrSearch.destination(assets,"//unsplash.com/photos/lingerie/collection"));
+        assertNotNull(SitrSearch.destination(assets,"https://unsplash.com/photos/flowers"));
+        assertNotNull(SitrSearch.destination(assets,"https://example.org/?redirect=microbikini.co"));
+        assertNotNull(SitrSearch.destination(assets,"how to filter microbikini.co"));
         String input="https://example.org/?q=hello&safe=off#images";
-        Uri destination=SitrSearch.destination(input);
+        Uri destination=SitrSearch.destination(assets,input);
         assertEquals("https",destination.getScheme());
         assertEquals("www.google.com",destination.getHost());
         assertEquals("/search",destination.getPath());

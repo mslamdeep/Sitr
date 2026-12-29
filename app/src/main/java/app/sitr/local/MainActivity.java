@@ -44,7 +44,9 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
     private ScrollView scroll;
     private TextView badge, state, summary, network, explanation, alert, owner, dns, dnsSetting, controls, monitoring;
     private Button setup, check, passcode, primary, release, diagnosis, notify, guide, rebuild;
-    private Button compatibility, multiple, wordFilter, safeSearch, connection;
+    private Button compatibility, multiple, wordFilter, wordUpdate, safeSearch, connection;
+    private int wordCheck;
+    private Browser updateTarget;
     private TextView wifiIssue, providers;
     private boolean visible, subscribed, awaitingManager, requestedCheck;
     private boolean rebuildRequested, recheckingUpdate, installedWithPolicy;
@@ -107,10 +109,13 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         visible=true;
         main.removeCallbacks(update);
         update.run();
+        checkWordUpdates();
         if (awaitingManager) { awaitingManager=false; enroll(); }
     }
     @Override protected void onPause(){
         visible=false;
+        wordCheck++;
+        wordUpdate.setVisibility(View.GONE);
         main.removeCallbacks(update);
         if (subscribed) {subscribed=false; checks.unsubscribe(this);}
         super.onPause();
@@ -172,18 +177,7 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         scroll.addView(body);
         LinearLayout top=ui.layout(true);
         ui.add(body,top,0);
-        ImageView logo=new ImageView(this);
-        logo.setImageResource(R.drawable.ic_sitr);
-        logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        top.addView(logo,ui.dp(37),ui.dp(37));
-        TextView word=new TextView(this);
-        word.setPadding(ui.dp(9),0,ui.dp(9),0);
-        word.setText(R.string.app_name);
-        word.setTextColor(ui.tint(INK));
-        word.setTextSize(25);
-        word.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        word.setTextDirection(I18n.textDirection());
-        top.addView(word,new LinearLayout.LayoutParams(0,-2,1f));
+        ui.brand(top, 39);
         badge=new TextView(this);
         badge.setBackground(ui.shape(ui.fill(FAINT),30));
         badge.setTextColor(ui.tint(GREEN));
@@ -216,6 +210,10 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         explanation=ui.text(hero,"",14,SAND,false,6);
         setupProgress=ui.text(hero,"",13,MINT,true,9);
         primary=ui.button(hero,"",MINT,INK,this::performNextStep);
+        wordUpdate=ui.button(hero,I18n.t("تحديث فلتر كلمات البحث"),SAND,INK,
+                ()->inspectWords(updateTarget));
+        wordUpdate.setVisibility(View.GONE);
+        wordUpdate.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         alert=ui.text(body,"",15,0xff854320,true,10);
         alert.setBackground(ui.shape(ui.night?0xff392c23:0xfffff1df,14));
         alert.setPadding(ui.dp(15),ui.dp(10),ui.dp(15),ui.dp(10));
@@ -434,12 +432,11 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         multiple.setEnabled(!busy);
         providers.setVisibility(triple?View.VISIBLE:View.GONE);
         if(triple)providers.setText(getString(R.string.triple_status,DnsVpnService.providerStatus()));
-        boolean updateWords=false;
-        for(Browser browser:Browser.values()) {
-            if(SearchPolicy.needsUpdate(this,browser)) { updateWords=true; break; }
-        }
-        wordFilter.setVisibility(optional || words || updateWords?View.VISIBLE:View.GONE);
-        wordFilter.setText(updateWords?I18n.t("تحديث فلتر كلمات البحث"):words?I18n.t("إدارة فلتر كلمات البحث"):I18n.t("تفعيل فلتر كلمات البحث"));
+        boolean recorded=words;
+        for(Browser browser:Browser.values())if(SearchPolicy.recorded(this,browser))recorded=true;
+        wordUpdate.setEnabled(!busy && status.trusted && "ready".equals(status.pin));
+        wordFilter.setVisibility(optional || recorded?View.VISIBLE:View.GONE);
+        wordFilter.setText(recorded?I18n.t("إدارة فلتر كلمات البحث"):I18n.t("تفعيل فلتر كلمات البحث"));
         wordFilter.setEnabled(!busy);
         safeSearch.setVisibility(optional || words?View.VISIBLE:View.GONE);
         safeSearch.setEnabled(!busy);
@@ -477,6 +474,7 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
     }
     private void checkRoute(){
         message("");requestedCheck=true;
+        checkWordUpdates();
         refresh();checks.now();scroll.smoothScrollTo(0,0);
     }
     private void diagnose(){
@@ -555,6 +553,29 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
     private void search() {
         if(!canChangeOptions())return;
         SitrSearch.show(this);
+    }
+
+    // A read-only check on resume, manual refresh and after an action. Do not
+    // query Android's restrictions on the UI thread or on every network tick.
+    private void checkWordUpdates() {
+        int generation=++wordCheck;
+        if(!visible)return;
+        var app=getApplicationContext();
+        WORK.execute(()->{
+            var states=SearchPolicy.recordedStates(app);
+            main.post(()->{
+                if(generation!=wordCheck || !visible || isFinishing() || isDestroyed())return;
+                var pending=new java.util.ArrayList<String>();
+                for(Browser browser:Browser.values()) {
+                    if(states.get(browser)!=SearchPolicy.Status.UPDATE)continue;
+                    pending.add(browser.label);
+                    updateTarget=pending.size()==1?browser:null;
+                }
+                if(!pending.isEmpty())wordUpdate.setText(I18n.t("تحديث فلتر كلمات البحث")
+                        +"  •  "+String.join(" / ",pending));
+                wordUpdate.setVisibility(pending.isEmpty()?View.GONE:View.VISIBLE);
+            });
+        });
     }
 
     private void openWordSettings() {
@@ -880,6 +901,7 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
                 WORKING.set(false);
                 if(isDestroyed()||isFinishing())return;
                 refresh();message(result==null?"":result);
+                checkWordUpdates();
                 if(result==null&&visible)success.run();
             });
         });

@@ -5,6 +5,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"crypto/tls"
+	_ "embed"
 	"encoding/binary"
 	"errors"
 	"io"
@@ -18,6 +19,32 @@ import (
 )
 
 var errDNS = errors.New("invalid DNS exchange")
+
+//go:embed lists/vision/suggestive.hosts
+var suggestiveHosts string
+
+// Mixed sources require page context and must stay out of DNS blocking.
+var dedicatedHosts = func() map[string]bool {
+	hosts := make(map[string]bool)
+	for _, line := range strings.Split(suggestiveHosts, "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 2 && fields[0] == "block" && strings.Contains(fields[1], ".") {
+			hosts[strings.ToLower(fields[1])] = true
+		}
+	}
+	return hosts
+}()
+
+// wireReader.name has already folded ASCII case and checked label boundaries.
+func (q dnsQuestion) blockedLocally() bool {
+	for name := q.name; name != ""; {
+		if dedicatedHosts[name] {
+			return true
+		}
+		_, name, _ = strings.Cut(name, ".")
+	}
+	return false
+}
 
 const (
 	maxDNSWire      = 65535
@@ -464,6 +491,9 @@ func (f *familyFilter) resolve(ctx context.Context, query []byte) ([]byte, error
 	}
 	if ctx.Err() != nil {
 		return nil, ctx.Err()
+	}
+	if q.blockedLocally() {
+		return denied(query, q.end), nil
 	}
 	var votes chan decision
 	if q.additionalChecks() {

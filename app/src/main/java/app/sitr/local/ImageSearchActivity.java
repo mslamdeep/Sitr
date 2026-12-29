@@ -41,7 +41,7 @@ public final class ImageSearchActivity extends LocalizedActivity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
         String query=getIntent().getStringExtra(QUERY);
         getIntent().removeExtra(QUERY);
-        if(saved!=null || SitrSearch.destination(query)==null){finish();return;}
+        if(saved!=null || SitrSearch.destination(getAssets(),query)==null){finish();return;}
         ui=new SitrViews(this);
         layout=ui.layout(false);
         layout.setBackgroundColor(ui.fill(SitrViews.SURFACE));

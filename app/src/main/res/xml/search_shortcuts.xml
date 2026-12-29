@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut android:shortcutId="sitr_search"
-        android:icon="@drawable/ic_sitr"
+        android:icon="@mipmap/ic_sitr_launcher"
         android:shortcutShortLabel="@string/search_shortcut">
         <intent android:action="android.intent.action.MAIN"
             android:targetPackage="app.sitr.local"
             android:targetClass="app.sitr.local.SearchActivity" />
     </shortcut>
     <shortcut android:shortcutId="sitr_connection"
-        android:icon="@drawable/ic_sitr"
+        android:icon="@mipmap/ic_sitr_launcher"
         android:shortcutShortLabel="@string/connection_shortcut">
         <intent android:action="android.intent.action.MAIN"
             android:targetPackage="app.sitr.local"

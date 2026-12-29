@@ -242,10 +242,70 @@ namespace Sitr.Activation
             Check(expected == Plan.Managed ? fake.NetworkReads == 0 : fake.NetworkReads >= 2, "network recheck scope");
         }
 
+        private static void FilterReleaseChecks()
+        {
+            bool bundled=Activation.VersionCode>=FilterRelease.PhoneCode;
+            var current=new Fake { Owner=Sitr };
+            var latest=new Activation(current);
+            var report=Inspect(current,latest,Plan.Managed);
+            Check(report.FilterUpdatePending==!bundled && !report.FilterUpdateBundled && !report.NeedsInstall,
+                "an older helper must never reinstall its own APK to update filters");
+            Check(latest.ReadStatus(report,true).FilterUpdatePending==!bundled,
+                "follow-up distinguishes bundled filter data from phone rule status");
+            if(Activation.VersionCode>=23) {
+                foreach(string hash in new[] {
+                    "834E39F54A69064AA4054DC461F00F8B931E3309CA90F100120036E1CA614E7C",
+                    "FF55B69F9D7CCF471C9E707268FE92D69831039B8A99860AF047F62E2145AB4C"
+                }) {
+                    var phone=new Fake { Owner=Sitr, Hash=hash };
+                    var engine=new Activation(phone);
+                    var verified=engine.VersionPreview(phone.Devices()[1]);
+                    Check(verified.FilterUpdatePending && verified.FilterUpdateBundled==bundled &&
+                        AssistantWindow.PackageLabel(verified,false).Contains(AssistantWindow.PhoneFilterLabel(bundled)),
+                        "recognized phone releases show the filter offer during preview");
+                    Check(phone.Installs==0 && phone.BeginReads==0 && phone.AccountReads==0,
+                        "filter preview must not write, inspect accounts or start status monitoring");
+                    if(bundled) {
+                        var review=Inspect(phone,engine,Plan.Managed,true);
+                        Check(review.NeedsInstall && review.FilterUpdateBundled, "offer the new signed filter package");
+                        var result=engine.Execute(review,delegate {});
+                        var after=engine.ReadStatus(review,true);
+                        Check(result.Installed && phone.Installs==1 && after.Installed && !after.FilterUpdatePending,
+                            "clear update only after verifying the new package");
+                    }
+                }
+            }
+            foreach(var phone in new[] { new Fake {Missing=true}, new Fake {Hash=new string('A',64),
+                VersionInfo="package:app.sitr.local versionCode:23"} }) {
+                var preview=new Activation(phone).VersionPreview(phone.Devices()[1]);
+                Check(!preview.FilterUpdatePending && !preview.FilterUpdateBundled,
+                    "missing or untrusted apps are never filter update candidates");
+            }
+        }
+
         private static void ReleaseChecks()
         {
             Check(Activation.VersionCode > 0 && !String.IsNullOrWhiteSpace(Activation.Version),
                 "embedded release metadata");
+            FilterReleaseChecks();
+            if (Activation.VersionCode == 23) {
+                var beta = new Fake {Hash="FF55B69F9D7CCF471C9E707268FE92D69831039B8A99860AF047F62E2145AB4C",
+                    VersionInfo="package:app.sitr.local versionCode:24"};
+                var assistant = new Activation(beta);
+                var initial = Inspect(beta,assistant,Plan.Assign);
+                Check(initial.Package==PackageState.Current && !initial.NeedsInstall &&
+                    initial.InstalledVersion=="0.8.1" && AssistantWindow.PackageLabel(initial,false).Contains("0.8.1"),
+                    "approved phone beta shows its own version without a downgrade");
+                Complete("", Plan.Assign, 1, true, beta);
+                var follow = assistant.ReadStatus(initial,true);
+                Check(follow.Installed && follow.InstalledVersion=="0.8.1" && beta.Installs==0,
+                    "follow-up keeps the verified beta");
+                var exchanged=new Fake {Owner=Sitr, Hash=beta.Hash};
+                var second=new Activation(exchanged);
+                var reviewBeta=Inspect(exchanged,second,Plan.Managed);
+                exchanged.Hash=Activation.Digest;
+                Reject(second,exchanged,reviewBeta,"different trusted APK requires another review",0);
+            }
             var old = new Fake { Owner = Sitr, Api = "29", Hash = Release046 };
             var update = new Activation(old);
             var consent = Inspect(old, update, Plan.Managed, true);
@@ -538,12 +598,17 @@ namespace Sitr.Activation
             Inspection approved=Inspect(fake,monitor,Plan.Managed);
             int baseline=fake.HashReads;
             var first=monitor.ReadStatus(approved,false);
-            Check(first.Protected && first.Words=="off","DNS can work while word filtering is off");
+            Check(first.Protected && first.Words=="off" && !first.WordUpdatePending,"DNS can work while word filtering is off");
             Check(monitor.ReadStatus(approved,false).SameStatus(first) && fake.HashReads==baseline+1,
                 "unchanged status needs no redraw or repeated hash");
             fake.WordStatus="Row: 0 words=update";
             var updated=monitor.ReadStatus(approved,false);
-            Check(updated.Words=="update" && !updated.SameStatus(first),"word update visible independently");
+            Check(updated.WordUpdatePending && !updated.SameStatus(first) && !updated.ReadyToFinish,
+                "word update visible independently");
+            fake.WordStatus="Row: 0 words=current";
+            var saved=monitor.ReadStatus(approved,false);
+            Check(!saved.WordUpdatePending && saved.ReadyToFinish && !saved.SameStatus(updated),
+                "saved browser rules clear the update independently");
             fake.WordStatus="Row: 0 words=current unexpected";
             Check(monitor.ReadStatus(approved,false).Words==null,"unknown status must not be displayed");
             fake.Status="Row: 0 progress=unavailable";

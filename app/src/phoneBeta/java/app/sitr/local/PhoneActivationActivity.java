@@ -30,7 +30,6 @@ import android.widget.TextView;
 /** Private, one-shot beta flow. The system's pairing prompt stays on the other split-screen pane. */
 public final class PhoneActivationActivity extends Activity {
     private static final String CLEANUP = "عند الانتهاء أو الإلغاء، افتح «التصحيح اللاسلكي». اضغط ⁦Sitr-Setup⁩ إن ظهر ضمن الأجهزة المقترنة، واختر «نسيان». ثم أوقف التصحيح اللاسلكي.";
-    private static final String UNAVAILABLE = "لا تتوفر التجربة على هذا الهاتف الآن.";
     private static final String UNCERTAIN = "قد يكتمل التعيين بعد إغلاق الشاشة. راجع حالة مالك الجهاز في سِتر قبل أي محاولة أخرى.";
     private static final String EXPIRED = "انتهت مهلة الموافقة. لم يُطلب تعيين مالك للجهاز.";
     private static final int WARNING = 0xff854320;
@@ -86,12 +85,10 @@ public final class PhoneActivationActivity extends Activity {
         setContentView(page);
         if (getIntent().getExtras() != null || getIntent().getData() != null
                 || getIntent().getClipData() != null || !dedicatedProcess()) {
-            result(UNAVAILABLE, false);
+            result("افتح التفعيل من داخل تطبيق سِتر.", false);
         } else if (state != null) {
             result("أُغلقت الجلسة السابقة. تحقّق من حالة الإدارة في سِتر.", false);
-        } else if (!PhoneActivationSession.eligible(this)) {
-            result(UNAVAILABLE, false);
-        } else {
+        } else if (ready()) {
             checkPhone();
         }
     }
@@ -100,23 +97,40 @@ public final class PhoneActivationActivity extends Activity {
         return (getPackageName() + ":phone_activation").equals(Application.getProcessName());
     }
 
+    private boolean ready() {
+        PhoneActivationSession.Check check = PhoneActivationSession.check(this);
+        if (check == PhoneActivationSession.Check.READY) return true;
+        result(switch (check) {
+            case VERSION -> "تحتاج التجربة إلى أندرويد ١٤ أو ١٥ أو ١٦.";
+            case UNSUPPORTED -> "يلزم هاتف يدعم الواي فاي وإدارة الجهاز.";
+            case USER -> "تحتاج التجربة إلى المستخدم الأساسي على هاتف اختبار بلا ملفات إضافية.";
+            case RESTRICTED -> "تصحيح الأخطاء مقيّد على هذا الهاتف. اترك قيود الجهاز كما هي.";
+            case MANAGED -> "الجهاز أو ملف المستخدم له مالك بالفعل. راجع حالة الإدارة في سِتر.";
+            default -> "تعذّر التحقق من نسخة سِتر أو حالة الإدارة. توقّفنا احتياطيًا.";
+        }, false);
+        return false;
+    }
+
     private void checkPhone() {
         screen(Step.CHECK, "١ من ٣  ·  هل هذا هاتف اختبار؟");
         text("تجربة دون حاسوب لهاتف تملكه، خالٍ من الحسابات والبيانات الشخصية. قد يرفض أندرويد التفعيل.", INK);
         text("افتح إعدادات الهاتف وابحث عن «الحسابات». في سامسونج اختر «الحسابات والنسخ الاحتياطي» ثم «إدارة الحسابات».", INK);
         text("إذا كان هاتفك الأساسي أو وجدت حسابًا، اتركه كما هو واختر التوقّف.", WARNING);
         button("هاتفي الأساسي، أو عليه حسابات، أو لست متأكدًا", "lab-has-accounts", false, () -> {
-            if (step == Step.CHECK) result("توقّفنا قبل الاقتران. احتفظ بحساباتك وبياناتك.", false);
+            if (step != Step.CHECK) return;
+            screen(Step.DONE, "توقّفنا قبل الاقتران. احتفظ بحساباتك وبياناتك.");
+            text("يمكنك إعداد فلتر المواقع يدويًا دون منح الإدارة. ستبقى إعدادات الحجب قابلة للتغيير.", INK);
+            button(getString(R.string.family_guide), "lab-dns-guide", true, ui::familyDnsGuide);
+            leaveButton();
         });
         button("هذا هاتف اختبار خالٍ من الحسابات والبيانات", "lab-ready", true, () -> {
             if (step == Step.CHECK && hasWindowFocus()) form();
         });
-        text(CLEANUP, MUTED);
         leaveButton();
     }
 
     private void form() {
-        if (!PhoneActivationSession.eligible(this)) { result(UNAVAILABLE, false); return; }
+        if (!ready()) return;
         screen(Step.FORM, "٢ من ٣  ·  الاقتران بهذا الهاتف");
         text("اتصل بشبكة واي فاي خاصة تثق بها. من التطبيقات الأخيرة، اضغط أيقونة سِتر واختر «تقسيم الشاشة»، ثم افتح الإعدادات بجانبه.", INK);
         button("إعدادات الواي فاي", "lab-wifi", false,
@@ -149,7 +163,7 @@ public final class PhoneActivationActivity extends Activity {
             error.setVisibility(View.VISIBLE);
             return;
         }
-        if (!PhoneActivationSession.eligible(this)) { result(UNAVAILABLE, false); return; }
+        if (!ready()) return;
         getSystemService(InputMethodManager.class).hideSoftInputFromWindow(code.getWindowToken(), 0);
         PhoneActivationSession current = new PhoneActivationSession();
         session = current;
@@ -174,7 +188,7 @@ public final class PhoneActivationActivity extends Activity {
     }
 
     private void review(PhoneActivationSession current) {
-        if (!PhoneActivationSession.eligible(this)) { result(UNAVAILABLE, false); return; }
+        if (!ready()) return;
         screen(Step.REVIEW, "٣ من ٣  ·  هل تمنح سِتر الإدارة؟");
         text("تم الاقتران فقط. أمامك دقيقتان للموافقة. قد يرفض أندرويد التعيين.", GREEN);
         text("مالك الجهاز يدير الهاتف بالكامل، ويمكنه فرض الحجب ومنع إزالة التطبيق. تبقى الإدارة بعد إعادة التشغيل وإيقاف التصحيح. قد يتطلب إنهاؤها إعادة ضبط المصنع وفقدان البيانات.", WARNING);
@@ -188,7 +202,7 @@ public final class PhoneActivationActivity extends Activity {
 
     private void enroll(PhoneActivationSession current) {
         if (!active(current, Step.REVIEW)) return;
-        if (!PhoneActivationSession.eligible(this)) { result(UNAVAILABLE, false); return; }
+        if (!ready()) return;
         screen(Step.ENROLLING, "جارٍ التحقق من إدارة الجهاز…");
         text(UNCERTAIN, INK);
         text(CLEANUP, MUTED);
@@ -233,8 +247,10 @@ public final class PhoneActivationActivity extends Activity {
         release();
         setResult(enrolled ? RESULT_OK : RESULT_CANCELED);
         screen(Step.DONE, message);
-        text(CLEANUP, WARNING);
-        if (openedSetup) developerOptions();
+        if (openedSetup) {
+            text(CLEANUP, WARNING);
+            developerOptions();
+        }
         text(enrolled ? "عُد إلى سِتر. أنشئ رمز الحماية واحفظه على ورقة، ثم فعّل الحجب واختبره."
                 : "على هاتفك الأساسي، استخدم «فحص الجهاز» في مساعد سِتر لويندوز لمعرفة الخيارات المتاحة. لا تُعِد ضبط هاتفك.", INK);
         leaveButton();

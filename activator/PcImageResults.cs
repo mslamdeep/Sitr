@@ -112,16 +112,41 @@ namespace Sitr.Activation
                 int close = tag.IndexOf('"', m + 4);
                 if (close < 0) continue;
                 candidates++;
-                if (BlockedAttribute(tag, "aria-label") || BlockedAttribute(tag, "title") ||
-                    BlockedImageLabel(html, offset)) continue;
+                var check = new PhotoCheck();
+                if (BlockedAttribute(tag, "aria-label", check) || BlockedAttribute(tag, "title", check) ||
+                    BlockedImageLabel(html, offset, check)) continue;
                 string json = WebUtility.HtmlDecode(tag.Substring(m + 4, close - m - 4));
-                string url = Metadata(json);
+                string url = Metadata(json, check);
                 if (Allowed(url) && !urls.Contains(url)) urls.Add(url);
             }
             return urls;
         }
 
-        private static bool BlockedImageLabel(string html, int offset)
+        // Only combine evidence belonging to this photo, regardless of field order.
+        private sealed class PhotoCheck
+        {
+            private bool mixed, cue;
+
+            internal bool Label(string text)
+            {
+                if (PcBrowser.Blocked(text)) return true;
+                cue |= PcBrowser.PhotoCue(text);
+                return mixed && cue;
+            }
+
+            internal bool Source(string text, bool required)
+            {
+                if (PcBrowser.Blocked(text)) return true;
+                string path;
+                PcBrowser.SourceKind kind = PcBrowser.ClassifySource(text.Trim(), out path);
+                if (kind == PcBrowser.SourceKind.Block || (required && path == null)) return true;
+                mixed |= kind == PcBrowser.SourceKind.Context;
+                cue |= PcBrowser.PhotoCue(path ?? text);
+                return mixed && cue;
+            }
+        }
+
+        private static bool BlockedImageLabel(string html, int offset, PhotoCheck check)
         {
             string card = html.Substring(offset, Math.Min(16384, html.Length - offset));
             int stop = card.IndexOf("</a>", StringComparison.Ordinal);
@@ -133,18 +158,18 @@ namespace Sitr.Activation
             int end = card.IndexOf('>', start);
             if (end < 0 || end >= stop) return true;
             string img = card.Substring(start, end - start);
-            return BlockedAttribute(img, "alt") || BlockedAttribute(img, "title") ||
-                BlockedAttribute(img, "aria-label");
+            return BlockedAttribute(img, "alt", check) || BlockedAttribute(img, "title", check) ||
+                BlockedAttribute(img, "aria-label", check);
         }
 
-        private static bool BlockedAttribute(string tag, string name)
+        private static bool BlockedAttribute(string tag, string name, PhotoCheck check)
         {
             int index = tag.IndexOf(" " + name + "=", StringComparison.Ordinal);
             if (index < 0) return false;
             int start = index + name.Length + 2;
             if (start >= tag.Length || (tag[start] != '"' && tag[start] != '\'')) return true;
             int end = tag.IndexOf(tag[start], start + 1);
-            return end < 0 || PcBrowser.Blocked(WebUtility.HtmlDecode(tag.Substring(start + 1, end - start - 1)));
+            return end < 0 || check.Label(WebUtility.HtmlDecode(tag.Substring(start + 1, end - start - 1)));
         }
 
         // A bounded, flat JSON object of strings. Anchor every pair at the current position.
@@ -153,7 +178,7 @@ namespace Sitr.Activation
         private static readonly Regex Pair = new Regex(
             @"\G\s*" + JsonString + @"\s*:\s*" + JsonString + @"\s*([,}])");
 
-        private static string Metadata(string json)
+        private static string Metadata(string json, PhotoCheck check)
         {
             json = json.Trim();
             if (json.Length < 2 || json[0] != '{') return null;
@@ -173,8 +198,11 @@ namespace Sitr.Activation
                         if (url != null) return null;
                         url = value;
                         break;
-                    case "t": case "desc": case "title": case "source": case "s": case "purl": case "murl":
-                        if (PcBrowser.Blocked(value)) return null;
+                    case "source": case "s": case "purl": case "murl":
+                        if (check.Source(value, key == "purl" || key == "murl")) return null;
+                        break;
+                    case "t": case "desc": case "title":
+                        if (check.Label(value)) return null;
                         if ((key == "t" || key == "desc") && !String.IsNullOrWhiteSpace(value)) caption = true;
                         break;
                 }

@@ -6,12 +6,16 @@ import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.os.Bundle;
+import android.os.Process;
+import android.net.Uri;
 
 import org.json.JSONArray;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.Robolectric;
+import org.robolectric.shadows.ShadowBinder;
 import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.Implementation;
@@ -177,6 +181,62 @@ public class SearchPolicyTest {
         return task.get(10,TimeUnit.SECONDS);
     }
 
+    private String words(SetupStatus provider) throws Exception {
+        FutureTask<String> task=new FutureTask<>(()->{
+            ShadowBinder.setCallingUid(Process.SHELL_UID);
+            provider.call("follow",null,null);
+            try(var row=provider.query(Uri.parse("content://app.sitr.local.setup/v2/words"),null,null,null,null)) {
+                assertTrue(row.moveToFirst());
+                assertEquals(1,row.getColumnCount());
+                return row.getString(0);
+            } finally {
+                provider.call("end",null,null);
+            }
+        });
+        new Thread(task,"assistant-words-test").start();
+        return task.get(10,TimeUnit.SECONDS);
+    }
+
+    @Test public void sameSizeSameFormatChangeStillOffersAnUpdateWithoutWriting() throws Exception {
+        var provider=Robolectric.buildContentProvider(SetupStatus.class).create().get();
+        assertEquals("off",words(provider));
+        change(true,SearchPolicy.Browser.BRAVE);
+        assertEquals("current",words(provider));
+        var journal=app.getSharedPreferences("sitr_search_policy_com.brave.browser",Context.MODE_PRIVATE);
+        String current=dpm.brave.getString(BLOCK);
+        String old=current.replace("google.com?q=hot+girl\"","google.com?q=old+rule\"");
+        assertNotEquals(current,old);
+        assertEquals(decode(current).size(),decode(old).size());
+        dpm.brave.putString(BLOCK,old);
+        assertTrue(journal.edit().putString("published_rules",old).commit());
+        assertTrue(SearchPolicy.needsUpdate(app,SearchPolicy.Browser.BRAVE));
+        assertEquals("update",words(provider));
+        assertEquals(1,dpm.writes);
+        assertEquals(old,journal.getString("published_rules",null));
+        assertEquals(old,dpm.brave.getString(BLOCK));
+        change(true,SearchPolicy.Browser.BRAVE);
+        assertEquals(current,dpm.brave.getString(BLOCK));
+        assertEquals("current",words(provider));
+        assertEquals(2,dpm.writes);
+    }
+
+    @Test public void anUnavailableBrowserDoesNotHideAnotherUpdateOrClaimForeignRules() throws Exception {
+        var provider=Robolectric.buildContentProvider(SetupStatus.class).create().get();
+        change(true);
+        change(true,SearchPolicy.Browser.EDGE);
+        shadowOf(app.getPackageManager()).removePackage(CHROME);
+        assertEquals("missing",words(provider));
+        var journal=app.getSharedPreferences("sitr_search_policy_com.microsoft.emmx",Context.MODE_PRIVATE);
+        assertTrue(journal.edit().putInt("rules_format",3).commit());
+        assertEquals("update",words(provider));
+        dpm.edge.putString(BLOCK,"[\"unrelated.example\"]");
+        assertEquals("missing",words(provider));
+        change(false,SearchPolicy.Browser.CHROME);
+        assertEquals("conflict",words(provider));
+        assertEquals("[\"unrelated.example\"]",dpm.edge.getString(BLOCK));
+        assertEquals(3,dpm.writes);
+    }
+
     @Test public void liveStateDetectsRemovedRulesAndExplicitRepublishReallyWrites() throws Exception {
         assertEquals(SearchPolicy.Status.OFF,inspect());
         change(true);
@@ -234,6 +294,26 @@ public class SearchPolicyTest {
         change(false);
         assertTrue(dpm.edge.isEmpty() && dpm.value.isEmpty());
         assertFalse(SearchPolicy.enabled(app));
+    }
+
+    @Test public void previousPhotoPolicyUpgradesWithoutBlockingEntirePlatforms() throws Exception {
+        String old=new JSONArray(List.of("google.com?q=hot","google.com?q=hot+girls","google.com?q=Sex")).toString();
+        dpm.value.putString(BLOCK,old);
+        assertTrue(app.getSharedPreferences("sitr_search_policy",Context.MODE_PRIVATE).edit()
+                .putBoolean("confirmed",true).putString("published_rules",old).putInt("rules_format",3).commit());
+        assertEquals(SearchPolicy.Status.UPDATE,inspect());
+        assertEquals(0,dpm.writes);
+        change(true);
+        assertEquals(SearchPolicy.Status.CURRENT,inspect());
+        Set<String> rules=decode(dpm.value.getString(BLOCK));
+        assertEquals(1000,rules.size());
+        for (String query : List.of("XXX","Sexy","SEXY","hot girl","Hot Girls","HOT GIRLS","hot girls photos",
+                "lingerie photoshoot","women in lingerie","نساء بملابس داخلية","جلسات تصوير مثيرة","بنات بلباس داخلي"))
+            assertTrue(query,rules.contains("google.com?q="+URLEncoder.encode(query,"UTF-8")));
+        assertTrue(rules.containsAll(List.of("google.com?q=hot%20girls","unsplash.com/s/photos/hot-girl",
+                "pexels.com/search/hot%20girl")));
+        for (String rule : List.of("unsplash.com","pexels.com","google.com?q=lingerie"))
+            assertFalse(rules.contains(rule));
     }
 
     @Test public void upgrade072DoesNotTreatAnOldFilterAsCurrent() throws Exception {

@@ -126,13 +126,7 @@ public final class WelcomeActivity extends LocalizedActivity {
 
         LinearLayout header = ui.layout(true);
         ui.add(page, header, 0);
-        ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.ic_sitr);
-        logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        header.addView(logo, ui.dp(34), ui.dp(34));
-        TextView brand = ui.text(header, getString(R.string.app_name), 23, INK, true, 0);
-        brand.setPaddingRelative(ui.dp(9), 0, 0, 0);
-        brand.setLayoutParams(rowItem(1));
+        ui.brand(header, 37);
         I18n.languageButton(this,ui,header);
         Button skip = ui.button(header, getString(R.string.guide_skip), Color.TRANSPARENT,
                 GREEN, () -> complete(RESULT_CANCELED));

@@ -34,17 +34,35 @@ class PhoneActivationSession {
     private volatile String failure = "";
     String failure() { return failure; }
 
+    enum Check { READY, VERSION, UNSUPPORTED, USER, RESTRICTED, MANAGED, UNVERIFIED }
+
     static boolean eligible(Context context) {
-        if (Build.VERSION.SDK_INT < 34 || Build.VERSION.SDK_INT > 36) return false;
+        return check(context) == Check.READY;
+    }
+
+    static Check check(Context context) {
+        if (Build.VERSION.SDK_INT < 34 || Build.VERSION.SDK_INT > 36) return Check.VERSION;
         try {
             UserManager users = context.getSystemService(UserManager.class);
             DevicePolicyManager policy = context.getSystemService(DevicePolicyManager.class);
-            return ConnectionActivity.supportsWireless(context) && ConnectionActivity.blocker(context) == 0
-                    && users != null && users.isSystemUser() && users.getUserProfiles().size() == 1
-                    && policy != null && (policy.getActiveAdmins() == null || policy.getActiveAdmins().isEmpty())
-                    && context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_DEVICE_ADMIN)
-                    && EnrollmentIdentity.manager(context) == EnrollmentIdentity.Manager.NO_VISIBLE_OWNER;
-        } catch (RuntimeException unavailable) { return false; }
+            if (users == null || policy == null) return Check.UNVERIFIED;
+            if (!ConnectionActivity.supportsWireless(context)
+                    || !context.getPackageManager().hasSystemFeature(PackageManager.FEATURE_DEVICE_ADMIN))
+                return Check.UNSUPPORTED;
+            if (!users.isSystemUser() || users.getUserProfiles().size() != 1 || users.isManagedProfile())
+                return Check.USER;
+            if (ConnectionActivity.blocker(context) != 0) return Check.RESTRICTED;
+            EnrollmentIdentity.Manager manager = EnrollmentIdentity.manager(context);
+            if (manager == EnrollmentIdentity.Manager.UNVERIFIED) return Check.UNVERIFIED;
+            if (manager != EnrollmentIdentity.Manager.NO_VISIBLE_OWNER) return Check.MANAGED;
+            // manager() checked device ownership. An active admin alone is not an owner.
+            // A different app can also own the current profile even if just one is visible.
+            var admins = policy.getActiveAdmins();
+            if (admins != null) for (var admin : admins) {
+                if (policy.isProfileOwnerApp(admin.getPackageName())) return Check.MANAGED;
+            }
+            return Check.READY;
+        } catch (RuntimeException unavailable) { return Check.UNVERIFIED; }
     }
 
     boolean pair(int connectPort, int pairingPort, String code) throws Exception {

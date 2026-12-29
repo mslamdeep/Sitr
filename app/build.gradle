@@ -75,6 +75,14 @@ android {
 
 if (phoneBetaEnabled) {
     apply from: 'phoneBetaLicenses.gradle'
+    // Robolectric brings the host JVM provider. The Android JNI library is APK-only.
+    configurations.matching { it.name == 'phoneBetaUnitTestRuntimeClasspath' }.configureEach {
+        exclude group: 'org.conscrypt', module: 'conscrypt-android'
+    }
+    // Only the beta manifest requires Android 14+. Standard tests still cover API 29.
+    tasks.withType(Test).matching { it.name == 'testPhoneBetaUnitTest' }.configureEach {
+        systemProperty 'robolectric.enabledSdks', '34,35,36'
+    }
     android.sourceSets.phoneBeta.java.srcDir 'src/pairing/java'
     def beta = androidComponents.selector().withBuildType('phoneBeta')
     androidComponents.beforeVariants(beta) { it.minSdk = 34 }
@@ -105,9 +113,21 @@ def tunnel = tasks.register('buildSitrTunnel', SitrTunnelTask) {
 }
 android.sourceSets.main.jniLibs.srcDir(tunnel.flatMap { it.nativeDir })
 android.sourceSets.main.assets.srcDir(tunnel.flatMap { it.assetDir })
+// One separately licensed set of source rules for the gallery and both local resolvers.
+android.sourceSets.main.assets.srcDir(rootProject.file('activator/resolver/lists'))
 // Android's source-set DSL resolves these providers to paths. Always run the
 // generator, including on a clean tree where no native files exist yet.
 tasks.named('preBuild').configure { dependsOn tunnel }
+
+// The website and desktop helper use the same transparent shield. Keep one source.
+def brandResources = layout.buildDirectory.dir('generated/brand/res')
+def brand = tasks.register('generateSitrBrand', Sync) {
+    from(rootProject.file('site/mark.png')) { rename { 'sitr_mark.png' } }
+    from(rootProject.file('site/wordmark.png')) { rename { 'sitr_wordmark.png' } }
+    into(brandResources.map { it.dir('drawable-nodpi') })
+}
+android.sourceSets.main.res.srcDir brandResources
+tasks.named('preBuild').configure { dependsOn brand }
 
 // The launcher, app shortcuts and Android-managed screens use resource IDs. Build
 // their localized XML from the same catalog as the Java and Windows interfaces.
@@ -169,11 +189,17 @@ tasks.named('preBuild').configure { dependsOn uiLabels }
 def signedRelease = android.buildTypes.release.signingConfig?.name == 'personal'
 def verifySitrPackage = tasks.register('verifySitrPackage') {
     dependsOn 'packageRelease'
+    def sources = rootProject.file('activator/resolver/lists/vision/suggestive.hosts')
+    inputs.file(sources)
     def apk = layout.buildDirectory.file(signedRelease ?
             'outputs/apk/release/app-release.apk' : 'outputs/apk/release/app-release-unsigned.apk')
     inputs.file(apk)
     doLast {
         new java.util.zip.ZipFile(apk.get().asFile).withCloseable { archive ->
+            def sites = archive.getEntry('assets/vision/suggestive.hosts')
+            if (!sites || !Arrays.equals(archive.getInputStream(sites).bytes, sources.bytes)) {
+                throw new GradleException('Missing or stale Sitr photo source rules')
+            }
             if (archive.entries().any { it.name.endsWith('/libconscrypt_jni.so') ||
                     it.name.endsWith('/libspake2.so') }) {
                 throw new GradleException('Emulator-only tools found in release')

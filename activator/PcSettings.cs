@@ -7,7 +7,7 @@ namespace Sitr.Activation
 {
     [Flags] internal enum PcOption {
         // Do not reuse the retired removal command values (32 and 64).
-        None=0, Family=1, Safe=2, Words=4, YouTube=8, Triple=16
+        None=0, Family=1, Safe=2, Words=4, YouTube=8, Triple=16, UpdateTriple=128
     }
 
     internal interface IPcValues {

@@ -91,7 +91,9 @@ final class SearchTerms {
     static final String HOT_QUERY = "hot";
     private static final String[] PHOTO_EXACT = {
             HOT_QUERY, "هوت", "hottie", "hotties", "hot model", "hot models",
-            "hot photo", "hot picture", "hot pic", "hot gallery", "hot female"
+            "hot photo", "hot picture", "hot pic", "hot gallery", "hot female",
+            "lingerie", "boudoir", "pinup girls", "sexy lady", "hot babes",
+            "لانجري", "لانجيري", "لانجري نسائي", "صور ملابس داخلية"
     };
 
     // The in-app matcher sees the full caption, also when it is only one part
@@ -106,15 +108,60 @@ final class SearchTerms {
             "lingerie models", "lingerie model", "hotties gallery", "hotties tag me",
             "صور هوت", "بنات هوت", "نساء هوت", "موديل هوت", "موديلز هوت",
             "صور بكيني", "صور بيكيني", "بنات بكيني", "بنات بيكيني",
-            "صور بنات بملابس داخلية", "صور موديلات مثيرة", "بنات بالمايوه", "نساء بالمايوه"
+            "صور بنات بملابس داخلية", "صور موديلات مثيرة", "بنات بالمايوه", "نساء بالمايوه",
+            "hot chick", "hot chicks", "hot babe", "hot models photos", "hot girls photos",
+            "hottest girls", "hottest women", "sexy ladies", "sexy portraits", "sexy photography",
+            "sexy photoshoot", "sexy shoots", "sexy poses", "sexy outfits", "sexy stock photos",
+            "lingerie photoshoot", "lingerie shoot", "lingerie photography", "lingerie portraits",
+            "lingerie pictures", "lingerie images", "lingerie gallery", "lingerie poses",
+            "lingerie photos", "lingerie videos", "lingerie try on", "lingerie haul",
+            "women in lingerie", "woman in lingerie", "girls in lingerie", "girl in lingerie",
+            "models in lingerie", "model in lingerie", "lingerie girls", "lingerie women",
+            "underwear models", "underwear model", "underwear shoot", "underwear photoshoot",
+            "women in underwear", "woman in underwear", "girls in underwear", "girl in underwear",
+            "women in their underwear", "women in bikinis", "bikini photoshoot", "bikini gallery",
+            "bikini try on", "swimsuit models", "swimwear models", "swimsuit photoshoot",
+            "boudoir photos", "boudoir shoot", "boudoir photography", "boudoir portraits",
+            "boudoir photoshoot", "boudoir poses", "sensual photography", "sensual portraits",
+            "sensual photoshoot", "sensual photos", "erotic photoshoot", "erotic photography",
+            "erotic poses", "glamour models", "seductive poses", "seductive photos",
+            "جلسات تصوير جنسية", "جلسة تصوير جنسية", "تصوير مثير", "تصوير مغري", "تصوير إيحائية",
+            "بنات بملابس داخلية", "امرأة بلباس داخلي", "عارضات بملابس داخلية", "نساء باللباس الداخلي",
+            "تصوير مثيرة", "تصوير جريئة", "تصوير ساخنة", "تصوير إغرائي", "صور إغراء",
+            "صور نساء مثيرة", "صور نساء ساخنة", "صور نساء مغرية", "نساء ساخنات",
+            "نساء بملابس داخلية", "نساء بالملابس الداخلية", "نساء بلباس داخلي", "امرأة بملابس داخلية",
+            "بنات بالملابس الداخلية", "بنات بلباس داخلي", "بنات بلبس داخلي", "نساء بلبس داخلي",
+            "بنات ملابس داخلية", "نساء ملابس داخلية", "عارضات ملابس داخلية", "موديلات ملابس داخلية",
+            "تصوير بملابس داخلية", "تصوير بالملابس الداخلية", "تصوير ملابس داخلية", "تصوير بلباس داخلي",
+            "صور لانجري", "صور لانجيري", "تصوير لانجري", "بنات لانجري", "نساء باللانجري",
+            "نساء بالبيكيني", "نساء بكيني", "نساء بيكيني", "عارضات بيكيني", "بنات بالبيكيني",
+            "נשים בהלבשה תחתונה", "צילומי בודואר", "דוגמניות בביקיני", "תמונות לוהטות",
+            "fotos en lencería", "modelos en lencería", "fotos sensuais", "mulheres de lingerie",
+            "photos en lingerie", "femmes en lingerie", "dessous fotoshooting", "iç çamaşırlı kadınlar"
+    };
+
+    // These weaker signals only apply to an individual image from a mixed source.
+    private static final String[] PHOTO_CONTEXT = {
+            "lingerie", "boudoir", "bikini", "bikinis", "underwear", "thong", "cleavage",
+            "sensual", "seductive", "sexy", "pinup", "pin up girls", "erotica", "topless",
+            "ملابس داخلية", "لباس داخلي", "بملابس داخلية", "بالملابس الداخلية", "بلباس داخلي",
+            "لانجيري", "لانجري", "باللانجري", "بيكيني", "بكيني",
+            "إغراء", "إيحائية", "مغريات", "הלבשה תחתונה", "ביקיני", "lencería", "biquíni"
+    };
+    private static final String[] PHOTO_NEUTRAL = {
+            "size chart", "size guide", "sewing pattern", "washing instructions",
+            "جدول المقاسات", "دليل المقاسات", "طريقة الخياطة", "تعليمات الغسيل"
     };
 
     private static final Set<String> KEYS = new HashSet<>();
     private static final Set<String> EXACT_KEYS = new HashSet<>();
     private static final Set<String> SUPPORT = new HashSet<>();
+    private static final Set<String> CONTEXT = new HashSet<>(), NEUTRAL = new HashSet<>();
     private static final int MAX_KEY;
 
     static {
+        for (String term : PHOTO_CONTEXT) CONTEXT.add(" " + normalize(term) + " ");
+        for (String term : PHOTO_NEUTRAL) NEUTRAL.add(" " + normalize(term) + " ");
         for (String term : EXACT) EXACT_KEYS.add(String.join("", words(normalize(term))));
         for (String term : PHOTO_EXACT) EXACT_KEYS.add(String.join("", words(normalize(term))));
         int longest = 0;
@@ -165,6 +212,15 @@ final class SearchTerms {
             if (pass == 2 || text.indexOf('%') < 0) return matches(text);
             text = decode(text);
         }
+    }
+
+    static boolean photoCue(String value) {
+        if (value == null || value.isEmpty()) return false;
+        if (value.length() > MAX_INPUT) return true;
+        String text = " " + normalize(decode(decode(value))) + " ";
+        for (String term : NEUTRAL) if (text.contains(term)) return false;
+        for (String term : CONTEXT) if (text.contains(term)) return true;
+        return false;
     }
 
     private static String decode(String text) {

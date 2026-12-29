@@ -2,6 +2,7 @@ package app.sitr.local;
 
 import org.junit.Test;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.net.IDN;
 import java.nio.ByteBuffer;
@@ -47,6 +48,40 @@ public class MultiDnsTest {
     }
 
     private interface Exchange { byte[] ask(String host, byte[] q) throws IOException; }
+
+    @Test public void dedicatedSourcesNeverReachProvidersInEitherVpnMode() throws Exception {
+        SuggestiveHosts sites = SuggestiveHosts.read(new ByteArrayInputStream(
+                "block microbikini.co\ncontext unsplash.com\n".getBytes(StandardCharsets.US_ASCII)));
+        for (boolean multiple : new boolean[]{false, true}) {
+            AtomicInteger supplemental = new AtomicInteger();
+            MultiDns extra = multiple ? resolver((host, q) -> {
+                supplemental.incrementAndGet();
+                return address(q, NORMAL);
+            }) : null;
+            try (FilterResolver filter = new FilterResolver(endpoint -> {
+                throw new AssertionError("Local denial opened a primary session");
+            }, FamilyTransport.DOT, extra)) {
+                for (String host : new String[]{"microbikini.co", "x.CDN.MicroBikini.CO", "_https._tcp.microbikini.co"}) {
+                    for (int type : new int[]{1, 28, 64, 65, 255, 16}) {
+                        byte[] plain = question(host, type);
+                        plain[3] = 16;
+                        byte[] raw = Arrays.copyOf(plain, plain.length + 11);
+                        raw[11] = 1;
+                        ByteBuffer.wrap(raw, plain.length, 11).put((byte)0).putShort((short)41)
+                                .putShort((short)1232).putInt(0).putShort((short)0);
+                        byte[] expected = empty(plain, 3);
+                        expected[3] |= 16;
+                        assertArrayEquals(expected, filter.resolve(raw, sites));
+                    }
+                }
+                assertEquals(0, supplemental.get());
+            }
+        }
+        for (String host : new String[]{"unsplash.com", "images.unsplash.com",
+                "notmicrobikini.co", "microbikini.co.example.org"}) {
+            assertNull(host, MultiDns.localDenial(question(host, 1), sites));
+        }
+    }
 
     @Test public void encryptedProvidersWhenRequested() throws Exception {
         org.junit.Assume.assumeTrue("1".equals(System.getenv("SITR_LIVE_FAMILY")));

@@ -7,9 +7,10 @@
   <meta name="theme-color" content="#f5fbf8">
   <title>سِتر | الخصوصية والتوقيع والإزالة · Sitr policies</title>
   <meta name="description" content="كيف يتعامل سِتر مع بياناتك، وكيف تتحقق من تنزيل ويندوز وأندرويد وتزيل الحماية بأمان. Sitr privacy, code signing and removal instructions.">
-  <link rel="icon" href="site/mark.svg" type="image/svg+xml">
+  <link rel="icon" href="site/mark.png" type="image/png" sizes="720x720">
+  <link rel="apple-touch-icon" href="site/mark.png">
   <link rel="stylesheet" href="site/fonts/face.css">
-  <link rel="stylesheet" href="site/style.css?v=117">
+  <link rel="stylesheet" href="site/style.css?v=119">
   <style>
     /* Without :has(), both languages remain readable and deep links still work. */
     @supports selector(article:has(:target)) {
@@ -21,7 +22,6 @@
     article:lang(en) { font:1.08rem/1.72 "Segoe UI",Arial,sans-serif }
     .policy-bar, .policy-bar > a { display:flex; align-items:center; gap:10px }
     .policy-bar { justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--line) }
-    .policy-bar .brand { font:800 1.6rem Alexandria,"Segoe UI",sans-serif }
     .policy-bar a:last-child { font-weight:600; color:var(--green) }
     .reading { display:grid; grid-template-columns:minmax(190px,25%) minmax(0,1fr); gap:6%; align-items:start; padding-block:36px 64px }
     aside { position:sticky; top:1rem; display:grid; gap:2px; font-size:.92rem }
@@ -59,7 +59,7 @@
 <main>
   <article id="ar" lang="ar" dir="rtl">
     <div class="policy-bar">
-      <a class="brand" href="./?lang=ar"><img src="site/mark.svg" width="36" height="40" alt="">سِتر</a>
+      <a class="brand" href="./?lang=ar" aria-label="سِتر"><img src="site/mark.png" width="50" height="50" alt=""><span class="brand-type" aria-hidden="true"></span></a>
       <a href="#privacy" lang="en" hreflang="en">English</a>
     </div>
     <div class="reading">
@@ -70,7 +70,7 @@
         <a href="./?lang=ar">العودة للتنزيل</a>
       </aside>
       <div class="read">
-        <p class="edition">ويندوز <bdi>1.16.0</bdi> · أندرويد <bdi>0.8.0</bdi> وتجربة <bdi>0.8.1</bdi> · ٢٩ ديسمبر ٢٠٢٦</p>
+        <p class="edition">ويندوز <bdi>1.17.0</bdi> · أندرويد <bdi>0.8.2</bdi> وتجربة <bdi>0.8.1</bdi> · ٢٩ ديسمبر ٢٠٢٦</p>
         <section class="privacy" id="privacy-ar">
           <h1>سياسة الخصوصية</h1>
           <p class="note">يعمل سِتر من دون حساب. يفحص الكلمات والصور المصغّرة على جهازك داخل بحث سِتر. تتلقّى خدمات الإنترنت بعض البيانات بحسب الميزات التي تختارها. لا يشغّل المشروع خادمًا لجمع سجل تصفّحك أو تحليلات الاستخدام.</p>
@@ -103,11 +103,14 @@
         </section>
         <section class="signing" id="code-signing-ar">
           <h2>سياسة توقيع الشيفرة</h2>
-          <p class="note"><strong>ملف ويندوز 1.16.0 غير موقّع بشهادة ناشر.</strong> تطبيق أندرويد 0.8.0 موقّع بمفتاح إصدار سِتر. ينطبق ذلك أيضًا على التطبيق المضمّن في ملف ويندوز. لم تصدر SignPath Foundation شهادة لهذا المشروع ولم توقّع هذه النسخة.</p>
-          <p>تستخدم <a href="https://github.com/mslamdeep/Sitr/releases/tag/v0.8.1">نسخة أندرويد التجريبية 0.8.1</a> مفتاح إصدار سِتر نفسه. طابق بصمة الملف المنشورة في صفحة التجربة. يبقى إصدار 0.8.0 داخل مساعد ويندوز.</p>
+          <p class="note"><strong>ملف ويندوز 1.17.0 غير موقّع بشهادة ناشر.</strong> تطبيق أندرويد 0.8.2 موقّع بمفتاح إصدار سِتر. ينطبق ذلك أيضًا على التطبيق المضمّن في ملف ويندوز. لم تصدر SignPath Foundation شهادة لهذا المشروع ولم توقّع هذه النسخة.</p>
+          <p><strong>بصمات الملفات <bdi>SHA-256</bdi></strong></p>
+          <p>ويندوز 1.17.0<br><code dir="ltr" style="overflow-wrap:anywhere">704A985AD1A2E7797BF040EDD23F6030BD2A5201D547D04C2A9F2DAD236653D3</code></p>
+          <p><a href="https://github.com/mslamdeep/Sitr/releases/tag/v0.8.2">أندرويد 0.8.2، البناء 25</a><br><code dir="ltr" style="overflow-wrap:anywhere">A1ED88220CD0DCFAFD4A9E4BCB95DDA3BB3307E5731510C5B72868F79E96A54B</code></p>
+          <p>تستخدم <a href="https://github.com/mslamdeep/Sitr/releases/tag/v0.8.1">نسخة أندرويد التجريبية 0.8.1</a> مفتاح إصدار سِتر نفسه. طابق بصمة الملف المنشورة في صفحة التجربة. استخدم مساعد ويندوز لتحديث الفلتر على هاتفك الحالي، وتجنّب الرجوع إلى هذه التجربة الأقدم.</p>
           <p>يتولى مالك المستودع <a href="https://github.com/mslamdeep" dir="ltr">@mslamdeep</a> دمج التغييرات ومراجعة مساهمات الآخرين والموافقة على الإصدارات وطلبات التوقيع. يشترط المشروع التحقق بخطوتين لمن يملك صلاحيات التعديل أو التوقيع، وموافقة يدوية لكل طلب توقيع. لا يشارك المشروع مفاتيحه الخاصة في المستودع أو طلبات المساهمة.</p>
           <p>يبني <a href="https://github.com/mslamdeep/Sitr/actions/workflows/build-windows.yml">GitHub Actions</a> المساعد وخدمة DNS من المصدر ويختبرهما مع ملف أندرويد المنشور بعد التحقّق من بصمته وشهادة توقيعه. عند نشر ويندوز بتوقيع، يجب التحقق من شهادة الناشر والختم الزمني للخدمة المضمّنة والمساعد. يحتفظ كل مكوّن خارجي بهوية ناشره.</p>
-          <p>نزّل الملف من <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.16.0">صفحة الإصدار</a>. من مجلد التنزيل في PowerShell شغّل <code>Get-FileHash -LiteralPath .\Sitr-Activator.exe -Algorithm SHA256</code> وطابق الناتج كاملًا مع البصمة المنشورة. تطابق البصمة يؤكّد أن الملف يطابق المنشور، ولا يثبت هوية الناشر. عند الاختلاف لا تشغّل الملف. أبقِ حماية ويندوز مفعّلة.</p>
+          <p>نزّل الملف من <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.17.0">صفحة الإصدار</a>. من مجلد التنزيل في PowerShell شغّل <code>Get-FileHash -LiteralPath .\Sitr-Activator.exe -Algorithm SHA256</code> وطابق الناتج كاملًا مع البصمة المنشورة. تطابق البصمة يؤكّد أن الملف يطابق المنشور، ولا يثبت هوية الناشر. عند الاختلاف لا تشغّل الملف. أبقِ حماية ويندوز مفعّلة.</p>
         </section>
         <section class="removal" id="uninstall-ar">
           <h2>تعليمات الإزالة</h2>
@@ -126,12 +129,12 @@
           <p class="note">إن ثبّتَّ حماية ويندوز، تبقى السياسات والخدمة الاختيارية بعد حذف الملف. يلزم مسؤول ويندوز مخوّل. قد يقطع إيقاف الخدمة قبل استعادة DNS الاتصال بالإنترنت. على حاسوب مؤسسة، أو عند أي اختلاف في القواعد، توقّف واطلب مساعدة المسؤول.</p>
           <p>أغلق سِتر والمتصفّحات. استخدم Windows PowerShell ومحرّر السجل بإصدار 64 بت. تجاوز أي مكوّن لم تثبّته. احذف فقط القيم التي سجّلها سِتر وما زالت مطابقة. اترك سياسات الآخرين واستثناءات الشبكة كما هي.</p>
           <ol>
-            <li><b>حدّد قواعد DNS.</b> افحص <code>Get-DnsClientNrptRule</code> و<code>Get-DnsClientNrptPolicy -Effective</code> وقيمة <code>NrptTriple</code> تحت <code>HKLM\SOFTWARE\Sitr\NetworkV1</code>. لا تعدّل إلا قاعدة محلية واحدة للنطاق <code>.</code> تطابق <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.16.0/activator/PcNetwork.cs">شروط المطابقة في الإصدار</a>. لا تتعامل مع قواعد معدّلة أو مكرّرة أو تابعة لمؤسسة.</li>
+            <li><b>حدّد قواعد DNS.</b> افحص <code>Get-DnsClientNrptRule</code> و<code>Get-DnsClientNrptPolicy -Effective</code> وقيمة <code>NrptTriple</code> تحت <code>HKLM\SOFTWARE\Sitr\NetworkV1</code>. لا تعدّل إلا قاعدة محلية واحدة للنطاق <code>.</code> تطابق <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.17.0/activator/PcNetwork.cs">شروط المطابقة في الإصدار</a>. لا تتعامل مع قواعد معدّلة أو مكرّرة أو تابعة لمؤسسة.</li>
             <li><b>أعِد توجيه الفحص الثلاثي أولًا.</b> يجب أن تكون الخوادم الحالية <code>127.0.0.1,::1</code>. إذا كان السجل <code>add|nonce</code> فتأكّد من الاسم <code>Sitr Triple DNS</code> والتعليق <code>Sitr.Windows.Triple/</code> متبوعًا بمعرّف السجل نفسه. احذف تلك القاعدة فقط باستخدام <code>Remove-DnsClientNrptRule</code> ومعامل <code>-Name</code> لمعرّفها المحلي. إذا كان السجل <code>replace|GUID|oldServers|labelHash</code> فتحقّق من المعرّف وبصمة التسمية وفق <code>Get-Recovery</code> في المصدر. استخدم <code>Set-DnsClientNrptRule</code> مع <code>-Name</code> و<code>-NameServers</code> لإعادة قائمة الخوادم المحفوظة بالترتيب. احتفظ بالقاعدة الأصلية. إذا كانت الإحالة محلية والسجل مفقودًا، توقّف.</li>
             <li><b>راجع فلتر العائلة.</b> احذف بمعرّفها المحلي فقط قاعدة سِتر المطابقة للاسم <code>Sitr Family DNS</code> والتعليق <code>Sitr.Windows.Family/871c3422-1ba2-401c-aa84-f612dc484da6</code> والخوادم <code>185.228.168.168,185.228.169.168,2a0d:2a00:1::,2a0d:2a00:2::</code>. لا تحذف قاعدة سابقة لمجرد أنها تستخدم CleanBrowsing.</li>
             <li><b>اختبر الشبكة قبل إيقاف الخدمة.</b> شغّل <code>Clear-DnsClientCache</code> ثم راجع القواعد الفعّالة وخوادم المحوّلات باستخدام <code>Get-DnsClientServerAddress</code>. تأكّد من عدم اعتمادها على خدمة سِتر المحلية ونجاح <code>Resolve-DnsName example.org</code>. احذف قيمة <code>NrptTriple</code> المطابقة فقط بعد نجاح الاستعادة.</li>
             <li><b>أزل خدمة الفحص الثلاثي إن وُجدت.</b> راجع <code>sc.exe qc SitrFamilyDNS</code>. يجب أن تكون بحساب <code>LocalService</code> وتستخدم <code>"%ProgramFiles%\Sitr\SitrFamilyDNS.exe" --service</code> بعد توسيع المسار. تأكّد من عدم وجود إعادة توجيه للمسار أو خدمات تعتمد عليها، ومن مطابقة SHA-256 للملف للقيمة <code>Digest</code> تحت <code>HKLM\SOFTWARE\Sitr\ResolverV1</code>. عند التطابق أوقف الخدمة باستخدام <code>Stop-Service -Name SitrFamilyDNS</code> ثم شغّل <code>sc.exe delete SitrFamilyDNS</code>. انتظر اختفاء الخدمة قبل حذف ملفها وقيمة <code>Digest</code> فقط.</li>
-            <li><b>أزل قواعد المتصفّح التي يملكها سِتر.</b> طابق كل إدخال تحت <code>HKLM\SOFTWARE\Sitr\BrowserV1</code> بالاسم والنوع والبيانات مع الفرع المناسب تحت <code>HKLM\SOFTWARE\Policies</code> لكل من <code>Google\Chrome</code> و<code>Microsoft\Edge</code> و<code>BraveSoftware\Brave</code>. يقابل <code>Chrome.Url.1</code> القيمة <code>1</code> في <code>Google\Chrome\URLBlocklist</code>. يقابل اسم المتصفّح ثم نقطة واسم السياسة قيمة السياسة مباشرةً. راجع <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.16.0/activator/PcBrowser.cs">قائمة القواعد</a>، واحذف كل قيمة مطابقة ثم قيدها فقط. لا تحذف فروع السجل كاملة.</li>
+            <li><b>أزل قواعد المتصفّح التي يملكها سِتر.</b> طابق كل إدخال تحت <code>HKLM\SOFTWARE\Sitr\BrowserV1</code> بالاسم والنوع والبيانات مع الفرع المناسب تحت <code>HKLM\SOFTWARE\Policies</code> لكل من <code>Google\Chrome</code> و<code>Microsoft\Edge</code> و<code>BraveSoftware\Brave</code>. يقابل <code>Chrome.Url.1</code> القيمة <code>1</code> في <code>Google\Chrome\URLBlocklist</code>. يقابل اسم المتصفّح ثم نقطة واسم السياسة قيمة السياسة مباشرةً. راجع <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.17.0/activator/PcBrowser.cs">قائمة القواعد</a>، واحذف كل قيمة مطابقة ثم قيدها فقط. لا تحذف فروع السجل كاملة.</li>
             <li><b>نظّف الملفات الشخصية.</b> بعد إغلاق المساعد احذف ملفه. عند الحاجة أزل ملفات سِتر الخاصة بك فقط من <code>%LOCALAPPDATA%\Sitr</code> بما فيها <code>Images</code> و<code>PlatformTools</code> و<code>activation.stage</code>، وقيمة <code>Language</code> من <code>HKCU\Software\Sitr\Interface</code>. أبقِ WebView2 وأدوات Android المشتركة. أعد فتح المتصفّحات وتحقّق من الشبكة وصفحات السياسات.</li>
           </ol>
           <p><a href="#privacy-ar">العودة إلى بداية الصفحة</a> · <a href="#uninstall" lang="en">English instructions</a></p>
@@ -141,7 +144,7 @@
   </article>
   <article id="en" lang="en" dir="ltr">
     <div class="policy-bar">
-      <a class="brand" href="./?lang=en"><img src="site/mark.svg" width="36" height="40" alt="">Sitr</a>
+      <a class="brand" href="./?lang=en" aria-label="Sitr"><img src="site/mark.png" width="50" height="50" alt=""><span class="brand-type" aria-hidden="true"></span></a>
       <a href="#privacy-ar" lang="ar" hreflang="ar">العربية</a>
     </div>
     <div class="reading">
@@ -152,7 +155,7 @@
         <a href="./?lang=en">Back to downloads</a>
       </aside>
       <div class="read">
-        <p class="edition">Windows 1.16.0 · Android 0.8.0 and 0.8.1 beta · 29 December 2026</p>
+        <p class="edition">Windows 1.17.0 · Android 0.8.2 and 0.8.1 beta · 29 December 2026</p>
         <section class="privacy" id="privacy">
           <h1>Privacy policy</h1>
           <p class="note">Sitr works without an account. It screens words and thumbnails on your device inside Sitr search. Online services receive data according to the features you choose. The project runs no server to collect browsing history or usage analytics.</p>
@@ -185,11 +188,14 @@
         </section>
         <section class="signing" id="code-signing">
           <h2>Code signing policy</h2>
-          <p class="note"><strong>The Windows 1.16.0 executable has no publisher signature.</strong> The Android 0.8.0 app is signed with Sitr’s Android release key, including the copy inside the assistant. SignPath Foundation has not issued a certificate for Sitr or signed this release.</p>
-          <p>The <a href="https://github.com/mslamdeep/Sitr/releases/tag/v0.8.1">Android 0.8.1 beta</a> uses the same Sitr release key. Check the file digest on its own release page. The Windows assistant still includes Android 0.8.0.</p>
+          <p class="note"><strong>The Windows 1.17.0 executable has no publisher signature.</strong> The Android 0.8.2 app is signed with Sitr’s Android release key, including the copy inside the assistant. SignPath Foundation has not issued a certificate for Sitr or signed this release.</p>
+          <p><strong>File checksums <bdi>SHA-256</bdi></strong></p>
+          <p>Windows 1.17.0<br><code dir="ltr" style="overflow-wrap:anywhere">704A985AD1A2E7797BF040EDD23F6030BD2A5201D547D04C2A9F2DAD236653D3</code></p>
+          <p><a href="https://github.com/mslamdeep/Sitr/releases/tag/v0.8.2">Android 0.8.2, build 25</a><br><code dir="ltr" style="overflow-wrap:anywhere">A1ED88220CD0DCFAFD4A9E4BCB95DDA3BB3307E5731510C5B72868F79E96A54B</code></p>
+          <p>The <a href="https://github.com/mslamdeep/Sitr/releases/tag/v0.8.1">Android 0.8.1 beta</a> uses the same Sitr release key. Check the file digest on its own release page. Use the Windows assistant for filter updates on your main phone. Avoid downgrading to the older beta.</p>
           <p>Repository owner <a href="https://github.com/mslamdeep">@mslamdeep</a> is the committer, reviewer of external contributions and approver for releases and signing requests. The project requires two-factor authentication for contributors with write or signing access and manual approval of every signing request. Private keys stay out of the repository and contribution workflows.</p>
           <p><a href="https://github.com/mslamdeep/Sitr/actions/workflows/build-windows.yml">GitHub Actions</a> builds and tests the Windows assistant and DNS service from source against the published Android package, after checking its digest and signer. For signed Windows releases, the embedded service and the assistant must each pass publisher and timestamp verification. Third-party components retain their original publisher identities.</p>
-          <p>Download from the <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.16.0">release page</a>. In PowerShell in your download folder, run <code>Get-FileHash -LiteralPath .\Sitr-Activator.exe -Algorithm SHA256</code>. Compare all digits with the published SHA-256. A matching digest confirms file equality only. If it differs, do not run the file. Keep Windows Security enabled.</p>
+          <p>Download from the <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.17.0">release page</a>. In PowerShell in your download folder, run <code>Get-FileHash -LiteralPath .\Sitr-Activator.exe -Algorithm SHA256</code>. Compare all digits with the published SHA-256. A matching digest confirms file equality only. If it differs, do not run the file. Keep Windows Security enabled.</p>
         </section>
         <section class="removal" id="uninstall">
           <h2>Removal instructions</h2>
@@ -208,12 +214,12 @@
           <p class="note">If you installed Windows protection, policies and the optional service persist after deleting the assistant. An authorized Windows administrator is required. Stopping the service before restoring DNS may interrupt internet access. On managed computers or if any details differ, stop and ask the administrator.</p>
           <p>Close Sitr and the browsers. Use 64-bit Windows PowerShell and Registry Editor. Skip components you did not install. Only remove values recorded by Sitr that still match. Preserve unrelated policies and DNS exceptions.</p>
           <ol>
-            <li><b>Identify DNS rules.</b> Inspect <code>Get-DnsClientNrptRule</code>, <code>Get-DnsClientNrptPolicy -Effective</code> and the <code>NrptTriple</code> value in <code>HKLM\SOFTWARE\Sitr\NetworkV1</code>. Only change a single local rule for the root namespace <code>.</code> that meets the <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.16.0/activator/PcNetwork.cs">release’s matching checks</a>. Stop for modified, duplicate or organization-managed rules.</li>
+            <li><b>Identify DNS rules.</b> Inspect <code>Get-DnsClientNrptRule</code>, <code>Get-DnsClientNrptPolicy -Effective</code> and the <code>NrptTriple</code> value in <code>HKLM\SOFTWARE\Sitr\NetworkV1</code>. Only change a single local rule for the root namespace <code>.</code> that meets the <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.17.0/activator/PcNetwork.cs">release’s matching checks</a>. Stop for modified, duplicate or organization-managed rules.</li>
             <li><b>Restore triple DNS routing first.</b> The current servers must be <code>127.0.0.1,::1</code>. For <code>add|nonce</code>, verify the name <code>Sitr Triple DNS</code> and comment <code>Sitr.Windows.Triple/</code> followed by the same nonce. Remove just this rule using <code>Remove-DnsClientNrptRule</code> with its local ID as <code>-Name</code>. For <code>replace|GUID|oldServers|labelHash</code>, check the ID and label hash using the source’s <code>Get-Recovery</code> checks. Use <code>Set-DnsClientNrptRule</code> with <code>-Name</code> and <code>-NameServers</code> to restore the recorded server list in order. Keep the original rule. If DNS points to the local service but the record is missing, stop.</li>
             <li><b>Review the family filter.</b> Remove by local ID only the Sitr rule matching the name <code>Sitr Family DNS</code>, comment <code>Sitr.Windows.Family/871c3422-1ba2-401c-aa84-f612dc484da6</code> and servers <code>185.228.168.168,185.228.169.168,2a0d:2a00:1::,2a0d:2a00:2::</code>. Preserve any pre-existing CleanBrowsing rule.</li>
             <li><b>Check connectivity before stopping the service.</b> Run <code>Clear-DnsClientCache</code>, recheck effective rules and inspect adapter servers with <code>Get-DnsClientServerAddress</code>. Confirm nothing depends on the local Sitr resolver and <code>Resolve-DnsName example.org</code> works. Only then remove the matching <code>NrptTriple</code> value.</li>
             <li><b>Remove the optional triple DNS service.</b> Inspect <code>sc.exe qc SitrFamilyDNS</code>. Confirm the <code>LocalService</code> account, the expanded path <code>"%ProgramFiles%\Sitr\SitrFamilyDNS.exe" --service</code>, no redirected paths or dependent services, and a file SHA-256 matching <code>Digest</code> in <code>HKLM\SOFTWARE\Sitr\ResolverV1</code>. If all checks pass, use <code>Stop-Service -Name SitrFamilyDNS</code> then <code>sc.exe delete SitrFamilyDNS</code>. Wait until the service disappears before removing only its binary and the matching <code>Digest</code> value.</li>
-            <li><b>Remove browser policies owned by Sitr.</b> Match entries in <code>HKLM\SOFTWARE\Sitr\BrowserV1</code> by name, type and data to the relevant branch of <code>HKLM\SOFTWARE\Policies</code> under <code>Google\Chrome</code>, <code>Microsoft\Edge</code> or <code>BraveSoftware\Brave</code>. For example, <code>Chrome.Url.1</code> maps to value <code>1</code> in <code>Google\Chrome\URLBlocklist</code>. A browser name followed by a dot and a policy name maps directly to that policy value. Review the <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.16.0/activator/PcBrowser.cs">rule list</a>. Delete each matching value and then its record. Keep all registry branches intact.</li>
+            <li><b>Remove browser policies owned by Sitr.</b> Match entries in <code>HKLM\SOFTWARE\Sitr\BrowserV1</code> by name, type and data to the relevant branch of <code>HKLM\SOFTWARE\Policies</code> under <code>Google\Chrome</code>, <code>Microsoft\Edge</code> or <code>BraveSoftware\Brave</code>. For example, <code>Chrome.Url.1</code> maps to value <code>1</code> in <code>Google\Chrome\URLBlocklist</code>. A browser name followed by a dot and a policy name maps directly to that policy value. Review the <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.17.0/activator/PcBrowser.cs">rule list</a>. Delete each matching value and then its record. Keep all registry branches intact.</li>
             <li><b>Personal files.</b> Close the assistant and delete its executable. If desired, remove only Sitr’s own files under <code>%LOCALAPPDATA%\Sitr</code> including <code>Images</code>, <code>PlatformTools</code> and <code>activation.stage</code>, and the <code>Language</code> value under <code>HKCU\Software\Sitr\Interface</code>. Keep shared Android tools and WebView2. Reopen browsers and check connectivity and browser policy pages.</li>
           </ol>
           <p><a href="#privacy">Back to the top</a> · <a href="#uninstall-ar" lang="ar">التعليمات بالعربية</a></p>

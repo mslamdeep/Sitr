@@ -13,6 +13,7 @@ import org.json.JSONArray;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -28,7 +29,7 @@ final class SearchPolicy {
     }
     static final String CONTROL="sitr-word-check-731";
     private static final String FORMAT="rules_format";
-    private static final int FORMAT_CURRENT=3;
+    private static final int FORMAT_CURRENT=4;
     private static final String NEXT="pending_update";
     private static final String BLOCK = "URLBlocklist";
     private static final String SAFE = "ForceGoogleSafeSearch";
@@ -63,7 +64,8 @@ final class SearchPolicy {
     static boolean needsUpdate(Context c,Browser browser) {
         SharedPreferences state=journal(c,browser);
         return state.contains(RULES) && (!state.getBoolean(ACTIVE,false) ||
-                state.getInt(FORMAT,0)!=FORMAT_CURRENT || state.contains(NEXT));
+                state.getInt(FORMAT,0)!=FORMAT_CURRENT || state.contains(NEXT) ||
+                !currentRules().equals(state.getString(RULES,null)));
     }
 
     static boolean available(Context c) {
@@ -82,15 +84,23 @@ final class SearchPolicy {
     // Chrome compares query tokens literally, including case and percent escapes.
     // Match the entire q value. A trailing * would also block unrelated longer words.
     // See https://support.google.com/chrome/a/answer/9942583
+    private static String encode(String word) {
+        try {
+            return URLEncoder.encode(word, "UTF-8").replace("*", "%2A");
+        } catch (UnsupportedEncodingException impossible) {
+            throw new AssertionError(impossible);
+        }
+    }
+
     static String patterns(List<String> phrases) {
+        return patterns(phrases, false);
+    }
+
+    private static String patterns(List<String> phrases, boolean includePhotoRules) {
         Set<String> values = new LinkedHashSet<>();
         for (String word : phrases) {
             if (word == null || word.trim().isEmpty()) continue;
-            try {
-                values.add(URLEncoder.encode(word.trim(), "UTF-8").replace("*", "%2A"));
-            } catch (UnsupportedEncodingException impossible) {
-                throw new AssertionError(impossible);
-            }
+            values.add(encode(word.trim()));
         }
         if (values.isEmpty() || values.size() > (LIMIT-1) / SEARCH.length)
             throw new IllegalStateException(I18n.t("تعذّر إعداد قائمة البحث ضمن حدود المتصفّح."));
@@ -101,15 +111,26 @@ final class SearchPolicy {
         // Local matching folds case. Chrome does not, so cover common variants
         // of short direct queries before using spare slots for encoded spaces.
         if(values.contains("porno"))rules.add(SEARCH[0]+CONTROL);
-        for (String word : new String[]{SearchTerms.HOT_QUERY, "porn", "porno", "xxx", "sex", "sexy"}) {
-            if (!values.contains(word)) continue;
-            for (String variant : new String[]{word.toUpperCase(java.util.Locale.ROOT),
-                    Character.toUpperCase(word.charAt(0)) + word.substring(1)}) {
-                for (String search : SEARCH) {
-                    if (rules.size() == LIMIT) break;
-                    rules.add(search + variant);
-                }
+        for (String variant : new String[]{"HOT","Hot","PORN","Porn","PORNO","Porno","SEX"}) {
+            if (!values.contains(variant.toLowerCase(java.util.Locale.ROOT))) continue;
+            for (String search : SEARCH) {
+                if (rules.size() == LIMIT) break;
+                rules.add(search + variant);
             }
+        }
+        for (String variant : new String[]{"XXX","SEXY","Sexy"})
+            if (rules.size() < LIMIT && values.contains(variant.toLowerCase(java.util.Locale.ROOT)))
+                rules.add(SEARCH[0] + variant);
+        if (includePhotoRules) {
+            // Keep mixed-use sites available outside these photo searches.
+            for (String term : new String[]{"hot girl","Hot Girls","HOT GIRLS","hot girls photos",
+                    "lingerie photoshoot","women in lingerie","نساء بملابس داخلية","جلسات تصوير مثيرة","بنات بلباس داخلي"})
+                rules.add(SEARCH[0] + encode(term));
+            rules.add(SEARCH[0] + "hot%20girls");
+            rules.add("unsplash.com/s/photos/hot-girl");
+            rules.add("pexels.com/search/hot%20girl");
+            if (rules.size() > LIMIT)
+                throw new IllegalStateException(I18n.t("تعذّر إعداد قائمة البحث ضمن حدود المتصفّح."));
         }
         for (String value : values) {
             if (rules.size() == LIMIT) break;
@@ -167,25 +188,39 @@ final class SearchPolicy {
         return block!=null && (block.equals(state.getString(RULES,null)) || block.equals(state.getString(NEXT,null)));
     }
 
-    private static String currentRules() {
+    // The APK's rules are immutable. Compare the actual payload even if an edit
+    // kept the same policy format and the same number of entries.
+    private static final class Bundled {
+        static final String RULES=buildRules();
+    }
+
+    private static String currentRules() { return Bundled.RULES; }
+
+    private static String buildRules() {
         List<String> terms=new ArrayList<>(SearchTerms.phrases());
         terms.addAll(SearchTerms.exactOnly());
         terms.add(SearchTerms.HOT_QUERY);
-        return patterns(terms);
+        return patterns(terms, true);
     }
 
     enum Status { OFF, MISSING, UPDATE, CURRENT, CONFLICT, UNKNOWN }
 
-    static synchronized String summary(Context c) {
-        boolean any=false;
+    static synchronized EnumMap<Browser,Status> recordedStates(Context c) {
+        var states=new EnumMap<Browser,Status>(Browser.class);
         for(Browser browser:Browser.values()) {
             if(!recorded(c,browser))continue;
-            if(!available(c,browser))return "missing";
-            Status status=inspect(c,browser);
-            if(status!=Status.CURRENT)return status.name().toLowerCase(java.util.Locale.ROOT);
-            any=true;
+            states.put(browser,available(c,browser)?inspect(c,browser):Status.MISSING);
         }
-        return any?"current":"off";
+        return states;
+    }
+
+    static String summary(Context c) {
+        var states=recordedStates(c);
+        // A removed browser must not hide an actionable update for another one.
+        if(states.containsValue(Status.UPDATE))return "update";
+        for(Status status:states.values())
+            if(status!=Status.CURRENT)return status.name().toLowerCase(java.util.Locale.ROOT);
+        return states.isEmpty()?"off":"current";
     }
 
     // Read Android's copy, including all entries. A saved preference alone cannot

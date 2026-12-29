@@ -106,7 +106,7 @@ final class FilterResolver implements Closeable {
     FilterResolver(Factory factory, FamilyTransport verified) {
         this(factory,verified,null);
     }
-    private FilterResolver(Factory factory, FamilyTransport verified, MultiDns extra) {
+    FilterResolver(Factory factory, FamilyTransport verified, MultiDns extra) {
         if (verified == null || verified == FamilyTransport.UNAVAILABLE) {
             throw new IllegalArgumentException("No verified family transport");
         }
@@ -364,8 +364,16 @@ final class FilterResolver implements Closeable {
     }
 
     byte[] resolve(byte[] query) throws IOException {
+        return resolve(query, null);
+    }
+
+    byte[] resolve(byte[] query, SuggestiveHosts sites) throws IOException {
         validate(query, false);
         if (closed) throw new IOException("Resolver closed");
+        if (sites != null) {
+            byte[] denied = MultiDns.localDenial(query, sites);
+            if (denied != null) return denied;
+        }
         return extra == null ? resolvePrimary(query) : extra.resolve(query,this::resolvePrimary);
     }
 

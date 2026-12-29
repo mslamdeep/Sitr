@@ -8,6 +8,7 @@ import org.junit.Assume;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
 
@@ -72,6 +73,28 @@ public class ImageResultsTest {
             assertTrue(ImageResults.parse(rejected, hosts).isEmpty());
             assertEquals(Collections.singletonList(THUMB), ImageResults.parse(accepted, hosts));
         }
+    }
+
+    @Test public void combinesSourceAndCaptionInEitherOrderForOnePhotoOnly() throws IOException {
+        ImageHosts hosts = ImageHosts.load(RuntimeEnvironment.getApplication().getAssets());
+        assertThrows(IOException.class, () -> ImageResults.search("cdn.microbikini.co", hosts));
+        assertThrows(IOException.class, () -> ImageResults.search("https://unsplash.com/photos/lingerie", hosts));
+        String mixed = "\"purl\":\"https://images.unsplash.com/photos/ok\"";
+        String weak = "\"t\":\"Collection of lace underwear\"";
+        String flower = record(THUMB, "\"t\":\"flower\"," + mixed);
+        for (String result : new String[]{
+                record(THUMB, weak + "," + mixed), record(THUMB, mixed + "," + weak),
+                record(THUMB, weak + ",\"source\":\"istockphoto.com\""),
+                record(THUMB, "\"t\":\"flower\",\"murl\":\"https://pexels.com/images/%256cingerie/collection\""),
+                record(THUMB, "\"t\":\"flower\",\"purl\":\"https://cdn.microbikini.co/photo\""),
+                flower.replace("link</a>", "<img alt='lace underwear collection'></a>"),
+                flower.replace("aria-label=\"flower\"", "aria-label=\"مجموعة ملابس داخلية\"")}) {
+            assertTrue(result, ImageResults.parse(result, hosts).isEmpty());
+            assertEquals(Collections.singletonList(THUMB), ImageResults.parse(result + flower, hosts));
+        }
+        for (String result : new String[]{flower, record(THUMB, "\"t\":\"underwear size guide\"," + mixed),
+                record(THUMB, weak + "," + mixed.replace("unsplash.com", "unsplash.com.example.org"))})
+            assertEquals(result, Collections.singletonList(THUMB), ImageResults.parse(result, hosts));
     }
 
     @Test public void returnsOnlyDeduplicatedThumbnailsAndSkipsMalformedOrUnsafeRecords() {
@@ -180,7 +203,8 @@ public class ImageResultsTest {
     @GraphicsMode(GraphicsMode.Mode.NATIVE)
     @Test @Config(sdk = 36) public void optionalLiveSunflowers() throws IOException {
         Assume.assumeTrue("yes".equals(System.getenv("SITR_LIVE_IMAGES")));
-        List<String> urls = ImageResults.search("sunflowers");
+        List<String> urls = ImageResults.search("sunflowers",
+                ImageHosts.load(RuntimeEnvironment.getApplication().getAssets()));
         assertFalse(urls.isEmpty());
         assertTrue(urls.size() <= 24);
         for (String url : urls) assertTrue(ImageResults.allowed(url));

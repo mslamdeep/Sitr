@@ -15,7 +15,7 @@ namespace Sitr.Activation
     internal sealed partial class AssistantWindow {
         private bool pcPage;
         private Viewbox desktopArt;
-        private static Viewbox ComputerArt() {
+        private Viewbox ComputerArt() {
             var image=(Canvas)System.Windows.Markup.XamlReader.Parse(@"
 <Canvas xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'
         xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml'
@@ -28,9 +28,6 @@ namespace Sitr.Activation
     <LinearGradientBrush x:Key='glass' StartPoint='0,0' EndPoint='0.9,1'>
       <GradientStop Color='#65DDB8' Offset='0'/><GradientStop Color='#108D7B' Offset='0.45'/>
       <GradientStop Color='#064442' Offset='1'/>
-    </LinearGradientBrush>
-    <LinearGradientBrush x:Key='leaf' StartPoint='0,0' EndPoint='0.7,1'>
-      <GradientStop Color='#F0FFF3' Offset='0'/><GradientStop Color='#99F5C8' Offset='1'/>
     </LinearGradientBrush>
   </Canvas.Resources>
   <Ellipse Width='250' Height='222' Canvas.Left='15' Canvas.Top='2'>
@@ -62,16 +59,11 @@ namespace Sitr.Activation
   <Ellipse Width='4' Height='4' Canvas.Left='72' Canvas.Top='66' Fill='#65CEA9'/>
   <Path Data='M85 89 H133 M85 102 H117 M85 115 H126' Stroke='#92F3D2' StrokeThickness='3.5' StrokeStartLineCap='Round' StrokeEndLineCap='Round'/>
   <Path Data='M61 88 L64 91 70 85 M61 101 L64 104 70 98 M61 114 L64 117 70 111' Stroke='#A6F6D8' StrokeThickness='2.2' StrokeLineJoin='Round' StrokeStartLineCap='Round' StrokeEndLineCap='Round'/>
-  <Canvas>
-    <Canvas.RenderTransform><RotateTransform Angle='8' CenterX='192' CenterY='119'/></Canvas.RenderTransform>
-    <Path Fill='#66082626' Data='M199 71 Q222 84 246 88 V115 C246 152 225 169 199 181 C173 169 152 152 152 115 V88 Q176 84 199 71Z'/>
-    <Path Fill='#38AC86' Data='M195 67 Q218 80 242 84 V111 C242 148 221 165 195 177 C169 165 148 148 148 111 V84 Q172 80 195 67Z'/>
-    <Path Fill='{StaticResource leaf}' Stroke='#D7FFF2' StrokeThickness='1.6' Data='M192 63 Q215 76 239 80 V107 C239 144 218 161 192 173 C166 161 145 144 145 107 V80 Q169 76 192 63Z'/>
-    <Path Fill='#70E5B2' Data='M192 64 Q215 77 238 81 V107 C238 143 217 160 192 172 Z'/>
-    <Path Data='M192 72 Q211 83 231 86 V108 Q231 144 192 164 Q153 144 153 108 V86 Q173 83 192 72Z' Stroke='#800B926D'/>
-    <Path Data='M172 115 L186 129 214 100' Stroke='#06493E' StrokeThickness='9' StrokeLineJoin='Round' StrokeStartLineCap='Round' StrokeEndLineCap='Round'/>
+  <Canvas x:Name='Badge' Canvas.Left='133' Canvas.Top='59'>
+    <Canvas.RenderTransform><RotateTransform Angle='8' CenterX='59' CenterY='59'/></Canvas.RenderTransform>
   </Canvas>
 </Canvas>");
+            AddDeviceShield(image);
             return new Viewbox { Child=image,Stretch=Stretch.Uniform,MaxWidth=314,MaxHeight=265,
                 FlowDirection=FlowDirection.LeftToRight,VerticalAlignment=VerticalAlignment.Center };
         }
@@ -95,6 +87,21 @@ namespace Sitr.Activation
             pcStage=step;
             pcComplete=complete;
             PcRail();
+        }
+        private TextBlock desktopFilterHint;
+        private string desktopDefaultText;
+        private int pickerCheck;
+        private async void RefreshDesktopFilterHint() {
+            int request=++pickerCheck;
+            PcStatus status=null;
+            try {status=await Task.Run(()=>PcStatus.ReadFilters());}
+            catch(Exception) { /* OpenPc reports read errors with a retry action. */ }
+            if(ending || request!=pickerCheck || !devicePicker.IsVisible)return;
+            bool update=status!=null && status.FilterUpdate;
+            desktopFilterHint.Text=update?status.UpdateLabel():desktopDefaultText;
+            desktopFilterHint.Foreground=BrushOf(update?"#96500B":Muted);
+            desktopFilterHint.FontWeight=update?FontWeights.Bold:FontWeights.Normal;
+            AutomationProperties.SetHelpText(desktopChoice,update?status.UpdateMessage():desktopDefaultText);
         }
         private void OpenPc(){ReadPc(null,false);}
         private void PcWait(int step,string title,string detail) {
@@ -124,18 +131,19 @@ namespace Sitr.Activation
         }
         private async void PcChange(PcOption selected) {
             if(working || !PcController.Valid(selected))return;
-            PcWait(1,I18n.T("تأكيد التثبيت"),I18n.T("راجع طلب ويندوز وتفاصيل الحماية في نافذة سِتر قبل الموافقة."));
+            bool upgrade=selected==PcOption.UpdateTriple;
+            PcWait(1,upgrade?DesktopText.UpdateSites:I18n.T("تأكيد التثبيت"),I18n.T("راجع طلب ويندوز وتفاصيل الحماية في نافذة سِتر قبل الموافقة."));
             int result;
             try {result=await Task.Run(()=>PcController.Request(selected));}
             catch {result=3;}
             string note=result==2?I18n.T("لم يبدأ التثبيت. بقيت إعدادات الحماية كما هي."):
                 result==3?I18n.T("تعذّر الحصول على إذن مسؤول ويندوز. لم يبدأ التثبيت."):
                 result==4?I18n.T("هناك طلب حماية آخر قيد التنفيذ. انتظر اكتماله."):
-                result!=0?I18n.T("لم يكتمل التثبيت. راجع الحالة أدناه قبل المحاولة مجددًا."):
-                selected==PcOption.Triple?I18n.T("نجح اختبار الحجب والبحث الآمن مع الفحص الثلاثي."):
+                result!=0?(upgrade?I18n.T("لم يكتمل تحديث القواعد. أعد فحص الحماية للتحقّق من الإعدادات."):I18n.T("لم يكتمل التثبيت. راجع الحالة أدناه قبل المحاولة مجددًا.")):
+                selected==PcOption.Triple || upgrade?I18n.T("نجح اختبار الحجب والبحث الآمن مع الفحص الثلاثي."):
                 (selected&PcController.Browser)!=0?I18n.T("أعد فتح المتصفّحات لتطبيق القواعد الجديدة، ثم اختبر متصفّحك."):
                 I18n.T("نجح اختبار حجب المواقع والبحث الآمن.");
-            ReadPc(note,result!=0 && result!=2,result==0 && (selected&(PcOption.Family|PcOption.Triple))!=0);
+            ReadPc(note,result!=0 && result!=2,result==0 && (selected&(PcOption.Family|PcOption.Triple|PcOption.UpdateTriple))!=0);
         }
         private async void PcTest() {
             PcWait(2,I18n.T("نختبر حجب المواقع"),I18n.T("نتحقّق من التصفّح والبحث الآمن وحجب نطاق الاختبار دون فتح صفحات."));
@@ -256,9 +264,11 @@ namespace Sitr.Activation
             bool family=!unknown && dns.Family && !dns.Conflict;
             bool safe=((b.Ready|b.Conflicts)&PcOption.Safe)==0;
             bool words=b.BraveCount==1000 && b.ChromeCount==1000 && b.EdgeCount==1000;
-            bool complete=passed && (triple || family) && safe && words && !b.HasAllowList && b.Conflicts==0;
+            bool different=s.Engine==PcEngine.RunningDifferent || s.SiteUpdate;
+            bool complete=passed && !different && (triple || family) && safe && words && !b.HasAllowList && b.Conflicts==0;
             PcFrame(result?2:0,result?I18n.T("التحقّق من الحماية"):I18n.T("نتيجة فحص الحاسوب"),complete);
             imageSearchButton.Visibility=Visibility.Visible;
+            if(s.FilterUpdate)Tip(s.UpdateMessage(),true,"info").FontWeight=FontWeights.SemiBold;
             if(message!=null)Tip(message,warning,warning?"warning":passed?"check":"info");
             var frame=PanelBox("#F5F9F8",15);
             frame.Margin=new Thickness(0,12,0,3);frame.Padding=new Thickness(15,5,15,6);
@@ -267,10 +277,10 @@ namespace Sitr.Activation
             At(title,Txt(I18n.T("جميع مستخدمي ويندوز"),16,Ink,true),1);
             summary.Children.Add(title);
             frame.Child=summary;main.Children.Add(frame);
-            Row(I18n.T("فلتر المواقع"),unknown?I18n.T("تعذّر فحص DNS"):triple?I18n.T("الفحص الثلاثي يعمل"):
+            Row(I18n.T("فلتر المواقع"),s.SiteUpdate?I18n.T("يتوفّر تحديث"):unknown?I18n.T("تعذّر فحص DNS"):different?I18n.T("الفحص الثلاثي يحتاج مراجعة"):triple?I18n.T("الفحص الثلاثي يعمل"):
                 dns.TriplePending?I18n.T("الفحص الثلاثي يحتاج مراجعة"):dns.Conflict?I18n.T("سياسة DNS سابقة"):
                 family?(dns.Owned?I18n.T("فلتر سِتر العائلي"):"CleanBrowsing Family"):I18n.T("متاح للتثبيت"),
-                family || triple,!unknown && !dns.HasRoot && !dns.Conflict,
+                !different && (family || triple),!unknown && !dns.HasRoot && !dns.Conflict,
                 triple?I18n.T("تعمل خدمة الفحص الثلاثي مع ويندوز وتفحص أسماء النطاقات عبر HTTPS."):I18n.T("يفحص DNS أسماء المواقع. اختبر الحجب للتأكّد من استجابة الفلتر على شبكتك."),"shield");
             Row(I18n.T("البحث الآمن"),safe?I18n.T("محفوظ"):(b.Conflicts&PcOption.Safe)!=0?I18n.T("سياسة سابقة مختلفة"):I18n.T("متاح للتثبيت"),safe,!safe,
                 I18n.T("تطبّق المتصفّحات البحث الآمن في Google وBing حيثما يتوفّر."),"search");
@@ -294,27 +304,35 @@ namespace Sitr.Activation
             if(b.Conflicts!=0 || b.HasAllowList)
                 Tip(I18n.T("سنحافظ على سياسات المتصفّحات الأخرى. قد تبقى بعض المواقع مسموحة."),true);
             if(unknown)Tip(I18n.T("تعذّر فحص DNS. يمكنك ضبط المتصفّحات وحدها."),true);
-            else if(!triple && (dns.TriplePending || s.Engine==PcEngine.Stopped || s.Engine==PcEngine.FileOnly))
+            else if(different && !s.CanUpdateSites)Tip(I18n.T("إصدار الخدمة مختلف. راجع مسؤول ويندوز للتحقق من خدمة سِتر."),true);
+            else if(!triple && !s.CanUpdateSites && (dns.TriplePending || s.Engine==PcEngine.Stopped || s.Engine==PcEngine.FileOnly))
                 Tip(I18n.T("تعذّر تأكيد عمل الفحص الثلاثي. أعد الفحص، وإذا استمرت المشكلة فراجع مسؤول ويندوز."),true);
             else if(dns.Conflict || s.Engine==PcEngine.Foreign)
                 Tip(I18n.T("لن نستبدل قاعدة DNS أو خدمة لا يمكن التأكّد من ملكيتها."),true);
             if(!unknown && dns.Exceptions>0)
                 Line(I18n.T("قد تتجاوز بعض المواقع الفحص بسبب استثناءات DNS (")+dns.Exceptions.ToString(CultureInfo.InvariantCulture)+").",15,Muted,false,7);
-            if(triple)
+            if(triple || (different && !unknown && dns.Triple))
                 Line(I18n.T("تُرسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family."),15,Muted,false,7);
 
             bool needs=PcNeedsSetup(s);
             bool offers=PcAvailable(s)!=PcOption.None || s.CanStart;
-            if(needs) {
-                string label=result?I18n.T("استكمال الحماية"):b.OlderWords && PcAvailable(s)==PcOption.Words?I18n.T("مراجعة التحديث"):I18n.T("اختيار الحماية");
-                ActionButton(label,()=>PcOptions(s),true);
+            if(s.CanUpdateSites)
+                Explain(ActionButton(DesktopText.UpdateSites,()=>PcChange(PcOption.UpdateTriple),true),
+                    DesktopText.UpdateSites,DesktopText.UpdateSitesInfo);
+            if(s.WordUpdate) {
+                ActionButton(I18n.T("تحديث فلتر الكلمات"),()=>PcChange(PcOption.Words),!s.CanUpdateSites);
+                if((PcAvailable(s)&~PcOption.Words)!=0 || s.CanStart)
+                    ActionButton(I18n.T("خيارات إضافية"),()=>PcOptions(s),false);
+            } else if(needs) {
+                string label=result?I18n.T("استكمال الحماية"):I18n.T("اختيار الحماية");
+                ActionButton(label,()=>PcOptions(s),!s.CanUpdateSites);
             }
-            Explain(ActionButton(I18n.T("اختبار حجب المواقع"),PcTest,!needs),I18n.T("اختبار المواقع"),I18n.T("نفحص حجب نطاق تجريبي والبحث الآمن عبر DNS دون فتح صفحات. اختبر الكلمات من زر المتصفّح."));
-            if(offers && !needs)ActionButton(I18n.T("خيارات إضافية"),()=>PcOptions(s),false);
-            if(offers)Link(I18n.T("إعادة فحص الإعدادات"),OpenPc);
+            Explain(ActionButton(I18n.T("اختبار حجب المواقع"),PcTest,!needs && !s.CanUpdateSites),I18n.T("اختبار المواقع"),I18n.T("نفحص حجب نطاق تجريبي والبحث الآمن عبر DNS دون فتح صفحات. اختبر الكلمات من زر المتصفّح."));
+            if(offers && !needs && !s.WordUpdate)ActionButton(I18n.T("خيارات إضافية"),()=>PcOptions(s),false);
+            if(offers || s.CanUpdateSites)Link(I18n.T("إعادة فحص الإعدادات"),OpenPc);
             else ActionButton(I18n.T("إعادة الفحص"),OpenPc,false);
             ActionButton(I18n.T("اختيار الجهاز"),ChooseDevice,false);
-            footer.Text=canTestWords?I18n.T("لاختبار الكلمات، اختر متصفّحًا. ظهور رسالة الحظر يعني النجاح."):
+            footer.Text=s.CanUpdateSites?I18n.T("بموافقة مسؤول ويندوز"):canTestWords?I18n.T("لاختبار الكلمات، اختر متصفّحًا. ظهور رسالة الحظر يعني النجاح."):
                 result?I18n.T("اختبار المواقع لا يشمل كلمات البحث."):I18n.T("لم نغيّر إعدادات الحاسوب.");
         }
 

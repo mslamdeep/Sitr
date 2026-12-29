@@ -2,6 +2,7 @@ package app.sitr.local;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.net.Uri;
 import android.text.Html;
 import android.util.JsonReader;
 import android.util.JsonToken;
@@ -32,12 +33,11 @@ final class ImageResults {
     private static final int MAX_JPEG = 256 * 1024;
     private static final int SIDE = 480;
 
-    static List<String> search(String query) throws IOException {
-        return search(query, ImageHosts.EMPTY);
-    }
-
     static List<String> search(String query, ImageHosts hosts) throws IOException {
-        byte[] page = get(endpoint(query), "text/html", MAX_HTML);
+        String destination = endpoint(query);
+        String source = SuggestiveHosts.address(query.trim());
+        if (source != null && new PhotoCheck(hosts).source(source, true)) throw new IOException();
+        byte[] page = get(destination, "text/html", MAX_HTML);
         return parse(new String(page, StandardCharsets.UTF_8), hosts);
     }
 
@@ -120,10 +120,11 @@ final class ImageResults {
             if (close < 0) continue;
             candidates++;
             try {
-                if (blockedAttribute(tag, "aria-label") || blockedAttribute(tag, "title")) continue;
-                if (blockedImageLabel(html, end + 1)) continue;
+                PhotoCheck check = new PhotoCheck(hosts);
+                if (blockedAttribute(tag, "aria-label", check) || blockedAttribute(tag, "title", check)) continue;
+                if (blockedImageLabel(html, end + 1, check)) continue;
                 String json = Html.fromHtml(tag.substring(m + 4, close), Html.FROM_HTML_MODE_LEGACY).toString();
-                String thumbnail = metadata(json, hosts);
+                String thumbnail = metadata(json, check);
                 if (allowed(thumbnail)) urls.add(thumbnail);
             } catch (IOException | RuntimeException malformed) {
                 // Ignore this result without logging any response content.
@@ -132,7 +133,32 @@ final class ImageResults {
         return new ArrayList<>(urls);
     }
 
-    private static boolean blockedImageLabel(String html, int offset) {
+    // The source and its caption can arrive in either order. Never reuse a check across images.
+    private static final class PhotoCheck {
+        private final ImageHosts hosts;
+        private boolean mixed, cue;
+
+        PhotoCheck(ImageHosts hosts) { this.hosts = hosts; }
+
+        boolean label(String text) {
+            if (SearchTerms.blocked(text)) return true;
+            cue |= SearchTerms.photoCue(text);
+            return mixed && cue;
+        }
+
+        boolean source(String text, boolean required) {
+            String address = SuggestiveHosts.address(text.trim());
+            if (address == null) return required || label(text);
+            SuggestiveHosts.Kind kind = hosts.classify(address);
+            if (kind == SuggestiveHosts.Kind.BLOCK || SearchTerms.blocked(text)) return true;
+            mixed |= kind == SuggestiveHosts.Kind.CONTEXT;
+            // A word in a shop's hostname alone says nothing about an individual photo.
+            cue |= SearchTerms.photoCue(Uri.parse(address).getEncodedPath());
+            return mixed && cue;
+        }
+    }
+
+    private static boolean blockedImageLabel(String html, int offset, PhotoCheck check) {
         // Keep each title attached to its own result, even if a neighbour is malformed.
         String card = html.substring(offset, Math.min(html.length(), offset + 16384));
         int stop = card.indexOf("</a>");
@@ -144,11 +170,11 @@ final class ImageResults {
         int end = card.indexOf('>', start);
         if (end < 0 || end >= stop) return true;
         String img = card.substring(start, end);
-        return blockedAttribute(img, "alt") || blockedAttribute(img, "title")
-                || blockedAttribute(img, "aria-label");
+        return blockedAttribute(img, "alt", check) || blockedAttribute(img, "title", check)
+                || blockedAttribute(img, "aria-label", check);
     }
 
-    private static boolean blockedAttribute(String tag, String name) {
+    private static boolean blockedAttribute(String tag, String name, PhotoCheck check) {
         int index = tag.indexOf(" " + name + "=");
         if (index < 0) return false;
         int start = index + name.length() + 2;
@@ -159,10 +185,10 @@ final class ImageResults {
         if (end < 0) return true;
         String text = tag.substring(start + 1, end);
         if (text.contains("&")) text = Html.fromHtml(text, Html.FROM_HTML_MODE_LEGACY).toString();
-        return SearchTerms.blocked(text);
+        return check.label(text);
     }
 
-    private static String metadata(String json, ImageHosts hosts) throws IOException {
+    private static String metadata(String json, PhotoCheck check) throws IOException {
         String url = null;
         boolean caption = false;
         try (JsonReader reader = new JsonReader(new StringReader(json))) {
@@ -175,10 +201,11 @@ final class ImageResults {
                     if (url != null) return null;
                     url = value;
                 } else if ("purl".equals(key) || "murl".equals(key)) {
-                    if (hosts.blocked(value) || SearchTerms.blocked(value)) return null;
-                } else if ("t".equals(key) || "desc".equals(key) || "title".equals(key)
-                        || "source".equals(key) || "s".equals(key)) {
-                    if (SearchTerms.blocked(value)) return null;
+                    if (check.source(value, true)) return null;
+                } else if ("source".equals(key) || "s".equals(key)) {
+                    if (check.source(value, false)) return null;
+                } else if ("t".equals(key) || "desc".equals(key) || "title".equals(key)) {
+                    if (check.label(value)) return null;
                     if (("t".equals(key) || "desc".equals(key)) && !value.trim().isEmpty()) caption = true;
                 }
             }

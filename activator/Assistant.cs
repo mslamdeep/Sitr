@@ -10,7 +10,7 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("مساعد حماية سِتر")]
 [assembly: System.Reflection.AssemblyProduct("Sitr")]
-[assembly: System.Reflection.AssemblyVersion("1.16.1.0")]
+[assembly: System.Reflection.AssemblyVersion("1.17.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace Sitr.Activation
@@ -70,13 +70,13 @@ namespace Sitr.Activation
             if(ReleaseWifi(Intro))return;
             autoSelect=false;
             Page(0,I18n.T("جهّز هاتف أندرويد"),null);
+            var notice=Tip(I18n.T("سِتر ")+Activation.Version+I18n.T(" جاهز للتثبيت أو التحديث."),false,"shield");
             ConnectionOptions(false);
             Line(StartHint(),17,Muted,false,8);
             SetupStep(I18n.T("١"),I18n.T("اضغط «رقم الإصدار» ٧ مرات"),I18n.T("مكانه في «حول الهاتف»"),"code",SetupPage.About,Intro);
             SetupStep(I18n.T("٢"),I18n.T("فعّل تصحيح USB"),I18n.T("مكانه في «خيارات المطوّر»"),"toggle",SetupPage.Usb,Intro);
             Step(I18n.T("٣"),I18n.T("وصّل كابل البيانات"),I18n.T("افتح قفل الهاتف واضغط «سماح»."),"plug",
                 I18n.T("استخدم كابلًا يدعم نقل الملفات. إذا لم يظهر طلب السماح، افتح إشعار USB واختر «نقل الملفات» ثم أعد التوصيل."));
-            var notice=Tip(I18n.T("سِتر ")+Activation.Version+I18n.T(" جاهز للتثبيت أو التحديث."),false,"shield");
             WatchConnectedVersion(notice);
             ActionButton(I18n.T("مساعدة"),Help,false);
         }
@@ -229,10 +229,19 @@ namespace Sitr.Activation
                 default:return I18n.T("تعذّر التحقق");
             }
         }
+        internal static string PhoneFilterLabel(bool bundled) {
+            return I18n.T("فلتر الكلمات")+" · "+(bundled ? I18n.T("يتوفّر تحديث")+" · "+Activation.Version :
+                I18n.T("يحتاج تحديثًا")+" · "+I18n.T("نسخة المساعد")+" (Sitr ≥ "+FilterRelease.PhoneVersion+")");
+        }
         internal static string PackageLabel(Inspection phone, bool blocked) {
+            // The filter notice already includes the offered APK version.
+            string label=phone.FilterUpdateBundled?I18n.T("المثبّت ")+phone.InstalledVersion:AppLabel(phone,blocked);
+            return phone.FilterUpdatePending ? label+"   •   "+PhoneFilterLabel(phone.FilterUpdateBundled) : label;
+        }
+        private static string AppLabel(Inspection phone, bool blocked) {
             switch(phone.Package) {
                 case PackageState.NotChecked:return I18n.T("لم تُفحص");
-                case PackageState.Current:return I18n.T("محدّث إلى آخر إصدار متاح · ")+Activation.Version;
+                case PackageState.Current:return (phone.FilterUpdatePending?I18n.T("المثبّت "):I18n.T("محدّث إلى آخر إصدار متاح · "))+(phone.InstalledVersion ?? Activation.Version);
                 case PackageState.Older:return I18n.T("المثبّت ")+phone.InstalledVersion+I18n.T(" · متاح ")+Activation.Version;
                 case PackageState.Newer:return I18n.T("الهاتف أحدث من المساعد");
                 case PackageState.Missing:return blocked?I18n.T("غير مثبّت"):I18n.T("جاهز للتثبيت · ")+Activation.Version;
@@ -245,7 +254,8 @@ namespace Sitr.Activation
             bool blocked = f.Route == Plan.Blocked, transfer = f.Route == Plan.Transfer, assign = f.Route == Plan.Assign;
             bool updating=f.Package==PackageState.Older;
             Page(blocked?1:2, blocked?I18n.T("تعذّر التفعيل"):assign?I18n.T("راجع طلب الإدارة"):transfer?I18n.T("راجع نقل الإدارة"):
-                updating?I18n.T("يتوفر تحديث لسِتر"):I18n.T("سِتر محدّث"),null);
+                updating?I18n.T("يتوفر تحديث لسِتر"):f.FilterUpdatePending?I18n.T("القواعد بحاجة إلى تحديث"):I18n.T("سِتر محدّث"),null);
+            if(f.FilterUpdatePending) Tip(PhoneFilterLabel(f.FilterUpdateBundled),true);
             if(!blocked) {
                 string notice=assign?I18n.T("ستمنح سِتر إدارة الجهاز بالكامل. بعد تأكيدك على الهاتف يضبط الفلتر العائلي ويقفل إعداداته ويمنع حذف سِتر حتى ترفع القيود برمزك."):
                     transfer?I18n.T("سيفحص سِتر هوية Andoff. يبدأ النقل من Andoff وقد تنتقل القيود. لا تضغط Revoke."):
@@ -272,8 +282,8 @@ namespace Sitr.Activation
                 Row(I18n.T("الحسابات"),f.Accounts<0?I18n.T("غير مؤكّدة"):f.Accounts==0?I18n.T("لا توجد"):f.Accounts+I18n.T(" على الجهاز"),f.Accounts==0);
                 Row(I18n.T("المستخدمون"),f.Users==1?I18n.T("الرئيسي فقط"):f.Users>1?I18n.T("ملفات إضافية"):I18n.T("غير مؤكّد"),f.Users==1);
             }
-            Row(I18n.T("تطبيق سِتر"),PackageLabel(f,blocked),f.Package==PackageState.Current,f.NeedsInstall,
-                I18n.T("الإصدار المتاح ")+Activation.Version+I18n.T(". بعد التثبيت أو التحديث يمكنك اختيار الفحص الثلاثي وفلتر الكلمات برمزك على الهاتف."));
+            Row(I18n.T("تطبيق سِتر"),AppLabel(f,blocked),f.Package==PackageState.Current && !f.FilterUpdatePending,f.NeedsInstall,
+                I18n.T("الإصدار المتاح ")+(f.Package==PackageState.Current ? f.InstalledVersion ?? Activation.Version : Activation.Version)+I18n.T(". بعد التثبيت أو التحديث يمكنك اختيار الفحص الثلاثي وفلتر الكلمات برمزك على الهاتف."));
             ArrangeSummary(shell.ActualHeight>0?shell.ActualHeight:Height-39);
             WatchVersion(f);
             if (blocked) {

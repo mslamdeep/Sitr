@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.AssetManager;
 import android.net.Uri;
 import android.text.InputFilter;
 import android.text.InputType;
@@ -19,9 +20,10 @@ import android.widget.TextView;
 final class SitrSearch {
     private SitrSearch() {}
 
-    static Uri destination(String text) {
+    static Uri destination(AssetManager assets, String text) {
         String query=text==null?"":text.trim();
-        if(query.isEmpty() || query.length()>400 || SearchTerms.blocked(query)) return null;
+        if(query.isEmpty() || query.length()>400 || SearchTerms.blocked(query)
+                || SuggestiveHosts.blockedAddress(assets, query)) return null;
         return Uri.parse("https://www.google.com/search").buildUpon()
                 .appendQueryParameter("safe","active").appendQueryParameter("q",query).build();
     }
@@ -79,7 +81,7 @@ final class SitrSearch {
         feedback.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         ui.button(body,I18n.t("صور Bing مع الفحص"),SitrViews.GREEN,android.graphics.Color.WHITE,()->{
             String query=field.getText().toString().trim();
-            if(destination(query)==null){
+            if(destination(activity.getAssets(),query)==null){
                 feedback.setText(query.isEmpty()?I18n.t("اكتب عبارة للبحث."):I18n.t("منع سِتر هذه العبارة قبل إرسالها. جرّب بحثًا آخر."));
                 return;
             }
@@ -97,7 +99,7 @@ final class SitrSearch {
         Runnable submit=()->{
             if(!dialog.isShowing() || activity.isFinishing() || activity.isDestroyed())return;
             String text=field.getText().toString().trim();
-            Uri target=destination(text);
+            Uri target=destination(activity.getAssets(),text);
             if(target==null){
                 feedback.setText(text.isEmpty()?I18n.t("اكتب عبارة للبحث."):I18n.t("منع سِتر هذه العبارة قبل إرسالها. جرّب بحثًا آخر."));
                 return;

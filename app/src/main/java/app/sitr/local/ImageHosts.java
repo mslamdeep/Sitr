@@ -18,22 +18,28 @@ import java.util.regex.Pattern;
 /** Local source metadata only. Never resolve a host or visit the original URL. */
 final class ImageHosts {
     static final String ASSET = "vision/blocked.hosts";
-    static final ImageHosts EMPTY = new ImageHosts(Collections.emptyList());
+    static final ImageHosts EMPTY = new ImageHosts(Collections.emptyList(), null);
     private static final Pattern DOMAIN = Pattern.compile("[a-z0-9-]+(?:\\.[a-z0-9-]+)+");
     private static ImageHosts bundled;
     private final List<String> domains;
+    private final SuggestiveHosts sources;
 
-    private ImageHosts(List<String> domains) {
+    private ImageHosts(List<String> domains, SuggestiveHosts sources) {
         this.domains = domains;
+        this.sources = sources;
     }
 
     // Called from the gallery's request worker. Cache only the bundled domain names.
     static synchronized ImageHosts load(AssetManager assets) throws IOException {
-        if (bundled == null) bundled = read(assets.open(ASSET));
+        if (bundled == null) bundled = new ImageHosts(readDomains(assets.open(ASSET)), SuggestiveHosts.load(assets));
         return bundled;
     }
 
     static ImageHosts read(InputStream input) throws IOException {
+        return new ImageHosts(readDomains(input), null);
+    }
+
+    private static List<String> readDomains(InputStream input) throws IOException {
         List<String> domains = new ArrayList<>();
         try (BufferedReader reader = new BufferedReader(
                 new InputStreamReader(input, StandardCharsets.UTF_8))) {
@@ -48,23 +54,27 @@ final class ImageHosts {
             }
         }
         if (domains.isEmpty()) throw new IOException();
-        return new ImageHosts(domains);
+        return domains;
     }
 
     boolean blocked(String address) {
+        return classify(address) == SuggestiveHosts.Kind.BLOCK;
+    }
+
+    SuggestiveHosts.Kind classify(String address) {
         String host = Uri.parse(address).getHost();
-        if (host == null || host.isEmpty()) return true;
+        if (host == null || host.isEmpty()) return SuggestiveHosts.Kind.BLOCK;
         try {
             host = IDN.toASCII(host, IDN.USE_STD3_ASCII_RULES).toLowerCase(Locale.ROOT);
         } catch (IllegalArgumentException invalid) {
-            return true;
+            return SuggestiveHosts.Kind.BLOCK;
         }
         if (host.endsWith(".")) host = host.substring(0, host.length() - 1);
-        if (host.isEmpty() || host.length() > 253) return true;
+        if (host.isEmpty() || host.length() > 253) return SuggestiveHosts.Kind.BLOCK;
         for (int start = 0; ; ) {
-            if (Collections.binarySearch(domains, host.substring(start)) >= 0) return true;
+            if (Collections.binarySearch(domains, host.substring(start)) >= 0) return SuggestiveHosts.Kind.BLOCK;
             int dot = host.indexOf('.', start);
-            if (dot < 0) return false;
+            if (dot < 0) return sources == null ? SuggestiveHosts.Kind.OTHER : sources.classify(host);
             start = dot + 1;
         }
     }

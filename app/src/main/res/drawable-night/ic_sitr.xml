@@ -1,0 +1,10 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="#EDFFF7"/>
+        </shape>
+    </item>
+    <item>
+        <inset android:drawable="@drawable/sitr_mark" android:inset="8%"/>
+    </item>
+</layer-list>

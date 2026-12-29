@@ -47,7 +47,13 @@ a { color: inherit; text-decoration: none; }
 
 header { position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
 .bar { height: 78px; justify-content: space-between; font-size: .92rem; font-weight: 500; }
-.brand { font-size: 1.85rem; font-weight: 800; gap: 8px; }
+.brand { flex: none; gap: 6px; }
+/* The compact header places the original bilingual lettering beside the shield. */
+.brand-type {
+  width: 66px;
+  aspect-ratio: 740 / 494;
+  background: url("wordmark.png") center / contain no-repeat;
+}
 nav { height: 100%; gap: clamp(22px, 3vw, 44px); margin-inline: 4% auto; }
 nav a { display: grid; align-items: center; height: 100%; position: relative; }
 nav a[aria-current], nav a:hover, .github:hover, .end a:hover { color: var(--green); }
@@ -95,7 +101,8 @@ h1 em { font-style: normal; color: var(--green); display: block; }
 :root[dir=ltr] h1:not(:lang(hi)) { letter-spacing: -.035em; }
 .intro { color: var(--body); font-size: 1.05rem; text-wrap: pretty; }
 .art { grid-area: art; align-self: center; }
-.art img { display: block; width: 100%; height: auto; }
+.art svg { display: block; width: 100%; height: auto; }
+.screen-mark { filter: drop-shadow(0 1px 1px #ddfff6bb) drop-shadow(3px 10px 9px #002d2866); }
 .choices { grid-area: choices; scroll-margin-top: 1rem; align-self: start; }
 .notice {
   background: #fff8e8;
@@ -233,8 +240,7 @@ summary:hover, .plus { color: var(--green); }
 details[open] .plus { transform: rotate(45deg); }
 details p { padding-block-end: 22px; }
 .end { padding-block: 27px; color: var(--body); font-size: .87rem; gap: 28px; }
-.end .brand { color: var(--ink); font-size: 1.45rem; }
-.end img { width: 33px; height: auto; }
+.end .brand img { display: block; width: 116px; height: auto; }
 .top { margin-inline-start: auto; }
 dialog { width: min(90%, 480px); padding: 24px; border: 0; border-radius: 16px; color: var(--ink); }
 dialog::backdrop { background: #00282477; }
@@ -286,7 +292,7 @@ dialog button { background: var(--green); color: white; padding: 8px 24px; borde
   .shield { width: 18px; height: 18px; }
   h1, :root[dir=ltr] h1, :root:lang(ur) h1 { font-size: clamp(1.85rem, 7.9vw, 2.5rem); margin-block: 6px; }
   .intro { font-size: .92rem; max-width: 32em; margin-inline: auto; text-wrap: balance; }
-  .art img { height: clamp(145px, 42vw, 215px); object-fit: contain; margin-block: 8px 3px; }
+  .art svg { height: clamp(145px, 42vw, 215px); margin-block: 8px 3px; }
   .notice { display: block; margin-block: 9px 13px; padding: 10px 12px; font-size: .82rem; line-height: 1.75; }
   .notice strong { font-size: .87rem; margin-inline-start: 32px; }
   .notice .ico { position: absolute; width: 24px; height: 24px; }
@@ -316,8 +322,10 @@ dialog button { background: var(--green); color: white; padding: 8px 24px; borde
 @media (max-width: 540px) {
   .wrap { width: 91%; }
   .bar { height: 62px; }
-  .brand { font-size: 1.5rem; gap: 4px; }
-  .brand img { width: 33px; height: 36px; }
+  .brand { gap: 3px; }
+  .brand img { width: 39px; height: 39px; }
+  .brand-type { width: 51px; }
+  .end .brand img { width: 100px; }
   .actions { gap: 12px; }
   .github span { display: none; }
   .locale { padding: 6px 8px; gap: 6px; font-size: .76rem; }

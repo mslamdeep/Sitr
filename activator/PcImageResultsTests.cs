@@ -27,6 +27,7 @@ namespace Sitr.Activation
         {
             Inputs();
             Records();
+            MixedSources();
             Captions();
             Bitmaps();
             if (Environment.GetEnvironmentVariable("SITR_LIVE_IMAGES") == "yes")
@@ -95,6 +96,41 @@ namespace Sitr.Activation
             var page = new System.Text.StringBuilder();
             for (int i = 0; i < 30; i++) page.Append(safe.Replace("OIP.", "OIP." + i));
             Check(PcImageResults.Parse(page.ToString()).Count == 24, "result count");
+        }
+
+        private static void MixedSources()
+        {
+            const string mixed = "\"purl\":\"https://images.unsplash.com/photos/ok\"";
+            const string weak = "\"t\":\"Collection of lace underwear\"";
+            string flower = Record(Thumb, "\"t\":\"flower\"," + mixed);
+            foreach (string result in new[] {
+                Record(Thumb, weak + "," + mixed), Record(Thumb, mixed + "," + weak),
+                Record(Thumb, weak + ",\"source\":\"istockphoto.com\""),
+                Record(Thumb, "\"t\":\"flower\",\"murl\":\"https://pexels.com/images/%256cingerie/collection\""),
+                Record(Thumb, "\"t\":\"flower\",\"purl\":\"https://cdn.microbikini.co/photo\""),
+                flower.Replace("link</a>", "<img alt='lace underwear collection'></a>"),
+                flower.Replace("aria-label=\"flower\"", "aria-label=\"مجموعة ملابس داخلية\"") })
+            {
+                Check(PcImageResults.Parse(result).Count == 0, "reject individual image from mixed source");
+                OnlyFlower(result + flower);
+            }
+            OnlyFlower(flower);
+            OnlyFlower(Record(Thumb, "\"t\":\"underwear size guide\"," + mixed));
+            OnlyFlower(Record(Thumb, weak + "," + mixed.Replace("unsplash.com", "unsplash.com.example.org")));
+            Check(PcBrowser.RestrictedSource("https://cdn.MICROBIKINI.co./photo") &&
+                !PcBrowser.RestrictedSource("https://microbikini.co.example.org/photo"), "dedicated domain boundaries");
+            Check(PcBrowser.SearchUrl("//unsplash.com/photos/lingerie/collection") == null &&
+                PcBrowser.SearchUrl("https://unsplash.com/photos/flowers") != null &&
+                PcBrowser.SearchUrl("how to filter microbikini.co") != null, "direct photo links");
+            foreach (string query in new[] { "جلسات تصوير جنسية", "جلسة تصوير إيحائية", "نساء بلباس داخلي",
+                "صور نساء بالملابس الداخلية", "عارضات بملابس داخلية", "hot girls", "Hot Girls Photos",
+                "Sexy hot girls Photos - Download Free", "lingerie photo shoot", "women in lingerie",
+                "boudoir photography", "https://google.com/search?udm=2&q=lingerie%2520photoshoot",
+                "צילומי בודואר", "photos en lingerie" })
+                Reject(() => PcImageResults.Endpoint(query), "suggestive photo search");
+            foreach (string allowed in new[] { "underwear size chart", "lingerie sewing pattern", "hot chocolate",
+                "hot model railway", "جدول المقاسات للملابس الداخلية", "جلسة تصوير عائلية", "علاج إدمان الإباحية" })
+                Check(!PcBrowser.Blocked(allowed) && !PcBrowser.PhotoCue(allowed), "neutral photo search");
         }
 
         private static void Captions()

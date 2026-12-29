@@ -12,11 +12,15 @@ namespace Sitr.Activation
     // A single row with a fixed status vocabulary. Never render raw tool output.
     internal sealed class SetupReading
     {
-        internal bool Connected, Installed, Owner;
-        internal string Pin, Policy, Route, Probe, Words;
+        internal bool Connected, Installed, Owner, FilterUpdatePending;
+        internal bool WordUpdatePending { get {
+            return Connected && Installed && Owner && Received && Words=="update";
+        } }
+        internal string Pin, Policy, Route, Probe, Words, InstalledVersion;
         internal bool SameStatus(SetupReading other) {
-            return other!=null && Connected==other.Connected && Installed==other.Installed &&
-                Owner==other.Owner && Pin==other.Pin && Policy==other.Policy && Route==other.Route && Probe==other.Probe && Words==other.Words;
+            return other!=null && Connected==other.Connected && Installed==other.Installed && InstalledVersion==other.InstalledVersion &&
+                FilterUpdatePending==other.FilterUpdatePending && Owner==other.Owner && Pin==other.Pin &&
+                Policy==other.Policy && Route==other.Route && Probe==other.Probe && Words==other.Words;
         }
         internal bool Received { get { return Pin!=null; } }
         internal bool Protected { get {
@@ -87,8 +91,12 @@ namespace Sitr.Activation
             var reading=new SetupReading {Connected=true};
             var t=f.Device;
             if(refresh) monitorPath=null;
-            reading.Installed=GetPackage(t,true)==PackageState.Current;
+            var package=new Inspection();
+            package.Package=GetPackage(t,true,package);
+            reading.Installed=package.Package==PackageState.Current;
             if(!reading.Installed) return reading;
+            reading.InstalledVersion=package.InstalledVersion;
+            reading.FilterUpdatePending=package.FilterUpdatePending;
             // A user-triggered hash may take long enough for a USB or wireless reconnection.
             if(refresh) CheckSession(f);
             reading.Owner=GetOwner(t)==OwnerKind.Sitr;
@@ -408,7 +416,9 @@ namespace Sitr.Activation
             bool reconnect=!checking && !UsbEnded && !off && (ended || !poll.IsEnabled);
             while(summary.Children.Count>1) summary.Children.RemoveAt(1);
             Row(I18n.T("اتصال الهاتف"),UsbEnded?I18n.T("انتهت المتابعة"):s.Connected?I18n.T("متصل"):displayInitial?I18n.T("جارٍ الفحص"):I18n.T("غير مؤكّد"),s.Connected,!s.Connected);
-            Row(I18n.T("تطبيق سِتر"),s.Installed?I18n.T("محدّث · ")+Activation.Version:I18n.T("غير مؤكّد"),s.Installed,!s.Connected);
+            Row(I18n.T("تطبيق سِتر"),s.Installed?(s.FilterUpdatePending?I18n.T("المثبّت "):I18n.T("محدّث · "))+
+                (s.InstalledVersion ?? Activation.Version):I18n.T("غير مؤكّد"),s.Installed && !s.FilterUpdatePending,!s.Connected);
+            if(s.FilterUpdatePending) Row(I18n.T("تحديث سِتر"),PhoneFilterLabel(false),false);
             Row(I18n.T("مالك الجهاز"),s.Owner?I18n.T("سِتر"):I18n.T("غير مؤكّد"),s.Owner,!s.Installed);
             Row(I18n.T("رمز الحماية"),!got?I18n.T("غير مؤكّد"):s.Pin=="ready"?I18n.T("جاهز"):s.Pin=="legacy"?I18n.T("يحتاج تحديثًا"):
                 s.Pin=="none"?I18n.T("بانتظار إنشائه"):I18n.T("تعذّر التحقّق"),got && s.Pin=="ready",!got || s.Pin=="none");
@@ -447,8 +457,7 @@ namespace Sitr.Activation
             else if(requestedPolicy!=null && showRebuild) guide=rebuildOpened?
                 I18n.T("أكّد برمز الورقة على الهاتف، ثم انتظر فحص التصفّح والحجب."):
                 I18n.T("تعذّر تأكيد فتح الخطوة. افتح سِتر على الهاتف واختر «إعادة بناء الحماية».");
-            else if(verified && automatic) guide=s.Words=="update"?I18n.T("حدّث فلتر الكلمات برمزك على الهاتف."):
-                !s.ReadyToFinish?I18n.T("افتح «فلتر كلمات البحث» في سِتر على الهاتف وراجع حالته."):I18n.T("نستعد لإيقاف تصحيح USB.");
+            else if(verified && automatic) guide=!s.ReadyToFinish?I18n.T("افتح «فلتر كلمات البحث» في سِتر على الهاتف وراجع حالته."):I18n.T("نستعد لإيقاف تصحيح USB.");
             else if(verified) guide=manualStage && settingsFallback?
                 I18n.T("افتح الضبط وابحث عن «خيارات المطوّر». ")+DisconnectTip:DisconnectTip;
             else if(s.Pin=="none") guide=(phoneOpened?I18n.T("أكمل دليل البداية إن ظهر، ثم "):I18n.T("افتح سِتر ثم "))+
@@ -465,9 +474,15 @@ namespace Sitr.Activation
             else if(s.Route!="dns") guide=I18n.T("لم يتأكّد اتصال الفلتر. تحقّق من الإنترنت وأعد الفحص. إن تعذّر التصفّح، اختر «مراجعة إدارة الجهاز» ثم «رفع قيود سِتر بالرمز».");
             else guide=s.Probe=="testing"?I18n.T("يفحص سِتر الشبكة. انتظر النتيجة."):I18n.T("افتح سِتر واضغط «فحص الحماية» على الشبكة الحالية.");
             if(off) guide=I18n.T("سجّلنا تأكيدك لهذه الجلسة فقط. راجع حالة الحجب في سِتر بعد فصل الاتصال.");
+            // Preserve USB instructions on manual and wireless sessions. The update
+            // is performed on the phone under its own PIN, never via this reading.
+            if(s.WordUpdatePending && !checking && !UsbEnded) {
+                string update=I18n.T("حدّث فلتر الكلمات برمزك على الهاتف.");
+                guide=verified && automatic && !off ? update : guide+"\n"+update;
+            }
             if(nextInstruction.Text!=guide) {
-                bool caution=!off && (verifyUsb || missing || ended || needsRepair || externalVpn ||
-                    s.Probe=="bypass" || s.Probe=="fail" || (verified && automatic && !s.ReadyToFinish));
+                bool caution=s.WordUpdatePending || (!off && (verifyUsb || missing || ended || needsRepair || externalVpn ||
+                    s.Probe=="bypass" || s.Probe=="fail" || (verified && automatic && !s.ReadyToFinish)));
                 followNote.Background=BrushOf(caution?"#FFF4E1":Soft);
                 followIcon.Content=Glyph(caution?"warning":confirmed?"check":checking?"plug":"info",caution?"#94510E":Green,21);
                 nextInstruction.Foreground=BrushOf(caution?"#734312":"#145747");
@@ -476,7 +491,7 @@ namespace Sitr.Activation
             }
             header.Text=checking?I18n.T("نُنهي إعداد الهاتف"):confirmed?I18n.T("اكتمل إعداد الهاتف"):
                 verifyUsb && !off?I18n.T("تحقّق من تصحيح USB"):openingRebuild?I18n.T("نفتح التأكيد على الهاتف"):
-                verified && automatic && !s.ReadyToFinish?I18n.T("راجع فلتر الكلمات"):verified?I18n.T("نجح فحص الحماية"):
+                verified && (s.WordUpdatePending || (automatic && !s.ReadyToFinish))?I18n.T("راجع فلتر الكلمات"):verified?I18n.T("نجح فحص الحماية"):
                 ended?I18n.T("انتهت جلسة المتابعة"):preparing?I18n.T("جارٍ التحقّق على الهاتف"):
                 missing?I18n.T("توقّفت المتابعة المباشرة"):needsRepair?I18n.T("راجع إعدادات الحماية"):I18n.T("أكمل الإعداد على الهاتف");
             footer.Text=confirmed || checking?"":off?I18n.T("حالة التصحيح بتأكيدك، دون تحقّق آلي."):

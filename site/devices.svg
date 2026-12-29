@@ -15,9 +15,6 @@
     <linearGradient id="mint" x2=".67" y2="1">
       <stop stop-color="#f4fff6"/><stop offset=".48" stop-color="#baffd6"/><stop offset="1" stop-color="#76ecb9"/>
     </linearGradient>
-    <linearGradient id="emerald" x2=".55" y2="1">
-      <stop stop-color="#61e6b6"/><stop offset=".6" stop-color="#27c696"/><stop offset="1" stop-color="#10937d"/>
-    </linearGradient>
     <linearGradient id="gold" x1=".6" y1="0" x2=".5" y2="1">
       <stop stop-color="#ffe4a9"/><stop offset=".5" stop-color="#ffc45c"/><stop offset="1" stop-color="#ee9e38"/>
     </linearGradient>
@@ -26,9 +23,7 @@
     </linearGradient>
     <radialGradient id="halo"><stop stop-color="#7ee5c3" stop-opacity=".43"/><stop offset="1" stop-color="#8ce7c9" stop-opacity="0"/></radialGradient>
     <filter id="blur" x="-35%" y="-200%" width="170%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
-    <filter id="raised" x="-.5" width="2" y="-.4" height="2"><feDropShadow dx="4" dy="13" stdDeviation="10" flood-color="#022728" flood-opacity=".37"/></filter>
     <path id="spark" d="M0-17Q1-2 15 0Q1 2 0 17Q-1 2-15 0Q-1-2 0-17"/>
-    <path id="crest" d="M0-97C35-75 62-71 87-65V-15C87 39 62 73 0 104C-62 73-87 39-87-15V-65C-58-70-31-78 0-97Z"/>
     <path id="curve" d="M170 299C256 230 289 317 396 248S464 140 554 137"/>
     <pattern id="keys" width="23" height="9.6" patternUnits="userSpaceOnUse">
       <rect width="20.5" height="7.2" rx="1.8" fill="#154944"/>
@@ -77,14 +72,6 @@
   <path d="M315 394H407Q403 401 395 401H329Q318 401 315 394Z" fill="#699f8f"/>
   <path d="M309 395H414" stroke="#d7ffed" stroke-width="1.4"/>
   <rect x="559" y="398" width="17" height="2.5" rx="1.25" fill="#88fed1"/>
-  <!-- The Sitr mark floats over the screen. -->
-  <g transform="translate(359 214)" filter="url(#raised)">
-    <use href="#crest" transform="translate(6 4)" fill="#0c705c" stroke="#62c59e" stroke-width="3"/>
-    <use href="#crest" fill="url(#mint)" stroke="#dffff1" stroke-width="3"/>
-    <path d="M0-96C35-74 62-70 86-64V-15C86 39 62 72 0 103Z" fill="url(#emerald)"/>
-    <use href="#crest" transform="scale(.878)" stroke="#178665" stroke-width="1.35" opacity=".62"/>
-    <path d="m-39 2 26 27 54-56" stroke="#06473d" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
   <use href="#spark" transform="translate(254 157) scale(.73)" fill="#f9d889"/>
   <use href="#spark" transform="translate(467 267) scale(.52)" fill="#74eac0"/>
 

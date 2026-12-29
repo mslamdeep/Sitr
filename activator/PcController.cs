@@ -17,6 +17,7 @@ namespace Sitr.Activation
         internal virtual PcDns Read(){return PcNetwork.Read();}
         internal virtual PcEngine Engine(){return PcService.Inspect();}
         internal virtual void Start(){PcService.Start();}
+        internal virtual void UpdateService(Func<bool> verify){PcService.Update(verify);}
         internal virtual void Remove(){PcService.Remove();}
         internal virtual void SwitchOn(){PcNetwork.EnableTriple();}
         internal virtual void SwitchOff(){PcNetwork.DisableTriple();}
@@ -49,16 +50,50 @@ namespace Sitr.Activation
         }
     }
 
+    // Versions that first carry this set of site and image rules. A different
+    // executable digest alone cannot establish that an installed filter is older.
+    internal static class FilterRelease {
+        internal const int PhoneCode=25;
+        internal const string PhoneVersion="0.8.2";
+        internal const string Revision="2026.12.29";
+        internal static readonly Version FirstResolver=new Version(1,17,0,0);
+    }
+
     internal sealed class PcStatus {
         internal PcDns Dns;
         internal PcEngine Engine;
+        internal bool VerifiedLegacy;
         internal PcPolicies Browsers;
+        internal static bool ActiveTriple(PcDns dns){return dns!=null && dns.Triple && !dns.Conflict;}
+        internal bool CanUpdateSites {get{return SiteUpdate && VerifiedLegacy && ActiveTriple(Dns);}}
+        internal bool SiteUpdate {get{return Engine==PcEngine.RunningOlder || Engine==PcEngine.StoppedOlder;}}
+        internal bool WordUpdate {get{return Browsers!=null && Browsers.OlderWords;}}
+        internal bool FilterUpdate {get{return WordUpdate || SiteUpdate;}}
+        internal string UpdateLabel() {
+            if(!FilterUpdate)return "";
+            return I18n.T("يتوفّر تحديث")+"  •  "+(WordUpdate?I18n.T("فلتر الكلمات"):"")+
+                (WordUpdate && SiteUpdate?" + ":"")+(SiteUpdate?I18n.T("فلتر المواقع"):"");
+        }
+        internal string UpdateMessage() {
+            if(!FilterUpdate)return "";
+            string words=WordUpdate?I18n.T("فلتر الكلمات")+" ("+
+                String.Join(", ",Browsers.OlderBrowsers.OrderBy(n=>n,StringComparer.Ordinal))+")":"";
+            string sites=SiteUpdate?I18n.T("فلتر المواقع")+" · "+I18n.T("الفحص الثلاثي"):"";
+            return I18n.T("يتوفّر تحديث")+"  •  "+FilterRelease.Revision+"\n"+
+                words+(WordUpdate && SiteUpdate?"\n":"")+sites;
+        }
         internal bool CanStart {get{return Dns!=null && !Dns.Conflict && !Dns.Triple && !Dns.TriplePending && Engine==PcEngine.Absent;}}
         internal bool CanInstall {get{return Dns!=null && !Dns.Conflict && !Dns.HasRoot && !Dns.Triple && !Dns.TriplePending;}}
-        internal static PcStatus Read() {
+        // The picker reads only existing Sitr policies and service metadata.
+        // Network probes, asking for elevation and device discovery require a selection.
+        internal static PcStatus ReadFilters() {
             var s=new PcStatus();
             using(var store=new PcRegistry())s.Browsers=PcPolicies.Read(store);
-            try {s.Engine=PcService.Inspect();}catch{s.Engine=PcEngine.Foreign;}
+            try {s.Engine=PcService.Inspect(out s.VerifiedLegacy);}catch{s.Engine=PcEngine.Foreign;}
+            return s;
+        }
+        internal static PcStatus Read() {
+            var s=ReadFilters();
             try {s.Dns=PcNetwork.Read();}catch{s.Dns=null;}
             return s;
         }
@@ -70,11 +105,11 @@ namespace Sitr.Activation
         internal PcController(PcHost host,IPcValues store){this.host=host;this.store=store;}
         internal const PcOption Browser=PcOption.Safe|PcOption.Words|PcOption.YouTube;
         internal static bool Valid(PcOption x) {
-            return x==PcOption.Triple ||
+            return x==PcOption.Triple || x==PcOption.UpdateTriple ||
                 (x!=PcOption.None && (x&~(Browser|PcOption.Family))==0);
         }
-        // Roll back only an unsuccessful first installation. An active filter is never
-        // a target of an action in the assistant, even for an elevated caller.
+        // Only an unsuccessful first installation may be removed. An update
+        // preserves both the existing service registration and the DNS route.
         private void RollbackNewService(bool attemptedSwitch) {
             var dns=host.Read();
             if(attemptedSwitch && dns.TriplePending)host.SwitchOff();
@@ -104,6 +139,14 @@ namespace Sitr.Activation
 
         internal void Change(PcOption x) {
             if(!Valid(x))throw new ArgumentException();
+            if(x==PcOption.UpdateTriple) {
+                var state=new PcStatus { Dns=host.Read(), Engine=host.Engine() };
+                if(!state.SiteUpdate || !PcStatus.ActiveTriple(state.Dns))
+                    throw new InvalidOperationException(I18n.T("تغيّرت إعدادات الخدمة. أعد الفحص أولًا."));
+                host.UpdateService(()=>host.Engine()==PcEngine.Running && PcStatus.ActiveTriple(host.Read()) &&
+                    host.Test() && host.Engine()==PcEngine.Running && PcStatus.ActiveTriple(host.Read()));
+                return;
+            }
             if(x==PcOption.Triple){Enable();return;}
             bool dns=(x&PcOption.Family)!=0;
             if(dns) {
@@ -126,6 +169,7 @@ namespace Sitr.Activation
         internal static string Summary(PcOption x) {
             if(!Valid(x))throw new ArgumentException();
             string notice=I18n.T("تبقى الحماية بعد إغلاق المساعد. لا يتيح سِتر إلغاءها من التطبيق.");
+            if(x==PcOption.UpdateTriple)return DesktopText.UpdateSitesInfo+"\n\n"+notice;
             if(x==PcOption.Triple)
                 return I18n.T("تثبيت خدمة SitrFamilyDNS وتشغيلها مع ويندوز وتحويل DNS العام إليها. ترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تُحجب إعلانات ومتتبّعات وقد ينقطع التصفّح إذا توقفت الخدمة. تبقى استثناءات DNS الخاصة كما هي.\n\n")+notice;
             return I18n.T("سيثبّت سِتر الحماية المحدّدة لجميع مستخدمي هذا الحاسوب مع الحفاظ على سياسات المسؤول الأخرى.")+

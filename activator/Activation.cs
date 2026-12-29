@@ -144,6 +144,15 @@ namespace Sitr.Activation
         internal OwnerKind Owner;
         internal PackageState Package;
         internal string InstalledDigest, InstalledVersion;
+        // Compare the filter generation only after identifying the exact APK.
+        // A version reported by package manager is never an update credential.
+        internal bool FilterUpdatePending { get {
+            return (Package==PackageState.Current || Package==PackageState.Older) &&
+                Activation.OlderPhoneFilter(InstalledDigest);
+        } }
+        internal bool FilterUpdateBundled { get {
+            return FilterUpdatePending && Package==PackageState.Older && Activation.VersionCode>=FilterRelease.PhoneCode;
+        } }
         internal readonly List<string> Problems = new List<string>();
         internal readonly List<string> Advisories = new List<string>();
         internal NetworkReview Network;
@@ -215,7 +224,14 @@ namespace Sitr.Activation
         internal const string Package = "app.sitr.local";
         internal static readonly string Version, Digest;
         internal static readonly int VersionCode;
+        // Published v0.8.1 is an opt-in phone beta, never the installer for Android 10–13.
+        // Only this exact signed APK speaks the same setup protocol as the bundled 0.8.0.
+        private const string PhoneBeta081 = "FF55B69F9D7CCF471C9E707268FE92D69831039B8A99860AF047F62E2145AB4C";
         private static readonly Dictionary<string,string> Versions = new Dictionary<string,string>(StringComparer.Ordinal);
+        private static readonly HashSet<string> OlderFilters = new HashSet<string>(StringComparer.Ordinal);
+        internal static bool OlderPhoneFilter(string digest) {
+            return digest!=null && OlderFilters.Contains(digest);
+        }
 
         // The builder verifies the release certificate and embeds the ordered, append-only
         // history with the APK. Never load an allow-list (or arbitrary APK) from the desktop.
@@ -234,8 +250,10 @@ namespace Sitr.Activation
                     Version=fields[1];
                     Digest=fields[2];
                     Versions.Add(Digest,Version);
+                    if(code<FilterRelease.PhoneCode) OlderFilters.Add(Digest);
                 }
                 if(VersionCode==0) throw new InvalidDataException("Missing Sitr release");
+                if(VersionCode>=23 && FilterRelease.PhoneCode>24) OlderFilters.Add(PhoneBeta081);
             }
         }
         private static string Again { get { return I18n.T("تغيّرت حالة الجهاز. راجعه وأعد الفحص."); } }
@@ -290,6 +308,8 @@ namespace Sitr.Activation
                 Regex.Match(Read(t, "sha256sum " + m.Groups[1].Value), @"\A[0-9a-fA-F]{64}(?=\s)").Value.ToUpperInvariant();
             string known;
             Versions.TryGetValue(hash,out known);
+            bool compatibleBeta = hash == PhoneBeta081 && VersionCode == 23;
+            if (compatibleBeta || (hash == PhoneBeta081 && VersionCode > 24)) known = "0.8.1";
             if(detail!=null) {
                 detail.InstalledDigest=hash;
                 detail.InstalledVersion=known;
@@ -298,7 +318,7 @@ namespace Sitr.Activation
                 if(monitor && !cached) {
                     monitorDevice=t;monitorPath=path;monitorHash=hash;lastHash.Restart();
                 }
-                return hash==Digest ? PackageState.Current : PackageState.Older;
+                return hash==Digest || compatibleBeta ? PackageState.Current : PackageState.Older;
             }
             // A reported version can explain a block. It never grants trust or triggers a write.
             if(hash.Length==64) {
@@ -552,6 +572,7 @@ namespace Sitr.Activation
                 result.Installed = true;
                 current = Scan(t);
                 if (current.Route != approved.Route || current.BootId != approved.BootId || current.Package != PackageState.Current
+                    || current.InstalledDigest != Digest
                     || current.Network != approved.Network || current.Model != approved.Model || current.Api != approved.Api
                     || current.Release != approved.Release)
                     throw new InvalidOperationException(I18n.T("تغيّرت حالة الجهاز أو تعذّر التحقق من التطبيق. لم نطلب تغيير الإدارة."));
@@ -568,8 +589,11 @@ namespace Sitr.Activation
             }
             VerifyTarget(t);
             var finalOwner = GetOwner(t);
+            var finalPackage = new Inspection();
             if (finalOwner != (current.Route == Plan.Transfer ? OwnerKind.Andoff : OwnerKind.Sitr)
-                    || BootSession(t) != approved.BootId || Read(t,"am get-current-user") != "0" || GetPackage(t) != PackageState.Current)
+                    || BootSession(t) != approved.BootId || Read(t,"am get-current-user") != "0"
+                    || GetPackage(t,false,finalPackage) != PackageState.Current
+                    || finalPackage.InstalledDigest != current.InstalledDigest)
                 throw new InvalidOperationException(Again);
             result.Verified = finalOwner == OwnerKind.Sitr;
             if(result.Verified) {

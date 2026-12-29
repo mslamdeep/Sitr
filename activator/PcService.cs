@@ -10,7 +10,7 @@ using Microsoft.Win32;
 
 namespace Sitr.Activation
 {
-    internal enum PcEngine { Absent, FileOnly, Stopped, Running, Foreign }
+    internal enum PcEngine { Absent, FileOnly, Stopped, Running, Foreign, RunningDifferent, RunningOlder, StoppedOlder }
 
     // This module is only installed by the explicitly confirmed three-provider option.
     // The ordinary family policy and browser rules need no resident process.
@@ -24,6 +24,20 @@ namespace Sitr.Activation
         private static string Image { get {return "\""+Binary+"\" --service";} }
         private static readonly TimeSpan Wait=TimeSpan.FromSeconds(16);
         private static Stream Payload() {return Assembly.GetExecutingAssembly().GetManifestResourceStream("Sitr.dns");}
+        private static readonly Lazy<string> PayloadDigest = new Lazy<string>(() => Hash(Payload()));
+        // The first deployed service predates VERSIONINFO. Its digest only identifies
+        // an update after the normal file, service identity and owner checks pass.
+        private const string LegacyDigest = "0B23BFD41C592FC3A6C6B0FBC28EA7492B725AECBFB891CFBA1E39AFB9376177";
+        internal static PcEngine InstalledState(bool running, string digest, string expected,
+                string product, string originalName, string fileVersion) {
+            if(digest==expected)return running?PcEngine.Running:PcEngine.Stopped;
+            Version version;
+            bool old=digest==LegacyDigest ||
+                (product=="Sitr" && originalName=="SitrFamilyDNS.exe" &&
+                 Version.TryParse(fileVersion,out version) && version < FilterRelease.FirstResolver);
+            if(old)return running?PcEngine.RunningOlder:PcEngine.StoppedOlder;
+            return running?PcEngine.RunningDifferent:PcEngine.Stopped;
+        }
         private static string Hash(Stream file) {
             using(file)using(var sha=SHA256.Create())return BitConverter.ToString(sha.ComputeHash(file)).Replace("-","");
         }
@@ -31,20 +45,36 @@ namespace Sitr.Activation
             return (File.GetAttributes(path)&FileAttributes.ReparsePoint)!=0;
         }
         internal static PcEngine Inspect() {
+            bool legacy;
+            return Inspect(out legacy);
+        }
+        internal static PcEngine Inspect(out bool legacy) {
+            legacy=false;
             if(!Environment.Is64BitProcess || !Path.IsPathRooted(Folder) ||
                (Directory.Exists(Folder) && Redirected(Folder)))return PcEngine.Foreign;
             using(var service=Registry.LocalMachine.OpenSubKey(ServiceKey))
             using(var marker=Registry.LocalMachine.OpenSubKey(Stamp)) {
                 if(!File.Exists(Binary))return service==null?PcEngine.Absent:PcEngine.Foreign;
-                if(Redirected(Binary) || marker==null ||
-                   !Object.Equals(marker.GetValue("Digest"),Hash(File.OpenRead(Binary))))return PcEngine.Foreign;
+                if(Redirected(Binary) || marker==null)return PcEngine.Foreign;
+                string installed=Hash(File.OpenRead(Binary));
+                // During replacement the file and registry cannot commit atomically.
+                // Accept only a transition between the two pinned payloads.
+                var current=marker.GetValue("Digest") as string;
+                if(current!=installed && !(IsReleasePair(current,installed) &&
+                   Object.Equals(marker.GetValue("PendingDigest"),installed)))return PcEngine.Foreign;
                 if(service==null)return PcEngine.FileOnly;
                 if(!String.Equals(service.GetValue("ImagePath",null,RegistryValueOptions.DoNotExpandEnvironmentNames) as string,
                        Image,StringComparison.OrdinalIgnoreCase) ||
                    !String.Equals(service.GetValue("ObjectName") as string,Account,StringComparison.OrdinalIgnoreCase) ||
                    !Object.Equals(service.GetValue("Type"),16))return PcEngine.Foreign;
-                using(var control=new ServiceController(Name))
-                    return control.Status==ServiceControllerStatus.Running?PcEngine.Running:PcEngine.Stopped;
+                using(var control=new ServiceController(Name)) {
+                    var meta=FileVersionInfo.GetVersionInfo(Binary);
+                    var status=control.Status;
+                    legacy=installed==LegacyDigest && current==installed &&
+                        (status==ServiceControllerStatus.Running || status==ServiceControllerStatus.Stopped);
+                    return InstalledState(status==ServiceControllerStatus.Running,
+                        installed,PayloadDigest.Value,meta.ProductName,meta.OriginalFilename,meta.FileVersion);
+                }
             }
         }
 
@@ -83,10 +113,111 @@ namespace Sitr.Activation
             }
         }
 
+        private static bool IsReleasePair(string a,string b) {
+            return (a==LegacyDigest && b==PayloadDigest.Value) || (a==PayloadDigest.Value && b==LegacyDigest);
+        }
+
+        // Stage on the same volume, check the exact bytes before executing, and
+        // keep the live resolver running until the provider checks have passed.
+        private static string Prepare(Stream input,string digest,bool probe) {
+            string path=Path.Combine(Folder,Guid.NewGuid().ToString("N")+".exe");
+            using(input)using(var output=new FileStream(path,FileMode.CreateNew,FileAccess.Write,FileShare.None)) {
+                try {input.CopyTo(output);output.Flush(true);}
+                catch {output.Dispose();File.Delete(path);throw;}
+            }
+            try {
+                using(var locked=File.OpenRead(path)) {
+                    if(Redirected(Folder) || Redirected(path) || Hash(File.OpenRead(path))!=digest)
+                        throw new InvalidOperationException();
+                    if(probe && !Command(path,"--probe",12000))
+                        throw new InvalidOperationException(I18n.T("تعذّر تأكيد عمل الفحص الثلاثي. أعد الفحص، وإذا استمرت المشكلة فراجع مسؤول ويندوز."));
+                }
+                return path;
+            } catch {File.Delete(path);throw;}
+        }
+        private static void StopForUpdate(ServiceController service) {
+            service.Refresh();
+            if(service.DependentServices.Length!=0)throw new InvalidOperationException(
+                I18n.T("توجد خدمات أخرى تعتمد على سِتر. لم نوقفها."));
+            if(service.Status==ServiceControllerStatus.Running)service.Stop();
+            else if(service.Status!=ServiceControllerStatus.Stopped && service.Status!=ServiceControllerStatus.StopPending)
+                throw new InvalidOperationException();
+            service.WaitForStatus(ServiceControllerStatus.Stopped,Wait);
+        }
+        private static void ReplaceStopped(RegistryKey marker,string path,string from,string to) {
+            if(!IsReleasePair(from,to) || Inspect()!=(from==LegacyDigest?PcEngine.StoppedOlder:PcEngine.Stopped) ||
+               Hash(File.OpenRead(Binary))!=from || Redirected(path) || Hash(File.OpenRead(path))!=to)
+                throw new InvalidOperationException();
+            marker.SetValue("PendingDigest",to);
+            // SCM can report STOPPED just before the process releases its image.
+            for(int attempt=0;;attempt++) {
+                try {File.Replace(path,Binary,null);break;}
+                catch(IOException ex) {
+                    if(attempt>=10 || (ex.HResult & 0xffff)!=32)throw;
+                    System.Threading.Thread.Sleep(100);
+                    if(Redirected(Folder) || Redirected(Binary) || Redirected(path) ||
+                       Hash(File.OpenRead(Binary))!=from || Hash(File.OpenRead(path))!=to)
+                        throw new InvalidOperationException();
+                }
+            }
+            marker.SetValue("Digest",to);
+            marker.DeleteValue("PendingDigest",false);
+        }
+        private static void RunChecked(ServiceController service,bool previous) {
+            using(var locked=File.OpenRead(Binary)) {
+                if(Inspect()!=(previous?PcEngine.StoppedOlder:PcEngine.Stopped) ||
+                   Hash(File.OpenRead(Binary))!=(previous?LegacyDigest:PayloadDigest.Value))
+                    throw new InvalidOperationException();
+                if(previous)service.Start();
+                else service.Start(new[]{"verify"});
+                service.WaitForStatus(ServiceControllerStatus.Running,Wait);
+            }
+        }
+        // No changes to the DNS policy or SCM registration. Keep the validated
+        // previous payload only in memory for recovery from a failed restart.
+        internal static void Update(Func<bool> verify) {
+            bool legacy;
+            var state=Inspect(out legacy);
+            if(!legacy || LegacyDigest==PayloadDigest.Value)
+                throw new InvalidOperationException();
+            byte[] old=File.ReadAllBytes(Binary);
+            if(Hash(new MemoryStream(old))!=LegacyDigest)throw new InvalidOperationException();
+            using(var marker=Registry.LocalMachine.OpenSubKey(Stamp,true))
+            using(var service=new ServiceController(Name)) {
+                if(marker==null)throw new InvalidOperationException();
+                string prepared=Prepare(Payload(),PayloadDigest.Value,true);
+                try {
+                    if(!PcStatus.ActiveTriple(PcNetwork.Read()) || Inspect(out legacy)!=state || !legacy)
+                        throw new InvalidOperationException(I18n.T("تغيّرت إعدادات الخدمة. أعد الفحص أولًا."));
+                    try {
+                        StopForUpdate(service);
+                        ReplaceStopped(marker,prepared,LegacyDigest,PayloadDigest.Value);
+                        RunChecked(service,false);
+                        if(!verify())throw new InvalidOperationException(
+                            I18n.T("لم يكتمل تحديث القواعد. أعد فحص الحماية للتحقّق من الإعدادات."));
+                    } catch {
+                        var now=Inspect();
+                        if((now==PcEngine.Running || now==PcEngine.Stopped) && Hash(File.OpenRead(Binary))==PayloadDigest.Value) {
+                            string restore=Prepare(new MemoryStream(old),LegacyDigest,false);
+                            try {
+                                StopForUpdate(service);
+                                ReplaceStopped(marker,restore,PayloadDigest.Value,LegacyDigest);
+                            } finally {File.Delete(restore);}
+                        }
+                        if(Inspect(out legacy)==PcEngine.StoppedOlder && legacy) {
+                            if(state==PcEngine.RunningOlder)RunChecked(service,true);
+                            marker.DeleteValue("PendingDigest",false);
+                        }
+                        throw;
+                    }
+                } finally {File.Delete(prepared);}
+            }
+        }
+
         internal static void Start() {
             var state=Inspect();
             if(state==PcEngine.Foreign)throw new InvalidOperationException(I18n.T("وجدنا خدمة أو ملفًا آخر بنفس الاسم. لم نغيّره."));
-            string expected=Hash(Payload());
+            string expected=PayloadDigest.Value;
             if(state==PcEngine.Absent) {
                 Directory.CreateDirectory(Folder);
                 if(Redirected(Folder))throw new InvalidOperationException(I18n.T("مسار خدمة سِتر غير صالح."));

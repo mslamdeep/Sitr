@@ -309,7 +309,7 @@ public final class DnsVpnService extends VpnService {
         Future<byte[]> work = null;
         byte[] answer = null;
         try {
-            work = workers.submit(() -> active.resolve(packet));
+            work = workers.submit(() -> active.resolve(packet, SuggestiveHosts.load(getAssets())));
             answer = work.get(5300,TimeUnit.MILLISECONDS);
         } catch (Exception failed) {
             if (work != null) work.cancel(true);

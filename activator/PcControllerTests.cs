@@ -112,6 +112,20 @@ namespace Sitr.Activation
                 if (Abort == "start") throw new InvalidOperationException("failed preflight");
                 Service = Abort == "stopped" ? PcEngine.Stopped : PcEngine.Running;
             }
+            internal override void UpdateService(Func<bool> verify)
+            {
+                Check(Service == PcEngine.RunningOlder || Service == PcEngine.StoppedOlder, "wrong upgrade target");
+                var previous = Service;
+                Calls.Add("update");
+                Service = Abort == "stopped" ? PcEngine.Stopped : PcEngine.Running;
+                try {
+                    if (!verify()) throw new InvalidOperationException("failed upgrade verification");
+                } catch {
+                    Calls.Add("rollback");
+                    Service = previous;
+                    throw;
+                }
+            }
             internal override void SwitchOn()
             {
                 Check(Service == PcEngine.Running && !Dns.TriplePending, "premature DNS switch");
@@ -141,6 +155,7 @@ namespace Sitr.Activation
                 Check(Dns.Family || (Dns.Triple && Service == PcEngine.Running), "testing before switch");
                 Calls.Add("test");
                 if (Abort == "crash") Service = PcEngine.Stopped;
+                if (Abort == "route") Dns = new PcDns { Conflict=true };
                 return Abort != "test" && Abort != "off";
             }
             internal void Sequence(string expected)
@@ -155,13 +170,13 @@ namespace Sitr.Activation
         {
             for (int i = -1; i < 256; i++)
             {
-                bool valid = i > 0 && i <= 16;
+                bool valid = (i > 0 && i <= 16) || i == 128;
                 Check(PcController.Valid((PcOption)i) == valid, "combination " + i);
             }
             var machine = new Machine();
             var values = new Memory();
             var controller = new PcController(machine, values);
-            foreach (int code in new[] { Int32.MinValue, -1, 0, 17, 32, 33, 48, 64, 68, 80, 96, Int32.MaxValue })
+            foreach (int code in new[] { Int32.MinValue, -1, 0, 17, 32, 33, 48, 64, 68, 80, 96, 129, 132, 144, Int32.MaxValue })
                 RejectCode(controller, code);
             Check(values.Count == 0 && machine.Calls.Count == 0, "invalid options must not mutate");
             var status = new PcStatus { Dns=machine.Dns, Browsers=PcPolicies.Read(values) };
@@ -176,6 +191,8 @@ namespace Sitr.Activation
             status.Engine = PcEngine.Running;
             status.Dns = new PcDns { HasRoot=true, Triple=true, TriplePending=true };
             Check(!status.CanInstall && !status.CanStart, "no changes to active DNS");
+            status.Engine = PcEngine.RunningDifferent;
+            Check(!status.CanInstall && !status.CanStart, "do not replace a different live resolver");
         }
 
         private static void BrowserPolicies()
@@ -401,6 +418,49 @@ namespace Sitr.Activation
             machine.Sequence("");
         }
 
+        private static void UpdateService()
+        {
+            var active = new PcDns { HasRoot=true, Triple=true, TriplePending=true, Exceptions=5 };
+            var status = new PcStatus { Dns=active, Engine=PcEngine.RunningOlder };
+            Check(status.SiteUpdate && !status.CanUpdateSites, "version alone cannot authorize replacement");
+            status.VerifiedLegacy = true;
+            var values = new Memory();
+            var machine = new Machine { Dns=active };
+            var controller = new PcController(machine, values);
+            foreach (var engine in new[] { PcEngine.RunningOlder, PcEngine.StoppedOlder }) {
+                status.Engine = machine.Service = engine;
+                Check(status.CanUpdateSites && !status.CanStart, "offer upgrade on existing triple route");
+                controller.Change(PcOption.UpdateTriple);
+                machine.Sequence("update,test");
+                status.Engine = machine.Service;
+                Check(!status.CanUpdateSites && !status.SiteUpdate && machine.Service == PcEngine.Running &&
+                    machine.Dns == active && active.Triple && active.Exceptions == 5, "upgrade keeps DNS and exceptions");
+            }
+            foreach (var engine in new[] { PcEngine.Absent, PcEngine.Foreign, PcEngine.FileOnly,
+                PcEngine.RunningDifferent, PcEngine.Running, PcEngine.Stopped }) {
+                status.Engine = machine.Service = engine;
+                Check(!status.CanUpdateSites, "no replacement offered for " + engine);
+                Reject(() => controller.Change(PcOption.UpdateTriple), "wrong service " + engine);
+            }
+            status.Engine = machine.Service = PcEngine.RunningOlder;
+            foreach (var dns in new[] { null, new PcDns { Family=true }, new PcDns { TriplePending=true },
+                new PcDns { Triple=true, Conflict=true } }) {
+                status.Dns = machine.Dns = dns;
+                Check(!status.CanUpdateSites, "unknown or conflicting route");
+                Reject(() => controller.Change(PcOption.UpdateTriple), "inactive or conflicting route");
+            }
+            machine.Sequence("");
+            foreach (string fault in new[] { "stopped", "test", "crash", "route" }) {
+                machine.Dns = active;
+                machine.Abort = fault;
+                Reject(() => controller.Change(PcOption.UpdateTriple), "upgrade " + fault);
+                machine.Sequence(fault == "stopped" ? "update,rollback" : "update,test,rollback");
+                Check(machine.Service == PcEngine.RunningOlder && (fault == "route" ? machine.Dns.Conflict :
+                    machine.Dns == active), "recover the service without rewriting DNS");
+            }
+            Check(values.Count == 0 && values.Writes == 0, "service update leaves browser policies untouched");
+        }
+
         private static void Conflicts()
         {
             var machine = new Machine();
@@ -422,30 +482,63 @@ namespace Sitr.Activation
             machine.Sequence("");
         }
 
-        private static void UpdateRecentRules()
+        private static void FilterNotices()
+        {
+            const string legacy = "0B23BFD41C592FC3A6C6B0FBC28EA7492B725AECBFB891CFBA1E39AFB9376177";
+            var state = new PcStatus { Browsers=PcPolicies.Read(new Memory()) };
+            Check(!state.FilterUpdate && state.UpdateMessage()=="", "no update on a fresh computer");
+            state.Engine=PcService.InstalledState(true,legacy,"new",null,null,null);
+            Check(state.SiteUpdate && !state.WordUpdate && state.UpdateMessage().Contains("فلتر المواقع"),
+                "the deployed service predates version information");
+            state.Engine=PcService.InstalledState(false,"old","new","Sitr","SitrFamilyDNS.exe","1.16.1.0");
+            Check(state.SiteUpdate && state.Engine==PcEngine.StoppedOlder, "stopped older resolver");
+            foreach(string version in new[] { "1.17.0.0", "1.19.0.0", "bad version", null }) {
+                state.Engine=PcService.InstalledState(true,"other","new","Sitr","SitrFamilyDNS.exe",version);
+                Check(!state.FilterUpdate && state.Engine==PcEngine.RunningDifferent,
+                    "a different build alone does not prove an update exists");
+            }
+            state.Engine=PcService.InstalledState(true,"new","new","Sitr","SitrFamilyDNS.exe","1.17.0.0");
+            Check(!state.FilterUpdate && state.Engine==PcEngine.Running, "current resolver");
+            state.Engine=PcEngine.Foreign;
+            Check(!state.FilterUpdate,"no offer for unknown service");
+        }
+
+        private static void UpdateRecentRules(bool hasHotRules)
         {
             var values=new Memory();
             foreach(var rule in PcBrowser.Rules().Where(r=>r.Path.EndsWith(ListKey,StringComparison.Ordinal))) {
-                object previous=rule.PreviousDirect??rule.Value;
+                object previous=hasHotRules && Int32.Parse(rule.Name)>=991 ? rule.Value : rule.PreviousDirect??rule.Value;
                 values.Key(rule.Path)[rule.Name]=previous;
                 values.Key(PcPolicies.Journal)[rule.Browser+".Url."+rule.Name]=previous;
             }
             var state=PcPolicies.Read(values);
+            var status=new PcStatus { Browsers=state,Engine=PcEngine.Running };
+            status.Engine=PcEngine.RunningOlder;
+            Check(status.UpdateLabel().Contains("فلتر المواقع") && status.UpdateLabel().Contains("فلتر الكلمات"),
+                "both available filters are visible before opening settings");
+            status.Engine=PcEngine.Running;
+            Check(status.WordUpdate && status.FilterUpdate && !status.SiteUpdate &&
+                status.UpdateMessage().Contains("Brave") && status.UpdateMessage().Contains("Chrome") &&
+                status.UpdateMessage().Contains("Edge"),"detect rules with the same count on the picker");
             Check(state.OlderBrowsers.SetEquals(new[]{"Chrome","Edge","Brave"}) && state.Conflicts==PcOption.None &&
-                state.Additions.Count(r=>r.PreviousDirect!=null)==27,"nine image queries per browser");
+                state.Additions.Count(r=>r.PreviousDirect!=null)==(hasHotRules?36:63),"only outdated image rules");
             var before=values.Read(PcPolicies.Journal);
             values.FailAt=11;
             Reject(()=>PcPolicies.Apply(values,PcOption.Words),"interrupted image rule upgrade");
             var after=values.Read(PcPolicies.Journal);
             Check(before.Count==after.Count && before.All(x=>Object.Equals(after[x.Key],x.Value)) &&
-                values.Count==6000,"interrupted 1.8.2 migration preserves previous values");
+                values.Count==6000,"interrupted browser migration preserves previous values");
             PcPolicies.Apply(values,PcOption.Words);
             state=PcPolicies.Read(values);
+            status.Browsers=state;
+            Check(!status.FilterUpdate && status.UpdateMessage()=="","clear applied browser update");
+            status.Engine=PcEngine.RunningOlder;
+            Check(status.SiteUpdate && !status.WordUpdate && status.FilterUpdate,"service upgrades remain independent");
             Check(!state.OlderWords && state.ChromeCount==1000 && state.EdgeCount==1000 && state.BraveCount==1000,
                 "image rule update complete");
             foreach(string browser in new[]{Chrome,Edge,Brave}) {
                 var current=values.Key(browser+ListKey);
-                Check((string)current["991"]=="google.com?q=hot" &&
+                Check(current.Values.Contains("google.com?q=hot+girl") && (string)current["991"]=="google.com?q=hot" &&
                     (string)current["1000"]=="google.com?q="+PcBrowser.TestTerm,"retain neutral check");
             }
         }
@@ -453,13 +546,16 @@ namespace Sitr.Activation
         internal static void Run()
         {
             Flags();
-            UpdateRecentRules();
+            FilterNotices();
+            UpdateRecentRules(false);
+            UpdateRecentRules(true);
             BrowserPolicies();
             AddBraveToExistingInstall();
             ExistingLists();
             Rollback();
             PartialRollback();
             Service();
+            UpdateService();
             Conflicts();
         }
     }

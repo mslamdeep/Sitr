@@ -5,6 +5,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.view.View;
 
 /** Decorative status indicator. The adjacent heading always states the outcome in words. */
@@ -13,7 +14,8 @@ final class ShieldMark extends View {
     private State state = State.SETUP;
     private final Paint brush = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF lock = new RectF(38,39,58,57);
-    private final Path emblem = new Path(), tick = new Path();
+    private final Path emblem = new Path();
+    private final Drawable verified;
 
     ShieldMark(Context context) {
         super(context);
@@ -28,7 +30,8 @@ final class ShieldMark extends View {
         emblem.lineTo(22,26);
         emblem.quadTo(36,23,48,16);
         emblem.close();
-        tick.moveTo(35,47);tick.lineTo(44,56);tick.lineTo(62,37);
+        verified = context.getDrawable(R.drawable.sitr_mark);
+        verified.setBounds(14,14,82,82);
     }
 
     void show(State next) {
@@ -56,6 +59,14 @@ final class ShieldMark extends View {
         brush.setAlpha(230);
         c.drawCircle(17,17,2.3f,brush);
         c.drawCircle(86,70,1.8f,brush);
+        // A checkmark would be misleading for pending, review and setup states.
+        if (state == State.VERIFIED) {
+            brush.setColor(0xffedfff7);
+            c.drawCircle(48,48,38,brush);
+            verified.draw(c);
+            c.restore();
+            return;
+        }
         brush.setColor(accent);
         c.drawPath(emblem,brush);
         c.save();
@@ -67,7 +78,6 @@ final class ShieldMark extends View {
         brush.setStyle(Paint.Style.STROKE);
         brush.setStrokeWidth(5);
         switch (state) {
-            case VERIFIED: c.drawPath(tick,brush); break;
             case REVIEW:
                 c.drawLine(48,33,48,49,brush);
                 c.drawPoint(48,59,brush); break;
