@@ -38,9 +38,10 @@ jobs:
           chrome = next(Path(os.environ[p]) / "Google/Chrome/Application/chrome.exe"
                         for p in ("ProgramFiles", "ProgramFiles(x86)")
                         if (Path(os.environ[p]) / "Google/Chrome/Application/chrome.exe").is_file())
-          subprocess.run(["javac", "-encoding", "UTF-8", "-d", root, "app/tools/BrowserRules.java",
+          jdk = Path(os.environ["JAVA_HOME_17_X64"]) / "bin"
+          subprocess.run([jdk / "javac.exe", "-encoding", "UTF-8", "-d", root, "app/tools/BrowserRules.java",
                           "app/src/main/java/app/sitr/local/SearchTerms.java"], check=True)
-          subprocess.run(["java", "-cp", root, "app.sitr.local.BrowserRules", root / "rules"], check=True)
+          subprocess.run([jdk / "java.exe", "-cp", root, "app.sitr.local.BrowserRules", root / "rules"], check=True)
           rules = (root / "rules").read_text(encoding="ascii").splitlines()
           if len(rules) != 1000 or len(set(rules)) != len(rules):
               raise SystemExit("Invalid browser rules")
@@ -75,6 +76,8 @@ jobs:
                       result = subprocess.run([chrome, "--headless", "--dump-dom", "--no-first-run",
                           "--disable-background-networking", "--no-proxy-server",
                           f"--user-data-dir={root / str(i)}", url], capture_output=True, timeout=45)
+                      print(path, "exit", result.returncode, "requested", path in requests,
+                            "block page", b"ERR_BLOCKED_BY_ADMINISTRATOR" in result.stdout + result.stderr)
                       if blocked:
                           if path in requests or b"ERR_BLOCKED_BY_ADMINISTRATOR" not in result.stdout + result.stderr:
                               raise SystemExit(f"Expected Chrome to block {path} before any HTTP request")
@@ -86,7 +89,7 @@ jobs:
                   winreg.DeleteKey(hklm, key)
 
   build:
-    if: github.event_name != 'workflow_dispatch' || github.ref_type != 'tag'
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: windows-2022
     timeout-minutes: 15
     steps:
