@@ -25,7 +25,7 @@
   "phoneTab": "Protéger un téléphone",
   "pcTab": "Protéger un PC",
   "phone1": "Ouvrez l’assistant",
-  "phone1body": "Sous Windows, ouvrez Sitr-Activator.exe et choisissez « Protection du téléphone ». L’assistant peut installer ou mettre à jour l’application.",
+  "phone1body": "Ouvrez Sitr-Activator.exe et choisissez « Protection du téléphone ». L’application Android est incluse. Si les outils de connexion Google manquent, Sitr les télécharge une seule fois sur Internet avec votre accord.",
   "phone2": "Connectez le téléphone",
   "phone2body": "Utilisez un câble de données USB ou le Wi-Fi. Suivez les instructions, vérifiez le téléphone et n’autorisez l’accès qu’à un ordinateur de confiance.",
   "phone3": "Conservez votre code",
@@ -38,7 +38,7 @@
   "pc3body": "Redémarrez vos navigateurs, puis lancez les tests de blocage des sites et des mots dans l’assistant.",
   "questions": "Questions fréquentes",
   "q1": "Quels appareils sont compatibles ?",
-  "a1": "L’assistant fonctionne sous Windows. L’application mobile nécessite Android 10 ou une version ultérieure. Pour l’association sans fil, il faut Android 11 ou plus récent et les deux appareils doivent être sur le même réseau Wi-Fi privé. Il n’existe pas de version pour iPhone ou macOS.",
+  "a1": "Utilisez Windows 10 (version 1903 ou ultérieure) ou Windows 11 sur un PC x64 avec .NET Framework 4.8 ou ultérieur intégré. L’application nécessite Android 10 ou plus récent. L’association sans fil exige Android 11 ou plus récent et un même réseau Wi-Fi privé pour les deux appareils. Aucune version pour iPhone ou macOS n’est disponible.",
   "q2": "Dois-je retirer mes comptes à chaque mise à jour ?",
   "a2": "Non. Avant que Sitr ne prenne en charge la gestion complète du téléphone pour la première fois, l’assistant Windows vérifie qu’il ne reste aucun compte. Retirer un compte du téléphone peut effacer des données non synchronisées. Ne supprimez aucun compte définitivement et ne réinitialisez pas le téléphone. Un profil professionnel ou des restrictions peuvent aussi bloquer l’activation. Tant que Sitr gère le téléphone, vous pouvez conserver vos comptes lors des mises à jour.",
   "q3": "Comment modifier la protection par la suite ?",
@@ -48,10 +48,12 @@
   "q5": "Où vont mes données ?",
   "a5": "Le filtre familial envoie les noms de domaine à CleanBrowsing. La triple vérification facultative utilise aussi Cloudflare Family et AdGuard Family. Votre moteur de recherche reçoit les requêtes autorisées. Sitr analyse les miniatures sur votre appareil.",
   "q6": "Pourquoi Windows peut-il afficher une alerte ?",
-  "a6": "Le fichier Windows de cette version préliminaire ne porte pas de signature d’éditeur. L’application Android est signée. Avant l’installation, vérifiez les empreintes SHA-256 sur la page de la version. En cas de doute, arrêtez et demandez de l’aide.",
+  "a6": "Le fichier Windows n’est pas signé. L’application Android est signée. Gardez la protection de Windows activée et comparez les empreintes SHA-256 à celles de la page de publication. Si la version 1.15.0 ne s’ouvre pas, téléchargez ici la version 1.16.0 et vérifiez que .NET Framework 4.8 ou ultérieur est installé.",
   "details": "Détails de la version et sommes de contrôle",
   "report": "Signaler un problème",
   "source": "Code source",
   "license": "Licence MIT",
-  "top": "Haut de page"
+  "top": "Haut de page",
+  "openHelp": "Problème au lancement ?",
+  "runtime": "La galerie peut proposer de télécharger Microsoft WebView2 une fois. Ouvrez Sitr normalement et validez les modifications lorsque le programme vous le demande."
 }

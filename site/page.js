@@ -18,7 +18,7 @@
     const id = ++request;
     try {
       if (!translations.has(lang)) {
-        const response = await fetch("site/i18n/" + lang + ".json?v=2");
+        const response = await fetch("site/i18n/" + lang + ".json?v=116");
         if (!response.ok) throw new Error("Translation unavailable");
         const data = await response.json();
         if (!Object.keys(arabic).every(key => typeof data[key] === "string" && data[key].trim())) {
@@ -84,6 +84,10 @@
   }
   window.addEventListener("scroll", updateSection, { passive: true });
   updateSection();
+
+  const help = $("#windows-help");
+  $('a[href="#windows-help"]').addEventListener("click", () => { help.open = true; });
+  if (location.hash === "#windows-help") help.open = true;
 
   const feedback = $("#feedback");
   const copyLabel = $('#copy [data-t="copy"]');

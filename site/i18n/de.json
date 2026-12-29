@@ -25,7 +25,7 @@
   "phoneTab": "Handy schützen",
   "pcTab": "PC schützen",
   "phone1": "Assistenten öffnen",
-  "phone1body": "Öffnen Sie unter Windows Sitr-Activator.exe und wählen Sie „Telefonschutz“. Der Assistent kann die App installieren oder aktualisieren.",
+  "phone1body": "Öffnen Sie Sitr-Activator.exe und wählen Sie „Telefonschutz“. Die Android-App ist enthalten. Fehlen die Google-Verbindungstools, lädt Sitr sie mit Ihrer Zustimmung einmalig aus dem Internet herunter.",
   "phone2": "Handy verbinden",
   "phone2body": "Nutzen Sie ein USB-Datenkabel oder WLAN. Folgen Sie den Anweisungen, prüfen Sie das Handy und erlauben Sie nur einem vertrauenswürdigen PC den Zugriff.",
   "phone3": "Code sicher aufbewahren",
@@ -38,7 +38,7 @@
   "pc3body": "Starten Sie Ihre Browser neu und testen Sie dann im Assistenten die Sperre von Websites und Suchbegriffen.",
   "questions": "Häufige Fragen",
   "q1": "Welche Geräte werden unterstützt?",
-  "a1": "Der Assistent läuft unter Windows. Die App benötigt Android 10 oder höher. Für die drahtlose Kopplung brauchen Sie mindestens Android 11 und beide Geräte müssen im selben privaten WLAN sein. Für iPhone und macOS gibt es keine Version.",
+  "a1": "Der Assistent benötigt Windows 10 (ab Version 1903) oder Windows 11 auf x64 mit integriertem .NET Framework 4.8 oder neuer. Die App läuft ab Android 10. Für die drahtlose Kopplung sind Android 11 oder neuer und dasselbe private WLAN auf beiden Geräten erforderlich. Es gibt keine Version für iPhone oder macOS.",
   "q2": "Muss ich die Konten vor jedem Update entfernen?",
   "a2": "Nein. Bevor Sitr erstmals die vollständige Geräteverwaltung übernimmt, prüft der Windows-Assistent, ob das Handy frei von Konten ist. Beim Entfernen von Konten können nicht synchronisierte Daten verloren gehen. Löschen Sie kein Konto endgültig und setzen Sie das Handy nicht zurück. Auch Arbeitsprofile oder Gerätebeschränkungen können die Aktivierung verhindern. Solange Sitr das Gerät verwaltet, können Sie Ihre Konten bei Updates behalten.",
   "q3": "Wie ändere ich den Schutz später?",
@@ -48,10 +48,12 @@
   "q5": "Wohin gehen meine Daten?",
   "a5": "Der Familienfilter sendet Domainnamen an CleanBrowsing. Die optionale Dreifachprüfung nutzt zusätzlich Cloudflare Family und AdGuard Family. Ihre Suchmaschine erhält die zugelassenen Suchanfragen. Sitr prüft Vorschaubilder direkt auf Ihrem Gerät.",
   "q6": "Warum zeigt Windows eventuell eine Warnung an?",
-  "a6": "Die Windows-Datei dieser Vorabversion hat keine Herausgebersignatur. Die Android-App ist signiert. Vergleichen Sie vor der Installation die SHA-256-Prüfsummen mit den Angaben auf der Release-Seite. Brechen Sie bei Unsicherheit ab und bitten Sie um Hilfe.",
+  "a6": "Die Windows-Datei ist unsigniert. Die Android-App ist signiert. Lassen Sie die Windows-Sicherheit aktiviert und vergleichen Sie die SHA-256-Prüfsummen mit denen auf der Release-Seite. Falls 1.15.0 nicht startet, laden Sie hier 1.16.0 herunter und prüfen Sie, ob .NET Framework 4.8 oder neuer installiert ist.",
   "details": "Versionsdetails und Prüfsummen",
   "report": "Problem melden",
   "source": "Quellcode",
   "license": "MIT-Lizenz",
-  "top": "Nach oben"
+  "top": "Nach oben",
+  "openHelp": "Startprobleme?",
+  "runtime": "Die Galerie erfordert eventuell einen einmaligen Download von Microsoft WebView2. Starten Sie Sitr normal und bestätigen Sie Änderungen nur nach Aufforderung."
 }

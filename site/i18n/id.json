@@ -25,7 +25,7 @@
   "phoneTab": "Lindungi ponsel",
   "pcTab": "Lindungi PC",
   "phone1": "Buka asisten",
-  "phone1body": "Di Windows, buka Sitr-Activator.exe dan pilih “Perlindungan ponsel”. Asisten dapat memasang atau memperbarui aplikasi.",
+  "phone1body": "Buka Sitr-Activator.exe dan pilih “Perlindungan ponsel”. Aplikasi Android sudah disertakan. Jika alat koneksi Google belum tersedia, Sitr akan mengunduhnya sekali dari internet dengan izin Anda.",
   "phone2": "Hubungkan ponsel",
   "phone2body": "Gunakan kabel data USB atau Wi-Fi. Ikuti petunjuk, pastikan ponsel yang dipilih sudah benar, dan hanya beri akses ke komputer tepercaya.",
   "phone3": "Simpan kode Anda",
@@ -38,7 +38,7 @@
   "pc3body": "Mulai ulang browser Anda, lalu jalankan uji situs dan kata kunci di asisten.",
   "questions": "Pertanyaan yang sering diajukan",
   "q1": "Perangkat apa saja yang didukung?",
-  "a1": "Asisten berjalan di Windows. Aplikasi ponsel memerlukan Android 10 atau lebih baru. Untuk penyambungan nirkabel, gunakan Android 11 atau lebih baru dan hubungkan kedua perangkat ke jaringan Wi-Fi pribadi yang sama. Belum tersedia versi untuk iPhone atau macOS.",
+  "a1": "Gunakan Windows 10 (versi 1903 atau lebih baru) atau Windows 11 pada PC x64 dengan .NET Framework bawaan versi 4.8 atau lebih baru. Aplikasi memerlukan Android 10 atau lebih baru. Untuk penyambungan nirkabel, gunakan Android 11 atau lebih baru dan hubungkan kedua perangkat ke jaringan Wi-Fi pribadi yang sama. Belum ada versi untuk iPhone atau macOS.",
   "q2": "Apakah saya harus mengeluarkan akun setiap kali memperbarui Sitr?",
   "a2": "Tidak. Saat Sitr pertama kali ditetapkan sebagai pemilik perangkat, asisten Windows memastikan tidak ada akun di ponsel. Mengeluarkan akun dari ponsel dapat menghilangkan data yang belum disinkronkan. Jangan hapus akun secara permanen atau setel ulang ponsel. Profil kerja atau batasan perangkat juga dapat menghalangi aktivasi. Selama Sitr menjadi pemilik perangkat, Anda dapat memperbarui aplikasi tanpa mengeluarkan akun.",
   "q3": "Bagaimana cara mengubah perlindungan nanti?",
@@ -48,10 +48,12 @@
   "q5": "Ke mana data saya dikirim?",
   "a5": "Filter keluarga mengirim nama domain ke CleanBrowsing. Pemeriksaan tiga penyedia yang bersifat opsional juga menggunakan Cloudflare Family dan AdGuard Family. Mesin telusur Anda menerima kueri yang diizinkan. Sitr memeriksa gambar mini di perangkat Anda.",
   "q6": "Mengapa Windows mungkin menampilkan peringatan?",
-  "a6": "File Windows versi pratinjau belum memiliki tanda tangan digital penerbit. Aplikasi Android sudah ditandatangani. Sebelum memasang, cocokkan hash SHA-256 dengan yang tertera di halaman rilis. Jika ragu, hentikan proses dan minta bantuan.",
+  "a6": "File Windows belum ditandatangani secara digital. Aplikasi Android sudah ditandatangani. Biarkan Keamanan Windows tetap aktif dan cocokkan hash SHA-256 dengan yang tercantum di halaman rilis. Jika versi 1.15.0 tidak bisa dibuka, unduh versi 1.16.0 dari halaman ini dan pastikan .NET Framework 4.8 atau lebih baru sudah terpasang.",
   "details": "Detail rilis dan checksum",
   "report": "Laporkan masalah",
   "source": "Kode sumber",
   "license": "Lisensi MIT",
-  "top": "Kembali ke atas"
+  "top": "Kembali ke atas",
+  "openHelp": "Tidak bisa dibuka?",
+  "runtime": "Galeri mungkin meminta Anda mengunduh Microsoft WebView2 satu kali. Buka Sitr seperti biasa dan setujui perubahan saat diminta."
 }

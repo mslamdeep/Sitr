@@ -25,7 +25,7 @@
   "phoneTab": "Proteger o celular",
   "pcTab": "Proteger o computador",
   "phone1": "Abra o assistente",
-  "phone1body": "No Windows, abra Sitr-Activator.exe e selecione “Proteção do celular”. O assistente pode instalar ou atualizar o app.",
+  "phone1body": "Abra Sitr-Activator.exe e selecione “Proteção do celular”. O app para Android está incluído. Se faltarem as ferramentas de conexão do Google, o Sitr as baixa da internet uma única vez com sua autorização.",
   "phone2": "Conecte o celular",
   "phone2body": "Use um cabo de dados USB ou o Wi-Fi. Siga as instruções, confira se é o seu celular e autorize o acesso apenas em um computador de confiança.",
   "phone3": "Guarde seu código",
@@ -38,7 +38,7 @@
   "pc3body": "Reinicie os navegadores e execute os testes de sites e palavras no assistente.",
   "questions": "Perguntas frequentes",
   "q1": "Quais dispositivos são compatíveis?",
-  "a1": "O assistente funciona no Windows. O app para celular requer Android 10 ou mais recente. Para o pareamento sem fio, é preciso ter Android 11 ou mais recente e conectar os dois dispositivos à mesma rede Wi-Fi privada. Não há versão para iPhone ou macOS.",
+  "a1": "Use o Windows 10 (versão 1903 ou posterior) ou o Windows 11 em um PC x64 com o .NET Framework 4.8 ou posterior integrado. O app requer Android 10 ou posterior. Para o pareamento sem fio, use Android 11 ou posterior e conecte os dois dispositivos à mesma rede Wi-Fi privada. Não há versão para iPhone ou macOS.",
   "q2": "Preciso remover as contas a cada atualização?",
   "a2": "Não. Para que o Sitr assuma o gerenciamento completo do celular pela primeira vez, o assistente do Windows verifica se o aparelho está sem contas. Remover uma conta do aparelho pode apagar dados não sincronizados. Não exclua a conta definitivamente nem restaure o celular. Perfis de trabalho ou restrições do dispositivo também podem impedir a ativação. Enquanto o Sitr gerenciar o celular, você poderá manter suas contas durante as atualizações.",
   "q3": "Como altero a proteção depois?",
@@ -48,10 +48,12 @@
   "q5": "Para onde vão meus dados?",
   "a5": "O filtro familiar envia nomes de domínio ao CleanBrowsing. A verificação tripla opcional também os envia ao Cloudflare Family e ao AdGuard Family. Seu buscador recebe as consultas permitidas. O Sitr analisa as miniaturas no próprio dispositivo.",
   "q6": "Por que o Windows pode exibir um aviso?",
-  "a6": "O arquivo da versão prévia para Windows não tem assinatura digital do fornecedor. O app para Android é assinado. Antes de instalar, confira os hashes SHA-256 na página da versão. Em caso de dúvida, pare e peça ajuda.",
+  "a6": "O arquivo para Windows não tem assinatura digital. O app para Android é assinado. Mantenha a Segurança do Windows ativada e compare os hashes SHA-256 com os da página da versão. Se a versão 1.15.0 não abrir, baixe a 1.16.0 nesta página e confira se o .NET Framework 4.8 ou posterior está instalado.",
   "details": "Detalhes da versão e somas de verificação",
   "report": "Relatar um problema",
   "source": "Código-fonte",
   "license": "Licença MIT",
-  "top": "Voltar ao topo"
+  "top": "Voltar ao topo",
+  "openHelp": "Não abriu?",
+  "runtime": "A galeria pode pedir o download do Microsoft WebView2 uma vez. Abra o Sitr normalmente e aprove as alterações quando solicitado."
 }

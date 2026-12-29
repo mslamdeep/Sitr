@@ -25,7 +25,7 @@
   "phoneTab": "Protect a phone",
   "pcTab": "Protect a PC",
   "phone1": "Open the assistant",
-  "phone1body": "On Windows, open Sitr-Activator.exe and select “Phone protection”. The assistant can install or update the app.",
+  "phone1body": "Open Sitr-Activator.exe and select “Phone protection”. The Android app is included. If Google’s connection tools are missing, Sitr downloads them once with your consent. This requires internet access.",
   "phone2": "Connect your phone",
   "phone2body": "Use a USB data cable or Wi-Fi. Follow the prompts, check the phone and approve access only on a computer you trust.",
   "phone3": "Save your code",
@@ -38,7 +38,7 @@
   "pc3body": "Restart your browsers, then run the website and keyword tests in the assistant.",
   "questions": "Frequently asked questions",
   "q1": "Which devices are supported?",
-  "a1": "The assistant runs on Windows. The phone app requires Android 10 or later. Wireless pairing requires Android 11 or later and a shared private Wi-Fi network. There is no iPhone or macOS version.",
+  "a1": "Use Windows 10 (version 1903 or later) or Windows 11 on x64 with the built-in .NET Framework 4.8 or later. The app requires Android 10 or later. Wireless pairing requires Android 11 or later and both devices on the same private Wi-Fi network. There is no iPhone or macOS version.",
   "q2": "Do I have to remove accounts for every update?",
   "a2": "No. When Sitr first becomes the device owner, the Windows assistant checks that the phone has no accounts. Removing an account from the phone can erase unsynced data. Never permanently delete an account or reset the phone for this. Work profiles or device restrictions may also block activation. While Sitr remains the device owner, you can keep your accounts during updates.",
   "q3": "How do I change protection later?",
@@ -48,10 +48,12 @@
   "q5": "Where does my data go?",
   "a5": "The family filter sends domain names to CleanBrowsing. The optional triple check also uses Cloudflare Family and AdGuard Family. Your search provider receives approved queries. Sitr screens thumbnails locally.",
   "q6": "Why might Windows show a warning?",
-  "a6": "The preview Windows file has no publisher signature. The Android app is signed. Check the SHA-256 hashes on the release page before installation. If unsure, stop and ask for help.",
+  "a6": "The Windows file is unsigned. The Android app is signed. Keep Windows Security enabled and compare the SHA-256 hashes with the release page. If 1.15.0 won’t open, download 1.16.0 from this page and check that .NET Framework 4.8 or later is installed.",
   "details": "Release details and checksums",
   "report": "Report an issue",
   "source": "Source code",
   "license": "MIT License",
-  "top": "Back to top"
+  "top": "Back to top",
+  "openHelp": "Won’t open?",
+  "runtime": "The gallery may ask to download Microsoft WebView2 once. Open Sitr normally and approve changes only when prompted."
 }
