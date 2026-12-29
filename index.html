@@ -5,18 +5,18 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>سِتر | تحميل سِتر لويندوز وأندرويد</title>
   <meta name="theme-color" content="#f5fbf8">
-  <meta name="description" content="احجب المواقع الإباحية وفعّل البحث الآمن على أندرويد وويندوز. ابدأ تفعيل حماية الهاتف أول مرة من حاسوب ويندوز. يتضمّن مساعد سِتر تطبيق أندرويد.">
+  <meta name="description" content="احجب المواقع الإباحية وفعّل البحث الآمن على أندرويد وويندوز. نوصي بمساعد ويندوز للتفعيل الأول. تتوفر تجربة دون حاسوب لهواتف الاختبار فقط.">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://mslamdeep.github.io/Sitr/">
   <meta property="og:title" content="سِتر | تحميل سِتر لويندوز وأندرويد">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mslamdeep.github.io/Sitr/">
-  <meta property="og:description" content="ابدأ تفعيل حماية الهاتف أول مرة من حاسوب ويندوز. يتضمّن مساعد سِتر تطبيق أندرويد.">
+  <meta property="og:description" content="نوصي بمساعد ويندوز للتفعيل الأول. تتوفر تجربة دون حاسوب لهواتف الاختبار فقط.">
   <link rel="icon" href="site/mark.svg" type="image/svg+xml">
   <link rel="preload" href="site/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site/fonts/face.css">
-  <link rel="stylesheet" href="site/style.css?v=117">
-  <script src="site/page.js?v=117" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=118">
+  <script src="site/page.js?v=118" defer></script>
 </head>
 <body id="download">
   <a class="skip" href="#downloads"><span data-t="skip">انتقل إلى التنزيل</span></a>
@@ -80,9 +80,8 @@
           <div class="notice" id="requirement" role="note">
             <svg class="ico devices" aria-hidden="true"><use href="#i-devices"/></svg>
             <div>
-              <strong data-t="notice">لتفعيل حماية الهاتف أول مرة، ابدأ من حاسوب ويندوز</strong>
+              <strong data-t="notice">نوصي بمساعد ويندوز للتفعيل الأول</strong>
               <p data-t="note">هاتف جديد؟ فعّل سِتر قبل إضافة الحسابات.</p>
-              <p data-t="usedPhone">إذا منعت الحسابات التفعيل، زامِن بياناتك وتأكّد من إمكانية الدخول مجددًا، ثم أزل الحسابات من الهاتف لمرة واحدة وأعد إضافتها بعد نجاح التفعيل.</p>
             </div>
           </div>
           <a class="get windows" href="https://github.com/mslamdeep/Sitr/releases/download/windows-v1.16.0/Sitr-Activator.exe" id="windows" aria-describedby="included">
@@ -94,14 +93,44 @@
           <div class="links">
             <button type="button" id="copy"><svg class="ico link" aria-hidden="true"><use href="#i-link"/></svg><span data-t="copy">نسخ رابط المساعد</span></button>
             <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.16.0"><span data-t="release">إصدار تجريبي</span><svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
-            <a href="#windows-help"><span data-t="openHelp">لم يفتح الملف؟</span></a>
+            <a href="#windows-help"><span data-t="openHelp">لم يفتح؟</span></a>
           </div>
           <span class="sr" role="status" id="feedback"></span>
+          <details class="beta" id="android-beta">
+            <summary>
+              <svg class="ico phone" aria-hidden="true"><use href="#i-phone"/></svg>
+              <span class="download-label"><span data-t="beta">جرّب تفعيل سِتر دون حاسوب</span><bdi dir="ltr">Android 14–16 · APK 0.8.1 Beta</bdi></span>
+              <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </summary>
+            <div class="beta-body">
+              <p class="beta-warning" id="android-warning">
+                <strong data-t="betaOnly">لهاتف تجارب فقط، بلا حسابات أو بيانات شخصية.</strong>
+                <span data-t="betaWarning">اختبرنا الميزة على المحاكي فقط. لا تُعِد ضبط هاتفك الرئيسي ولا تُزل أي حساب للتجربة.</span>
+              </p>
+              <p data-t="betaSetup">افتح سِتر واتبع الدليل بالعربية. يتطلّب الإعداد تشغيل «التصحيح اللاسلكي» مؤقتًا. أوقفه بعد المحاولة.</p>
+              <p id="android-consent" data-t="betaConsent">التثبيت لا يفعّل الحماية تلقائيًا. تعيين سِتر «مالك الجهاز» يمنحه إدارة الهاتف بالكامل ويتطلّب موافقتك الصريحة. قد يرفض أندرويد الطلب.</p>
+              <div class="beta-actions">
+                <div>
+                  <a class="get" id="android-download" href="https://github.com/mslamdeep/Sitr/releases/download/v0.8.1/Sitr-0.8.1-release.apk" aria-describedby="android-warning android-consent">
+                    <span data-t="betaDownload">حمّل النسخة التجريبية</span>
+                    <svg class="ico down" aria-hidden="true"><use href="#i-down"/></svg>
+                  </a>
+                  <div class="links">
+                    <a href="https://github.com/mslamdeep/Sitr/releases/tag/v0.8.1"><span data-t="details">تفاصيل الإصدار وبصمات الملفات</span><svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
+                  </div>
+                </div>
+                <figure>
+                  <img src="site/android-beta.svg?v=081" width="147" height="147" loading="lazy" alt="">
+                  <figcaption data-t="betaQr">امسح لتنزيل الملف فقط</figcaption>
+                </figure>
+              </div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
     <section class="setup wrap" id="setup" aria-labelledby="how">
-      <h2 id="how"><span data-t="setup">كيف تفعّل سِتر؟</span></h2>
+      <h2 id="how"><span data-t="setup">كيف تفعّل سِتر بمساعد ويندوز؟</span></h2>
       <div class="toggle" role="group" aria-labelledby="how">
         <button id="phone-tab" type="button" aria-pressed="true" aria-controls="phone-steps"><svg class="ico phone" aria-hidden="true"><use href="#i-phone"/></svg><span data-t="phoneTab">حماية الهاتف</span></button>
         <button id="pc-tab" type="button" aria-pressed="false" aria-controls="pc-steps"><svg class="ico pc" aria-hidden="true"><use href="#i-pc"/></svg><span data-t="pcTab">حماية الحاسوب</span></button>
