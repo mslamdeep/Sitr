@@ -82,7 +82,8 @@ final class SuggestiveHosts {
         Uri parsed = Uri.parse(url);
         try {
             Kind kind = load(assets).classify(parsed.getHost());
-            return kind == Kind.BLOCK || (kind == Kind.CONTEXT && SearchTerms.photoCue(parsed.getEncodedPath()));
+            return kind == Kind.BLOCK || (kind == Kind.CONTEXT &&
+                    SearchTerms.photoSourceCue(parsed.getEncodedPath(), parsed.getEncodedQuery()));
         } catch (IOException unavailable) {
             return true;
         }

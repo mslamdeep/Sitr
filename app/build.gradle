@@ -41,8 +41,8 @@ android {
         targetSdk 36
         testInstrumentationRunner 'android.test.InstrumentationTestRunner'
         // The opt-in beta occupies version 24. The next standard build must update it.
-        versionCode 25
-        versionName '0.8.2'
+        versionCode 26
+        versionName '0.8.3'
     }
     if (phoneLabEnabled) {
         testBuildType 'phoneLab'
@@ -115,6 +115,27 @@ android.sourceSets.main.jniLibs.srcDir(tunnel.flatMap { it.nativeDir })
 android.sourceSets.main.assets.srcDir(tunnel.flatMap { it.assetDir })
 // One separately licensed set of source rules for the gallery and both local resolvers.
 android.sourceSets.main.assets.srcDir(rootProject.file('activator/resolver/lists'))
+// Build one immutable browser list. The Windows assistant reads it from the signed APK.
+def ruleClasses = tasks.register('compileSitrRules', JavaCompile) {
+    source files('tools/BrowserRules.java', 'src/main/java/app/sitr/local/SearchTerms.java')
+    classpath = files()
+    options.encoding = 'UTF-8'
+    options.release = 17
+    destinationDirectory.set(layout.buildDirectory.dir('generated/browser/classes'))
+}
+def browserAssets = layout.buildDirectory.dir('generated/browser/assets')
+def browserList = browserAssets.map { it.file('vision/browser.rules') }
+def generateBrowserRules = tasks.register('generateSitrRules', JavaExec) {
+    classpath = files(ruleClasses.flatMap { it.destinationDirectory })
+    mainClass.set('app.sitr.local.BrowserRules')
+    args browserList.get().asFile.absolutePath
+    outputs.file(browserList)
+    environment.remove('SITR_SIGN_STORE')
+    environment.remove('SITR_KEY_PASSWORD')
+}
+android.sourceSets.test.java.srcDir 'tools'
+android.sourceSets.main.assets.srcDir browserAssets
+tasks.named('preBuild').configure { dependsOn generateBrowserRules }
 // Android's source-set DSL resolves these providers to paths. Always run the
 // generator, including on a clean tree where no native files exist yet.
 tasks.named('preBuild').configure { dependsOn tunnel }
@@ -191,12 +212,17 @@ def verifySitrPackage = tasks.register('verifySitrPackage') {
     dependsOn 'packageRelease'
     def sources = rootProject.file('activator/resolver/lists/vision/suggestive.hosts')
     inputs.file(sources)
+    inputs.file(browserList)
     def apk = layout.buildDirectory.file(signedRelease ?
             'outputs/apk/release/app-release.apk' : 'outputs/apk/release/app-release-unsigned.apk')
     inputs.file(apk)
     doLast {
         new java.util.zip.ZipFile(apk.get().asFile).withCloseable { archive ->
             def sites = archive.getEntry('assets/vision/suggestive.hosts')
+            def rules = archive.getEntry('assets/vision/browser.rules')
+            if (!rules || !Arrays.equals(archive.getInputStream(rules).bytes, browserList.get().asFile.bytes)) {
+                throw new GradleException('Missing or stale browser filters')
+            }
             if (!sites || !Arrays.equals(archive.getInputStream(sites).bytes, sources.bytes)) {
                 throw new GradleException('Missing or stale Sitr photo source rules')
             }

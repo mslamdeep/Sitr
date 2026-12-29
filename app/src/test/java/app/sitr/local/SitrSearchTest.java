@@ -60,6 +60,29 @@ public class SitrSearchTest {
         }
     }
 
+    @Test public void filtersPhotoPathsAndIndividualSearchValuesOnPastedLinks() {
+        var assets = RuntimeEnvironment.getApplication().getAssets();
+        for (String link : new String[]{
+                "https://www.magnific.com/photos/sexy-hot-girls",
+                "https://www.magnific.com/search?query=bikini",
+                "//magnific.com/search?query=flowers&%71=%2562ikini",
+                "https://gallery.example/photos/nude",
+                "https://gallery.example/gallery/nude-portrait",
+                "https://gallery.example/search?search=naked+woman",
+                "https://gallery.example/search?TAG=%256Eude",
+                "https://gallery.example/search?q=hot"})
+            assertNull(link, SitrSearch.destination(assets,link));
+        for (String link : new String[]{
+                "https://www.magnific.com/photos/flowers?source=bikini",
+                "https://www.magnific.com/search?query=underwear+size+guide",
+                "https://www.magnific.com/search?query=hot+coffee",
+                "https://www.magnific.com.example.org/search?query=bikini",
+                "https://gallery.example/photos/nude-lipstick",
+                "https://gallery.example/search?query=porn+addiction+help",
+                "https://gallery.example/search?query=flowers&utm_term=naked+woman"})
+            assertNotNull(link, SitrSearch.destination(assets,link));
+    }
+
     @Test public void imageSearchIsPrivateAndNavigationIsClosed() {
         assertEquals("gallery.html",ImageSearchActivity.route("GET",Uri.parse(ImageSearchActivity.INDEX),true));
         for(String file:new String[]{"gallery.css","gallery.js","vision.js","count","tile/0","tile/23"}) {

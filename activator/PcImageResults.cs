@@ -141,7 +141,7 @@ namespace Sitr.Activation
                 PcBrowser.SourceKind kind = PcBrowser.ClassifySource(text.Trim(), out path);
                 if (kind == PcBrowser.SourceKind.Block || (required && path == null)) return true;
                 mixed |= kind == PcBrowser.SourceKind.Context;
-                cue |= PcBrowser.PhotoCue(path ?? text);
+                cue |= path==null ? PcBrowser.PhotoCue(text) : PcBrowser.PhotoSourceCue(path);
                 return mixed && cue;
             }
         }

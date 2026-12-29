@@ -496,7 +496,7 @@
 496	Les noms de domaine peuvent être transmis sans chiffrement.
 497	Mettre à jour le filtre des termes de recherche
 498	Filtre des termes de recherche
-499	Bloque 321 expressions dans les liens de recherche Google et Bing. L’analyse des images est disponible uniquement dans Sitr.
+499	Bloque certains chemins d’URL et termes de recherche sur différents sites. Le contenu chargé ensuite peut s’afficher. Analyse des images dans Sitr uniquement.
 500	Mettre à jour le filtre de mots
 501	Installer le filtre de mots
 502	Recherche sécurisée via le DNS de Windows
@@ -939,8 +939,8 @@
 939	•  Non installé ou désactivé
 940	Règles enregistrées, navigateur indisponible
 941	Les règles ne couvrent pas l’application Google, Samsung Internet ni les autres navigateurs. Pour vérifier la requête sur votre téléphone, choisissez « Rechercher avec Sitr ».
-942	Les règles bloquent certaines expressions dans les liens de recherche Google et Bing. Les résultats modifiés dans la page peuvent s’afficher. Sitr n’analyse pas les images elles-mêmes.
-943	Mettez les règles à jour avec votre code pour bloquer aussi les recherches du mot « hot » seul. Les expressions comme « hot weather » restent accessibles.
+942	Les règles bloquent certains chemins d’URL et termes de recherche sur différents sites. Le navigateur peut afficher du contenu chargé ensuite. Les images sont analysées uniquement dans Sitr.
+943	Mettez les règles à jour avec votre code pour bloquer davantage de liens et de termes de recherche sur différents sites.
 944	Les règles enregistrées par Sitr sont introuvables. Réappliquez-les avec votre code.
 945	Sitr ne modifiera pas la liste de blocage existante. Vérifiez les règles du navigateur.
 946	Rouvrez cet écran pour réessayer.

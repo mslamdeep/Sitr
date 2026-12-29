@@ -496,7 +496,7 @@
 496	Alan adları şifresiz gönderilebilir.
 497	Arama kelimeleri filtresini güncelle
 498	Arama kelimeleri filtresi
-499	Google ve Bing arama bağlantılarında 321 ifadeyi engeller. Görsel denetimi yalnızca Sitr’de kullanılabilir.
+499	Farklı sitelerde belirli URL yollarını ve arama terimlerini engeller. Sonradan yüklenen içerik görünebilir. Görseller yalnızca Sitr içinde incelenir.
 500	Kelime filtresini güncelle
 501	Kelime filtresini yükle
 502	Windows DNS’i üzerinden Güvenli Arama
@@ -939,8 +939,8 @@
 939	•  Yüklü değil veya devre dışı
 940	Kurallar kaydedildi, tarayıcı kullanılamıyor
 941	Kurallar Google uygulamasını, Samsung Internet’i veya diğer tarayıcıları kapsamaz. Sorguyu telefonda kontrol etmek için “Sitr ile ara”yı seçin.
-942	Kurallar Google ve Bing arama bağlantılarında belirli ifadeleri engeller. Sayfa içinde değişen sonuçlar görünebilir. Sitr görsellerin kendisini denetlemez.
-943	Tek başına “hot” aramasını da engellemek için kuralları kodunuzla güncelleyin. “hot weather” gibi ifadelere izin verilmeye devam edilir.
+942	Kurallar farklı sitelerde belirli URL yollarını ve arama terimlerini engeller. Tarayıcı sonradan yüklenen içeriği gösterebilir. Görseller yalnızca Sitr içinde incelenir.
+943	Farklı sitelerde daha fazla bağlantı ve arama terimini engellemek için kuralları kodunuzla güncelleyin.
 944	Sitr’in kaydettiği kurallar bulunamadı. Kodunuzla yeniden uygulayın.
 945	Sitr mevcut engelleme listesini değiştirmez. Tarayıcı ilkelerini inceleyin.
 946	Yeniden denemek için bu ekranı kapatıp açın.

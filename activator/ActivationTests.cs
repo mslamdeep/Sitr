@@ -255,7 +255,8 @@ namespace Sitr.Activation
             if(Activation.VersionCode>=23) {
                 foreach(string hash in new[] {
                     "834E39F54A69064AA4054DC461F00F8B931E3309CA90F100120036E1CA614E7C",
-                    "FF55B69F9D7CCF471C9E707268FE92D69831039B8A99860AF047F62E2145AB4C"
+                    "FF55B69F9D7CCF471C9E707268FE92D69831039B8A99860AF047F62E2145AB4C",
+                    "A1ED88220CD0DCFAFD4A9E4BCB95DDA3BB3307E5731510C5B72868F79E96A54B"
                 }) {
                     var phone=new Fake { Owner=Sitr, Hash=hash };
                     var engine=new Activation(phone);

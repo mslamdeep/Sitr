@@ -133,13 +133,26 @@ public class SearchPolicyTest {
     }
 
     @Test public void exactEncodedValuesNeverInjectQueryOrWildcard() throws Exception {
-        Set<String> rules = decode(SearchPolicy.patterns(List.of("أ ب", "a+b&#*", "א", "أ ب", " ")));
-        assertEquals(12, rules.size());
-        assertTrue(rules.contains("google.com?q=%D8%A3+%D8%A8"));
-        assertTrue(rules.contains("google.co.il?q=%D7%90"));
-        assertTrue(rules.contains("bing.com?q=%D8%A3%20%D8%A8"));
-        assertTrue(rules.contains("google.com?q=a%2Bb%26%23%2A"));
-        assertThrows(IllegalStateException.class, () -> SearchPolicy.patterns(List.of(" ")));
+        assertEquals("%D8%A3+%D8%A8", BrowserRules.encode("أ ب"));
+        assertEquals("a%2Bb%26%23%2A", BrowserRules.encode("a+b&#*"));
+    }
+
+    @Test public void photoRoutesApplyToEverySiteButNotToEveryPage() throws Exception {
+        change(true);
+        Set<String> rules = decode(dpm.value.getString(BLOCK));
+        assertEquals(new HashSet<>(BrowserRules.compile()), rules);
+        for (String link : List.of("https://www.magnific.com/photos/sexy-hot-girls",
+                "https://example.org/photos/sexy-hot-girls?ref=other", "https://another.example/images/nude-portraits",
+                "https://example.org/tag/nudity", "https://example.com/search/hot%20girls")) {
+            assertTrue(link, rules.stream().anyMatch(r -> r.startsWith("*/") &&
+                    Uri.parse(link).getEncodedPath().startsWith(r.substring(1))));
+        }
+        for (String path : List.of("/photos/flowers", "/photos/hot-coffee", "/search/hotel",
+                "/images/essex", "/tag/health", "/category/sex-education", "/search/porn-addiction-help")) {
+            assertFalse(path, rules.stream().anyMatch(r -> r.startsWith("*/") && path.startsWith(r.substring(1))));
+        }
+        assertTrue(rules.containsAll(List.of("*?query=sexy+hot+girls","*?query=sexy%20hot%20girls",
+                "*?search=nude", "*?q=lingerie", "*?q=%D8%B9%D8%B1%D9%8A")));
     }
 
     @Test public void everyTermHasAnExactRuleOnEachEngineAndReleasePreservesPeers() throws Exception {
@@ -148,11 +161,14 @@ public class SearchPolicyTest {
         assertTrue(SearchPolicy.enabled(app));
         assertTrue(dpm.value.getBoolean(SAFE));
         Set<String> rules = decode(dpm.value.getString(BLOCK));
-        for (String prefix : List.of("google.com?q=", "google.co.il?q=", "bing.com?q=")) {
+        {
+            String prefix = "*?q=";
             for (String term : SearchTerms.phrases())
                 assertTrue(rules.contains(prefix + URLEncoder.encode(term, "UTF-8")));
             for (String term : SearchTerms.exactOnly())
                 assertTrue(rules.contains(prefix + URLEncoder.encode(term, "UTF-8")));
+            for (String term : SearchTerms.photoQueries())
+                assertTrue(rules.contains(prefix + BrowserRules.encode(term)));
             assertFalse(rules.contains(prefix + "porn+addiction"));
             assertTrue(rules.contains(prefix + "Porno"));
             assertTrue(rules.contains(prefix + "PORNO"));
@@ -162,7 +178,10 @@ public class SearchPolicyTest {
             assertFalse(rules.contains(prefix+"hot+weather"));
             assertFalse(rules.contains(prefix+"hot*"));
         }
-        for (String rule : rules) assertFalse(rule.contains("*"));
+        for (String rule : rules) {
+            assertTrue(rule, rule.matches("\\*\\?[a-z]+=[a-zA-Z0-9%+_.-]+|\\*/[a-zA-Z0-9%_.-]+(?:/[a-zA-Z0-9%_.-]+)*/?")
+                    || rule.equals("google.com?q="+SearchPolicy.CONTROL));
+        }
         change(true);
         assertEquals(1, dpm.writes);
         dpm.value.putString("OtherNewPolicy", "keep");
@@ -204,7 +223,7 @@ public class SearchPolicyTest {
         assertEquals("current",words(provider));
         var journal=app.getSharedPreferences("sitr_search_policy_com.brave.browser",Context.MODE_PRIVATE);
         String current=dpm.brave.getString(BLOCK);
-        String old=current.replace("google.com?q=hot+girl\"","google.com?q=old+rule\"");
+        String old=current.replace("*?q=hot+girl\"","google.com?q=old+rule\"");
         assertNotEquals(current,old);
         assertEquals(decode(current).size(),decode(old).size());
         dpm.brave.putString(BLOCK,old);
@@ -282,9 +301,9 @@ public class SearchPolicyTest {
         assertFalse(SearchPolicy.enabled(app,SearchPolicy.Browser.CHROME));
         var rules=decode(dpm.brave.getString(BLOCK));
         assertEquals(1000,rules.size());
-        assertTrue(rules.contains("google.com?q=porno"));
+        assertTrue(rules.contains("*?q=porno"));
         assertTrue(rules.contains("google.com?q="+SitrSearch.control().getQueryParameter("q")));
-        assertTrue(rules.contains("bing.com?q=porno"));
+        assertTrue(rules.contains("*?query=porno"));
         change(true,SearchPolicy.Browser.EDGE);
         change(true);
         change(false,SearchPolicy.Browser.BRAVE);
@@ -309,9 +328,9 @@ public class SearchPolicyTest {
         assertEquals(1000,rules.size());
         for (String query : List.of("XXX","Sexy","SEXY","hot girl","Hot Girls","HOT GIRLS","hot girls photos",
                 "lingerie photoshoot","women in lingerie","نساء بملابس داخلية","جلسات تصوير مثيرة","بنات بلباس داخلي"))
-            assertTrue(query,rules.contains("google.com?q="+URLEncoder.encode(query,"UTF-8")));
-        assertTrue(rules.containsAll(List.of("google.com?q=hot%20girls","unsplash.com/s/photos/hot-girl",
-                "pexels.com/search/hot%20girl")));
+            assertTrue(query,rules.contains("*?q="+URLEncoder.encode(query,"UTF-8")));
+        assertTrue(rules.containsAll(List.of("*?q=hot%20girls","*/s/photos/hot-girl",
+                "*/search/hot%20girl")));
         for (String rule : List.of("unsplash.com","pexels.com","google.com?q=lingerie"))
             assertFalse(rules.contains(rule));
     }
@@ -328,8 +347,8 @@ public class SearchPolicyTest {
         assertEquals(SearchPolicy.Status.CURRENT,inspect());
         Set<String> rules=decode(dpm.value.getString(BLOCK));
         assertEquals(1000,rules.size());
-        assertTrue(rules.containsAll(List.of("google.com?q=hot","google.com?q=hot+girls",
-                "google.com?q=porno","google.com?q=HOT","google.com?q=Hot")));
+        assertTrue(rules.containsAll(List.of("*?q=hot","*?q=hot+girls",
+                "*?q=porno","*?q=HOT","*?q=Hot")));
         change(false);
         assertEquals("keep",dpm.value.getString("other"));
     }
@@ -352,7 +371,7 @@ public class SearchPolicyTest {
         assertTrue(SearchPolicy.needsUpdate(app,SearchPolicy.Browser.CHROME));
         dpm.interrupt=false;
         change(true);
-        assertTrue(decode(dpm.value.getString(BLOCK)).contains("google.com?q=porno"));
+        assertTrue(decode(dpm.value.getString(BLOCK)).contains("*?q=porno"));
         assertFalse(SearchPolicy.needsUpdate(app,SearchPolicy.Browser.CHROME));
         change(false);
         assertEquals(1,dpm.value.size());

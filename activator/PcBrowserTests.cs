@@ -46,33 +46,38 @@ namespace Sitr.Activation
             var brave = ReadBrowser(rules, "Brave", @"SOFTWARE\Policies\BraveSoftware\Brave");
             for (int i = 0; i < chrome.Length; i++)
                 Check(chrome[i] == edge[i] && chrome[i] == brave[i], "consistent rule numbers");
-            string[] engines = { "google.com?q=", "bing.com?q=", "google.co.il?q=" };
-            for (int i = 0; i < terms.Count; i++)
-                for (int j = 0; j < engines.Length; j++)
-                    Check(chrome[3 * i + j] == engines[j] + PcBrowser.Encode(terms[i]), "full dictionary coverage");
-
             var unique = new HashSet<string>(chrome, StringComparer.Ordinal);
             Check(unique.Count == 1000, "no duplicates");
             Check(unique.Contains("google.com?q="+PcBrowser.TestTerm), "direct neutral image search control");
-            foreach (string prefix in engines)
-            {
-                Check(unique.Contains(prefix+"porno") && unique.Contains(prefix+"Porno") &&
-                    unique.Contains(prefix+"PORNO"),"image queries independent of search path and parameter order");
-                Check(unique.Contains(prefix + "SEX") && unique.Contains(prefix + "Porn"), "common case variants");
-                Check(unique.Contains(prefix+"hot") && unique.Contains(prefix+"HOT") && unique.Contains(prefix+"Hot"),
-                    "hot queries on all three domains");
-                Check(!unique.Contains(prefix+"hot+weather") && !unique.Contains(prefix+"hotel"),"preserve ordinary queries");
-                Check(!unique.Contains(prefix + "porn+addiction"), "help query");
-                Check(unique.Contains(prefix + "%D8%B3%D9%83%D8%B3"), "Arabic query");
-            }
+            foreach(string term in terms)
+                Check(unique.Contains("*?q="+PcBrowser.Encode(term)), "exact dictionary across hosts");
+            foreach(string term in new[]{"PORNO","Porno","PORN","Porn","SEX","hot","Hot","HOT","سكس"})
+                Check(unique.Contains("*?q="+PcBrowser.Encode(term)), "common case variants on all sites");
+            Check(!unique.Contains("*?q=hot+weather") && !unique.Contains("*?q=hotel") &&
+                !unique.Contains("*?q=porn+addiction"),"ordinary searches and help");
             foreach (string query in new[]{"XXX","Sexy","SEXY","hot girl","Hot Girls","HOT GIRLS","hot girls photos",
                 "lingerie photoshoot","women in lingerie","نساء بملابس داخلية","جلسات تصوير مثيرة","بنات بلباس داخلي"})
-                Check(unique.Contains("google.com?q="+PcBrowser.Encode(query)), "photo query and common case coverage");
-            Check(unique.Contains("google.com?q=hot%20girls") &&
-                unique.Contains("unsplash.com/s/photos/hot-girl") && unique.Contains("pexels.com/search/hot%20girl") &&
-                !unique.Contains("unsplash.com") && !unique.Contains("pexels.com") &&
-                !unique.Contains("google.com?q=lingerie"), "narrow photo searches only");
+                Check(unique.Contains("*?q="+PcBrowser.Encode(query)), "photo query and common case coverage");
+            Check(unique.Contains("*?q=hot%20girls") && unique.Contains("*?query=sexy+hot+girls") &&
+                unique.Contains("*?query=sexy%20hot%20girls") && unique.Contains("*?search=nude") &&
+                unique.Contains("*/s/photos/hot-girl") && unique.Contains("*/search/hot%20girl") &&
+                !unique.Contains("*") && !unique.Contains("*/photos/"), "narrow image searches only");
+            foreach(var url in new[] { "https://www.magnific.com/photos/sexy-hot-girls",
+                    "https://example.org/photos/sexy-hot-girls?page=2","https://another.example/tag/nudity",
+                    "https://www.example.org/images/nude-portraits" })
+                Check(PathBlocked(chrome,url), "cross-site photo path must match");
+            foreach(var url in new[] {"https://www.magnific.com/photos/flowers","https://example.org/photos/hot-coffee",
+                    "https://example.org/search/porn-addiction-help","https://example.org/images/essex",
+                    "https://example.com/category/sex-education","https://example.org/search/hotel"})
+                Check(!PathBlocked(chrome,url), "neutral path blocked");
             Check(rules.FindAll(rule=>rule.PreviousDirect!=null).Count==63,"historical rule slots can be migrated");
+        }
+
+        private static bool PathBlocked(string[] rules,string url)
+        {
+            var path=new Uri(url).AbsolutePath;
+            return Array.Exists(rules, rule=>rule.StartsWith("*/",StringComparison.Ordinal)
+                && path.StartsWith(rule.Substring(1),StringComparison.Ordinal));
         }
 
         private static void LocalSearch(List<string> terms)
@@ -150,8 +155,10 @@ namespace Sitr.Activation
                 Check((rule.Previous == null) == (browser == "Brave"), "only migrate supported previous lists");
                 Check(rule.Name == (count + 1).ToString(CultureInfo.InvariantCulture), "one-based value names");
                 string url = rule.Value as string;
-                Check(!String.IsNullOrEmpty(url) && url.IndexOfAny(new[] { '*', ' ', '&', '#' }) == -1,
-                    "only exact single-parameter filters");
+                Check(!String.IsNullOrEmpty(url) && url.IndexOfAny(new[] { ' ', '&', '#' }) == -1 &&
+                    (url=="google.com?q="+PcBrowser.TestTerm || (url.IndexOf('*')==0 &&
+                        url.LastIndexOf('*')==0 && url.Length>4 && (url[1]=='?' || url[1]=='/'))),
+                    "wildcard limited to host with a specific path or query");
                 urls[count++] = url;
             }
             Check(count == urls.Length && settings.Count == 0, "complete browser configuration");

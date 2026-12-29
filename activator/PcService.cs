@@ -25,14 +25,18 @@ namespace Sitr.Activation
         private static readonly TimeSpan Wait=TimeSpan.FromSeconds(16);
         private static Stream Payload() {return Assembly.GetExecutingAssembly().GetManifestResourceStream("Sitr.dns");}
         private static readonly Lazy<string> PayloadDigest = new Lazy<string>(() => Hash(Payload()));
-        // The first deployed service predates VERSIONINFO. Its digest only identifies
-        // an update after the normal file, service identity and owner checks pass.
+        // VERSIONINFO can signal an older build. Only these published digests
+        // qualify for replacement after the service and owner checks pass.
         private const string LegacyDigest = "0B23BFD41C592FC3A6C6B0FBC28EA7492B725AECBFB891CFBA1E39AFB9376177";
+        private const string Resolver117Digest = "25AFE955F8239F3EAEEC26E3A545557128528F681095F1A841A9761040854155";
+        internal static bool IsPreviousRelease(string digest) {
+            return digest==LegacyDigest || digest==Resolver117Digest;
+        }
         internal static PcEngine InstalledState(bool running, string digest, string expected,
                 string product, string originalName, string fileVersion) {
             if(digest==expected)return running?PcEngine.Running:PcEngine.Stopped;
             Version version;
-            bool old=digest==LegacyDigest ||
+            bool old=IsPreviousRelease(digest) ||
                 (product=="Sitr" && originalName=="SitrFamilyDNS.exe" &&
                  Version.TryParse(fileVersion,out version) && version < FilterRelease.FirstResolver);
             if(old)return running?PcEngine.RunningOlder:PcEngine.StoppedOlder;
@@ -58,7 +62,7 @@ namespace Sitr.Activation
                 if(Redirected(Binary) || marker==null)return PcEngine.Foreign;
                 string installed=Hash(File.OpenRead(Binary));
                 // During replacement the file and registry cannot commit atomically.
-                // Accept only a transition between the two pinned payloads.
+                // Accept only a transition between a pinned release and this payload.
                 var current=marker.GetValue("Digest") as string;
                 if(current!=installed && !(IsReleasePair(current,installed) &&
                    Object.Equals(marker.GetValue("PendingDigest"),installed)))return PcEngine.Foreign;
@@ -70,7 +74,7 @@ namespace Sitr.Activation
                 using(var control=new ServiceController(Name)) {
                     var meta=FileVersionInfo.GetVersionInfo(Binary);
                     var status=control.Status;
-                    legacy=installed==LegacyDigest && current==installed &&
+                    legacy=IsPreviousRelease(installed) && current==installed && installed!=PayloadDigest.Value &&
                         (status==ServiceControllerStatus.Running || status==ServiceControllerStatus.Stopped);
                     return InstalledState(status==ServiceControllerStatus.Running,
                         installed,PayloadDigest.Value,meta.ProductName,meta.OriginalFilename,meta.FileVersion);
@@ -113,8 +117,9 @@ namespace Sitr.Activation
             }
         }
 
-        private static bool IsReleasePair(string a,string b) {
-            return (a==LegacyDigest && b==PayloadDigest.Value) || (a==PayloadDigest.Value && b==LegacyDigest);
+        internal static bool IsReleasePair(string a,string b) {
+            return a!=b && ((IsPreviousRelease(a) && b==PayloadDigest.Value) ||
+                (a==PayloadDigest.Value && IsPreviousRelease(b)));
         }
 
         // Stage on the same volume, check the exact bytes before executing, and
@@ -145,7 +150,7 @@ namespace Sitr.Activation
             service.WaitForStatus(ServiceControllerStatus.Stopped,Wait);
         }
         private static void ReplaceStopped(RegistryKey marker,string path,string from,string to) {
-            if(!IsReleasePair(from,to) || Inspect()!=(from==LegacyDigest?PcEngine.StoppedOlder:PcEngine.Stopped) ||
+            if(!IsReleasePair(from,to) || Inspect()!=(IsPreviousRelease(from)?PcEngine.StoppedOlder:PcEngine.Stopped) ||
                Hash(File.OpenRead(Binary))!=from || Redirected(path) || Hash(File.OpenRead(path))!=to)
                 throw new InvalidOperationException();
             marker.SetValue("PendingDigest",to);
@@ -163,10 +168,11 @@ namespace Sitr.Activation
             marker.SetValue("Digest",to);
             marker.DeleteValue("PendingDigest",false);
         }
-        private static void RunChecked(ServiceController service,bool previous) {
+        private static void RunChecked(ServiceController service,string expected) {
+            bool previous=IsPreviousRelease(expected);
             using(var locked=File.OpenRead(Binary)) {
-                if(Inspect()!=(previous?PcEngine.StoppedOlder:PcEngine.Stopped) ||
-                   Hash(File.OpenRead(Binary))!=(previous?LegacyDigest:PayloadDigest.Value))
+                if((!previous && expected!=PayloadDigest.Value) ||
+                   Inspect()!=(previous?PcEngine.StoppedOlder:PcEngine.Stopped) || Hash(File.OpenRead(Binary))!=expected)
                     throw new InvalidOperationException();
                 if(previous)service.Start();
                 else service.Start(new[]{"verify"});
@@ -178,34 +184,35 @@ namespace Sitr.Activation
         internal static void Update(Func<bool> verify) {
             bool legacy;
             var state=Inspect(out legacy);
-            if(!legacy || LegacyDigest==PayloadDigest.Value)
-                throw new InvalidOperationException();
+            if(!legacy)throw new InvalidOperationException();
             byte[] old=File.ReadAllBytes(Binary);
-            if(Hash(new MemoryStream(old))!=LegacyDigest)throw new InvalidOperationException();
+            string original=Hash(new MemoryStream(old));
+            if(!IsReleasePair(original,PayloadDigest.Value))throw new InvalidOperationException();
             using(var marker=Registry.LocalMachine.OpenSubKey(Stamp,true))
             using(var service=new ServiceController(Name)) {
                 if(marker==null)throw new InvalidOperationException();
                 string prepared=Prepare(Payload(),PayloadDigest.Value,true);
                 try {
-                    if(!PcStatus.ActiveTriple(PcNetwork.Read()) || Inspect(out legacy)!=state || !legacy)
+                    if(!PcStatus.ActiveTriple(PcNetwork.Read()) || Inspect(out legacy)!=state || !legacy ||
+                       !Object.Equals(marker.GetValue("Digest"),original))
                         throw new InvalidOperationException(I18n.T("تغيّرت إعدادات الخدمة. أعد الفحص أولًا."));
                     try {
                         StopForUpdate(service);
-                        ReplaceStopped(marker,prepared,LegacyDigest,PayloadDigest.Value);
-                        RunChecked(service,false);
+                        ReplaceStopped(marker,prepared,original,PayloadDigest.Value);
+                        RunChecked(service,PayloadDigest.Value);
                         if(!verify())throw new InvalidOperationException(
                             I18n.T("لم يكتمل تحديث القواعد. أعد فحص الحماية للتحقّق من الإعدادات."));
                     } catch {
                         var now=Inspect();
                         if((now==PcEngine.Running || now==PcEngine.Stopped) && Hash(File.OpenRead(Binary))==PayloadDigest.Value) {
-                            string restore=Prepare(new MemoryStream(old),LegacyDigest,false);
+                            string restore=Prepare(new MemoryStream(old),original,false);
                             try {
                                 StopForUpdate(service);
-                                ReplaceStopped(marker,restore,PayloadDigest.Value,LegacyDigest);
+                                ReplaceStopped(marker,restore,PayloadDigest.Value,original);
                             } finally {File.Delete(restore);}
                         }
-                        if(Inspect(out legacy)==PcEngine.StoppedOlder && legacy) {
-                            if(state==PcEngine.RunningOlder)RunChecked(service,true);
+                        if(Inspect(out legacy)==PcEngine.StoppedOlder && legacy && Object.Equals(marker.GetValue("Digest"),original)) {
+                            if(state==PcEngine.RunningOlder)RunChecked(service,original);
                             marker.DeleteValue("PendingDigest",false);
                         }
                         throw;

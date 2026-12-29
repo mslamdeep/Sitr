@@ -153,7 +153,8 @@ final class ImageResults {
             if (kind == SuggestiveHosts.Kind.BLOCK || SearchTerms.blocked(text)) return true;
             mixed |= kind == SuggestiveHosts.Kind.CONTEXT;
             // A word in a shop's hostname alone says nothing about an individual photo.
-            cue |= SearchTerms.photoCue(Uri.parse(address).getEncodedPath());
+            Uri parsed = Uri.parse(address);
+            cue |= SearchTerms.photoSourceCue(parsed.getEncodedPath(), parsed.getEncodedQuery());
             return mixed && cue;
         }
     }

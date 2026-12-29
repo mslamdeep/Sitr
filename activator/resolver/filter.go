@@ -13,6 +13,7 @@ import (
 	"net"
 	"net/http"
 	"net/netip"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -35,6 +36,17 @@ var dedicatedHosts = func() map[string]bool {
 	return hosts
 }()
 
+// Match complete DNS tokens, not arbitrary substrings. Keep these in sync with
+// Android MultiDns. Ambiguous words like "hot" need an explicit media context.
+var explicitName = regexp.MustCompile("(^|[.])(nude|naked|sexy)[.]|(^|[.-])(" +
+	"p[.-]?o[.-]?r[.-]?n(o|ography|hub|tube|stars?|videos?|pics|hd)?|free-?porn|nudity|nudes|" +
+	"(nude|naked|erotic|xxx|sex|sexy|sexy-?hot|hot)-?(girls?|women|models?|photos?|pics|videos?|images?|gallery)|" +
+	// Whole IDNA labels for Arabic, Hebrew and Russian.
+	"xn--(wgbp6c|kgbecv9l|mgbacv9l|kgbecft8o|mgbacft8o|ngbs7dgc?|mgbaj0a2b0g|mgbew5a|ygba1c|9dba6aov|m1abbbg)" +
+	")([.-]|$)")
+
+var supportName = regexp.MustCompile("(^|[.])(anti-?porn|quit-?porn|no-?porn|porn-?(addiction|help|recovery|therapy|treatment|free|blocker))[.][a-z]{2,}$")
+
 // wireReader.name has already folded ASCII case and checked label boundaries.
 func (q dnsQuestion) blockedLocally() bool {
 	for name := q.name; name != ""; {
@@ -43,7 +55,18 @@ func (q dnsQuestion) blockedLocally() bool {
 		}
 		_, name, _ = strings.Cut(name, ".")
 	}
-	return false
+	host := q.name
+	if i := strings.LastIndexByte(host, '_'); i >= 0 {
+		_, host, _ = strings.Cut(host[i:], ".")
+	}
+	// Leave the synthetic provider probe to the actual providers. A local
+	// denial would conceal a failed upstream test.
+	if !publicName(host) || host == "nudity.testcategory.com" ||
+		strings.HasSuffix(host, ".edu") || strings.HasSuffix(host, ".gov") ||
+		strings.HasSuffix(host, ".ac.uk") || strings.HasSuffix(host, ".nhs.uk") {
+		return false
+	}
+	return explicitName.MatchString(host) && !supportName.MatchString(host)
 }
 
 const (
@@ -183,20 +206,24 @@ func (q dnsQuestion) additionalChecks() bool {
 	default:
 		return false
 	}
-	if !strings.Contains(q.name, ".") {
+	return publicName(q.name)
+}
+
+func publicName(name string) bool {
+	if !strings.Contains(name, ".") {
 		return false
 	}
 	for _, suffix := range []string{".local", ".localhost", ".arpa", ".lan", ".internal", ".home", ".localdomain", ".corp", ".intranet", ".private", ".test", ".invalid", ".onion"} {
-		if strings.HasSuffix(q.name, suffix) {
+		if strings.HasSuffix(name, suffix) {
 			return false
 		}
 	}
-	for _, c := range q.name {
+	for _, c := range name {
 		if !(c >= 'a' && c <= 'z' || c >= '0' && c <= '9' || c == '_' || c == '-' || c == '.') {
 			return false
 		}
 	}
-	if ip, err := netip.ParseAddr(q.name); err == nil && (!ip.IsGlobalUnicast() || ip.IsPrivate()) {
+	if ip, err := netip.ParseAddr(name); err == nil && (!ip.IsGlobalUnicast() || ip.IsPrivate()) {
 		return false
 	}
 	return true

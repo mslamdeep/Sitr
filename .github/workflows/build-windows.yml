@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'activator/**'
+      - 'app/tools/BrowserRules.java'
       - 'app/src/main/java/app/sitr/local/SearchTerms.java'
       - 'site/mark.png'
       - 'site/wordmark.png'
@@ -15,7 +16,77 @@ permissions:
   contents: read
 
 jobs:
+  chrome:
+    runs-on: windows-2022
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Test URL rules in Chrome against a loopback server
+        shell: python
+        env:
+          SITR_RUNNER: ${{ runner.environment }}
+        run: |
+          import os, subprocess, tempfile, threading, winreg
+          from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+
+          if os.getenv("GITHUB_ACTIONS") != "true" or os.getenv("SITR_RUNNER") != "github-hosted":
+              raise SystemExit("This check requires a disposable GitHub-hosted runner.")
+          root = Path(tempfile.mkdtemp(dir=os.environ["RUNNER_TEMP"]))
+          chrome = next(Path(os.environ[p]) / "Google/Chrome/Application/chrome.exe"
+                        for p in ("ProgramFiles", "ProgramFiles(x86)")
+                        if (Path(os.environ[p]) / "Google/Chrome/Application/chrome.exe").is_file())
+          subprocess.run(["javac", "-encoding", "UTF-8", "-d", root, "app/tools/BrowserRules.java",
+                          "app/src/main/java/app/sitr/local/SearchTerms.java"], check=True)
+          subprocess.run(["java", "-cp", root, "app.sitr.local.BrowserRules", root / "rules"], check=True)
+          rules = (root / "rules").read_text(encoding="ascii").splitlines()
+          if len(rules) != 1000 or len(set(rules)) != len(rules):
+              raise SystemExit("Invalid browser rules")
+
+          requests = set()
+          class Probe(BaseHTTPRequestHandler):
+              def do_GET(self):
+                  requests.add(self.path)
+                  self.send_response(200)
+                  self.send_header("Content-Type", "text/html")
+                  self.end_headers()
+                  self.wfile.write(b"<p>SITR_LOCAL_PAGE</p>")
+
+          key = r"SOFTWARE\Policies\Google\Chrome\URLBlocklist"
+          hklm = winreg.HKEY_LOCAL_MACHINE
+          try:
+              with winreg.OpenKey(hklm, key):
+                  raise SystemExit("Refusing to replace existing Chrome policy")
+          except FileNotFoundError:
+              pass
+          with ThreadingHTTPServer(("127.0.0.1", 0), Probe) as server:
+              threading.Thread(target=server.serve_forever, daemon=True).start()
+              policy = winreg.CreateKey(hklm, key)
+              try:
+                  with policy:
+                      for i, rule in enumerate(rules, 1):
+                          winreg.SetValueEx(policy, str(i), 0, winreg.REG_SZ, rule)
+                  cases = [("/photos/flowers", False), ("/photos/sexy-hot-girls", True),
+                           ("/?query=nude", True), ("/?q=porno", True), ("/?q=hot+coffee", False)]
+                  for i, (path, blocked) in enumerate(cases):
+                      url = f"http://127.0.0.1:{server.server_port}{path}"
+                      result = subprocess.run([chrome, "--headless", "--dump-dom", "--no-first-run",
+                          "--disable-background-networking", "--no-proxy-server",
+                          f"--user-data-dir={root / str(i)}", url], capture_output=True, timeout=45)
+                      if blocked:
+                          if path in requests or b"ERR_BLOCKED_BY_ADMINISTRATOR" not in result.stdout + result.stderr:
+                              raise SystemExit(f"Expected Chrome to block {path} before any HTTP request")
+                      elif result.returncode or path not in requests or b"SITR_LOCAL_PAGE" not in result.stdout:
+                          raise SystemExit(f"Chrome did not load the control page {path}")
+                      print("Blocked" if blocked else "Loaded", path)
+              finally:
+                  server.shutdown()
+                  winreg.DeleteKey(hklm, key)
+
   build:
+    if: github.event_name != 'workflow_dispatch' || github.ref_type != 'tag'
     runs-on: windows-2022
     timeout-minutes: 15
     steps:

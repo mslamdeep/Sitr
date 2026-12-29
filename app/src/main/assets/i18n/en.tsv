@@ -496,7 +496,7 @@
 496	Domain names may be sent unencrypted.
 497	Update search keyword filter
 498	Search keyword filter
-499	Blocks 321 phrases in Google and Bing search links. Image screening is only available in Sitr.
+499	Blocks matching URL paths and search terms across sites. Content loaded later may still appear. Image checks run only inside Sitr.
 500	Update keyword filter
 501	Install keyword filter
 502	SafeSearch via Windows DNS
@@ -939,8 +939,8 @@
 939	•  Not installed or disabled
 940	Rules saved, browser unavailable
 941	The rules don't cover the Google app, Samsung Internet or other browsers. Choose “Search with Sitr” to check queries on your phone.
-942	The rules block specific phrases in Google and Bing search links. Results that change within a page may still appear. Sitr doesn't check the images themselves.
-943	Update rules with your code to block searches for hot on its own. Phrases like hot weather will still be allowed.
+942	Rules block matching URL paths and search terms across sites. Browsers may still show content loaded later. Images are checked only inside Sitr.
+943	Use your code to update the rules and block more links and search terms across sites.
 944	Couldn't find the rules Sitr saved. Reapply them with your code.
 945	Sitr won't change the existing blocklist. Review browser policies.
 946	Reopen this screen to try again.

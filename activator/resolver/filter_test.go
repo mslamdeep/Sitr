@@ -174,7 +174,13 @@ func TestDedicatedHostsStayLocal(t *testing.T) {
 		return nil, unknown, errDNS
 	}
 	filter := fakeFilter(noNetwork, noNetwork, noNetwork)
-	for _, host := range []string{"microbikini.co", "x.CDN.MicroBikini.CO", "_https._tcp.microbikini.co"} {
+	for _, host := range []string{
+		"microbikini.co", "x.CDN.MicroBikini.CO", "_https._tcp.microbikini.co",
+		"NUDITY.example", "cdn.my-Nude-Pics.example", "_https._tcp.nakedphotos.example",
+		"NUDE.example", "media.naked.example", "photos.Sexy.example",
+		"sexy-hot-girls.example", "new.porn-tube.example", "p.o.r.n.example",
+		"pornvideos.example", "www.xn--kgbecv9l.example", "xn--wgbp6c.example",
+	} {
 		for _, kind := range []uint16{1, 28, 64, 65, 255, 16} {
 			q := domainQuestion(host)
 			q[0], q[1], q[3] = 0x98, 0x76, 0x10
@@ -186,7 +192,13 @@ func TestDedicatedHostsStayLocal(t *testing.T) {
 		}
 	}
 	pass := fakeFilter(fixed(allowed), fixed(allowed), fixed(allowed))
-	for _, host := range []string{"unsplash.com", "images.unsplash.com", "notmicrobikini.co", "microbikini.co.example.org"} {
+	for _, host := range []string{
+		"unsplash.com", "images.unsplash.com", "notmicrobikini.co", "microbikini.co.example.org",
+		"www.magnific.com", "hot.example", "sex.example", "essex.example", "compornament.example",
+		"nude-lipstick.example", "the-naked-eye.example", "sexy-brand.example", "www.porn-recovery.org", "anti-porn.example",
+		"porn.school.edu", "nudity.nhs.uk", "nudity.testcategory.com", "nudity.lan", "nudes.local",
+		"porn.internal", "porn.test", "porn.invalid", "_porn._tcp.example.org",
+	} {
 		q := domainQuestion(host)
 		got, err := pass.resolve(context.Background(), q)
 		if err != nil || !bytes.Equal(got, sampleReply(q)) {

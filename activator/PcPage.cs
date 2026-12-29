@@ -352,7 +352,7 @@ namespace Sitr.Activation
             };
             offer(PcOption.Family,I18n.T("فلتر العائلة عبر CleanBrowsing Family"),I18n.T("يوجّه DNS إلى فلتر العائلة في ويندوز. قد تصل أسماء النطاقات دون تشفير."),I18n.T("تثبيت فلتر العائلة"));
             if(choices.ContainsKey(PcOption.Family))Line(I18n.T("قد تصل أسماء النطاقات دون تشفير."),15,Muted,false,3);
-            offer(PcOption.Words,s.Browsers.OlderWords?I18n.T("تحديث فلتر كلمات البحث"):I18n.T("فلتر كلمات البحث"),I18n.T("يحجب ٣٢١ عبارة في روابط بحث Google وBing. فحص الصور متاح داخل سِتر فقط."),s.Browsers.OlderWords?I18n.T("تحديث فلتر الكلمات"):I18n.T("تثبيت فلتر الكلمات"));
+            offer(PcOption.Words,s.Browsers.OlderWords?I18n.T("تحديث فلتر كلمات البحث"):I18n.T("فلتر كلمات البحث"),I18n.T("يحجب سِتر مسارات وعبارات بحث محدّدة عبر المواقع. قد يظهر محتوى يُحمّل لاحقًا. فحص الصور داخل سِتر فقط."),s.Browsers.OlderWords?I18n.T("تحديث فلتر الكلمات"):I18n.T("تثبيت فلتر الكلمات"));
             offer(PcOption.Safe,I18n.T("البحث الآمن عبر DNS ويندوز"),I18n.T("يشغّل البحث الآمن في Brave وChrome وEdge ويستخدم إعدادات DNS في ويندوز."),I18n.T("تثبيت البحث الآمن"));
             offer(PcOption.YouTube,I18n.T("تقييد يوتيوب  •  اختياري"),I18n.T("يفرض الوضع المعتدل في المتصفّحات حتى عند استثناء يوتيوب من DNS."),I18n.T("تثبيت تقييد يوتيوب"));
             if(choices.Count>0) {

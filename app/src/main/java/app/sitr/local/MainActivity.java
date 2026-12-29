@@ -653,8 +653,8 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
             if(available) {
                 ui.text(body,filterState(live),16,live==SearchPolicy.Status.CURRENT?GREEN:INK,true,10);
                 String note=switch(live) {
-                    case OFF -> I18n.t("تمنع القواعد عبارات محدّدة في روابط بحث Google وBing. قد تظهر نتائج تتغيّر داخل الصفحة. لا يفحص سِتر الصور نفسها.");
-                    case UPDATE -> I18n.t("حدّث القواعد برمزك ليشمل الحجب البحث عن hot وحدها. تبقى عبارات مثل hot weather متاحة.");
+                    case OFF -> I18n.t("تحجب القواعد روابط تطابق مسارات أو عبارات بحث محدّدة عبر المواقع. قد يعرض المتصفّح محتوى يُحمّل لاحقًا. تُفحص الصور داخل سِتر فقط.");
+                    case UPDATE -> I18n.t("حدّث القواعد برمزك لتوسيع حجب الروابط وعبارات البحث عبر المواقع.");
                     case MISSING -> I18n.t("لم نجد القواعد التي سجّلها سِتر. أعد تطبيقها برمزك.");
                     case CONFLICT -> I18n.t("لن يغيّر سِتر قائمة الحجب الموجودة. راجع سياسات المتصفّح.");
                     case UNKNOWN -> I18n.t("أعد فتح الشاشة للمحاولة من جديد.");

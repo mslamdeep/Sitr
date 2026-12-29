@@ -53,10 +53,10 @@ namespace Sitr.Activation
     // Versions that first carry this set of site and image rules. A different
     // executable digest alone cannot establish that an installed filter is older.
     internal static class FilterRelease {
-        internal const int PhoneCode=25;
-        internal const string PhoneVersion="0.8.2";
-        internal const string Revision="2026.12.29";
-        internal static readonly Version FirstResolver=new Version(1,17,0,0);
+        internal const int PhoneCode=26;
+        internal const string PhoneVersion="0.8.3";
+        internal const string Revision="2026.12.29.2";
+        internal static readonly Version FirstResolver=new Version(1,18,0,0);
     }
 
     internal sealed class PcStatus {

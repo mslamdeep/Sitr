@@ -209,7 +209,7 @@ namespace Sitr.Activation
             Check(older.Count==4000 && (string)older.Key(Chrome+ListKey)["2"]=="bing.com/search?q=porn",
                   "restore old rules after interruption");
             upgrade.Change(PcOption.Words);
-            Check(!PcPolicies.Read(older).OlderWords && (string)older.Key(Chrome+ListKey)["4"]=="google.com?q=porno",
+            Check(!PcPolicies.Read(older).OlderWords && older.Key(Chrome+ListKey).Values.Contains("*?q=porno"),
                   "upgrade owned rules to cover image navigation");
             int writes = older.Writes;
             upgrade.Change(PcOption.Words);
@@ -485,6 +485,21 @@ namespace Sitr.Activation
         private static void FilterNotices()
         {
             const string legacy = "0B23BFD41C592FC3A6C6B0FBC28EA7492B725AECBFB891CFBA1E39AFB9376177";
+            const string v117 = "25AFE955F8239F3EAEEC26E3A545557128528F681095F1A841A9761040854155";
+            string current;
+            using(var stream=typeof(PcService).Assembly.GetManifestResourceStream("Sitr.dns"))
+            using(var sha=System.Security.Cryptography.SHA256.Create())
+                current=BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","");
+            foreach(var digest in new[]{legacy,v117}) {
+                Check(PcService.IsPreviousRelease(digest) && PcService.IsReleasePair(digest,current) &&
+                    PcService.IsReleasePair(current,digest), "upgrade and recovery support each published resolver");
+                Check(PcService.InstalledState(true,digest,current,null,null,null)==PcEngine.RunningOlder &&
+                    PcService.InstalledState(false,digest,current,null,null,null)==PcEngine.StoppedOlder,
+                    "pinned resolver with missing metadata");
+            }
+            Check(!PcService.IsReleasePair(legacy,v117) && !PcService.IsReleasePair(v117,legacy) &&
+                !PcService.IsReleasePair(current,current) && !PcService.IsReleasePair("other",current) &&
+                !PcService.IsReleasePair(current,"other"), "no unpinned or cross-release replacements");
             var state = new PcStatus { Browsers=PcPolicies.Read(new Memory()) };
             Check(!state.FilterUpdate && state.UpdateMessage()=="", "no update on a fresh computer");
             state.Engine=PcService.InstalledState(true,legacy,"new",null,null,null);
@@ -492,22 +507,26 @@ namespace Sitr.Activation
                 "the deployed service predates version information");
             state.Engine=PcService.InstalledState(false,"old","new","Sitr","SitrFamilyDNS.exe","1.16.1.0");
             Check(state.SiteUpdate && state.Engine==PcEngine.StoppedOlder, "stopped older resolver");
-            foreach(string version in new[] { "1.17.0.0", "1.19.0.0", "bad version", null }) {
+            state.Engine=PcService.InstalledState(true,"other","new","Sitr","SitrFamilyDNS.exe","1.17.0.0");
+            Check(state.SiteUpdate && !PcService.IsPreviousRelease("other"),
+                "old version metadata can signal an update but does not authorize replacing a different binary");
+            foreach(string version in new[] { "1.18.0.0", "1.19.0.0", "bad version", null }) {
                 state.Engine=PcService.InstalledState(true,"other","new","Sitr","SitrFamilyDNS.exe",version);
                 Check(!state.FilterUpdate && state.Engine==PcEngine.RunningDifferent,
                     "a different build alone does not prove an update exists");
             }
-            state.Engine=PcService.InstalledState(true,"new","new","Sitr","SitrFamilyDNS.exe","1.17.0.0");
+            state.Engine=PcService.InstalledState(true,"new","new","Sitr","SitrFamilyDNS.exe","1.18.0.0");
             Check(!state.FilterUpdate && state.Engine==PcEngine.Running, "current resolver");
             state.Engine=PcEngine.Foreign;
             Check(!state.FilterUpdate,"no offer for unknown service");
         }
 
-        private static void UpdateRecentRules(bool hasHotRules)
+        private static void UpdateRecentRules(int generation)
         {
             var values=new Memory();
             foreach(var rule in PcBrowser.Rules().Where(r=>r.Path.EndsWith(ListKey,StringComparison.Ordinal))) {
-                object previous=hasHotRules && Int32.Parse(rule.Name)>=991 ? rule.Value : rule.PreviousDirect??rule.Value;
+                object previous=generation==17 || (generation==16 && Int32.Parse(rule.Name)>=991)
+                    ? rule.PreviousPhoto : rule.PreviousDirect??rule.PreviousPhoto;
                 values.Key(rule.Path)[rule.Name]=previous;
                 values.Key(PcPolicies.Journal)[rule.Browser+".Url."+rule.Name]=previous;
             }
@@ -521,7 +540,8 @@ namespace Sitr.Activation
                 status.UpdateMessage().Contains("Brave") && status.UpdateMessage().Contains("Chrome") &&
                 status.UpdateMessage().Contains("Edge"),"detect rules with the same count on the picker");
             Check(state.OlderBrowsers.SetEquals(new[]{"Chrome","Edge","Brave"}) && state.Conflicts==PcOption.None &&
-                state.Additions.Count(r=>r.PreviousDirect!=null)==(hasHotRules?36:63),"only outdated image rules");
+                state.Additions.Count(r=>PcPolicies.Group(r)==PcOption.Words)==3*999,
+                "migrate owned URL lists and retain the unchanged control URL");
             var before=values.Read(PcPolicies.Journal);
             values.FailAt=11;
             Reject(()=>PcPolicies.Apply(values,PcOption.Words),"interrupted image rule upgrade");
@@ -538,7 +558,8 @@ namespace Sitr.Activation
                 "image rule update complete");
             foreach(string browser in new[]{Chrome,Edge,Brave}) {
                 var current=values.Key(browser+ListKey);
-                Check(current.Values.Contains("google.com?q=hot+girl") && (string)current["991"]=="google.com?q=hot" &&
+                Check(current.Values.Contains("*?q=hot+girl") && current.Values.Contains("*?q=hot") &&
+                    current.Values.Contains("*/photos/sexy") &&
                     (string)current["1000"]=="google.com?q="+PcBrowser.TestTerm,"retain neutral check");
             }
         }
@@ -547,8 +568,9 @@ namespace Sitr.Activation
         {
             Flags();
             FilterNotices();
-            UpdateRecentRules(false);
-            UpdateRecentRules(true);
+            UpdateRecentRules(15);
+            UpdateRecentRules(16);
+            UpdateRecentRules(17);
             BrowserPolicies();
             AddBraveToExistingInstall();
             ExistingLists();

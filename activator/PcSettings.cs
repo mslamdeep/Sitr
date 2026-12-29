@@ -99,7 +99,8 @@ namespace Sitr.Activation
                         continue;
                     }
                     bool previous=words && !otherList && claimed && claim is string &&
-                        (Object.Equals(claim,r.Previous) || Object.Equals(claim,r.PreviousDirect)) &&
+                        (Object.Equals(claim,r.Previous) || Object.Equals(claim,r.PreviousDirect) ||
+                         Object.Equals(claim,r.PreviousPhoto)) &&
                         (!exists || Object.Equals(actual,claim));
                     if(previous) {
                         result.OlderBrowsers.Add(r.Browser);

@@ -85,6 +85,10 @@ public class ImageResultsTest {
         for (String result : new String[]{
                 record(THUMB, weak + "," + mixed), record(THUMB, mixed + "," + weak),
                 record(THUMB, weak + ",\"source\":\"istockphoto.com\""),
+                record(THUMB, "\"t\":\"flower\",\"purl\":\"https://www.magnific.com/search?query=bikini\""),
+                record(THUMB, "\"t\":\"flower\",\"murl\":\"https://gallery.example/search?query=nude+portrait\""),
+                record(THUMB, "\"t\":\"تصوير عاري\",\"source\":\"gallery.example\""),
+                record(THUMB, "\"t\":\"Naked woman in the garden\",\"source\":\"gallery.example\""),
                 record(THUMB, "\"t\":\"flower\",\"murl\":\"https://pexels.com/images/%256cingerie/collection\""),
                 record(THUMB, "\"t\":\"flower\",\"purl\":\"https://cdn.microbikini.co/photo\""),
                 flower.replace("link</a>", "<img alt='lace underwear collection'></a>"),
@@ -93,6 +97,7 @@ public class ImageResultsTest {
             assertEquals(Collections.singletonList(THUMB), ImageResults.parse(result + flower, hosts));
         }
         for (String result : new String[]{flower, record(THUMB, "\"t\":\"underwear size guide\"," + mixed),
+                record(THUMB, "\"t\":\"The naked eye\",\"purl\":\"https://magnific.com/?query=flowers&ref=bikini\""),
                 record(THUMB, weak + "," + mixed.replace("unsplash.com", "unsplash.com.example.org"))})
             assertEquals(result, Collections.singletonList(THUMB), ImageResults.parse(result, hosts));
     }

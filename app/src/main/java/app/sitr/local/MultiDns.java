@@ -11,6 +11,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.*;
+import java.util.regex.Pattern;
 
 /**
  * Secondary providers receive a minimal domain-only A question (also for AAAA
@@ -174,11 +175,29 @@ final class MultiDns implements Closeable {
         return labels<2 || p+5>raw.length || raw[p+3]!=0 || raw[p+4]!=1 ? -1 : p;
     }
 
+    // Keep the DNS token rules in sync with the Windows resolver. Never match
+    // incidental substrings, or "sex", "hot" and similar words on their own.
+    private static final Pattern EXPLICIT_NAME=Pattern.compile("(^|[.])(nude|naked|sexy)[.]|(^|[.-])(" +
+            "p[.-]?o[.-]?r[.-]?n(o|ography|hub|tube|stars?|videos?|pics|hd)?|free-?porn|nudity|nudes|" +
+            "(nude|naked|erotic|xxx|sex|sexy|sexy-?hot|hot)-?(girls?|women|models?|photos?|pics|videos?|images?|gallery)|" +
+            "xn--(wgbp6c|kgbecv9l|mgbacv9l|kgbecft8o|mgbacft8o|ngbs7dgc?|mgbaj0a2b0g|mgbew5a|ygba1c|9dba6aov|m1abbbg)" +
+            ")([.-]|$)");
+    private static final Pattern SUPPORT_NAME=Pattern.compile(
+            "(^|[.])(anti-?porn|quit-?porn|no-?porn|porn-?(addiction|help|recovery|therapy|treatment|free|blocker))[.][a-z]{2,}$");
+    private static final Pattern LOCAL_NAME=Pattern.compile(
+            "[.](local|localhost|arpa|lan|internal|home|corp|private|test|invalid|onion)$");
+
+    private static boolean skipKeywords(String host) {
+        // Do not make the live Cloudflare category check pass by blocking it locally.
+        return host.equals("nudity.testcategory.com") || host.endsWith(".edu") || host.endsWith(".gov")
+                || host.endsWith(".ac.uk") || host.endsWith(".nhs.uk") || SUPPORT_NAME.matcher(host).find();
+    }
+
     // All IN types, even those that never trigger supplemental DNS checks.
     static byte[] localDenial(byte[] raw, SuggestiveHosts sites) {
         int p=domainEnd(raw);
         if(p<0)return null;
-        String domain=host(raw);
+        String domain=host(raw).toLowerCase(Locale.ROOT);
         // DNS service labels such as _https._tcp are not part of the web hostname.
         int service=domain.lastIndexOf('_');
         if(service>=0) {
@@ -186,7 +205,9 @@ final class MultiDns implements Closeable {
             if(dot<0)return null;
             domain=domain.substring(dot+1);
         }
-        return sites.blocksDomain(domain) ? denied(raw,p+5) : null;
+        if(sites.blocksDomain(domain))return denied(raw,p+5);
+        if(domain.indexOf('.')<0 || LOCAL_NAME.matcher(domain).find() || skipKeywords(domain))return null;
+        return EXPLICIT_NAME.matcher(domain).find() ? denied(raw,p+5) : null;
     }
 
     // Send neither the original ID nor EDNS client information to the additional providers.
@@ -247,9 +268,9 @@ final class MultiDns implements Closeable {
         byte[] q=domainQuestion(raw);
         if(q==null)return primary.resolve(raw);
         String domain=host(q);
-        if(domain.endsWith(".local") || domain.endsWith(".arpa") || domain.endsWith(".lan")
-                || domain.endsWith(".internal") || domain.endsWith(".localhost"))return primary.resolve(raw);
-        if(SearchTerms.blocked(IDN.toUnicode(domain).toLowerCase(Locale.ROOT)))
+        if(LOCAL_NAME.matcher(domain).find())return primary.resolve(raw);
+        if(!skipKeywords(domain) && (EXPLICIT_NAME.matcher(domain).find() ||
+                SearchTerms.blocked(IDN.toUnicode(domain).toLowerCase(Locale.ROOT))))
             return denied(raw,q.length);
         String key=digest(q);
         long deadline=now()+BUDGET_MS;

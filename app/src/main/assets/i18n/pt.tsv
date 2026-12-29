@@ -496,7 +496,7 @@
 496	Os nomes de domínio podem chegar sem criptografia.
 497	Atualizar filtro de termos de pesquisa
 498	Filtro de termos de pesquisa
-499	Bloqueia 321 termos em links de pesquisa do Google e do Bing. A análise de imagens só está disponível no Sitr.
+499	Bloqueia caminhos de URL e buscas específicas em vários sites. Conteúdo carregado depois ainda pode aparecer. Análise de imagens só no Sitr.
 500	Atualizar filtro de palavras
 501	Instalar filtro de palavras
 502	Pesquisa segura pelo DNS do Windows
@@ -939,8 +939,8 @@
 939	•  Não instalado ou desativado
 940	Regras salvas, navegador indisponível
 941	As regras não cobrem o app do Google, o Samsung Internet nem outros navegadores. Para verificar a consulta no celular, selecione “Pesquisar com o Sitr”.
-942	As regras bloqueiam termos específicos em links de pesquisa do Google e do Bing. Resultados que mudam dentro da página podem aparecer. O Sitr não analisa as imagens em si.
-943	Atualize as regras com seu código para bloquear pesquisas apenas pela palavra hot. Consultas como hot weather continuarão permitidas.
+942	As regras bloqueiam determinados caminhos de URL e termos de busca em vários sites. O navegador pode mostrar conteúdo carregado depois. As imagens só são analisadas dentro do Sitr.
+943	Atualize as regras com seu código para bloquear mais links e termos de busca em vários sites.
 944	Não encontramos as regras registradas pelo Sitr. Aplique-as novamente com seu código.
 945	O Sitr não alterará a lista de bloqueio atual. Confira as políticas do navegador.
 946	Reabra a tela para tentar novamente.

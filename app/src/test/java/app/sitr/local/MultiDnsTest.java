@@ -61,7 +61,11 @@ public class MultiDnsTest {
             try (FilterResolver filter = new FilterResolver(endpoint -> {
                 throw new AssertionError("Local denial opened a primary session");
             }, FamilyTransport.DOT, extra)) {
-                for (String host : new String[]{"microbikini.co", "x.CDN.MicroBikini.CO", "_https._tcp.microbikini.co"}) {
+                for (String host : new String[]{"microbikini.co", "x.CDN.MicroBikini.CO", "_https._tcp.microbikini.co",
+                        "NUDITY.example", "cdn.my-Nude-Pics.example", "_https._tcp.nakedphotos.example",
+                        "NUDE.example", "media.naked.example", "photos.Sexy.example",
+                        "sexy-hot-girls.example", "new.porn-tube.example", "p.o.r.n.example",
+                        "pornvideos.example", "www."+IDN.toASCII("إباحي")+".example", IDN.toASCII("عري")+".example"}) {
                     for (int type : new int[]{1, 28, 64, 65, 255, 16}) {
                         byte[] plain = question(host, type);
                         plain[3] = 16;
@@ -78,7 +82,11 @@ public class MultiDnsTest {
             }
         }
         for (String host : new String[]{"unsplash.com", "images.unsplash.com",
-                "notmicrobikini.co", "microbikini.co.example.org"}) {
+                "notmicrobikini.co", "microbikini.co.example.org", "www.magnific.com", "hot.example",
+                "sex.example", "essex.example", "compornament.example", "nude-lipstick.example",
+                "the-naked-eye.example", "sexy-brand.example", "www.porn-recovery.org", "anti-porn.example", "porn.school.edu",
+                "nudity.nhs.uk", "nudity.testcategory.com", "nudity.lan", "nudes.local", "porn.internal",
+                "porn.test", "porn.invalid", "_porn._tcp.example.org"}) {
             assertNull(host, MultiDns.localDenial(question(host, 1), sites));
         }
     }
@@ -263,7 +271,7 @@ public class MultiDnsTest {
             return address(q, 0);
         })) {
             for (String name : new String[]{"printer", "printer.LOCAL", "host.lan", "host.localhost",
-                    "router.internal", "10.in-addr.arpa", "a.home.arpa"}) {
+                    "router.internal", "10.in-addr.arpa", "a.home.arpa", "porn.test", "nudes.invalid"}) {
                 byte[] q = question(name, 1);
                 assertArrayEquals(address(q, NORMAL), dns.resolve(q, raw -> address(raw, NORMAL)));
             }
@@ -289,8 +297,11 @@ public class MultiDnsTest {
                 }));
             }
             assertEquals(0, calls.get());
-            byte[] innocent = question("compornament.example", 1);
-            assertArrayEquals(address(innocent, NORMAL), dns.resolve(innocent, raw -> address(raw, NORMAL)));
+            for (String name : new String[]{"compornament.example", "www.porn-recovery.org", "porn.school.edu",
+                    "nudity.testcategory.com", "anti-porn.example", "nude-lipstick.example"}) {
+                byte[] innocent = question(name, 1);
+                assertArrayEquals(name,address(innocent, NORMAL), dns.resolve(innocent, raw -> address(raw, NORMAL)));
+            }
         }
     }
 

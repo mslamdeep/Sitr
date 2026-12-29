@@ -17,6 +17,7 @@ namespace Sitr.Activation
         internal object Value;
         internal string Previous;
         internal string PreviousDirect;
+        internal string PreviousPhoto;
     }
 
     // Desired HKLM policy values only. Reading, applying and restoring them belongs to the caller.
@@ -25,11 +26,34 @@ namespace Sitr.Activation
         private const int Limit = 1000;
         internal const string TestTerm="sitr-word-check-731";
         internal const string TestUrl="https://www.google.com/search?udm=2&q="+TestTerm;
-        // No path restriction. The same q parameter is used on /search, /images,
-        // /imgres and /images/search. Match only these hosts and their subdomains.
+        // Keep the historical layouts solely for matching policies owned by Sitr.
         private static readonly string[] Prefixes = {
             "google.com?q=", "bing.com?q=", "google.co.il?q="
         };
+
+        private static readonly Lazy<List<string>> Published = new Lazy<List<string>>(ReadBrowserRules);
+        private static List<string> ReadBrowserRules()
+        {
+            var rules=new List<string>(Limit);
+            var seen=new HashSet<string>(StringComparer.Ordinal);
+            var filter=new Regex(@"\A\*(?:\?[a-z]+=[a-zA-Z0-9%+_.-]+|/[a-zA-Z0-9%_.-]+(?:/[a-zA-Z0-9%_.-]+)*/?)\z");
+            using(var source=typeof(PcBrowser).Assembly.GetManifestResourceStream("Sitr.apk"))
+            using(var zip=new ZipArchive(source,ZipArchiveMode.Read)) {
+                var entry=zip.GetEntry("assets/vision/browser.rules");
+                if(entry==null || entry.Length>512*1024)throw new InvalidDataException();
+                using(var reader=new StreamReader(entry.Open(),Encoding.ASCII)) {
+                    string line;
+                    while((line=reader.ReadLine())!=null) {
+                        if(!seen.Add(line) || rules.Count>=Limit ||
+                           (rules.Count==Limit-1 ? line!="google.com?q="+TestTerm : !filter.IsMatch(line)))
+                            throw new InvalidDataException();
+                        rules.Add(line);
+                    }
+                }
+            }
+            if(rules.Count!=Limit)throw new InvalidDataException();
+            return rules;
+        }
 
         internal static List<PcRule> Rules()
         {
@@ -38,8 +62,7 @@ namespace Sitr.Activation
             // Keep one neutral search for a user-initiated, end-to-end browser check.
             urls[Limit-1]="google.com?q="+TestTerm;
             var direct=new List<string>(urls);
-            // Keep the historical slot values above for conditional upgrades.
-            // The first 960 entries and the last ten remain stable.
+            // Recreate the exact browser lists used by Windows releases up to 1.17.
             int slot=Limit-1-3*Prefixes.Length;
             foreach(string token in new[]{"hot","Hot","HOT"})
                 foreach(string prefix in Prefixes)urls[slot++]=prefix+token;
@@ -72,10 +95,12 @@ namespace Sitr.Activation
             rules.Add(new PcRule { Browser=browser, Path=path, Name="ForceYouTubeRestrict", Value=1 });
             rules.Add(new PcRule { Browser=browser, Path=path, Name="DnsOverHttpsMode", Value="off" });
             string blockPath = path + @"\URLBlocklist";
+            var published=Published.Value;
             for (int i = 0; i < urls.Count; i++)
                 rules.Add(new PcRule { Browser=browser, Path=blockPath,
-                    Name=(i + 1).ToString(CultureInfo.InvariantCulture), Value=urls[i],
+                    Name=(i + 1).ToString(CultureInfo.InvariantCulture), Value=published[i],
                     Previous=previous == null ? null : previous[i],
+                    PreviousPhoto=urls[i],
                     PreviousDirect=direct[i]==urls[i]?null:direct[i] });
         }
 
@@ -112,7 +137,7 @@ namespace Sitr.Activation
                 input=input.Trim();
                 string path;
                 SourceKind source = ClassifySource(input, out path);
-                if(source == SourceKind.Block || (source == SourceKind.Context && PhotoCue(path)))return true;
+                if(source == SourceKind.Block || (source == SourceKind.Context && PhotoSourceCue(path)))return true;
                 // A pasted query may already be encoded. Decode only for matching.
                 // The destination always receives the user's text as one literal q value.
                 for (int depth = 0; depth <= 2; depth++)
@@ -120,15 +145,10 @@ namespace Sitr.Activation
                     var url=SearchAddress.Match(input);
                     if (url.Success)
                     {
-                        bool found=false;
-                        foreach (string entry in url.Groups[1].Value.Split('&'))
-                        {
-                            int i=entry.IndexOf('=');
-                            if(i<1 || !String.Equals(Decode(entry.Substring(0,i)),"q",StringComparison.OrdinalIgnoreCase))continue;
-                            found=true;
-                            if(Matches(Decode(Decode(entry.Substring(i+1)))))return true;
-                        }
-                        if(found)return false;
+                        string decodedPath=Decode(Decode(url.Groups[2].Value));
+                        var media=MediaPath.Match(decodedPath);
+                        return Matches(url.Groups[1].Value) || Matches(decodedPath) ||
+                            (media.Success && Matches(media.Groups[1].Value)) || SearchFields(url.Groups[3].Value,false);
                     }
                     if (depth == 2 || !input.Contains("%")) break;
                     string decoded = Decode(input);
@@ -213,7 +233,7 @@ namespace Sitr.Activation
                 else return SourceKind.Other;
             }
             if(!Uri.TryCreate(text,UriKind.Absolute,out source) || source.HostNameType!=UriHostNameType.Dns)return SourceKind.Other;
-            path = source.AbsolutePath;
+            path = source.PathAndQuery;
             string host=source.IdnHost.TrimEnd('.');
             SourceKind kind = SourceKind.Other;
             int start=0;
@@ -237,10 +257,31 @@ namespace Sitr.Activation
             catch (UriFormatException) { return true; }
         }
 
-        private static readonly System.Text.RegularExpressions.Regex SearchAddress =
-            new System.Text.RegularExpressions.Regex(
-                @"\A(?:https?://)?(?:(?:www|images|m)\.)?(?:google\.(?:(?:co|com)\.)?[a-z]{2,3}|bing\.com)(?:/[^?#\s]*)?[?#]([^#]*)",
-                System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
+        private const RegexOptions AddressOptions=RegexOptions.IgnoreCase | RegexOptions.CultureInvariant;
+        private static readonly Regex SearchAddress = new Regex(
+            @"\A(?:(?:https?:)?//)?((?:[a-z0-9_-]+\.){1,126}[a-z0-9_-]+(?::\d+)?)(/[^?#\s]*)?(?:[?#]([^#]*))?(?:#.*)?\z",
+            AddressOptions);
+        private static readonly Regex SearchField = new Regex(
+            @"\A(?:q|query|search|search_query|keywords?|term|tags?|text)\z",AddressOptions);
+        private static readonly Regex MediaPath = new Regex(
+            @"(?:^|/)(?:photos?|images?|gallery|search|tags?)/([^/]+)/?\z",AddressOptions);
+        // Decode each search value separately, never a tracking parameter or the whole query string.
+        private static bool SearchFields(string query,bool contextual)
+        {
+            foreach (string entry in query.Split('&'))
+            {
+                int i=entry.IndexOf('=');
+                if(i<1 || !SearchField.IsMatch(Decode(entry.Substring(0,i))))continue;
+                string value=entry.Substring(i+1);
+                if(contextual ? PhotoCue(value) : Matches(Decode(Decode(value))))return true;
+            }
+            return false;
+        }
+        internal static bool PhotoSourceCue(string path)
+        {
+            int i=path.IndexOf('?');
+            return i<0 ? PhotoCue(path) : PhotoCue(path.Substring(0,i)) || SearchFields(path.Substring(i+1),true);
+        }
         private static string Decode(string text) { return Uri.UnescapeDataString(text.Replace('+',' ')); }
         private static readonly System.Text.RegularExpressions.Regex Markup =
             new System.Text.RegularExpressions.Regex(@"&(?:amp|#0*38|#x0*26);",

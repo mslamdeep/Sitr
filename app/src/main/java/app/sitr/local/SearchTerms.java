@@ -99,6 +99,12 @@ final class SearchTerms {
     // The in-app matcher sees the full caption, also when it is only one part
     // of a longer title. Browser URL filters have separate, exact query limits.
     private static final String[] PHOTO_PHRASES = {
+            "nude woman", "nude man", "nude men", "nude model", "nude portrait", "nude portraits",
+            "nude photography", "nude photoshoot", "nude gallery", "full frontal nudity",
+            "naked woman", "naked man", "naked model", "naked models", "naked pictures",
+            "naked images", "naked gallery", "topless woman", "topless women", "topless photos",
+            "امرأة عارية", "فتاة عارية", "رجل عار", "عارضات عاريات", "عارضة عارية",
+            "تصوير عاري", "تصوير عراة", "جلسات تصوير عارية", "معرض صور عارية", "صور تعري",
             "hot images", "hot pictures", "hot photos", "hot model pictures", "hot model images",
             "hot model photos", "hot model pics", "hot models gallery", "hot models pictures",
             "hot girl", "hot woman", "hot ladies", "hot females", "hot bikini", "hot swimwear",
@@ -139,6 +145,12 @@ final class SearchTerms {
             "fotos en lencería", "modelos en lencería", "fotos sensuais", "mulheres de lingerie",
             "photos en lingerie", "femmes en lingerie", "dessous fotoshooting", "iç çamaşırlı kadınlar"
     };
+
+    static List<String> photoQueries() {
+        List<String> terms = new java.util.ArrayList<>(Arrays.asList(PHOTO_PHRASES));
+        Collections.addAll(terms, PHOTO_EXACT);
+        return terms;
+    }
 
     // These weaker signals only apply to an individual image from a mixed source.
     private static final String[] PHOTO_CONTEXT = {
@@ -187,8 +199,12 @@ final class SearchTerms {
     // The search field accepts 400 characters. Leave room for URL-encoded pasted text.
     private static final int MAX_INPUT = 4096;
     private static final Pattern SEARCH_URL = Pattern.compile(
-            "^(?:https?://)?(?:(?:www|images|m)\\.)?(?:google\\.(?:(?:co|com)\\.)?[a-z]{2,3}|bing\\.com)"
-                    + "(?:/[^?#\\s]*)?[?#]([^#]*)", Pattern.CASE_INSENSITIVE);
+            "^(?:(?:https?:)?//)?((?:[a-z0-9_-]+\\.){1,126}[a-z0-9_-]+(?::\\d+)?)(/[^?#\\s]*)?"
+                    + "(?:[?#]([^#]*))?(?:#.*)?$", Pattern.CASE_INSENSITIVE);
+    private static final Pattern SEARCH_FIELD = Pattern.compile(
+            "q|query|search|search_query|keywords?|term|tags?|text", Pattern.CASE_INSENSITIVE);
+    private static final Pattern MEDIA_PATH = Pattern.compile(
+            "(?:^|/)(?:photos?|images?|gallery|search|tags?)/([^/]+)/?$", Pattern.CASE_INSENSITIVE);
     private static final Pattern LITERAL_PERCENT = Pattern.compile("%(?![0-9a-fA-F]{2})");
     private static final Pattern HTML_AMP = Pattern.compile("&(?:amp|#0*38|#x0*26);", Pattern.CASE_INSENSITIVE);
 
@@ -199,19 +215,30 @@ final class SearchTerms {
         for (int pass = 0; ; pass++) {
             Matcher url = SEARCH_URL.matcher(text);
             if (url.find()) {
-                // Split before decoding: an encoded ampersand is part of the search text.
-                boolean found = false;
-                for (String field : url.group(1).split("&")) {
-                    int equals = field.indexOf('=');
-                    if (equals < 1 || !"q".equalsIgnoreCase(decode(field.substring(0, equals)))) continue;
-                    found = true;
-                    if (matches(decode(decode(field.substring(equals + 1))))) return true;
-                }
-                if (found) return false;
+                String path = url.group(2) == null ? "" : decode(decode(url.group(2)));
+                Matcher media = MEDIA_PATH.matcher(path);
+                return matches(url.group(1)) || matches(path) || (media.find() && matches(media.group(1)))
+                        || searchFields(url.group(3), false);
             }
             if (pass == 2 || text.indexOf('%') < 0) return matches(text);
             text = decode(text);
         }
+    }
+
+    // Split before decoding. Check each actual search value independently of tracking parameters.
+    private static boolean searchFields(String query, boolean contextual) {
+        if (query == null) return false;
+        for (String field : query.split("&")) {
+            int equals = field.indexOf('=');
+            if (equals < 1 || !SEARCH_FIELD.matcher(decode(field.substring(0, equals))).matches()) continue;
+            String value = field.substring(equals + 1);
+            if (contextual ? photoCue(value) : matches(decode(decode(value)))) return true;
+        }
+        return false;
+    }
+
+    static boolean photoSourceCue(String path, String query) {
+        return photoCue(path) || searchFields(query, true);
     }
 
     static boolean photoCue(String value) {

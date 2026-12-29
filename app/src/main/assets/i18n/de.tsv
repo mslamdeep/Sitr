@@ -496,7 +496,7 @@
 496	Domainnamen können unverschlüsselt übertragen werden.
 497	Suchwortfilter aktualisieren
 498	Suchwortfilter
-499	Blockiert 321 Ausdrücke in Suchlinks von Google und Bing. Bildprüfung nur in Sitr verfügbar.
+499	Blockiert bestimmte URL-Pfade und Suchbegriffe auf verschiedenen Websites. Nachgeladene Inhalte können sichtbar bleiben. Bildprüfung nur in Sitr.
 500	Wortfilter aktualisieren
 501	Wortfilter installieren
 502	SafeSearch über Windows-DNS
@@ -939,8 +939,8 @@
 939	•  Nicht installiert oder deaktiviert
 940	Regeln gespeichert, Browser nicht verfügbar
 941	Die Regeln gelten weder für die Google-App noch für Samsung Internet oder andere Browser. Wählen Sie „Mit Sitr suchen“, um Anfragen auf dem Telefon zu prüfen.
-942	Die Regeln sperren bestimmte Ausdrücke in Suchlinks von Google und Bing. Innerhalb der Seite geänderte Ergebnisse können erscheinen. Sitr prüft die Bilder selbst nicht.
-943	Aktualisieren Sie die Regeln mit Ihrem Code, um auch die Suche nach „hot“ allein zu sperren. Ausdrücke wie „hot weather“ bleiben erlaubt.
+942	Die Regeln sperren bestimmte URL-Pfade und Suchbegriffe auf verschiedenen Websites. Der Browser kann nachgeladene Inhalte anzeigen. Bilder werden nur in Sitr geprüft.
+943	Aktualisieren Sie die Regeln mit Ihrem Code, um auf verschiedenen Websites weitere Links und Suchbegriffe zu sperren.
 944	Die von Sitr gespeicherten Regeln wurden nicht gefunden. Wenden Sie sie mit Ihrem Code erneut an.
 945	Sitr ändert die bestehende Sperrliste nicht. Prüfen Sie die Browserrichtlinien.
 946	Öffnen Sie diese Ansicht erneut, um es noch einmal zu versuchen.

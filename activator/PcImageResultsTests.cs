@@ -106,6 +106,10 @@ namespace Sitr.Activation
             foreach (string result in new[] {
                 Record(Thumb, weak + "," + mixed), Record(Thumb, mixed + "," + weak),
                 Record(Thumb, weak + ",\"source\":\"istockphoto.com\""),
+                Record(Thumb, "\"t\":\"flower\",\"purl\":\"https://www.magnific.com/search?query=bikini\""),
+                Record(Thumb, "\"t\":\"flower\",\"murl\":\"https://gallery.example/search?query=nude+portrait\""),
+                Record(Thumb, "\"t\":\"تصوير عاري\",\"source\":\"gallery.example\""),
+                Record(Thumb, "\"t\":\"Naked woman in the garden\",\"source\":\"gallery.example\""),
                 Record(Thumb, "\"t\":\"flower\",\"murl\":\"https://pexels.com/images/%256cingerie/collection\""),
                 Record(Thumb, "\"t\":\"flower\",\"purl\":\"https://cdn.microbikini.co/photo\""),
                 flower.Replace("link</a>", "<img alt='lace underwear collection'></a>"),
@@ -115,6 +119,26 @@ namespace Sitr.Activation
                 OnlyFlower(result + flower);
             }
             OnlyFlower(flower);
+            OnlyFlower(Record(Thumb, "\"t\":\"The naked eye\",\"purl\":\"https://magnific.com/?query=flowers&ref=bikini\""));
+            foreach (string link in new[] {
+                "https://www.magnific.com/photos/sexy-hot-girls",
+                "https://www.magnific.com/search?query=bikini",
+                "//magnific.com/search?query=flowers&%71=%2562ikini",
+                "https://gallery.example/photos/nude",
+                "https://gallery.example/gallery/nude-portrait",
+                "https://gallery.example/search?search=naked+woman",
+                "https://gallery.example/search?TAG=%256Eude",
+                "https://gallery.example/search?q=hot" })
+                Check(PcBrowser.SearchUrl(link)==null, "sensitive photo link " + link);
+            foreach (string link in new[] {
+                "https://www.magnific.com/photos/flowers?source=bikini",
+                "https://www.magnific.com/search?query=underwear+size+guide",
+                "https://www.magnific.com/search?query=hot+coffee",
+                "https://www.magnific.com.example.org/search?query=bikini",
+                "https://gallery.example/photos/nude-lipstick",
+                "https://gallery.example/search?query=porn+addiction+help",
+                "https://gallery.example/search?query=flowers&utm_term=naked+woman" })
+                Check(PcBrowser.SearchUrl(link)!=null, "safe photo link " + link);
             OnlyFlower(Record(Thumb, "\"t\":\"underwear size guide\"," + mixed));
             OnlyFlower(Record(Thumb, weak + "," + mixed.Replace("unsplash.com", "unsplash.com.example.org")));
             Check(PcBrowser.RestrictedSource("https://cdn.MICROBIKINI.co./photo") &&

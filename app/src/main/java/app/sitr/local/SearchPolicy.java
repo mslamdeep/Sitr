@@ -10,12 +10,12 @@ import android.os.Looper;
 
 import org.json.JSONArray;
 
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
-import java.util.ArrayList;
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.EnumMap;
 import java.util.LinkedHashSet;
-import java.util.List;
 import java.util.Set;
 
 /** Each browser has its own opt-in, independent restrictions and release journal. */
@@ -29,7 +29,7 @@ final class SearchPolicy {
     }
     static final String CONTROL="sitr-word-check-731";
     private static final String FORMAT="rules_format";
-    private static final int FORMAT_CURRENT=4;
+    private static final int FORMAT_CURRENT=5;
     private static final String NEXT="pending_update";
     private static final String BLOCK = "URLBlocklist";
     private static final String SAFE = "ForceGoogleSafeSearch";
@@ -37,7 +37,6 @@ final class SearchPolicy {
     private static final String ADDED_SAFE = "added_safe_search";
     private static final String ACTIVE = "confirmed";
     private static final int LIMIT = 1000;
-    private static final String[] SEARCH = {"google.com?q=", "bing.com?q=", "google.co.il?q="};
 
     private SearchPolicy() {}
 
@@ -65,7 +64,7 @@ final class SearchPolicy {
         SharedPreferences state=journal(c,browser);
         return state.contains(RULES) && (!state.getBoolean(ACTIVE,false) ||
                 state.getInt(FORMAT,0)!=FORMAT_CURRENT || state.contains(NEXT) ||
-                !currentRules().equals(state.getString(RULES,null)));
+                !currentRules(c).equals(state.getString(RULES,null)));
     }
 
     static boolean available(Context c) {
@@ -79,69 +78,6 @@ final class SearchPolicy {
         } catch (PackageManager.NameNotFoundException | SecurityException absent) {
             return false;
         }
-    }
-
-    // Chrome compares query tokens literally, including case and percent escapes.
-    // Match the entire q value. A trailing * would also block unrelated longer words.
-    // See https://support.google.com/chrome/a/answer/9942583
-    private static String encode(String word) {
-        try {
-            return URLEncoder.encode(word, "UTF-8").replace("*", "%2A");
-        } catch (UnsupportedEncodingException impossible) {
-            throw new AssertionError(impossible);
-        }
-    }
-
-    static String patterns(List<String> phrases) {
-        return patterns(phrases, false);
-    }
-
-    private static String patterns(List<String> phrases, boolean includePhotoRules) {
-        Set<String> values = new LinkedHashSet<>();
-        for (String word : phrases) {
-            if (word == null || word.trim().isEmpty()) continue;
-            values.add(encode(word.trim()));
-        }
-        if (values.isEmpty() || values.size() > (LIMIT-1) / SEARCH.length)
-            throw new IllegalStateException(I18n.t("تعذّر إعداد قائمة البحث ضمن حدود المتصفّح."));
-        Set<String> rules = new LinkedHashSet<>();
-        for (String value : values) {
-            for (String search : SEARCH) rules.add(search + value);
-        }
-        // Local matching folds case. Chrome does not, so cover common variants
-        // of short direct queries before using spare slots for encoded spaces.
-        if(values.contains("porno"))rules.add(SEARCH[0]+CONTROL);
-        for (String variant : new String[]{"HOT","Hot","PORN","Porn","PORNO","Porno","SEX"}) {
-            if (!values.contains(variant.toLowerCase(java.util.Locale.ROOT))) continue;
-            for (String search : SEARCH) {
-                if (rules.size() == LIMIT) break;
-                rules.add(search + variant);
-            }
-        }
-        for (String variant : new String[]{"XXX","SEXY","Sexy"})
-            if (rules.size() < LIMIT && values.contains(variant.toLowerCase(java.util.Locale.ROOT)))
-                rules.add(SEARCH[0] + variant);
-        if (includePhotoRules) {
-            // Keep mixed-use sites available outside these photo searches.
-            for (String term : new String[]{"hot girl","Hot Girls","HOT GIRLS","hot girls photos",
-                    "lingerie photoshoot","women in lingerie","نساء بملابس داخلية","جلسات تصوير مثيرة","بنات بلباس داخلي"})
-                rules.add(SEARCH[0] + encode(term));
-            rules.add(SEARCH[0] + "hot%20girls");
-            rules.add("unsplash.com/s/photos/hot-girl");
-            rules.add("pexels.com/search/hot%20girl");
-            if (rules.size() > LIMIT)
-                throw new IllegalStateException(I18n.t("تعذّر إعداد قائمة البحث ضمن حدود المتصفّح."));
-        }
-        for (String value : values) {
-            if (rules.size() == LIMIT) break;
-            if (!value.contains("+")) continue;
-            for (String search : SEARCH) {
-                if (rules.size() == LIMIT) break;
-                rules.add(search + value.replace("+", "%20"));
-            }
-        }
-        // Publish in the JSON string format documented for managed Chrome on Android.
-        return new JSONArray(rules).toString();
     }
 
     private static DevicePolicyManager owner(Context c) {
@@ -190,17 +126,26 @@ final class SearchPolicy {
 
     // The APK's rules are immutable. Compare the actual payload even if an edit
     // kept the same policy format and the same number of entries.
-    private static final class Bundled {
-        static final String RULES=buildRules();
-    }
-
-    private static String currentRules() { return Bundled.RULES; }
-
-    private static String buildRules() {
-        List<String> terms=new ArrayList<>(SearchTerms.phrases());
-        terms.addAll(SearchTerms.exactOnly());
-        terms.add(SearchTerms.HOT_QUERY);
-        return patterns(terms, true);
+    private static volatile String bundled;
+    private static String currentRules(Context c) {
+        String ready = bundled;
+        if (ready != null) return ready;
+        Set<String> rules = new LinkedHashSet<>();
+        try (var reader = new BufferedReader(new InputStreamReader(
+                c.getAssets().open("vision/browser.rules"), StandardCharsets.US_ASCII))) {
+            String rule;
+            while ((rule = reader.readLine()) != null) {
+                if (rule.isEmpty() || rule.equals("*") || !rules.add(rule) || rules.size() > LIMIT)
+                    throw new IOException("Invalid URL rule");
+            }
+            if (rules.size() != LIMIT || !rules.contains("google.com?q=" + CONTROL))
+                throw new IOException("Incomplete URL rules");
+        } catch (IOException e) {
+            throw new IllegalStateException(I18n.t("تعذّر إعداد قائمة البحث ضمن حدود المتصفّح."), e);
+        }
+        ready = new JSONArray(rules).toString();
+        bundled = ready;
+        return ready;
     }
 
     enum Status { OFF, MISSING, UPDATE, CURRENT, CONFLICT, UNKNOWN }
@@ -233,7 +178,7 @@ final class SearchPolicy {
                 return Status.CONFLICT;
             if(!state.contains(RULES))return Status.OFF;
             if(!live.containsKey(BLOCK))return Status.MISSING;
-            if(needsUpdate(c,browser) || !matches(live,currentRules(),state.getBoolean(ADDED_SAFE,false)))
+            if(needsUpdate(c,browser) || !matches(live,currentRules(c),state.getBoolean(ADDED_SAFE,false)))
                 return Status.UPDATE;
             return Status.CURRENT;
         } catch(RuntimeException unavailable) {
@@ -248,7 +193,7 @@ final class SearchPolicy {
         DevicePolicyManager dpm=owner(c);
         ComponentName admin=new ComponentName(c,AdminReceiver.class);
         SharedPreferences state=journal(c,browser);
-        String rules=currentRules();
+        String rules=currentRules(c);
         Bundle before=read(dpm,admin,browser);
         String previous=state.getString(RULES,null);
         boolean updating=previous!=null;

@@ -496,7 +496,7 @@
 496	Nama domain mungkin dikirim tanpa enkripsi.
 497	Perbarui filter kata kunci pencarian
 498	Filter kata kunci pencarian
-499	Memblokir 321 frasa di tautan pencarian Google dan Bing. Pemeriksaan gambar hanya tersedia di Sitr.
+499	Memblokir jalur URL dan kata pencarian tertentu di berbagai situs. Konten yang dimuat belakangan bisa tetap muncul. Gambar hanya diperiksa di Sitr.
 500	Perbarui filter kata kunci
 501	Pasang filter kata kunci
 502	SafeSearch lewat DNS Windows
@@ -939,8 +939,8 @@
 939	•  Tidak terpasang atau dinonaktifkan
 940	Aturan tersimpan, browser tidak tersedia
 941	Aturan tidak mencakup aplikasi Google, Samsung Internet, atau browser lain. Untuk memeriksa kueri di ponsel, pilih “Cari dengan Sitr”.
-942	Aturan memblokir frasa tertentu di tautan pencarian Google dan Bing. Hasil yang berubah di dalam halaman mungkin tetap muncul. Sitr tidak memeriksa gambar itu sendiri.
-943	Perbarui aturan dengan kode untuk memblokir pencarian kata hot saja. Frasa seperti hot weather tetap diizinkan.
+942	Aturan memblokir jalur URL dan istilah pencarian tertentu di berbagai situs. Browser masih bisa menampilkan konten yang dimuat belakangan. Gambar hanya diperiksa di dalam Sitr.
+943	Perbarui aturan dengan kode Anda untuk memblokir lebih banyak tautan dan kata pencarian di berbagai situs.
 944	Aturan yang disimpan Sitr tidak ditemukan. Terapkan ulang dengan kode Anda.
 945	Sitr tidak akan mengubah daftar blokir yang ada. Tinjau kebijakan browser.
 946	Buka ulang layar ini untuk mencoba lagi.
