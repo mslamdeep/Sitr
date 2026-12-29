@@ -1,28 +1,21 @@
-param([string]$OutputFile, [switch]$Test, [switch]$SyncDesktop)
+param(
+    [string]$OutputFile, [switch]$Test, [switch]$SyncDesktop,
+    [switch]$RequireWindowsSignature, [switch]$CheckOnly
+)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
-# Optional Authenticode publishing. Select an existing certificate by its
-# public thumbprint. The signing key stays in the Windows certificate store.
+. (Join-Path $PSScriptRoot 'WindowsSigning.ps1')
 $publisher=$env:SITR_WINDOWS_CERT_THUMBPRINT
-if ($publisher) {
-    if ($publisher -notmatch '^[a-fA-F0-9]{40}$') {throw 'Invalid Windows publisher thumbprint.'}
-    $selected=Get-ChildItem -LiteralPath Cert:\CurrentUser\My -CodeSigningCert |
-        Where-Object { $_.Thumbprint -eq $publisher -and $_.HasPrivateKey }
-    if (!$selected -or !$selected.Verify()) {throw 'A trusted Windows code signing certificate with a private key is required.'}
-    $signTool=(Get-Command signtool.exe -CommandType Application -ErrorAction Stop | Select-Object -First 1).Source
-    $toolSignature=Get-AuthenticodeSignature -LiteralPath $signTool
-    if ($toolSignature.Status -ne 'Valid' -or $toolSignature.SignerCertificate.Subject -notmatch 'O=Microsoft Corporation(,|$)') {
-        throw 'Use Microsoft SignTool from the Windows SDK.'
-    }
+if ($RequireWindowsSignature -or $publisher) {
+    # Fail before compiling, touching the catalogue, or replacing any release.
+    $signTool=Get-SitrSigningToolForPublisher $publisher
+    $Test=$true
+} else {
+    Write-Warning 'Unsigned Windows build. No publisher certificate configured.'
 }
-function Protect-SitrWindowsBinary([string]$File) {
-    if (!$publisher) {return}
-    & $signTool sign /sha1 $publisher /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 $File
-    if ($LASTEXITCODE -ne 0) {throw 'Windows signing or timestamping failed.'}
-    $proof=Get-AuthenticodeSignature -LiteralPath $File
-    if ($proof.Status -ne 'Valid' -or $proof.SignerCertificate.Thumbprint -ne $publisher -or !$proof.TimeStamperCertificate) {
-        throw 'Windows publisher or timestamp verification failed.'
-    }
+if ($CheckOnly) {
+    if ($OutputFile -or $SyncDesktop) { throw 'CheckOnly cannot publish output files.' }
+    $Test=$true
 }
 $apk=Join-Path $root 'app\build\outputs\apk\release\app-release.apk'
 $catalog=Join-Path $PSScriptRoot 'releases.csv'
@@ -78,6 +71,7 @@ if($code -lt $last -or ($code -eq $last -and ($hash -ne $lastHash -or $version -
     throw 'Refusing to downgrade or reuse a released versionCode. Increment the Android release version.'
 }
 if($code -gt $last){
+    if ($CheckOnly) {throw 'CheckOnly requires an APK already in releases.csv.'}
     if([version]$version -le [version]$lastName){throw 'Increment Android versionName for the new public release.'}
     $entry="$code,$version,$hash"
     [IO.File]::WriteAllText($catalog,($history+[Environment]::NewLine+$entry+[Environment]::NewLine),[Text.Encoding]::ASCII)
@@ -123,7 +117,7 @@ try {
         }
         & $go build -trimpath -buildvcs=false -ldflags '-s -w' -o $resolver .
         if($LASTEXITCODE -ne 0){throw 'Windows DNS service compilation failed'}
-        Protect-SitrWindowsBinary $resolver
+        if ($publisher) { Protect-SitrWindowsBinary $resolver $publisher $signTool }
     } finally {
         foreach($name in $oldGo.Keys){[Environment]::SetEnvironmentVariable($name,$oldGo[$name])}
         Pop-Location
@@ -254,11 +248,12 @@ if ($Test) {
     }
 }
 $assistant=Join-Path $root 'Sitr-Activator.exe'
-if(!$OutputFile){$OutputFile=$assistant;$SyncDesktop=$true}
+if(!$OutputFile){$OutputFile=$assistant;$SyncDesktop=!$CheckOnly}
 $OutputFile=[IO.Path]::GetFullPath($OutputFile)
 if([IO.Path]::GetExtension($OutputFile) -ine '.exe'){throw 'An .exe output path is required.'}
 [void][IO.Directory]::CreateDirectory((Split-Path -Parent $OutputFile))
-$targets=@($OutputFile)
+$targets=@()
+if (!$CheckOnly) { $targets+=$OutputFile }
 # Keep both user-facing files in the same folder, even on future signed builds.
 if($SyncDesktop -and $OutputFile -ne $assistant){$targets+=$assistant}
 if($assistant -in $targets -and (Test-Path -LiteralPath $assistant)){
@@ -328,7 +323,7 @@ try {
     $manifest=Join-Path $PSScriptRoot 'activator.manifest'
     & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /noconfig /nostdlib+ /target:winexe /codepage:65001 /optimize+ /platform:anycpu "/win32manifest:$manifest" "/win32icon:$icon" "/resource:$icon,Sitr.icon" "/resource:$apk,Sitr.apk" "/resource:$catalog,Sitr.releases" "/resource:$dictionary,Sitr.terms" "/resource:$resolver,Sitr.dns" "/out:$stage" @webResources @refs @files
     if ($LASTEXITCODE -ne 0){throw 'Windows build failed'}
-    Protect-SitrWindowsBinary $stage
+    if ($publisher) { Protect-SitrWindowsBinary $stage $publisher $signTool }
     $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($stage))
     $resources=@{'Sitr.terms'=$dictionary;'Sitr.dns'=$resolver;'Sitr.icon'=$icon;'Sitr.releases'=$catalog}
     foreach($part in $webSdk.Keys){$resources["Sitr.Web.$part"]=$webSdk[$part]}
@@ -349,7 +344,10 @@ try {
     if($activation.GetField('Digest',$fields).GetValue($null) -ne $hash -or
        $activation.GetField('VersionCode',$fields).GetValue($null) -ne $code -or
        $activation.GetField('Version',$fields).GetValue($null) -ne $version){throw 'Embedded version mismatch.'}
-    if($Test) { & (Join-Path $PSScriptRoot 'Test-WindowsPackage.ps1') -Executable $stage }
+    if($Test) {
+        & (Join-Path $PSScriptRoot 'Test-WindowsPackage.ps1') -Executable $stage -PublisherThumbprint $publisher -RequireWindowsSignature:$RequireWindowsSignature
+    }
+    if($CheckOnly) { Write-Output 'Build and verification passed. No release output written.'; return }
     $expected=(Get-FileHash -LiteralPath $stage -Algorithm SHA256).Hash
     if($SyncDesktop -and !(Test-Path -LiteralPath $release)){
         [IO.File]::Copy($apk,$release,$false)
@@ -358,6 +356,10 @@ try {
     foreach($target in $targets){
         if((Test-Path -LiteralPath $target) -and (Get-Item -LiteralPath $target).Attributes -band [IO.FileAttributes]::ReparsePoint){
             throw 'Cannot update a redirected output.'
+        }
+        if(!$publisher -and (Test-Path -LiteralPath $target) -and
+            (Get-AuthenticodeSignature -LiteralPath $target).Status -ne 'NotSigned'){
+            throw 'Refusing to overwrite a signed or unverifiable release with an unsigned build.'
         }
         [IO.File]::Copy($stage,$target,$true)
         if((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash -ne $expected){throw 'Output mismatch.'}

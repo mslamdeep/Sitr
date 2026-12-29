@@ -11,6 +11,10 @@ on:
         description: Expected SHA-256 of Sitr-Activator.exe
         required: true
         type: string
+      unsigned_test:
+        description: Functional test only for an unsigned build
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,17 +24,20 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
           sparse-checkout: |
             activator/Test-WindowsPackage.ps1
+            activator/WindowsSigning.ps1
           sparse-checkout-cone-mode: false
       - name: Check one standalone release with no project files alongside
         shell: powershell
         env:
           RELEASE_TAG: ${{ inputs.tag }}
           EXPECTED_SHA: ${{ inputs.sha256 }}
+          UNSIGNED_TEST: ${{ inputs.unsigned_test }}
+          SITR_WINDOWS_CERT_THUMBPRINT: ${{ vars.SITR_WINDOWS_CERT_THUMBPRINT }}
         run: |
           $ErrorActionPreference='Stop'
           if ($env:RELEASE_TAG -cnotmatch '^windows-v[0-9]+\.[0-9]+\.[0-9]+$' -or
@@ -46,4 +53,5 @@ jobs:
           $env:ANDROID_SDK_ROOT=$null
           $env:JAVA_HOME=$null
           $env:Path="$env:WINDIR\System32;$env:WINDIR"
-          & .\activator\Test-WindowsPackage.ps1 -Executable $exe -Launch
+          $requireSignature=$env:UNSIGNED_TEST -ne 'true'
+          & .\activator\Test-WindowsPackage.ps1 -Executable $exe -Launch -RequireWindowsSignature:$requireSignature

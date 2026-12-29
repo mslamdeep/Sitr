@@ -1,11 +1,31 @@
 # Verify the actual release, without a phone, runtime installation or policy changes.
-param([Parameter(Mandatory=$true)][string]$Executable,[switch]$Launch)
+param(
+    [Parameter(Mandatory=$true)][string]$Executable, [switch]$Launch,
+    [switch]$RequireWindowsSignature,
+    [string]$PublisherThumbprint=$env:SITR_WINDOWS_CERT_THUMBPRINT
+)
 $ErrorActionPreference='Stop'
 if ([Threading.Thread]::CurrentThread.ApartmentState -ne 'STA') {throw 'Run with Windows PowerShell -STA.'}
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase,System.Drawing,System.IO.Compression
 $path=(Resolve-Path -LiteralPath $Executable).Path
+$locked=[IO.File]::Open($path,'Open','Read','Read')
+try {
+if ($RequireWindowsSignature -or $PublisherThumbprint) {
+    . (Join-Path $PSScriptRoot 'WindowsSigning.ps1')
+    Assert-SitrPublisherId $PublisherThumbprint
+    $tool=Get-SitrSignTool
+    Assert-SitrWindowsSignature $path $PublisherThumbprint $tool
+} else {
+    Write-Warning 'Windows publisher identity is not being checked. Functional test only.'
+}
 $binary=[IO.File]::ReadAllBytes($path)
 $app=[Reflection.Assembly]::Load($binary)
+if ($RequireWindowsSignature -or $PublisherThumbprint) {
+    $dns=$app.GetManifestResourceStream('Sitr.dns')
+    try { Assert-SitrDnsSignature $dns $PublisherThumbprint $tool }
+    finally { if ($dns) { $dns.Dispose() } }
+    Write-Output 'Verified trusted signatures, pinned publisher and timestamps on the assistant and embedded DNS service.'
+}
 $static=[Reflection.BindingFlags]'Static,NonPublic'
 $instance=[Reflection.BindingFlags]'Instance,NonPublic'
 if($app.GetName().Name -ne 'Sitr-Activator'){throw 'Unexpected Windows executable name.'}
@@ -87,3 +107,4 @@ if($Launch){
     }
     if($proc.ExitCode -ne 0){throw "Launch exited with code $($proc.ExitCode)."}
 }
+} finally { $locked.Dispose() }

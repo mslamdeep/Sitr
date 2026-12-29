@@ -1,0 +1,44 @@
+name: Build Windows from source
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'activator/**'
+      - 'app/src/main/java/app/sitr/local/SearchTerms.java'
+      - 'app/src/main/res/drawable/ic_sitr.xml'
+      - '.github/workflows/build-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Fetch the pinned, signed Android release without a private key
+        shell: powershell
+        run: |
+          $ErrorActionPreference='Stop'
+          $entry=Get-Content -LiteralPath .\activator\releases.csv -Tail 1
+          if ($entry -cnotmatch '^[1-9][0-9]*,([0-9]+\.[0-9]+\.[0-9]+),([A-F0-9]{64})$') {
+            throw 'Invalid Android release registry.'
+          }
+          $version=$Matches[1]
+          $sha=$Matches[2]
+          $name="Sitr-$version-release.apk"
+          $url="https://github.com/mslamdeep/Sitr/releases/download/v$version/$name"
+          $apk=Join-Path $env:GITHUB_WORKSPACE $name
+          $client=[Net.WebClient]::new()
+          try { $client.DownloadFile($url,$apk) } finally { $client.Dispose() }
+          if ((Get-FileHash -LiteralPath $apk).Hash -ne $sha) {throw 'Wrong Android package.'}
+      - name: Compile and test the DNS service and Windows assistant
+        shell: powershell
+        run: |
+          $ErrorActionPreference='Stop'
+          & .\activator\build.ps1 -CheckOnly
