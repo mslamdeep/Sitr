@@ -21,6 +21,12 @@
 
 **قبل التثبيت**، انتبه إلى أن ملف ويندوز غير موقّع بشهادة ناشر وقد يظهر تنبيه من النظام. راجع الصلاحيات المطلوبة قبل الموافقة. يتطلب قفل إعدادات الهاتف إدارة الجهاز بالكامل، وقد يتعذر التفعيل على بعض الأجهزة. لا تحذف حساباتك ولا تُعِد ضبط هاتفك لتفعيل سِتر.
 
+## الخصوصية والتوقيع والإزالة
+
+راجع [سياسة الخصوصية](https://mslamdeep.github.io/Sitr/policies.html#privacy-ar) قبل اختيار الفلاتر. يشرح [دليل الإزالة](https://mslamdeep.github.io/Sitr/policies.html#uninstall-ar) كيف تنهي إدارة الهاتف برمزك، وكيف يعيد مسؤول ويندوز إعدادات الشبكة قبل إيقاف الخدمة. حذف ملف المساعد وحده يُبقي السياسات المثبّتة.
+
+**[Code signing policy](https://mslamdeep.github.io/Sitr/policies.html#code-signing)** · [سياسة توقيع الشيفرة](https://mslamdeep.github.io/Sitr/policies.html#code-signing-ar) · [Privacy policy](https://mslamdeep.github.io/Sitr/policies.html#privacy) · [Removal instructions](https://mslamdeep.github.io/Sitr/policies.html#uninstall)
+
 ## تجهيز الهاتف وتحديثه
 
 يدعم سِتر أندرويد 10 فأحدث. يتطلّب الإقران اللاسلكي أندرويد 11 فأحدث. استخدم حاسوبًا تثق به، لأن تصحيح الأخطاء يمنحه صلاحيات واسعة على الهاتف.

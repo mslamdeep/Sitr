@@ -82,6 +82,33 @@ if($code -gt $last){
     [IO.File]::WriteAllText($catalog,($history+[Environment]::NewLine+$entry+[Environment]::NewLine),[Text.Encoding]::ASCII)
 }
 Write-Output "Verified app.sitr.local $version ($code)"
+# Compile the DNS service's VERSIONINFO before signing it.
+function New-SitrVersionObject([string]$BasePath,[string]$Version) {
+    # The Android NDK already ships LLVM's COFF resource compiler.
+    $relative='toolchains\llvm\prebuilt\windows-x86_64\bin\llvm-windres.exe'
+    $roots=@($env:ANDROID_NDK_HOME,(Join-Path $sdk 'ndk\28.2.13676358'))
+    $roots+=@(Get-ChildItem -LiteralPath (Join-Path $sdk 'ndk') -Directory -ErrorAction SilentlyContinue |
+        Sort-Object Name -Descending | Select-Object -ExpandProperty FullName)
+    $tool=$roots | Where-Object { $_ } | ForEach-Object { Join-Path $_ $relative } |
+        Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+    if(!$tool){$tool=(Get-Command llvm-windres.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1).Source}
+    if(!$tool){throw 'Install Android NDK r28c or provide llvm-windres.exe on PATH.'}
+    $source=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'resolver\version.rc'))
+    $source=$source.Replace('SITR_VERSION_STRING',$Version).Replace('SITR_VERSION_NUMBERS',$Version.Replace('.',','))
+    [IO.File]::WriteAllText("$BasePath.rc",$source,[Text.Encoding]::ASCII)
+    & $tool --target=pe-x86-64 --input-format=rc --output-format=coff "$BasePath.rc" "$BasePath.syso"
+    if($LASTEXITCODE -ne 0) {throw 'DNS version resource compilation failed.'}
+}
+function Assert-SitrVersion([string]$Path,[string]$Version,[string]$Filename) {
+    $meta=[Diagnostics.FileVersionInfo]::GetVersionInfo($Path)
+    if ($meta.ProductName -cne 'Sitr' -or $meta.ProductVersion -cne $Version -or
+        $meta.FileVersion -cne $Version -or $meta.OriginalFilename -cne $Filename) {
+        throw "Incorrect Windows product metadata on $Filename."
+    }
+}
+$assistantSource=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Assistant.cs'))
+if ($assistantSource -cnotmatch 'AssemblyVersion\("(\d+\.\d+\.\d+\.\d+)"\)') {throw 'Missing Windows version.'}
+$windowsVersion=$Matches[1]
 $dictionary=[IO.Path]::GetTempFileName()
 $resolver=Join-Path ([IO.Path]::GetTempPath()) ("sitr-dns-"+[guid]::NewGuid().ToString('N')+".exe")
 try {
@@ -120,8 +147,15 @@ try {
             & $go test -count=1 .
             if($LASTEXITCODE -ne 0){throw 'Windows DNS tests failed'}
         }
-        & $go build -trimpath -buildvcs=false -ldflags '-s -w' -o $resolver .
-        if($LASTEXITCODE -ne 0){throw 'Windows DNS service compilation failed'}
+        New-SitrVersionObject $resolver $windowsVersion
+        # Go's pack step opens .syso objects on disk even when an overlay is set.
+        $versionObject=Join-Path $PSScriptRoot 'resolver\version_windows_amd64.syso'
+        [IO.File]::Copy("$resolver.syso",$versionObject,$false)
+        try {
+            & $go build -trimpath -buildvcs=false -ldflags '-s -w' -o $resolver .
+            if($LASTEXITCODE -ne 0){throw 'Windows DNS service compilation failed'}
+        } finally { [IO.File]::Delete($versionObject) }
+        Assert-SitrVersion $resolver $windowsVersion 'SitrFamilyDNS.exe'
         if ($publisher) { Protect-SitrWindowsBinary $resolver $publisher $signTool }
     } finally {
         foreach($name in $oldGo.Keys){[Environment]::SetEnvironmentVariable($name,$oldGo[$name])}
@@ -263,7 +297,9 @@ if (!$CheckOnly) { $targets+=$OutputFile }
 if($SyncDesktop -and $OutputFile -ne $assistant){$targets+=$assistant}
 if($assistant -in $targets -and (Test-Path -LiteralPath $assistant)){
     $existing=Get-Item -LiteralPath $assistant
-    if($existing.VersionInfo.ProductName -ne 'Sitr Activator' -or ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint)){
+    if(($existing.VersionInfo.ProductName -ne 'Sitr Activator' -and
+        !($existing.VersionInfo.ProductName -eq 'Sitr' -and $existing.VersionInfo.OriginalFilename -eq 'Sitr-Activator.exe')) -or
+        ($existing.Attributes -band [IO.FileAttributes]::ReparsePoint)){
         throw 'Project target is not a regular Sitr Activator executable.'
     }
 }
@@ -328,6 +364,8 @@ try {
     $manifest=Join-Path $PSScriptRoot 'activator.manifest'
     & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /noconfig /nostdlib+ /target:winexe /codepage:65001 /optimize+ /platform:anycpu "/win32manifest:$manifest" "/win32icon:$icon" "/resource:$icon,Sitr.icon" "/resource:$apk,Sitr.apk" "/resource:$catalog,Sitr.releases" "/resource:$dictionary,Sitr.terms" "/resource:$resolver,Sitr.dns" "/out:$stage" @webResources @refs @files
     if ($LASTEXITCODE -ne 0){throw 'Windows build failed'}
+    Assert-SitrVersion $stage $windowsVersion 'Sitr-Activator.exe'
+    Write-Output "Validated product Sitr $windowsVersion on Windows assistant and DNS service."
     if ($publisher) { Protect-SitrWindowsBinary $stage $publisher $signTool }
     $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($stage))
     $resources=@{'Sitr.terms'=$dictionary;'Sitr.dns'=$resolver;'Sitr.icon'=$icon;'Sitr.releases'=$catalog}
@@ -378,5 +416,6 @@ try {
 } finally {
     if([IO.File]::Exists($dictionary)){[IO.File]::Delete($dictionary)}
     if([IO.File]::Exists($resolver)){[IO.File]::Delete($resolver)}
+    foreach ($extension in '.rc','.syso') { [IO.File]::Delete($resolver+$extension) }
 }
 } finally { $payload.Dispose() }

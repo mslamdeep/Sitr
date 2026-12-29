@@ -1,0 +1,23 @@
+1 VERSIONINFO
+FILEVERSION SITR_VERSION_NUMBERS
+PRODUCTVERSION SITR_VERSION_NUMBERS
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Sitr Family DNS"
+            VALUE "FileVersion", "SITR_VERSION_STRING"
+            VALUE "InternalName", "SitrFamilyDNS"
+            VALUE "OriginalFilename", "SitrFamilyDNS.exe"
+            VALUE "ProductName", "Sitr"
+            VALUE "ProductVersion", "SITR_VERSION_STRING"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

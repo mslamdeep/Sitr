@@ -189,6 +189,10 @@ h3 b {
 .qa { display: grid; grid-template-columns: 1fr 1.9fr; gap: 7%; padding-block: 65px; }
 .info h2 { margin-block: 6px 19px; }
 .info a { width: fit-content; padding-block: 6px; }
+.info [data-policy] { flex-wrap:wrap; row-gap:0; max-width:100%; }
+.info [data-policy] small { color:var(--body); }
+:root:lang(en) [data-policy] small { display:none; }
+:root:not(:lang(ar)):not(:lang(en)) [data-policy]::after { content:"EN"; font-size:.78em; color:var(--body); }
 details { border-bottom: 1px solid #cee1da; }
 summary { justify-content: space-between; font-weight: 550; list-style: none; padding-block: 18px; }
 summary::-webkit-details-marker { display: none; }

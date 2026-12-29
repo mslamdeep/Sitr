@@ -18,7 +18,7 @@
     const id = ++request;
     try {
       if (!translations.has(lang)) {
-        const response = await fetch("site/i18n/" + lang + ".json?v=116");
+        const response = await fetch("site/i18n/" + lang + ".json?v=117");
         if (!response.ok) throw new Error("Translation unavailable");
         const data = await response.json();
         if (!Object.keys(arabic).every(key => typeof data[key] === "string" && data[key].trim())) {
@@ -32,6 +32,10 @@
       root.dir = ["ar", "ur"].includes(lang) ? "rtl" : "ltr";
       document.title = current.title;
       $("#locale-name").textContent = languages.get(lang);
+      for (const link of document.querySelectorAll("a[data-policy]")) {
+        link.hreflang = lang === "ar" ? "ar" : "en";
+        link.hash = link.dataset.policy + (lang === "ar" ? "-ar" : "");
+      }
       texts.forEach(node => { node.textContent = current[node.dataset.t]; });
       labels.forEach(node => node.setAttribute("aria-label", current[node.dataset.label]));
       $('meta[name="description"]').content = [current.intro, current.notice, current.included].join(" ");

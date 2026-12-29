@@ -9,8 +9,8 @@ using System.Windows.Media;
 using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("مساعد حماية سِتر")]
-[assembly: System.Reflection.AssemblyProduct("Sitr Activator")]
-[assembly: System.Reflection.AssemblyVersion("1.16.0.0")]
+[assembly: System.Reflection.AssemblyProduct("Sitr")]
+[assembly: System.Reflection.AssemblyVersion("1.16.1.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace Sitr.Activation
@@ -101,11 +101,19 @@ namespace Sitr.Activation
             footer.Text=I18n.T("راجع اسم سِتر وصلاحياته قبل الموافقة.");
             ActionButton(I18n.T("رجوع"),back,true);
         }
+        // Open the published notice only when the user requests it.
+        private void PrivacyLink() {
+            string label=I18n.T("الخصوصية وحدود الحماية");
+            if(I18n.Tag!="ar" && I18n.Tag!="en")label+=" (EN)";
+            string url="https://mslamdeep.github.io/Sitr/policies.html#privacy"+(I18n.Tag=="ar"?"-ar":"");
+            Link(label,()=>Browse(url));
+        }
         private void Tools(string error) {
             Page(1,I18n.T("جهّز أداة الاتصال"),I18n.T("تحتاج إلى أدوات Google مرة واحدة على هذا الكمبيوتر."));
             if (!String.IsNullOrEmpty(error)) Tip(error,true);
             Step(I18n.T("١"),I18n.T("نزّل أدوات ويندوز"),DesktopText.ToolsInfo,"download");
             Link(DesktopText.Terms,()=>Browse("https://developer.android.com/studio/terms"));
+            PrivacyLink();
             Step(I18n.T("٢"),DesktopText.Manual,I18n.T("اختر ملف ZIP كما هو أو حدّد adb.exe."),"file");
             Link(I18n.T("إعادة البحث على الكمبيوتر"),ContinueTools);
             Link(I18n.T("فتح موقع Google"),()=>Browse(Download));
@@ -246,6 +254,7 @@ namespace Sitr.Activation
                 if(!f.CheckVpn && !transfer) notice+=I18n.T(" قد يتجاوز VPN خارجي الحجب.");
                 if(f.Advisories.Count>0) notice=String.Join("\n",f.Advisories)+"\n"+notice;
                 Tip(notice,assign || transfer || f.Advisories.Count>0);
+                PrivacyLink();
             }
             if(f.CheckVpn) Link(I18n.T("مراجعة VPN على الهاتف"),()=>InspectPanel(f,PhonePanel.Vpn));
             BeginSummary(f);

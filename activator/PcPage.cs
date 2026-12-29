@@ -323,6 +323,7 @@ namespace Sitr.Activation
             if(available==PcOption.None && !s.CanStart) {ShowPc(s,null,false);return;}
             PcFrame(1,I18n.T("اختيار الحماية"));
             Line(I18n.T("تسري الإضافات على جميع مستخدمي ويندوز."),16,Muted,false,4);
+            PrivacyLink();
             var choices=new Dictionary<PcOption,CheckBox>();
             Action<PcOption,string,string,string> offer=(option,label,detail,button)=>{
                 if((available&option)==0)return;

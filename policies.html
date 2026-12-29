@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f5fbf8">
+  <title>سِتر | الخصوصية والتوقيع والإزالة · Sitr policies</title>
+  <meta name="description" content="كيف يتعامل سِتر مع بياناتك، وكيف تتحقق من تنزيل ويندوز وأندرويد وتزيل الحماية بأمان. Sitr privacy, code signing and removal instructions.">
+  <link rel="icon" href="site/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site/fonts/face.css">
+  <link rel="stylesheet" href="site/style.css?v=117">
+  <style>
+    /* Without :has(), both languages remain readable and deep links still work. */
+    @supports selector(article:has(:target)) {
+      main:has(#en:target, #en :target) #ar,
+      main:not(:has(#en:target, #en :target)) #en { display:none }
+    }
+    :root { scroll-behavior:auto }
+    article { margin:auto; width:min(91%,1080px); line-height:1.95 }
+    article:lang(en) { font:1.08rem/1.72 "Segoe UI",Arial,sans-serif }
+    .policy-bar, .policy-bar > a { display:flex; align-items:center; gap:10px }
+    .policy-bar { justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--line) }
+    .policy-bar .brand { font:800 1.6rem Alexandria,"Segoe UI",sans-serif }
+    .policy-bar a:last-child { font-weight:600; color:var(--green) }
+    .reading { display:grid; grid-template-columns:minmax(190px,25%) minmax(0,1fr); gap:6%; align-items:start; padding-block:36px 64px }
+    aside { position:sticky; top:1rem; display:grid; gap:2px; font-size:.92rem }
+    aside a { display:block; padding:.48rem .75rem; border-inline-start:3px solid var(--line); font-weight:600 }
+    aside a:hover, aside a:focus-visible, article:has(.privacy:target) .privacy-link, article:has(.signing:target) .signing-link,
+    article:has(.removal:target, .removal :target) .removal-link { background:var(--mint); border-color:var(--green); color:var(--deep) }
+    .read a { color:var(--green); text-decoration:underline; text-underline-offset:.2em }
+    .read { color:var(--body); min-width:0 }
+    .read .edition { color:var(--deep); font-size:.87rem; font-weight:600 }
+    .read h1, .read h2, .read h3 { color:var(--ink); display:block; margin-block:0 .7rem; line-height:1.5; text-align:start }
+    .read h1, .read h2 { font-size:clamp(1.6rem,3.6vw,2.18rem) }
+    .read h3 { font-size:1.22rem; margin-block:1.7rem .4rem }
+    .read p, .read li { margin-block:.45em .9em }
+    .read strong, .read b { color:var(--ink) }
+    .read section { scroll-margin-top:1.3rem; margin-top:2.2rem; padding-top:1.8rem; border-top:1px solid var(--line) }
+    .read section:first-of-type { margin-top:.35rem; padding-top:0; border:0 }
+    .read .note { border-inline-start:4px solid var(--green); background:var(--mint); padding:1em 1.15em; border-radius:6px; color:var(--deep) }
+    .read ol { padding-inline-start:1.6em }
+    .read li::marker { font-weight:700; color:var(--green) }
+    .read code { direction:ltr; unicode-bidi:isolate; font: .93em/1.5 Consolas,monospace; color:var(--ink); background:#eff6f3; padding:1px 4px; border-radius:4px }
+    .read [id] { scroll-margin-top:1rem }
+    .read .sources { font-size:.9em }
+    .read .sources a { display:inline-block; margin-inline-end:1em; margin-block:.3em }
+    @media(max-width:760px) {
+      .reading { display:block; padding-block:1rem 2.2rem }
+      aside { position:static; display:flex; flex-wrap:wrap; gap:.45rem; margin-bottom:1.4rem }
+      aside a { padding:.24rem .53rem; border:1px solid var(--line); border-radius:7px; font-size:.85rem }
+      .read { font-size:.96rem }
+      .policy-bar { padding:12px 0 }
+    }
+    @media print { aside, .policy-bar {display:none} .reading {display:block} .read h2, .read h3 {break-after:avoid} }
+  </style>
+</head>
+<body>
+<main>
+  <article id="ar" lang="ar" dir="rtl">
+    <div class="policy-bar">
+      <a class="brand" href="./?lang=ar"><img src="site/mark.svg" width="36" height="40" alt="">سِتر</a>
+      <a href="#privacy" lang="en" hreflang="en">English</a>
+    </div>
+    <div class="reading">
+      <aside aria-label="محتويات الصفحة">
+        <a class="privacy-link" href="#privacy-ar">سياسة الخصوصية</a>
+        <a class="signing-link" href="#code-signing-ar">سياسة توقيع الشيفرة</a>
+        <a class="removal-link" href="#uninstall-ar">تعليمات الإزالة</a>
+        <a href="./?lang=ar">العودة للتنزيل</a>
+      </aside>
+      <div class="read">
+        <p class="edition">ويندوز <bdi>1.16.0</bdi> · أندرويد <bdi>0.8.0</bdi> · ٢٩ ديسمبر ٢٠٢٦</p>
+        <section class="privacy" id="privacy-ar">
+          <h1>سياسة الخصوصية</h1>
+          <p class="note">يعمل سِتر من دون حساب. يفحص الكلمات والصور المصغّرة على جهازك داخل بحث سِتر. تتلقّى خدمات الإنترنت بعض البيانات بحسب الميزات التي تختارها. لا يشغّل المشروع خادمًا لجمع سجل تصفّحك أو تحليلات الاستخدام.</p>
+          <h3>قبل تفعيل الحماية</h3>
+          <p>راجع الخيارات قبل الموافقة. يمكنك الرجوع دون التثبيت أو ترك الفحص الثلاثي ومراقبة الشبكة والبحث بالصور دون تشغيل. تسري قواعد ويندوز على مستخدمي الحاسوب جميعًا. قد تتطلب إدارة أندرويد رمزك لتغيير الإعدادات لاحقًا. احتفظ به خارج الهاتف في مكان آمن.</p>
+          <h3>ما الذي يغادر جهازك؟</h3>
+          <p><strong>تصفية المواقع.</strong> يرسل فلتر العائلة أسماء النطاقات المطلوبة إلى CleanBrowsing. يستخدم أندرويد عادةً DNS خاصًا مشفّرًا، بينما قد يرسل ويندوز طلبات DNS العادية دون تشفير. قد تضبط قواعد المتصفّح Chrome وBrave وEdge لاستخدام DNS النظام. لا يكشف طلب DNS وحده محتوى الصفحة أو العبارة داخل رابط HTTPS.</p>
+          <p><strong>الفحص الثلاثي.</strong> عند تفعيله على أحد الجهازين، قد تتلقّى Cloudflare Family وAdGuard Family أيضًا استفسارات النطاقات المؤهّلة عبر HTTPS. يحتفظ الفلتر بقرارات مؤقتة في الذاكرة لمدة ٣٠ ثانية. تعمل خدمة ويندوز مع بدء النظام. يستخدم الاتصال الاحتياطي على أندرويد VPN محليًا لتمرير حركة التطبيقات ومعالجة DNS عبر TLS أو HTTPS. لا يشغّل سِتر خادم VPN خارجيًا.</p>
+          <p><strong>البحث والصور.</strong> يفحص بحث سِتر العبارة محليًا قبل إرسال المسموح منها إلى Google للبحث العادي أو Bing للصور. تُطلَب الصور المصغّرة من خوادم Bing ويُفحص المصدر والوصف والصورة محليًا. لا يمتد هذا الفحص إلى صور التطبيقات الأخرى. يخضع البحث المباشر في المتصفّح لسياساته وسجلّه واقتراحاته. لا يراقب سِتر ضغطات المفاتيح أو الشاشة.</p>
+          <p><strong>اختبارات الاتصال.</strong> تستخدم الفحوص أسماء نطاقات وعبارات اختبار محدّدة مسبقًا. قد يطلب الهاتف ملفات صغيرة من Google وMozilla لاختبار التصفّح، ويستخدم اختبار تجاوز الحجب اليدوي Google Public DNS. يمكن أن تستأنف مراقبة الشبكة الاختيارية عملها بعد إعادة التشغيل.</p>
+          <h3>تجهيز الهاتف</h3>
+          <p>عند منح الحاسوب إذن تصحيح الأخطاء، يقرأ المساعد عبر ADB معرّف الجهاز وطرازه وإصدار النظام ووضع الإدارة ووجود الحسابات والملفات الشخصية وإصدار التطبيق وحالة الحماية. يطّلع على حالة إعداد الرمز دون معرفة الرمز نفسه. قد تستمر متابعة الإعداد ١٥ دقيقة. يمكن أن يبقى تفويض الحاسوب بعد انتهاء المتابعة.</p>
+          <p>يستخدم الإقران اللاسلكي الشبكة المحلية وبيانات إقران مؤقتة. لا تشارك الرمز أو صورة الإقران. في تسجيل هاتف جديد برمز QR، يحتوي الرمز على رابط التطبيق الذي اخترته، ويتلقى خادم الرابط طلبات التنزيل. عند موافقتك على تنزيل أدوات الاتصال أو مكوّن المعرض يتصل الجهاز بخدمات Google أو Microsoft.</p>
+          <h3>التخزين والحذف</h3>
+          <p>يخزّن الهاتف محليًا بيانات التحقق من الرمز وعدّاد المحاولات والتفضيلات وحالة الإعداد والقواعد ومعلومات استعادة DNS عند الحاجة. النسخ الاحتياطي لبيانات التطبيق معطّل. يحفظ ويندوز اللغة ومرحلة الإعداد وملفات الأدوات والمعرض وسجلًّا لتحديد القواعد والخدمة التي أضافها سِتر.</p>
+          <p>يبقى بعض هذه البيانات حتى <a href="#uninstall-ar">إزالة التطبيق وتنظيف إعداداته</a>. قد يحتفظ المتصفّح ومزوّدو الخدمة بسجلاتهم وفق سياساتهم. إزالة سِتر لا تحذف تلك السجلات. يمكن للخوادم التي تتصل بها معرفة عنوان IP وبيانات الطلب اللازمة لتقديم الخدمة.</p>
+          <h3>موقع التنزيل وخدمات الطرف الثالث</h3>
+          <p>يستضيف GitHub الموقع والتنزيلات. يسجّل GitHub Pages عنوان IP لأغراض الأمان. يحفظ الموقع اللغة التي تختارها في <code>sitr-language</code> حتى تمسح بيانات الموقع أو تغيّر اللغة. لا يضيف الموقع مكتبة تتبّع أو إعلانات.</p>
+          <p class="sources" dir="ltr"><a href="https://cleanbrowsing.org/privacy/">CleanBrowsing</a>
+            <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare</a>
+            <a href="https://adguard-dns.io/en/privacy.html">AdGuard DNS</a>
+            <a href="https://policies.google.com/privacy">Google</a>
+            <a href="https://www.microsoft.com/privacy/privacystatement">Microsoft</a>
+            <a href="https://www.mozilla.org/privacy/">Mozilla</a>
+            <a href="https://brave.com/privacy/browser/">Brave</a>
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>
+            <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a></p>
+          <p>للسؤال عن السياسة، يمكنك فتح <a href="https://github.com/mslamdeep/Sitr/issues">بلاغ عام على GitHub</a>. احذف أي رموز أو معرّفات أجهزة أو عناوين شخصية من البلاغ والصور.</p>
+        </section>
+        <section class="signing" id="code-signing-ar">
+          <h2>سياسة توقيع الشيفرة</h2>
+          <p class="note"><strong>ملف ويندوز 1.16.0 غير موقّع بشهادة ناشر.</strong> تطبيق أندرويد 0.8.0 موقّع بمفتاح إصدار سِتر. ينطبق ذلك أيضًا على التطبيق المضمّن في ملف ويندوز. لم تصدر SignPath Foundation شهادة لهذا المشروع ولم توقّع هذه النسخة.</p>
+          <p>يتولى مالك المستودع <a href="https://github.com/mslamdeep" dir="ltr">@mslamdeep</a> دمج التغييرات ومراجعة مساهمات الآخرين والموافقة على الإصدارات وطلبات التوقيع. يشترط المشروع التحقق بخطوتين لمن يملك صلاحيات التعديل أو التوقيع، وموافقة يدوية لكل طلب توقيع. لا يشارك المشروع مفاتيحه الخاصة في المستودع أو طلبات المساهمة.</p>
+          <p>يبني <a href="https://github.com/mslamdeep/Sitr/actions/workflows/build-windows.yml">GitHub Actions</a> المساعد وخدمة DNS من المصدر ويختبرهما مع ملف أندرويد المنشور بعد التحقّق من بصمته وشهادة توقيعه. عند نشر ويندوز بتوقيع، يجب التحقق من شهادة الناشر والختم الزمني للخدمة المضمّنة والمساعد. يحتفظ كل مكوّن خارجي بهوية ناشره.</p>
+          <p>نزّل الملف من <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.16.0">صفحة الإصدار</a>. من مجلد التنزيل في PowerShell شغّل <code>Get-FileHash -LiteralPath .\Sitr-Activator.exe -Algorithm SHA256</code> وطابق الناتج كاملًا مع البصمة المنشورة. تطابق البصمة يؤكّد أن الملف يطابق المنشور، ولا يثبت هوية الناشر. عند الاختلاف لا تشغّل الملف. أبقِ حماية ويندوز مفعّلة.</p>
+        </section>
+        <section class="removal" id="uninstall-ar">
+          <h2>تعليمات الإزالة</h2>
+          <p>إزالة المساعد من الحاسوب لا تنهي إدارة الهاتف. اختر <a href="#android-ar">أندرويد</a> أو <a href="#windows-ar">ويندوز</a> واتبع خطوات كل جهاز على حدة.</p>
+          <h3 id="android-ar">أندرويد</h3>
+          <p>إن كان سِتر مثبتًا كتطبيق عادي، انتقل مباشرةً إلى خطوة إلغاء التثبيت. إن كان مشرفًا تقليديًا فقط، ألغِ تنشيط سِتر من «تطبيقات إدارة الجهاز» إذا طلب أندرويد ذلك. إذا كان مالك الجهاز فاتصل بالإنترنت وجهّز رمزك واتبع الترتيب التالي.</p>
+          <ol>
+            <li>افتح سِتر ثم <b>مراجعة إدارة الجهاز</b>. اختر <b>رفع قيود سِتر بالرمز</b> إذا ظهر، وأدخل رمز الحماية. إذا ظهر <b>رفع قيد DNS السابق بالرمز</b>، راجع أثره وأكّده بشكل منفصل.</li>
+            <li>ارجع إلى قائمة سِتر واختر <b>إنهاء إدارة سِتر</b> ثم <b>متابعة</b>. أكّد الرمز وانتظر رسالة «انتهت إدارة سِتر للجهاز». رفع القيود وحده يُبقي سِتر مالكًا للجهاز.</li>
+            <li>من إعدادات الهاتف افتح التطبيقات ثم سِتر واختر <b>إلغاء التثبيت</b>. راجع DNS الخاص وإعدادات VPN. قد يبقى DNS على الوضع التلقائي إذا كان معطّلًا قبل التفعيل. لا يعود مدير سابق تلقائيًا.</li>
+            <li>إذا استخدمت التصحيح اللاسلكي فاختر الحاسوب من الأجهزة المقترنة ثم «نسيان». أوقف التصحيح اللاسلكي وتصحيح USB إن لم تعد تحتاج إليهما.</li>
+          </ol>
+          <p>إذا تعذّرت استعادة DNS مخصّص، أعِد المحاولة على شبكة موثوقة. قد يرفض أندرويد إنهاء الإدارة. إذا استمر الرفض أو فُقد الرمز، توقّف وراجع مسؤول الجهاز أو دعم الشركة المصنّعة. لا يوجد رمز عام أو استرداد عن بُعد. لا تمسح بيانات التطبيق ولا تُعد ضبط الجهاز.</p>
+          <h3 id="windows-ar">ويندوز</h3>
+          <p><strong>استخدمت المساعد للهاتف فقط؟</strong> أغلقه واحذف ملف <code>Sitr-Activator.exe</code> إن لم تعد تحتاج إليه وانتقل إلى تنظيف الملفات الشخصية. لا يلزم تعديل شبكة ويندوز في هذه الحالة.</p>
+          <p class="note">إن ثبّتَّ حماية ويندوز، تبقى السياسات والخدمة الاختيارية بعد حذف الملف. يلزم مسؤول ويندوز مخوّل. قد يقطع إيقاف الخدمة قبل استعادة DNS الاتصال بالإنترنت. على حاسوب مؤسسة، أو عند أي اختلاف في القواعد، توقّف واطلب مساعدة المسؤول.</p>
+          <p>أغلق سِتر والمتصفّحات. استخدم Windows PowerShell ومحرّر السجل بإصدار 64 بت. تجاوز أي مكوّن لم تثبّته. احذف فقط القيم التي سجّلها سِتر وما زالت مطابقة. اترك سياسات الآخرين واستثناءات الشبكة كما هي.</p>
+          <ol>
+            <li><b>حدّد قواعد DNS.</b> افحص <code>Get-DnsClientNrptRule</code> و<code>Get-DnsClientNrptPolicy -Effective</code> وقيمة <code>NrptTriple</code> تحت <code>HKLM\SOFTWARE\Sitr\NetworkV1</code>. لا تعدّل إلا قاعدة محلية واحدة للنطاق <code>.</code> تطابق <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.16.0/activator/PcNetwork.cs">شروط المطابقة في الإصدار</a>. لا تتعامل مع قواعد معدّلة أو مكرّرة أو تابعة لمؤسسة.</li>
+            <li><b>أعِد توجيه الفحص الثلاثي أولًا.</b> يجب أن تكون الخوادم الحالية <code>127.0.0.1,::1</code>. إذا كان السجل <code>add|nonce</code> فتأكّد من الاسم <code>Sitr Triple DNS</code> والتعليق <code>Sitr.Windows.Triple/</code> متبوعًا بمعرّف السجل نفسه. احذف تلك القاعدة فقط باستخدام <code>Remove-DnsClientNrptRule</code> ومعامل <code>-Name</code> لمعرّفها المحلي. إذا كان السجل <code>replace|GUID|oldServers|labelHash</code> فتحقّق من المعرّف وبصمة التسمية وفق <code>Get-Recovery</code> في المصدر. استخدم <code>Set-DnsClientNrptRule</code> مع <code>-Name</code> و<code>-NameServers</code> لإعادة قائمة الخوادم المحفوظة بالترتيب. احتفظ بالقاعدة الأصلية. إذا كانت الإحالة محلية والسجل مفقودًا، توقّف.</li>
+            <li><b>راجع فلتر العائلة.</b> احذف بمعرّفها المحلي فقط قاعدة سِتر المطابقة للاسم <code>Sitr Family DNS</code> والتعليق <code>Sitr.Windows.Family/871c3422-1ba2-401c-aa84-f612dc484da6</code> والخوادم <code>185.228.168.168,185.228.169.168,2a0d:2a00:1::,2a0d:2a00:2::</code>. لا تحذف قاعدة سابقة لمجرد أنها تستخدم CleanBrowsing.</li>
+            <li><b>اختبر الشبكة قبل إيقاف الخدمة.</b> شغّل <code>Clear-DnsClientCache</code> ثم راجع القواعد الفعّالة وخوادم المحوّلات باستخدام <code>Get-DnsClientServerAddress</code>. تأكّد من عدم اعتمادها على خدمة سِتر المحلية ونجاح <code>Resolve-DnsName example.org</code>. احذف قيمة <code>NrptTriple</code> المطابقة فقط بعد نجاح الاستعادة.</li>
+            <li><b>أزل خدمة الفحص الثلاثي إن وُجدت.</b> راجع <code>sc.exe qc SitrFamilyDNS</code>. يجب أن تكون بحساب <code>LocalService</code> وتستخدم <code>"%ProgramFiles%\Sitr\SitrFamilyDNS.exe" --service</code> بعد توسيع المسار. تأكّد من عدم وجود إعادة توجيه للمسار أو خدمات تعتمد عليها، ومن مطابقة SHA-256 للملف للقيمة <code>Digest</code> تحت <code>HKLM\SOFTWARE\Sitr\ResolverV1</code>. عند التطابق أوقف الخدمة باستخدام <code>Stop-Service -Name SitrFamilyDNS</code> ثم شغّل <code>sc.exe delete SitrFamilyDNS</code>. انتظر اختفاء الخدمة قبل حذف ملفها وقيمة <code>Digest</code> فقط.</li>
+            <li><b>أزل قواعد المتصفّح التي يملكها سِتر.</b> طابق كل إدخال تحت <code>HKLM\SOFTWARE\Sitr\BrowserV1</code> بالاسم والنوع والبيانات مع الفرع المناسب تحت <code>HKLM\SOFTWARE\Policies</code> لكل من <code>Google\Chrome</code> و<code>Microsoft\Edge</code> و<code>BraveSoftware\Brave</code>. يقابل <code>Chrome.Url.1</code> القيمة <code>1</code> في <code>Google\Chrome\URLBlocklist</code>. يقابل اسم المتصفّح ثم نقطة واسم السياسة قيمة السياسة مباشرةً. راجع <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.16.0/activator/PcBrowser.cs">قائمة القواعد</a>، واحذف كل قيمة مطابقة ثم قيدها فقط. لا تحذف فروع السجل كاملة.</li>
+            <li><b>نظّف الملفات الشخصية.</b> بعد إغلاق المساعد احذف ملفه. عند الحاجة أزل ملفات سِتر الخاصة بك فقط من <code>%LOCALAPPDATA%\Sitr</code> بما فيها <code>Images</code> و<code>PlatformTools</code> و<code>activation.stage</code>، وقيمة <code>Language</code> من <code>HKCU\Software\Sitr\Interface</code>. أبقِ WebView2 وأدوات Android المشتركة. أعد فتح المتصفّحات وتحقّق من الشبكة وصفحات السياسات.</li>
+          </ol>
+          <p><a href="#privacy-ar">العودة إلى بداية الصفحة</a> · <a href="#uninstall" lang="en">English instructions</a></p>
+        </section>
+      </div>
+    </div>
+  </article>
+  <article id="en" lang="en" dir="ltr">
+    <div class="policy-bar">
+      <a class="brand" href="./?lang=en"><img src="site/mark.svg" width="36" height="40" alt="">Sitr</a>
+      <a href="#privacy-ar" lang="ar" hreflang="ar">العربية</a>
+    </div>
+    <div class="reading">
+      <aside aria-label="On this page">
+        <a class="privacy-link" href="#privacy">Privacy policy</a>
+        <a class="signing-link" href="#code-signing">Code signing policy</a>
+        <a class="removal-link" href="#uninstall">Removal instructions</a>
+        <a href="./?lang=en">Back to downloads</a>
+      </aside>
+      <div class="read">
+        <p class="edition">Windows 1.16.0 · Android 0.8.0 · 29 December 2026</p>
+        <section class="privacy" id="privacy">
+          <h1>Privacy policy</h1>
+          <p class="note">Sitr works without an account. It screens words and thumbnails on your device inside Sitr search. Online services receive data according to the features you choose. The project runs no server to collect browsing history or usage analytics.</p>
+          <h3>Before you enable protection</h3>
+          <p>Review the choices before confirming. You can go back without installing protection or leave triple DNS, network monitoring and image search unused. Windows policies apply to all users of the computer. Changing Android device management later may require your code. Keep the code somewhere safe off your phone.</p>
+          <h3>What leaves your device?</h3>
+          <p><strong>Website filtering.</strong> The family filter sends requested domain names to CleanBrowsing. Android normally uses encrypted Private DNS. Standard Windows DNS queries may travel unencrypted. Browser policies can set Chrome, Brave and Edge to use system DNS. A DNS query alone does not reveal page content or the search text in an HTTPS URL.</p>
+          <p><strong>Triple DNS.</strong> When enabled separately on either device, this option also sends eligible DNS queries to Cloudflare Family and AdGuard Family over HTTPS. Decisions are cached in memory for 30 seconds. The Windows service starts with Windows. Android fallback routes app traffic through a local VPN and forwards DNS over TLS or HTTPS. Sitr runs no remote VPN server.</p>
+          <p><strong>Search and images.</strong> Sitr checks your query locally, then sends allowed text to Google for web searches or Bing for image searches. It fetches thumbnails from Bing and checks the source, caption and image locally in its gallery. This screening does not cover other apps. Direct searches in a browser follow its own history, suggestion and privacy settings. Sitr does not watch your keyboard or screen.</p>
+          <p><strong>Connection checks.</strong> Tests use preset domains or search terms. The phone may request small files from Google and Mozilla to test connectivity. The manual bypass test queries Google Public DNS. Optional network monitoring can resume after a restart.</p>
+          <h3>Phone setup</h3>
+          <p>After you authorize debugging, the assistant uses ADB to read a device identifier, model, OS version, management state, account and profile presence, app version and protection status. It can see if a code is set without receiving the code. Setup monitoring may last 15 minutes. Computer authorization can outlast this session.</p>
+          <p>Wireless pairing uses your local network and temporary pairing credentials. Keep pairing codes and QR images private. A provisioning QR code for a new phone contains the APK URL you choose. That host receives download requests. When you approve downloads for connection tools or the gallery runtime, the computer contacts Google or Microsoft.</p>
+          <h3>Storage and deletion</h3>
+          <p>The Android app stores a code verifier, failed attempt counters, preferences, setup state, policies and DNS restoration data when needed. App data backup is disabled. Windows stores language, setup progress, tools, gallery files and a record of policies and services added by Sitr.</p>
+          <p>Some data remains until you <a href="#uninstall">uninstall and clean up the settings</a>. Browsers and service providers can keep their own records under their policies. Removing Sitr does not erase those records. Servers you contact can see your IP address and request metadata.</p>
+          <h3>Downloads and third parties</h3>
+          <p>GitHub hosts the site and downloads. GitHub Pages logs IP addresses for security. The site remembers your chosen language in <code>sitr-language</code> until you change it or clear site data. The site adds no tracking scripts or advertising.</p>
+          <p class="sources"><a href="https://cleanbrowsing.org/privacy/">CleanBrowsing</a>
+            <a href="https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/">Cloudflare</a>
+            <a href="https://adguard-dns.io/en/privacy.html">AdGuard DNS</a>
+            <a href="https://policies.google.com/privacy">Google</a>
+            <a href="https://www.microsoft.com/privacy/privacystatement">Microsoft</a>
+            <a href="https://www.mozilla.org/privacy/">Mozilla</a>
+            <a href="https://brave.com/privacy/browser/">Brave</a>
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a>
+            <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a></p>
+          <p>For policy questions, <a href="https://github.com/mslamdeep/Sitr/issues">open a public GitHub issue</a>. Remove codes, device identifiers and personal details from reports and screenshots.</p>
+        </section>
+        <section class="signing" id="code-signing">
+          <h2>Code signing policy</h2>
+          <p class="note"><strong>The Windows 1.16.0 executable has no publisher signature.</strong> The Android 0.8.0 app is signed with Sitr’s Android release key, including the copy inside the assistant. SignPath Foundation has not issued a certificate for Sitr or signed this release.</p>
+          <p>Repository owner <a href="https://github.com/mslamdeep">@mslamdeep</a> is the committer, reviewer of external contributions and approver for releases and signing requests. The project requires two-factor authentication for contributors with write or signing access and manual approval of every signing request. Private keys stay out of the repository and contribution workflows.</p>
+          <p><a href="https://github.com/mslamdeep/Sitr/actions/workflows/build-windows.yml">GitHub Actions</a> builds and tests the Windows assistant and DNS service from source against the published Android package, after checking its digest and signer. For signed Windows releases, the embedded service and the assistant must each pass publisher and timestamp verification. Third-party components retain their original publisher identities.</p>
+          <p>Download from the <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.16.0">release page</a>. In PowerShell in your download folder, run <code>Get-FileHash -LiteralPath .\Sitr-Activator.exe -Algorithm SHA256</code>. Compare all digits with the published SHA-256. A matching digest confirms file equality only. If it differs, do not run the file. Keep Windows Security enabled.</p>
+        </section>
+        <section class="removal" id="uninstall">
+          <h2>Removal instructions</h2>
+          <p>Deleting the assistant on a computer leaves phone management in place. Follow the instructions for each device separately. Jump to <a href="#android">Android</a> or <a href="#windows">Windows</a>.</p>
+          <h3 id="android">Android</h3>
+          <p>For an ordinary app installation, skip to uninstalling the app. For legacy device administrator access only, deactivate Sitr in Device admin apps if Android requests it. If Sitr is device owner, connect to the internet and have your code ready.</p>
+          <ol>
+            <li>Open Sitr and select <b>Review device management</b>. Use <b>Lift Sitr restrictions with code</b> if available and enter the protection code. If <b>Lift previous DNS restriction with code</b> appears, review its effect and confirm it separately.</li>
+            <li>Return to Sitr’s main menu and select <b>End Sitr management</b>, then <b>Continue</b>. Confirm your code and wait for “Sitr no longer manages this device.” Lifting restrictions alone leaves device ownership in place.</li>
+            <li>In Android Settings, open Apps, choose Sitr and select <b>Uninstall</b>. Check Private DNS and VPN settings. Private DNS may remain Automatic if previously Off. Android does not automatically restore a previous device owner.</li>
+            <li>After wireless pairing, forget the computer in the paired devices list. Turn off wireless and USB debugging when you no longer need them.</li>
+          </ol>
+          <p>If restoring a custom DNS server fails, retry on a trusted network. Android may refuse to release device ownership. If that persists or you lose the code, stop and contact the device administrator or manufacturer. There is no master code or remote recovery. Do not clear app data or factory reset the phone.</p>
+          <h3 id="windows">Windows</h3>
+          <p><strong>Only used the phone assistant?</strong> Close it, delete <code>Sitr-Activator.exe</code> when no longer needed and skip to personal files. Leave Windows networking unchanged.</p>
+          <p class="note">If you installed Windows protection, policies and the optional service persist after deleting the assistant. An authorized Windows administrator is required. Stopping the service before restoring DNS may interrupt internet access. On managed computers or if any details differ, stop and ask the administrator.</p>
+          <p>Close Sitr and the browsers. Use 64-bit Windows PowerShell and Registry Editor. Skip components you did not install. Only remove values recorded by Sitr that still match. Preserve unrelated policies and DNS exceptions.</p>
+          <ol>
+            <li><b>Identify DNS rules.</b> Inspect <code>Get-DnsClientNrptRule</code>, <code>Get-DnsClientNrptPolicy -Effective</code> and the <code>NrptTriple</code> value in <code>HKLM\SOFTWARE\Sitr\NetworkV1</code>. Only change a single local rule for the root namespace <code>.</code> that meets the <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.16.0/activator/PcNetwork.cs">release’s matching checks</a>. Stop for modified, duplicate or organization-managed rules.</li>
+            <li><b>Restore triple DNS routing first.</b> The current servers must be <code>127.0.0.1,::1</code>. For <code>add|nonce</code>, verify the name <code>Sitr Triple DNS</code> and comment <code>Sitr.Windows.Triple/</code> followed by the same nonce. Remove just this rule using <code>Remove-DnsClientNrptRule</code> with its local ID as <code>-Name</code>. For <code>replace|GUID|oldServers|labelHash</code>, check the ID and label hash using the source’s <code>Get-Recovery</code> checks. Use <code>Set-DnsClientNrptRule</code> with <code>-Name</code> and <code>-NameServers</code> to restore the recorded server list in order. Keep the original rule. If DNS points to the local service but the record is missing, stop.</li>
+            <li><b>Review the family filter.</b> Remove by local ID only the Sitr rule matching the name <code>Sitr Family DNS</code>, comment <code>Sitr.Windows.Family/871c3422-1ba2-401c-aa84-f612dc484da6</code> and servers <code>185.228.168.168,185.228.169.168,2a0d:2a00:1::,2a0d:2a00:2::</code>. Preserve any pre-existing CleanBrowsing rule.</li>
+            <li><b>Check connectivity before stopping the service.</b> Run <code>Clear-DnsClientCache</code>, recheck effective rules and inspect adapter servers with <code>Get-DnsClientServerAddress</code>. Confirm nothing depends on the local Sitr resolver and <code>Resolve-DnsName example.org</code> works. Only then remove the matching <code>NrptTriple</code> value.</li>
+            <li><b>Remove the optional triple DNS service.</b> Inspect <code>sc.exe qc SitrFamilyDNS</code>. Confirm the <code>LocalService</code> account, the expanded path <code>"%ProgramFiles%\Sitr\SitrFamilyDNS.exe" --service</code>, no redirected paths or dependent services, and a file SHA-256 matching <code>Digest</code> in <code>HKLM\SOFTWARE\Sitr\ResolverV1</code>. If all checks pass, use <code>Stop-Service -Name SitrFamilyDNS</code> then <code>sc.exe delete SitrFamilyDNS</code>. Wait until the service disappears before removing only its binary and the matching <code>Digest</code> value.</li>
+            <li><b>Remove browser policies owned by Sitr.</b> Match entries in <code>HKLM\SOFTWARE\Sitr\BrowserV1</code> by name, type and data to the relevant branch of <code>HKLM\SOFTWARE\Policies</code> under <code>Google\Chrome</code>, <code>Microsoft\Edge</code> or <code>BraveSoftware\Brave</code>. For example, <code>Chrome.Url.1</code> maps to value <code>1</code> in <code>Google\Chrome\URLBlocklist</code>. A browser name followed by a dot and a policy name maps directly to that policy value. Review the <a href="https://github.com/mslamdeep/Sitr/blob/windows-v1.16.0/activator/PcBrowser.cs">rule list</a>. Delete each matching value and then its record. Keep all registry branches intact.</li>
+            <li><b>Personal files.</b> Close the assistant and delete its executable. If desired, remove only Sitr’s own files under <code>%LOCALAPPDATA%\Sitr</code> including <code>Images</code>, <code>PlatformTools</code> and <code>activation.stage</code>, and the <code>Language</code> value under <code>HKCU\Software\Sitr\Interface</code>. Keep shared Android tools and WebView2. Reopen browsers and check connectivity and browser policy pages.</li>
+          </ol>
+          <p><a href="#privacy">Back to the top</a> · <a href="#uninstall-ar" lang="ar">التعليمات بالعربية</a></p>
+        </section>
+      </div>
+    </div>
+  </article>
+</main>
+</body>
+</html>

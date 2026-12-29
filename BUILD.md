@@ -37,7 +37,11 @@ gradle :app:testDebugUnitTest --tests "*FamilyTransportTest" --tests "*ResolverT
 
 يمكن بناء المساعد على ويندوز من شيفرته مع ملف أندرويد الرسمي الموقّع المطابق لآخر سطر في `activator/releases.csv`. ضع الملف في جذر المشروع باسمه المنشور وشغّل `.\activator\build.ps1 -Test` من Windows PowerShell مع توفّر Go وأدوات Android. لا تحتاج إلى مفتاح أندرويد الخاص لهذا المسار.
 
-لتوقيع خدمة DNS والمساعد، ضع `signtool.exe` من Windows SDK في `PATH` واضبط `SITR_WINDOWS_CERT_THUMBPRINT` على بصمة شهادة توقيع برامج موثوقة في مخزن المستخدم الحالي. يتحقق البناء من الناشر والختم الزمني. عند غياب المتغير، ينتج ملف ويندوز دون توقيع Authenticode.
+للفحص دون استبدال ملفات الإصدار، شغّل `.\activator\build.ps1 -CheckOnly -BuildToolsVersion 36.0.0` من Windows PowerShell. يستخدم [البناء على GitHub](https://github.com/mslamdeep/Sitr/actions/workflows/build-windows.yml) هذا المسار. يلزم `llvm-windres.exe` من Android NDK أو عبر `PATH` لبناء معلومات إصدار خدمة DNS. يأخذ البناء رقم الإصدار من `AssemblyVersion` في `activator/Assistant.cs` ويتحقّق من اسم المنتج ورقم الإصدار في الملفين.
+
+لتوقيع خدمة DNS والمساعد محليًا، استخدم `signtool.exe` من Windows SDK واضبط `SITR_WINDOWS_CERT_THUMBPRINT` على بصمة شهادة توقيع برامج موثوقة في مخزن المستخدم الحالي. شغّل `.\activator\build.ps1 -RequireWindowsSignature` لمنع إكمال البناء دون الشهادة. يوقّع البناء الخدمة قبل تضمينها، ثم المساعد، ويتحقّق من الناشر والختم الزمني لكليهما. لا ترفع مفتاحًا خاصًا إلى المستودع.
+
+عند التحقّق من تنزيل موقّع، يقرأ مسار `verify-windows.yml` البصمة العامة من متغيّر المستودع `SITR_WINDOWS_CERT_THUMBPRINT`. خصّص خيار `unsigned_test` للفحص الوظيفي للإصدارات غير الموقّعة فقط. نجاح الاختبار الوظيفي وحده لا يثبت هوية الناشر. راجع [سياسة توقيع الشيفرة](https://mslamdeep.github.io/Sitr/policies.html#code-signing-ar).
 
 ## اختبار القبول على جهاز مخصّص للتجربة
 
