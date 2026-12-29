@@ -41,4 +41,4 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference='Stop'
-          & .\activator\build.ps1 -CheckOnly
+          & .\activator\build.ps1 -CheckOnly -BuildToolsVersion 36.0.0

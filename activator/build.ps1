@@ -1,6 +1,7 @@
 param(
     [string]$OutputFile, [switch]$Test, [switch]$SyncDesktop,
-    [switch]$RequireWindowsSignature, [switch]$CheckOnly
+    [switch]$RequireWindowsSignature, [switch]$CheckOnly,
+    [string]$BuildToolsVersion
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
@@ -32,17 +33,21 @@ if(!$sdk){$sdk=$env:ANDROID_SDK_ROOT}
 if(!$sdk){$sdk=Join-Path $env:LOCALAPPDATA 'Android\Sdk'}
 $tools=Get-ChildItem -LiteralPath (Join-Path $sdk 'build-tools') -Directory |
     Where-Object { $_.Name -match '^\d+\.\d+\.\d+$' -and
+        (!$BuildToolsVersion -or $_.Name -eq $BuildToolsVersion) -and
         (Test-Path -LiteralPath (Join-Path $_.FullName 'apksigner.bat')) -and
         (Test-Path -LiteralPath (Join-Path $_.FullName 'aapt.exe')) } |
     Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1
 if(!$tools){throw 'Install Android SDK Build Tools to verify the signed APK.'}
+Write-Output "Verifying Android release with Build Tools $($tools.Name)"
 
 # Use the verified manifest, never an APK filename or a modification date.
 $payload=[IO.File]::Open($apk,'Open','Read','Read')
 try {
 $proof=& (Join-Path $tools.FullName 'apksigner.bat') verify --verbose --print-certs $apk
-if($LASTEXITCODE -ne 0 -or !($proof -match '^Verified using v[23] scheme .*: true$') -or
-   !($proof -match '^Number of signers: 1$') -or !($proof -match "^Signer #1 certificate SHA-256 digest: $certificate$")){
+if($LASTEXITCODE -ne 0){throw "Android apksigner verification failed with exit code $LASTEXITCODE."}
+if(!($proof -match '^Verified using v[23] scheme .*: true$')){throw 'APK Signature Scheme v2 or v3 required.'}
+if(!($proof -match '^Number of signers: 1$')){throw 'Exactly one Android release signer required.'}
+if(!($proof -match "^Signer #1 certificate SHA-256 digest: $certificate$")){
     throw 'The release must be signed by the original Sitr Android certificate.'
 }
 # Windows aapt cannot decode an absolute path containing Arabic characters.
