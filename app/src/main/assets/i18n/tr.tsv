@@ -1219,7 +1219,7 @@
 1219	Google, onaylanmamış bir yöneticiyle kurumsal kaydı engeller. Sitr’in onaylandığı doğrulanmadı. Kodu taramadan önce bunu doğrulayın.
 1220	Samsung’da Android kurulum sihirbazını kullanın. Knox Mobile Enrollment için kuruluştan ayrı bir kod gerekir.
 1221	Yükleme bağlantısını hazırlayın
-1222	Burada yüklü olan imzalı Sitr sürümünün HTTPS bağlantısını yapıştırın. Bağlantı .apk ile bitmeli ve oturum açma veya yönlendirme olmadan aynı dosyayı doğrudan indirmelidir.
+1222	Sitr’in GitHub’daki resmî sürüm bağlantısını veya burada yüklü olan .apk dosyasının aynısına giden doğrudan bir HTTPS bağlantısını kullanın. Bağlantı, oturum açmadan çalışmalıdır.
 1223	Sitr hiçbir dosyayı sunucuya yüklemez. Kodu tarayan herkes bağlantıyı görebilir. Bağlantıya kişisel bilgi veya erişim kodu eklemeyin.
 1224	Doğrudan indirme bağlantısı
 1225	Bağlantıyı incele
@@ -1386,3 +1386,4 @@
 1386	Dil
 1387	Uygulama dili
 1388	Yardımcı dili
+1389	Sitr, github.com adresine bağlanacak ve yalnızca bir kez release-assets.githubusercontent.com adresine yönlendirmeye izin verecek. Her iki sunucu da IP adresinizi ve dosya yolunu görecek. Sitr, indirilen dosyayı kaydetmeden veya yüklemeden iki dosyanın SHA-256 özetlerini karşılaştırır. QR kodu yalnızca sürümün herkese açık bağlantısını içerir.

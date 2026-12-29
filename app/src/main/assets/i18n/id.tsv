@@ -1219,7 +1219,7 @@
 1219	Google memblokir pendaftaran perusahaan dengan administrator yang belum disetujui. Persetujuan Sitr belum dapat dipastikan. Periksa sebelum memindai kode.
 1220	Di Samsung, gunakan panduan penyiapan Android. Knox Mobile Enrollment memerlukan kode terpisah dari organisasi.
 1221	Siapkan tautan pemasangan
-1222	Tempel tautan HTTPS ke versi Sitr bertanda tangan yang terpasang di sini. Tautan harus berakhiran .apk dan langsung mengunduh file yang sama tanpa login atau pengalihan.
+1222	Gunakan tautan rilis resmi Sitr di GitHub atau tautan HTTPS langsung ke file .apk yang sama persis dengan yang terpasang di sini. Tautan harus dapat diakses tanpa login.
 1223	Sitr tidak mengunggah file apa pun. Siapa pun yang memindai kode dapat melihat tautan. Jangan sertakan data pribadi atau token akses.
 1224	Tautan unduhan langsung
 1225	Tinjau tautan
@@ -1386,3 +1386,4 @@
 1386	Bahasa
 1387	Bahasa aplikasi
 1388	Bahasa asisten
+1389	Sitr akan terhubung ke github.com dan hanya mengizinkan satu pengalihan ke release-assets.githubusercontent.com. Kedua server akan melihat alamat IP Anda dan jalur file. Sitr membandingkan hash SHA-256 kedua file tanpa menyimpan atau menginstal file yang diunduh. Kode QR hanya berisi tautan publik ke rilis tersebut.

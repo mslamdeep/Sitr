@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity android:name=".PhoneLabActivity"
+            android:label="اختبار الاقتران على المحاكي"
+            android:exported="false"
+            android:process=":phone_lab"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout"
+            android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

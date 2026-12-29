@@ -3,7 +3,19 @@ pluginManagement {
 }
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-    repositories { google(); mavenCentral() }
+    repositories {
+        google()
+        mavenCentral()
+        if (['sitrPhoneLab', 'sitrPhoneBeta'].any { providers.gradleProperty(it).orNull == 'true' }) {
+            exclusiveContent {
+                forRepository { maven { url 'https://jitpack.io' } }
+                filter {
+                    includeModule 'com.github.MuntashirAkon', 'libadb-android'
+                    includeModule 'com.github.MuntashirAkon.spake2-java', 'spake2-android'
+                }
+            }
+        }
+    }
 }
 rootProject.name = 'Sitr'
 include ':app'

@@ -67,6 +67,24 @@ final class OwnershipWizard {
                 () -> { dialog.dismiss(); next.run(); }).setFilterTouchesWhenObscured(true);
     }
 
+    // These private components are absent from the standard distribution.
+    static android.content.pm.ActivityInfo phoneOption(Activity app, String name) {
+        try {
+            android.content.pm.ActivityInfo info = app.getPackageManager().getActivityInfo(
+                    new android.content.ComponentName(app, "app.sitr.local." + name), 0);
+            if (info.enabled && !info.exported && info.applicationInfo.uid == android.os.Process.myUid())
+                return info;
+        } catch (android.content.pm.PackageManager.NameNotFoundException absent) {
+            // Normal distribution.
+        }
+        return null;
+    }
+
+    static void openPhoneOption(Activity app, android.content.pm.ActivityInfo info) {
+        if (EnrollmentIdentity.manager(app) == EnrollmentIdentity.Manager.NO_VISIBLE_OWNER)
+            app.startActivityForResult(new Intent().setClassName(app, info.name), ActivationGuideActivity.REQUEST);
+    }
+
     static void windowsGuide(Activity app, Runnable recheck) {
         if (EnrollmentIdentity.manager(app) != EnrollmentIdentity.Manager.NO_VISIBLE_OWNER) {
             recheck.run();
@@ -137,7 +155,13 @@ final class OwnershipWizard {
             case NO_VISIBLE_OWNER:
                 title(I18n.t("تجهيز هذا الهاتف"));
                 paragraph(I18n.t("لم يظهر مدير يمكنه نقل الإدارة من الهاتف. يفحص مساعد سِتر على ويندوز إمكانية التفعيل دون مسح بياناتك."));
-                action(app.getString(R.string.guide_windows),true,() -> windowsGuide(app,reopen));
+                android.content.pm.ActivityInfo beta = phoneOption(app, "PhoneActivationActivity");
+                if (beta != null) action(beta.loadLabel(app.getPackageManager()).toString(), true,
+                        () -> openPhoneOption(app, beta));
+                action(app.getString(R.string.guide_windows),beta == null,() -> windowsGuide(app,reopen));
+                android.content.pm.ActivityInfo lab = phoneOption(app, "PhoneLabActivity");
+                if (lab != null) action(lab.loadLabel(app.getPackageManager()).toString(), false,
+                        () -> openPhoneOption(app, lab));
                 paragraph(I18n.t("إذا كان للهاتف مدير لم يظهر هنا، فاطلب منه بدء النقل إن كان يدعمه."));
                 action(I18n.t("إعادة فحص الملكية"),false,reopen);
                 break;

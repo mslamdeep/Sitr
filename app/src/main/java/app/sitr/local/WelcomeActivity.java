@@ -39,7 +39,7 @@ public final class WelcomeActivity extends LocalizedActivity {
     private Policy policy;
     private TextView position, heading, body, hint;
     private ImageView hintIcon;
-    private Button previous, next, windows, familyGuide;
+    private Button previous, next, windows, familyGuide, phone;
     private ImageView illustration;
     private ScrollView scroll;
 
@@ -178,6 +178,12 @@ public final class WelcomeActivity extends LocalizedActivity {
         heading.setAccessibilityHeading(true);
         body = ui.text(content, "", 17, INK, false, 8);
         body.setLineSpacing(ui.dp(3), 1.03f);
+        android.content.pm.ActivityInfo beta = OwnershipWizard.phoneOption(this, "PhoneActivationActivity");
+        if (beta != null) {
+            phone = ui.button(content, beta.loadLabel(getPackageManager()).toString(), GREEN, Color.WHITE,
+                    () -> OwnershipWizard.openPhoneOption(this, beta));
+            phone.setFilterTouchesWhenObscured(true);
+        }
         familyGuide = ui.button(content, getString(R.string.family_guide), FAINT, GREEN, ui::familyDnsGuide);
         windows = ui.button(content, getString(R.string.guide_windows), FAINT, GREEN,
                 () -> OwnershipWizard.windowsGuide(this, this::render));
@@ -223,6 +229,9 @@ public final class WelcomeActivity extends LocalizedActivity {
         heading.setText(TITLES[step]);
         hintIcon.setImageResource(SYMBOLS[step]);
         windows.setVisibility(View.GONE);
+        if (phone != null) phone.setVisibility(step <= 1 && !owner
+                && EnrollmentIdentity.manager(this) == EnrollmentIdentity.Manager.NO_VISIBLE_OWNER
+                ? View.VISIBLE : View.GONE);
         familyGuide.setVisibility(step==0 ? View.VISIBLE : View.GONE);
         switch (step) {
             case 0:

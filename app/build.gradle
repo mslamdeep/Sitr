@@ -1,6 +1,10 @@
 plugins {
     id 'com.android.application' version '8.10.1'
 }
+// Keep the test-device beta, emulator lab and standard distribution separate.
+def phoneLabEnabled = providers.gradleProperty('sitrPhoneLab').orNull == 'true'
+def phoneBetaEnabled = providers.gradleProperty('sitrPhoneBeta').orNull == 'true'
+if (phoneLabEnabled && phoneBetaEnabled) throw new GradleException('Select one test variant')
 android {
     namespace 'app.sitr.local'
     compileSdk 36
@@ -35,8 +39,32 @@ android {
         applicationId 'app.sitr.local'
         minSdk 29
         targetSdk 36
-        versionCode 23
-        versionName '0.8.0'
+        testInstrumentationRunner 'android.test.InstrumentationTestRunner'
+        // The opt-in beta occupies version 24. The next standard build must update it.
+        versionCode 25
+        versionName '0.8.2'
+    }
+    if (phoneLabEnabled) {
+        testBuildType 'phoneLab'
+        buildTypes {
+            phoneLab {
+                initWith release
+                versionNameSuffix '-phone-lab'
+                matchingFallbacks = ['release']
+                debuggable false
+            }
+        }
+    }
+    if (phoneBetaEnabled) {
+        buildTypes {
+            phoneBeta {
+                initWith release
+                matchingFallbacks = ['release']
+                debuggable false
+                minifyEnabled true
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'phoneBeta.pro'
+            }
+        }
     }
     compileOptions {
         encoding 'UTF-8'
@@ -45,6 +73,22 @@ android {
     }
 }
 
+if (phoneBetaEnabled) {
+    apply from: 'phoneBetaLicenses.gradle'
+    android.sourceSets.phoneBeta.java.srcDir 'src/pairing/java'
+    def beta = androidComponents.selector().withBuildType('phoneBeta')
+    androidComponents.beforeVariants(beta) { it.minSdk = 34 }
+    androidComponents.onVariants(beta) { variant ->
+        variant.outputs.each { it.versionCode.set(24); it.versionName.set('0.8.1') }
+    }
+}
+// Prevent a signed lab APK from normally replacing the published app (code 23).
+if (phoneLabEnabled) {
+    android.sourceSets.phoneLab.java.srcDir 'src/pairing/java'
+    androidComponents.onVariants(androidComponents.selector().withBuildType('phoneLab')) { variant ->
+        variant.outputs.each { it.versionCode.set(1) }
+    }
+}
 // The optional, on-device compatibility mode uses the existing dual-stack engine.
 abstract class SitrTunnelTask extends Exec {
     @OutputDirectory abstract DirectoryProperty getNativeDir()
@@ -130,6 +174,10 @@ def verifySitrPackage = tasks.register('verifySitrPackage') {
     inputs.file(apk)
     doLast {
         new java.util.zip.ZipFile(apk.get().asFile).withCloseable { archive ->
+            if (archive.entries().any { it.name.endsWith('/libconscrypt_jni.so') ||
+                    it.name.endsWith('/libspake2.so') }) {
+                throw new GradleException('Emulator-only tools found in release')
+            }
             ['arm64-v8a','armeabi-v7a','x86','x86_64'].each { abi ->
                 def so = archive.getEntry("lib/${abi}/libsitr.so")
                 if (!so || so.size <= 0) throw new GradleException("Missing Sitr library for ${abi}")
@@ -157,6 +205,19 @@ if (System.getProperty('os.name').startsWith('Windows') && signedRelease) {
     tasks.matching { it.name == 'assembleRelease' }.configureEach { dependsOn refreshActivator }
 }
 dependencies {
+    if (phoneLabEnabled || phoneBetaEnabled) {
+        def variant = phoneLabEnabled ? 'phoneLabImplementation' : 'phoneBetaImplementation'
+        add(variant, 'com.github.MuntashirAkon:libadb-android:3.1.1')
+        add(variant, 'org.conscrypt:conscrypt-android:2.5.3')
+        // Keep the transient lab certificate dependencies pinned even offline.
+        add(variant, 'org.bouncycastle:bcpkix-jdk15to18:1.81') { transitive = false }
+        add(variant, 'org.bouncycastle:bcutil-jdk15to18:1.81') { transitive = false }
+        add(variant, 'org.bouncycastle:bcprov-jdk15to18:1.81')
+    }
+    // The framework test runner lives only in the emulator test APK.
+    androidTestCompileOnly fileTree("${android.sdkDirectory}/platforms/android-${android.compileSdk}/optional") {
+        include 'android.test.*.jar'
+    }
     implementation 'com.google.zxing:core:3.5.3'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.16.1'

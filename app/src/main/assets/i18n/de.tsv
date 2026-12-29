@@ -1219,7 +1219,7 @@
 1219	Google blockiert Unternehmensregistrierungen mit einem nicht zugelassenen Administrator. Die Zulassung von Sitr ist unbestätigt. Prüfen Sie sie vor dem Scannen des Codes.
 1220	Verwenden Sie bei Samsung den Android-Einrichtungsassistenten. Knox Mobile Enrollment benötigt einen separaten Code der Organisation.
 1221	Installationslink vorbereiten
-1222	Fügen Sie den HTTPS-Link zur hier installierten signierten Sitr-Version ein. Er muss auf .apk enden und dieselbe Datei direkt ohne Anmeldung oder Weiterleitung herunterladen.
+1222	Verwenden Sie den offiziellen Sitr-Release-Link auf GitHub oder einen direkten HTTPS-Link zu genau der hier installierten .apk-Datei. Der Link muss ohne Anmeldung funktionieren.
 1223	Sitr lädt keine Dateien hoch. Jeder, der den Code scannt, sieht den Link. Fügen Sie keine persönlichen Daten oder Zugangscodes ein.
 1224	Direkter Downloadlink
 1225	Link prüfen
@@ -1386,3 +1386,4 @@
 1386	Sprache
 1387	App-Sprache
 1388	Sprache des Assistenten
+1389	Sitr verbindet sich mit github.com und erlaubt nur eine Weiterleitung zu release-assets.githubusercontent.com. Beide Server sehen Ihre IP-Adresse und den Dateipfad. Sitr vergleicht die SHA-256-Prüfsummen beider Dateien, ohne die heruntergeladene Datei zu speichern oder zu installieren. Der QR-Code enthält nur den öffentlichen Link zur Version.
