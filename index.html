@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>سِتر | تحميل سِتر لويندوز ولينكس</title>
-  <meta name="theme-color" content="#f5fbf8">
+  <meta name="theme-color" content="#f8fdfb">
   <meta name="description" content="احجب المواقع الإباحية وفعّل البحث الآمن على حاسوبك وهاتف أندرويد. لتثبيت سِتر على هاتف أندرويد وتفعيله، ابدأ من حاسوب ويندوز أو لينكس. تطبيق الهاتف مضمّن في النسختين.">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://mslamdeep.github.io/Sitr/">
@@ -19,9 +19,10 @@
   <link rel="icon" href="site/mark.png" type="image/png" sizes="720x720">
   <link rel="apple-touch-icon" href="site/mark.png">
   <link rel="preload" href="site/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="site/sitr-devices.webp" fetchpriority="high">
   <link rel="stylesheet" href="site/fonts/face.css">
-  <link rel="stylesheet" href="site/style.css?v=1220">
-  <script src="site/page.js?v=1220" defer></script>
+  <link rel="stylesheet" href="site/style.css?v=1231">
+  <script src="site/page.js?v=1231" defer></script>
 </head>
 <body id="download">
   <a class="skip" href="#downloads"><span data-t="skip">انتقل إلى التنزيل</span></a>
@@ -42,6 +43,9 @@
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3.5 6h17M3.5 12h17M3.5 18h17"/></symbol>
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.2c3.3 2 5.9 2.9 8.5 3.3V11c0 5-3.5 8.6-8.5 11-5-2.4-8.5-6-8.5-11V5.5c2.6-.4 5.2-1.3 8.5-3.3Z"/><path d="m8.5 11.7 2.3 2.4 4.8-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 32 32"><path d="M16 0C14 12 12 14 0 16c12 2 14 4 16 16 2-12 4-14 16-16C20 14 18 12 16 0Z" fill="currentColor"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
@@ -56,7 +60,7 @@
       </nav>
       <div class="actions">
         <label class="locale">
-          <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span id="locale-name">العربية</span><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>
           <select id="language" data-label="language" aria-label="اللغة">
             <option lang="ar" dir="auto" value="ar">العربية</option>
             <option lang="en" dir="auto" value="en">English</option>
@@ -70,13 +74,14 @@
             <option lang="ur" dir="auto" value="ur">اردو</option>
             <option lang="zh-Hans" dir="auto" value="zh-Hans">简体中文</option>
           </select>
+          <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
         </label>
         <a class="github" href="https://github.com/mslamdeep/Sitr" aria-label="GitHub" dir="ltr"><svg class="ico git" aria-hidden="true"><use href="#i-git"/></svg><span>GitHub</span></a>
         <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation" data-label="menu" aria-label="القائمة"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
-  <main>
+  <main class="home">
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-grid">
         <div class="lead">
@@ -85,59 +90,73 @@
           <p class="intro"><span data-t="intro">احجب المواقع الإباحية وفعّل البحث الآمن على حاسوبك وهاتف أندرويد.</span></p>
         </div>
         <div class="art" aria-hidden="true">
-          <svg viewBox="0 0 640 496" width="640" height="496">
-            <image href="site/devices.svg?v=119" width="640" height="496"/>
-            <image class="screen-mark" href="site/mark.png" x="249" y="105" width="220" height="220"/>
+          <svg class="orbit" viewBox="0 0 680 510" focusable="false">
+            <circle cx="332" cy="251" r="222" class="aura"/>
+            <circle cx="332" cy="251" r="244" class="ring"/>
+            <circle cx="332" cy="251" r="230" class="ring dots"/>
+            <path class="arc" d="M72 370C-97 397 145 196 371 117S740 75 587 193"/>
+            <circle cx="64" cy="297" r="5"/><circle cx="439" cy="32" r="4"/><circle cx="541" cy="375" r="4"/>
+            <use href="#i-star" x="52" y="99" width="38" height="38" class="gold"/>
+            <use href="#i-star" x="92" y="80" width="15" height="15"/>
+            <use href="#i-star" x="593" y="148" width="29" height="29"/>
+            <use href="#i-star" x="570" y="128" width="15" height="15" class="gold"/>
+            <use href="#i-star" x="497" y="426" width="22" height="22"/>
           </svg>
+          <img src="site/sitr-devices.webp" alt="" width="1536" height="1024" fetchpriority="high">
         </div>
-        <div class="choices" id="downloads">
-          <div class="notice" id="requirement" role="note">
-            <svg class="ico" aria-hidden="true"><use href="#i-devices"/></svg>
-            <div>
-              <strong data-t="notice">لتثبيت سِتر على أندرويد، ابدأ من الحاسوب</strong>
-              <p data-t="note">اختر نظام حاسوبك، ثم افتح المساعد واختر «حماية الهاتف».</p>
-            </div>
-          </div>
+        <div class="choices" id="downloads" tabindex="-1">
           <div class="platforms">
-            <a class="get windows" href="https://github.com/mslamdeep/Sitr/releases/download/windows-v1.22.0/Sitr-Activator.exe" id="windows" data-android="0.9.3" aria-describedby="included">
+            <a class="get windows" href="https://github.com/mslamdeep/Sitr/releases/download/windows-v1.22.0/Sitr-Activator.exe" id="windows" data-android="0.9.3" aria-describedby="included requirement">
               <svg class="ico" aria-hidden="true"><use href="#i-win"/></svg>
               <span class="download-label"><span data-t="windows">تحميل ويندوز</span><bdi dir="ltr">1.22.0 · EXE · x64</bdi></span>
               <svg class="ico down" aria-hidden="true"><use href="#i-down"/></svg>
             </a>
-            <a class="get linux" href="https://github.com/mslamdeep/Sitr/releases/download/linux-v0.2.0-beta1/Sitr-Linux-0.2.0-beta1-amd64.deb" id="linux" aria-describedby="included linux-compat">
+            <a class="get linux" href="https://github.com/mslamdeep/Sitr/releases/download/linux-v0.2.0-beta1/Sitr-Linux-0.2.0-beta1-amd64.deb" id="linux" aria-describedby="included requirement linux-compat">
               <svg class="ico" aria-hidden="true"><use href="#i-linux"/></svg>
               <span class="download-label"><span data-t="linux">تحميل لينكس</span><bdi dir="ltr">0.2.0 β1 · DEB · x64</bdi></span>
               <svg class="ico down" aria-hidden="true"><use href="#i-down"/></svg>
             </a>
           </div>
-          <p class="included" id="included"><svg class="ico check" aria-hidden="true"><use href="#i-check"/></svg><span data-t="included">النسختان تشملان حماية الحاسوب وتطبيق أندرويد 0.9.3.</span></p>
-          <div class="links">
-            <button type="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span data-t="copy">نسخ رابط الصفحة</span></button>
-            <a href="#linux-help" id="linux-compat"><span data-t="linuxHelp">تثبيت لينكس</span></a>
-            <a href="#windows-help"><span data-t="openHelp">مساعدة ويندوز</span></a>
+          <p class="included" id="included"><svg class="ico check" aria-hidden="true"><use href="#i-check"/></svg><span data-t="included">تشمل النسختان حماية الحاسوب وتطبيق أندرويد 0.9.3.</span></p>
+          <div class="notice" id="requirement" role="note">
+            <svg class="ico" aria-hidden="true"><use href="#i-devices"/></svg>
+            <div>
+              <strong data-t="notice">لتثبيت سِتر على أندرويد، ابدأ من الحاسوب</strong>
+              <p data-t="note">افتح المساعد على حاسوبك واختر «حماية الهاتف».</p>
+            </div>
+            <button type="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span data-t="copy">نسخ الرابط</span></button>
           </div>
           <span class="sr" role="status" id="feedback"></span>
         </div>
       </div>
     </section>
+    <div class="help-strip">
+      <div class="wrap links">
+        <a href="#windows-help"><svg class="ico" aria-hidden="true"><use href="#i-win"/></svg><span data-t="openHelp">مساعدة ويندوز</span></a>
+        <a href="#linux-help" id="linux-compat"><svg class="ico" aria-hidden="true"><use href="#i-linux"/></svg><span data-t="linuxHelp">تثبيت لينكس</span></a>
+        <a href="policies.html#checksums-ar" data-policy="checksums" hreflang="ar"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg><span data-t="details">بصمات ملفات التنزيل</span></a>
+      </div>
+    </div>
     <section class="setup wrap" id="setup" aria-labelledby="how">
-      <h2 id="how"><span data-t="setup">كيف تفعّل سِتر؟</span></h2>
-      <div class="toggle" role="group" aria-labelledby="how">
-        <button id="phone-tab" type="button" aria-pressed="true" aria-controls="phone-steps"><svg class="ico phone" aria-hidden="true"><use href="#i-phone"/></svg><span data-t="phoneTab">حماية الهاتف</span></button>
-        <button id="pc-tab" type="button" aria-pressed="false" aria-controls="pc-steps"><svg class="ico" aria-hidden="true"><use href="#i-pc"/></svg><span data-t="pcTab">حماية الحاسوب</span></button>
+      <div class="guide-bar">
+        <h2 id="how"><span data-t="setup">كيف تفعّل سِتر؟</span></h2>
+        <div class="toggle" role="group" aria-labelledby="how">
+          <button id="phone-tab" type="button" aria-pressed="true" aria-controls="phone-steps"><svg class="ico phone" aria-hidden="true"><use href="#i-phone"/></svg><span data-t="phoneTab">حماية الهاتف</span></button>
+          <button id="pc-tab" type="button" aria-pressed="false" aria-controls="pc-steps"><svg class="ico" aria-hidden="true"><use href="#i-pc"/></svg><span data-t="pcTab">حماية الحاسوب</span></button>
+        </div>
       </div>
       <div>
         <noscript><h3>حماية الهاتف</h3></noscript>
         <ol class="steps" id="phone-steps" aria-labelledby="phone-tab">
-          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#start"/></svg></div><h3><b aria-hidden="true">1</b><span data-t="phone1">افتح المساعد</span></h3><p><span data-t="phone1body">افتح سِتر على ويندوز أو لينكس واختر «حماية الهاتف». للتفعيل الأول، يلزم هاتف بلا حسابات أو ملف عمل. راجع الأسئلة الشائعة قبل إزالة أي حساب.</span></p></li>
-          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#connect"/></svg></div><h3><b aria-hidden="true">2</b><span data-t="phone2">وصّل هاتفك</span></h3><p><span data-t="phone2body">استخدم كابل USB للبيانات أو شبكة واي فاي. اتبع التعليمات وتحقّق من هاتفك، وامنح الإذن فقط لحاسوب تثق به.</span></p></li>
-          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#code"/></svg></div><h3><b aria-hidden="true">3</b><span data-t="phone3">احفظ رمز الحماية</span></h3><p><span data-t="phone3body">أكمل التفعيل على الهاتف. اكتب الرمز على ورقة وأبعدها عن هاتفك. راجع الحجب وفلتر الكلمات وتأكد من إيقاف التصحيح.</span></p></li>
+          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#start"/></svg></div><h3><b aria-hidden="true">1</b><span data-t="phone1">افتح المساعد</span></h3><p><span data-t="phone1body">افتح سِتر على ويندوز أو لينكس واختر «حماية الهاتف». راجع شروط التفعيل إذا كانت هذه مرّتك الأولى.</span></p><a href="#first-setup" class="requirements"><span data-t="requirements">شروط التفعيل الأول</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#connect"/></svg></div><h3><b aria-hidden="true">2</b><span data-t="phone2">وصّل هاتفك</span></h3><p><span data-t="phone2body">استخدم كابل بيانات USB أو شبكة واي فاي خاصة مشتركة. للإقران اللاسلكي، امسح الرمز من إعدادات التصحيح اللاسلكي، لا من تطبيق الكاميرا.</span></p></li>
+          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#code"/></svg></div><h3><b aria-hidden="true">3</b><span data-t="phone3">احفظ رمز الحماية</span></h3><p><span data-t="phone3body">أكمل التفعيل على الهاتف. اكتب الرمز على ورقة واحفظها في مكان آمن بعيدًا عنك. اختبر الحجب وتأكد من إيقاف التصحيح.</span></p></li>
         </ol>
         <noscript><h3>حماية الحاسوب</h3></noscript>
         <ol class="steps" id="pc-steps" aria-labelledby="pc-tab">
           <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#start"/></svg></div><h3><b aria-hidden="true">1</b><span data-t="pc1">افتح المساعد</span></h3><p><span data-t="pc1body">افتح سِتر على الحاسوب واختر «حماية الحاسوب» لفحص إعداداتك الحالية.</span></p></li>
           <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#settings"/></svg></div><h3><b aria-hidden="true">2</b><span data-t="pc2">فعّل الحماية</span></h3><p><span data-t="pc2body">راجع الإعدادات، واختر الحماية المتاحة ثم وافق على طلب صلاحيات المسؤول.</span></p></li>
-          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#test"/></svg></div><h3><b aria-hidden="true">3</b><span data-t="pc3">اختبر الحجب</span></h3><p><span data-t="pc3body">أعد فتح المتصفحات، ثم اختبر حجب المواقع والكلمات من المساعد.</span></p></li>
+          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#test"/></svg></div><h3><b aria-hidden="true">3</b><span data-t="pc3">اختبر الحجب</span></h3><p><span data-t="pc3body">أعد فتح المتصفحات، ثم اختبر حجب المواقع والكلمات من المساعد. ظهور رسالة «حظر المشرف» في اختبار الكلمات يعني نجاحه.</span></p></li>
         </ol>
       </div>
     </section>
@@ -146,20 +165,22 @@
         <div class="info">
           <h2 id="faq"><span data-t="questions">الأسئلة الشائعة</span></h2>
           <a href="policies.html#privacy-ar" data-policy="privacy" hreflang="ar"><span data-t="privacy">سياسة الخصوصية</span></a>
-          <a href="policies.html#code-signing-ar" data-policy="code-signing" hreflang="ar"><span data-t="signing">سياسة توقيع الشيفرة</span><small lang="en" dir="ltr">Code signing policy</small></a>
+          <a href="policies.html#code-signing-ar" data-policy="code-signing" hreflang="ar"><span data-t="signing">سياسة توقيع الشيفرة</span></a>
           <a href="policies.html#uninstall-ar" data-policy="uninstall" hreflang="ar"><span data-t="remove">تعليمات الإزالة</span></a>
-          <a href="policies.html#code-signing-ar" data-policy="code-signing" hreflang="ar"><span data-t="details">بصمات ملفات التنزيل</span><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg></a>
           <a href="https://github.com/mslamdeep/Sitr/issues"><span data-t="report">الإبلاغ عن مشكلة</span><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg></a>
         </div>
         <div class="answers">
           <details><summary><span data-t="q1">ما الأجهزة التي يدعمها سِتر؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a1">يدعم المساعد ويندوز 10 من الإصدار 1903 أو ويندوز 11 بمعمارية x64 مع ‎.NET Framework 4.8‎ فأحدث. تتوفّر حزمة DEB تجريبية للينكس بمعمارية x64. راجع خطوات تثبيت لينكس للتوافق. يلزم أندرويد 10 فأحدث، وللإقران اللاسلكي أندرويد 11 فأحدث وشبكة واي فاي خاصة مشتركة.</span></p></details>
-          <details><summary><span data-t="q2">هل أحتاج إلى إزالة الحسابات عند كل تحديث؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a2">لا. عند تعيين سِتر مالكًا للجهاز لأول مرة، يجب أن يكون الهاتف خاليًا من الحسابات وملفات العمل. على الهاتف الجديد فعّله قبل إضافة حساباتك. على هاتفك الحالي تأكد من المزامنة وإمكانية تسجيل الدخول مجددًا قبل إزالة أي حساب من الجهاز مؤقتًا. لا تحذف الحساب نهائيًا ولا تُعد ضبط الهاتف. يمكنك إبقاء الحسابات عند التحديث.</span></p></details>
-          <details><summary><span data-t="q3">كيف أغيّر إعدادات الحماية لاحقًا؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a3">احتفظ برمز الهاتف في مكان آمن يمكنك الوصول إليه عند الحاجة، فلا يوجد رمز استرداد عام. على ويندوز تنطبق إعدادات الحماية على جميع المستخدمين، ولا يتوفر زر لإلغاء الحجب في المساعد.</span></p></details>
-          <details><summary><span data-t="q4">ما الذي يحجبه سِتر؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a4">يفحص فلتر DNS المحلي أسماء النطاقات. في Chrome وBrave وEdge، تستهدف قواعد الكلمات الاختيارية روابط البحث والصور والفيديو والوسوم عبر مواقع مختلفة. يفحص سِتر الصور وأوصافها داخل معرضه فقط. قد يفوته بعض المحتوى. يستفيد Firefox من فلتر النطاقات عند استخدام DNS النظام، ولا تشمله قواعد الكلمات.</span></p></details>
+          <details id="first-setup"><summary><span data-t="q2">هل أحتاج إلى إزالة الحسابات عند كل تحديث؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a2">لا. عند تعيين سِتر مالكًا للجهاز لأول مرة، يلزم مستخدم واحد دون حسابات أو ملف عمل أو مدير آخر. على هاتف جديد، فعّل سِتر قبل إضافة الحسابات. على هاتفك الحالي، تأكّد من المزامنة وإمكانية تسجيل الدخول مجددًا قبل إزالة الحسابات من الهاتف مؤقتًا. لا تحذف الحسابات نهائيًا ولا تُعد ضبط الهاتف. يمكنك إبقاؤها عند التحديث ما دام سِتر مالك الجهاز.</span></p></details>
+          <details><summary><span data-t="q3">كيف أغيّر إعدادات الحماية لاحقًا؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a3">استخدم رمز الحماية لتغيير إعدادات الهاتف. احتفظ به في مكان آمن فلا يوجد رمز استرداد عام. على ويندوز ولينكس، تسري إعدادات الحماية على جميع المستخدمين، ولا يضمّ المساعد زرًا لإلغاء الحجب.</span></p></details>
+          <details><summary><span data-t="q4">ما الذي يحجبه سِتر؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a4">يفحص فلتر DNS أسماء النطاقات. وتفحص قواعد الكلمات الاختيارية روابط البحث والصور والفيديو والوسوم في Chrome وBrave وEdge، وكذلك Chromium على لينكس. يفحص سِتر الصور وأوصافها داخل معرضه فقط، وقد يفوته بعض المحتوى. يستفيد Firefox من فلتر النطاقات عند استخدام DNS النظام، ولا تشمله قواعد الكلمات.</span></p></details>
           <details><summary><span data-t="q5">أين تذهب بياناتي؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a5">يرسل فلتر العائلة أسماء النطاقات إلى CleanBrowsing. عند تفعيل الفحص الثلاثي، يتلقى Cloudflare Family وAdGuard Family أيضًا أسماء النطاقات المؤهلة عبر اتصال مشفّر. يقتصر دور Cloudflare على فحص الحجب. إذا تعذّر الاتصال بـCleanBrowsing، يمكن أن يجيب AdGuard بعد أن يتحقّق سِتر من الحجب والبحث الآمن. لا يرسل سِتر إلى البديل معرّف طلب DNS الأصلي أو خيارات EDNS. يعود سِتر تلقائيًا إلى CleanBrowsing عند استعادة الاتصال. قد تختلف قوائم الحجب. يتلقّى محرّك البحث العبارات المسموح بها، ويفحص سِتر الصور المصغّرة على جهازك.</span></p></details>
           <details id="linux-help"><summary><span data-t="linuxQ">كيف أثبّت سِتر على لينكس؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary>
             <p data-t="linuxA">اختبرنا التثبيت على أوبونتو 24.04 وDebian 12 وLinux Mint 22.3 بمعمارية x64. افتح ملف DEB بمثبّت البرامج، أو نفّذ الأمر التالي من مجلد التنزيل. يلزم اتصال بالإنترنت لتنزيل المتطلبات. لا توفّر مستودعات أوبونتو 22.04 الافتراضية الإصدار المطلوب من Node.js، وهو 18 فأحدث.</p>
-            <code class="install-command" dir="ltr">sudo apt install ./Sitr-Linux-0.2.0-beta1-amd64.deb</code>
+            <div class="install-line">
+              <code class="install-command" dir="ltr">sudo apt install ./Sitr-Linux-0.2.0-beta1-amd64.deb</code>
+              <button type="button" id="copy-command" aria-live="polite"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="copyCommand">نسخ الأمر</span></button>
+            </div>
             <p data-t="linuxDNS">افتح سِتر من قائمة التطبيقات. يتطلّب الفحص الثلاثي إعدادًا متوافقًا مع systemd-resolved. بعض إعدادات Debian لا تستخدم هذه الخدمة بالطريقة المطلوبة. عند عدم التوافق يمكنك تثبيت قواعد المتصفحات فقط.</p>
           </details>
           <details id="windows-help"><summary><span data-t="q6">ماذا أفعل إذا لم يفتح سِتر أو ظهر تحذير من ويندوز؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a6">ملف ويندوز التجريبي غير موقّع بشهادة ناشر. أبقِ حماية ويندوز مفعّلة وتحقّق من تطابق بصمة SHA-256 قبل التشغيل. تأكّد من توفر ‎.NET Framework 4.8‎ فأحدث.</span></p><p data-t="runtime">افتح سِتر بشكل عادي، وراجع طلب المسؤول عند تطبيق الحماية. إذا احتاج المعرض إلى Microsoft WebView2 فسيعرض تنزيله عبر الإنترنت بموافقتك.</p></details>
@@ -170,7 +191,8 @@
   <footer>
     <div class="wrap end">
       <a href="#download" class="brand" aria-label="سِتر" data-label="brand">
-        <img src="site/sitr.png" alt="" width="1145" height="1373" loading="lazy">
+        <img src="site/mark.png" alt="" width="50" height="50" loading="lazy">
+        <span class="brand-type" aria-hidden="true"></span>
       </a>
       <a href="https://github.com/mslamdeep/Sitr"><span data-t="source">الشيفرة المصدرية</span></a>
       <a href="https://github.com/mslamdeep/Sitr/blob/main/LICENSE"><span data-t="license">رخصة MIT</span></a>

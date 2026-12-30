@@ -10,7 +10,7 @@
   <link rel="icon" href="site/mark.png" type="image/png" sizes="720x720">
   <link rel="apple-touch-icon" href="site/mark.png">
   <link rel="stylesheet" href="site/fonts/face.css">
-  <link rel="stylesheet" href="site/style.css?v=119">
+  <link rel="stylesheet" href="site/style.css?v=1231">
   <style>
     /* Without :has(), both languages remain readable and deep links still work. */
     @supports selector(article:has(:target)) {
@@ -26,7 +26,7 @@
     .reading { display:grid; grid-template-columns:minmax(190px,25%) minmax(0,1fr); gap:6%; align-items:start; padding-block:36px 64px }
     aside { position:sticky; top:1rem; display:grid; gap:2px; font-size:.92rem }
     aside a { display:block; padding:.48rem .75rem; border-inline-start:3px solid var(--line); font-weight:600 }
-    aside a:hover, aside a:focus-visible, article:has(.privacy:target) .privacy-link, article:has(.signing:target) .signing-link,
+    aside a:hover, aside a:focus-visible, article:has(.privacy:target) .privacy-link, article:has(.signing:target, .signing :target) .signing-link,
     article:has(.removal:target, .removal :target) .removal-link { background:var(--mint); border-color:var(--green); color:var(--deep) }
     .read a { color:var(--green); text-decoration:underline; text-underline-offset:.2em }
     .read { color:var(--body); min-width:0 }
@@ -42,6 +42,7 @@
     .read ol { padding-inline-start:1.6em }
     .read li::marker { font-weight:700; color:var(--green) }
     .read code { direction:ltr; unicode-bidi:isolate; font: .93em/1.5 Consolas,monospace; color:var(--ink); background:#eff6f3; padding:1px 4px; border-radius:4px }
+    .read code.hash { display:block; margin-top:.4em; padding:.72em .85em; overflow-wrap:anywhere; border:1px solid var(--line); border-radius:9px; user-select:all; font-size:.87em; text-align:left }
     .read [id] { scroll-margin-top:1rem }
     .read .sources { font-size:.9em }
     .read .sources a { display:inline-block; margin-inline-end:1em; margin-block:.3em }
@@ -84,7 +85,7 @@
           <p><strong>اختبارات الاتصال.</strong> تستخدم الفحوص أسماء نطاقات وعبارات اختبار محدّدة مسبقًا. قد يطلب الهاتف ملفات صغيرة من Google وMozilla لاختبار التصفّح، ويستخدم اختبار تجاوز الحجب اليدوي Google Public DNS. يمكن أن تستأنف مراقبة الشبكة الاختيارية عملها بعد إعادة التشغيل.</p>
           <h3>تجهيز الهاتف</h3>
           <p>عند منح الحاسوب إذن تصحيح الأخطاء، يقرأ المساعد عبر ADB معرّف الجهاز وطرازه وإصدار النظام ووضع الإدارة ووجود الحسابات والملفات الشخصية وإصدار التطبيق وحالة الحماية. يطّلع على حالة إعداد الرمز دون معرفة الرمز نفسه. قد تستمر متابعة الإعداد ١٥ دقيقة. يمكن أن يبقى تفويض الحاسوب بعد انتهاء المتابعة.</p>
-          <p>يستخدم الإقران اللاسلكي الشبكة المحلية وبيانات إقران مؤقتة. لا تشارك الرمز أو صورة الإقران. في تسجيل هاتف جديد برمز QR، يحتوي الرمز على رابط التطبيق الذي اخترته، ويتلقى خادم الرابط طلبات التنزيل. عند موافقتك على تنزيل أدوات الاتصال أو مكوّن المعرض يتصل الجهاز بخدمات Google أو Microsoft.</p>
+          <p>يستخدم الإقران اللاسلكي الشبكة المحلية وبيانات إقران مؤقتة. امسح رمز QR من إعدادات «التصحيح اللاسلكي» على الهاتف، واحتفظ بالرمز وصورته لنفسك. يثبّت المساعد تطبيق أندرويد المضمّن فيه عبر الاتصال بالحاسوب. عند موافقتك على تنزيل أدوات الاتصال أو مكوّن المعرض في ويندوز، يتصل الحاسوب بخدمات Google أو Microsoft.</p>
           <h3>التخزين والحذف</h3>
           <p>يحفظ لينكس اللغة للمستخدم وإصدار الفلاتر وبصمات القواعد المطبّقة على الحاسوب. يقرأ المساعد إعلانات الأجهزة على الشبكة المحلية عند اختيار الإقران اللاسلكي. يستخدم بحث الصور في لينكس Bing ويفحص الصور محليًا قبل العرض.</p>
           <p>يخزّن الهاتف محليًا بيانات التحقق من الرمز وعدّاد المحاولات والتفضيلات وحالة الإعداد والقواعد ومعلومات استعادة DNS عند الحاجة. النسخ الاحتياطي لبيانات التطبيق معطّل. يحفظ ويندوز اللغة ومرحلة الإعداد وملفات الأدوات والمعرض وسجلًّا لتحديد القواعد والخدمة التي أضافها سِتر.</p>
@@ -105,10 +106,10 @@
         <section class="signing" id="code-signing-ar">
           <h2>سياسة توقيع الشيفرة</h2>
           <p class="note"><strong>ملف ويندوز وحزمة لينكس التجريبيان غير موقّعين بشهادة ناشر.</strong> يحتوي كل منهما على تطبيق أندرويد الموقّع بمفتاح إصدار سِتر. استخدم المساعد على الحاسوب لتثبيت التطبيق وتفعيله على الهاتف.</p>
-          <p><strong>بصمات الملفات <bdi>SHA-256</bdi></strong></p>
-          <p>ويندوز 1.22.0<br><code dir="ltr" style="overflow-wrap:anywhere">26A51F91EA7ED54BB4843763829FFFB0E4972470C6864C0DC847BDEEAE8FF75C</code></p>
-          <p>لينكس 0.2.0 التجريبي الأول<br><code dir="ltr" style="overflow-wrap:anywhere">33A73C0B9CA551FB0C6BE3C9512D62880563641A14522BDD6342AE3CAF5598FD</code></p>
-          <p>أندرويد 0.9.3 المضمّن، البناء 30<br><code dir="ltr" style="overflow-wrap:anywhere">BBC6BB6278732ABF209A37396DCB690BECD4F004487119FEDFF65A3232653E61</code></p>
+          <p id="checksums-ar"><strong>بصمات الملفات <bdi>SHA-256</bdi></strong></p>
+          <p>ويندوز 1.22.0<br><code class="hash" dir="ltr">26A51F91EA7ED54BB4843763829FFFB0E4972470C6864C0DC847BDEEAE8FF75C</code></p>
+          <p>لينكس 0.2.0 التجريبي الأول<br><code class="hash" dir="ltr">33A73C0B9CA551FB0C6BE3C9512D62880563641A14522BDD6342AE3CAF5598FD</code></p>
+          <p>أندرويد 0.9.3 المضمّن، البناء 30<br><code class="hash" dir="ltr">BBC6BB6278732ABF209A37396DCB690BECD4F004487119FEDFF65A3232653E61</code></p>
           <p>يتولى مالك المستودع <a href="https://github.com/mslamdeep" dir="ltr">@mslamdeep</a> دمج التغييرات ومراجعة مساهمات الآخرين والموافقة على الإصدارات وطلبات التوقيع. يشترط المشروع التحقق بخطوتين لمن يملك صلاحيات التعديل أو التوقيع، وموافقة يدوية لكل طلب توقيع. لا يشارك المشروع مفاتيحه الخاصة في المستودع أو طلبات المساهمة.</p>
           <p>يبني <a href="https://github.com/mslamdeep/Sitr/actions/workflows/build-windows.yml">GitHub Actions</a> المساعد وخدمة DNS من المصدر ويختبرهما مع ملف أندرويد المضمّن في حزمة لينكس بعد التحقّق من بصمته وشهادة توقيعه. عند نشر ويندوز بتوقيع، يجب التحقق من شهادة الناشر والختم الزمني للخدمة المضمّنة والمساعد. يحتفظ كل مكوّن خارجي بهوية ناشره.</p>
           <p>نزّل الملف من <a href="./#downloads">صفحة التنزيل</a>. من مجلد التنزيل في PowerShell شغّل <code>Get-FileHash -LiteralPath .\Sitr-Activator.exe -Algorithm SHA256</code> وطابق الناتج كاملًا مع البصمة المنشورة. تطابق البصمة يؤكّد أن الملف يطابق المنشور، ولا يثبت هوية الناشر. عند الاختلاف لا تشغّل الملف. أبقِ حماية ويندوز مفعّلة.</p>
@@ -173,7 +174,7 @@
           <p><strong>Connection checks.</strong> Tests use preset domains or search terms. The phone may request small files from Google and Mozilla to test connectivity. The manual bypass test queries Google Public DNS. Optional network monitoring can resume after a restart.</p>
           <h3>Phone setup</h3>
           <p>After you authorize debugging, the assistant uses ADB to read a device identifier, model, OS version, management state, account and profile presence, app version and protection status. It can see if a code is set without receiving the code. Setup monitoring may last 15 minutes. Computer authorization can outlast this session.</p>
-          <p>Wireless pairing uses your local network and temporary pairing credentials. Keep pairing codes and QR images private. A provisioning QR code for a new phone contains the APK URL you choose. That host receives download requests. When you approve downloads for connection tools or the gallery runtime, the computer contacts Google or Microsoft.</p>
+          <p>Wireless pairing uses your local network and temporary pairing credentials. Scan the QR code in your phone’s Wireless debugging settings and keep pairing codes and QR images private. The desktop assistant installs the included Android app over the connection to your phone. On Windows, your computer contacts Google or Microsoft when you approve downloads for connection tools or the gallery runtime.</p>
           <h3>Storage and deletion</h3>
           <p>Linux saves your preferred language and a system-wide record of the filter version and policy hashes. Wireless setup reads local device announcements. Linux image search uses Bing and screens thumbnails locally before display.</p>
           <p>The Android app stores a code verifier, failed attempt counters, preferences, setup state, policies and DNS restoration data when needed. App data backup is disabled. Windows stores language, setup progress, tools, gallery files and a record of policies and services added by Sitr.</p>
@@ -194,10 +195,10 @@
         <section class="signing" id="code-signing">
           <h2>Code signing policy</h2>
           <p class="note"><strong>The Windows and Linux preview downloads have no publisher signature.</strong> Both include the Android app signed with Sitr’s Android release key. Use the desktop assistant to install and activate the app on your phone.</p>
-          <p><strong>File checksums <bdi>SHA-256</bdi></strong></p>
-          <p>Windows 1.22.0<br><code dir="ltr" style="overflow-wrap:anywhere">26A51F91EA7ED54BB4843763829FFFB0E4972470C6864C0DC847BDEEAE8FF75C</code></p>
-          <p>Linux 0.2.0 beta 1<br><code dir="ltr" style="overflow-wrap:anywhere">33A73C0B9CA551FB0C6BE3C9512D62880563641A14522BDD6342AE3CAF5598FD</code></p>
-          <p>Embedded Android 0.9.3, build 30<br><code dir="ltr" style="overflow-wrap:anywhere">BBC6BB6278732ABF209A37396DCB690BECD4F004487119FEDFF65A3232653E61</code></p>
+          <p id="checksums"><strong>File checksums <bdi>SHA-256</bdi></strong></p>
+          <p>Windows 1.22.0<br><code class="hash" dir="ltr">26A51F91EA7ED54BB4843763829FFFB0E4972470C6864C0DC847BDEEAE8FF75C</code></p>
+          <p>Linux 0.2.0 beta 1<br><code class="hash" dir="ltr">33A73C0B9CA551FB0C6BE3C9512D62880563641A14522BDD6342AE3CAF5598FD</code></p>
+          <p>Embedded Android 0.9.3, build 30<br><code class="hash" dir="ltr">BBC6BB6278732ABF209A37396DCB690BECD4F004487119FEDFF65A3232653E61</code></p>
           <p>Repository owner <a href="https://github.com/mslamdeep">@mslamdeep</a> is the committer, reviewer of external contributions and approver for releases and signing requests. The project requires two-factor authentication for contributors with write or signing access and manual approval of every signing request. Private keys stay out of the repository and contribution workflows.</p>
           <p><a href="https://github.com/mslamdeep/Sitr/actions/workflows/build-windows.yml">GitHub Actions</a> builds and tests the Windows assistant and DNS service from source against the Android app embedded in the Linux package, after checking its digest and signer. For signed Windows releases, the embedded service and the assistant must each pass publisher and timestamp verification. Third-party components retain their original publisher identities.</p>
           <p>Download from the <a href="./#downloads">download page</a>. In PowerShell in your download folder, run <code>Get-FileHash -LiteralPath .\Sitr-Activator.exe -Algorithm SHA256</code>. Compare all digits with the published SHA-256. A matching digest confirms file equality only. If it differs, do not run the file. Keep Windows Security enabled.</p>
