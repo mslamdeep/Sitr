@@ -786,8 +786,8 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         });
     }
 
-    private static final String MULTI_INFO="يرسل سِتر أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. يكفي منع صريح من أحدهم لحجب النطاق. قد تُحجب إعلانات ومتتبّعات أيضًا.";
-    private static final String MULTI_LIMIT="يبقى CleanBrowsing مصدر الإجابة والبحث الآمن. إذا تأخّر مزوّد إضافي يستمر الفلتر الأساسي. إذا تعذّر الأساسي قد يتوقف التصفّح. لا يفحص هذا الخيار الصور داخل الصفحة.";
+    private static final String MULTI_INFO="يرسل سِتر أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. إذا انقطع اتصال CleanBrowsing يجيب AdGuard Family مؤقتًا بعد التحقّق من الحجب والبحث الآمن وتقييد يوتيوب.";
+    private static final String MULTI_LIMIT="يكفي منع صريح من أحد المزوّدين للحجب. قد تُحجب إعلانات ومتتبّعات أيضًا. إذا تعذّر التحقّق قد يتوقف التصفّح. لا يفحص هذا الخيار الصور داخل الصفحة.";
 
     private void requestTogether() {
         if(!visible || WORKING.get() || promptOpen() || approvedDns!=null || isFinishing() || isDestroyed())return;

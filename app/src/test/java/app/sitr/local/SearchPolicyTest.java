@@ -153,6 +153,18 @@ public class SearchPolicyTest {
         }
         assertTrue(rules.containsAll(List.of("*?query=sexy+hot+girls","*?query=sexy%20hot%20girls",
                 "*?search=nude", "*?q=lingerie", "*?q=%D8%B9%D8%B1%D9%8A")));
+        for (String term : List.of("porno", "nude", "hot girls", "hot girl", "sexy hot girls",
+                "hot women", "عري", "صور عارية")) {
+            String form = "*?term=" + BrowserRules.encode(term);
+            assertTrue(form, rules.contains(form));
+            assertTrue(form, rules.contains(form.replace("+", "%20")));
+        }
+        for (String term : List.of("flowers", "hot coffee", "hot weather", "hotel", "porn addiction help")) {
+            String form = "*?term=" + BrowserRules.encode(term);
+            assertFalse(form, rules.contains(form));
+            assertFalse(form, rules.contains(form.replace("+", "%20")));
+        }
+        assertFalse(rules.contains("*?term=hot*"));
     }
 
     @Test public void everyTermHasAnExactRuleOnEachEngineAndReleasePreservesPeers() throws Exception {
@@ -326,6 +338,38 @@ public class SearchPolicyTest {
         change(false);
         assertTrue(dpm.edge.isEmpty() && dpm.value.isEmpty());
         assertFalse(SearchPolicy.enabled(app));
+    }
+
+    @Test public void upgrade091RequiresAnOwnedListForEachBrowser() throws Exception {
+        // The last 22 optional entries in 0.9.1 were s/text/keyword searches.
+        var released = new java.util.ArrayList<>(BrowserRules.compile().subList(0,977));
+        for (String term : List.of("nudes","naked","nudity","sexy","nsfw","erotic","xxx"))
+            for (String key : List.of("s","text","keyword")) released.add("*?"+key+"="+term);
+        released.add("*?s=hot");
+        released.add("google.com?q="+SearchPolicy.CONTROL);
+        String old=new JSONArray(released).toString();
+        assertEquals(1000,decode(old).size());
+        for (var browser : SearchPolicy.Browser.values()) {
+            String suffix=browser==SearchPolicy.Browser.CHROME ? "" : "_"+browser.pkg;
+            var journal=app.getSharedPreferences("sitr_search_policy"+suffix,Context.MODE_PRIVATE);
+            assertTrue(journal.edit().putBoolean("confirmed",true).putString("published_rules",old)
+                    .putInt("rules_format",5).commit());
+            Bundle live=dpm.forPackage(browser.pkg);
+            live.putString(BLOCK,old);
+            live.putString("other","keep");
+            assertTrue(SearchPolicy.needsUpdate(app,browser));
+            String foreign=old.replace("*?s=hot","*?s=foreign");
+            live.putString(BLOCK,foreign);
+            assertThrows(IllegalStateException.class,()->change(true,browser));
+            assertEquals(foreign,live.getString(BLOCK));
+            live.putString(BLOCK,old);
+            change(true,browser);
+            assertFalse(SearchPolicy.needsUpdate(app,browser));
+            assertEquals(live.getString(BLOCK),journal.getString("published_rules",null));
+            assertTrue(decode(live.getString(BLOCK)).containsAll(List.of("*?term=hot+girls","*?term=hot%20girls")));
+            assertEquals("keep",live.getString("other"));
+        }
+        assertEquals(3,dpm.writes);
     }
 
     @Test public void previousPhotoPolicyUpgradesWithoutBlockingEntirePlatforms() throws Exception {

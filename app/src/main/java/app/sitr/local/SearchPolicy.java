@@ -29,7 +29,9 @@ final class SearchPolicy {
     }
     static final String CONTROL="sitr-word-check-731";
     private static final String FORMAT="rules_format";
-    private static final int FORMAT_CURRENT=5;
+    // Version 6 adds exact term= searches. Ownership still requires the actual
+    // saved URLBlocklist to match Android's copy, including a staged upgrade.
+    private static final int FORMAT_CURRENT=6;
     private static final String NEXT="pending_update";
     private static final String BLOCK = "URLBlocklist";
     private static final String SAFE = "ForceGoogleSafeSearch";

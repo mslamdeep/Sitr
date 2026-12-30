@@ -53,10 +53,10 @@ namespace Sitr.Activation
     // Versions that first carry this set of site and image rules. A different
     // executable digest alone cannot establish that an installed filter is older.
     internal static class FilterRelease {
-        internal const int PhoneCode=26;
-        internal const string PhoneVersion="0.8.3";
-        internal const string Revision="2026.12.29.2";
-        internal static readonly Version FirstResolver=new Version(1,18,0,0);
+        internal const int PhoneCode=30;
+        internal const string PhoneVersion="0.9.3";
+        internal const string Revision="2026.12.30.2";
+        internal static readonly Version FirstResolver=new Version(1,22,0,0);
     }
 
     internal enum PcCard { New, Incomplete, Saved, Update, Review }
@@ -205,7 +205,7 @@ namespace Sitr.Activation
                 // The service has passed its controls. A browser failure rolls back only
                 // the policy writes, never a verified resolver or an earlier installation.
                 if((x&(PcOption.Triple|PcOption.UpdateTriple))!=0)
-                    throw new InvalidOperationException(I18n.T("نجح الفحص الثلاثي. تعذّر إكمال إعداد المتصفّحات."));
+                    throw new InvalidOperationException(DesktopText.BrowserIncomplete);
                 throw;
             }
         }
@@ -215,7 +215,7 @@ namespace Sitr.Activation
             string notice=I18n.T("تبقى الحماية بعد إغلاق المساعد. لا يتيح سِتر إلغاءها من التطبيق.");
             return I18n.T("سيثبّت سِتر الحماية المحدّدة لجميع مستخدمي هذا الحاسوب مع الحفاظ على سياسات المسؤول الأخرى.")+
                 ((x&PcOption.UpdateTriple)!=0?"\n\n"+DesktopText.UpdateSitesInfo:"")+
-                ((x&PcOption.Triple)!=0?"\n\n"+I18n.T("تثبيت خدمة SitrFamilyDNS وتشغيلها مع ويندوز وتحويل DNS العام إليها. ترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تُحجب إعلانات ومتتبّعات وقد ينقطع التصفّح إذا توقفت الخدمة. تبقى استثناءات DNS الخاصة كما هي."):"")+
+                ((x&PcOption.Triple)!=0?"\n\n"+I18n.T("تثبيت خدمة SitrFamilyDNS وتشغيلها مع ويندوز وتحويل DNS العام إليها. ترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تُحجب إعلانات ومتتبّعات وقد ينقطع التصفّح إذا توقفت الخدمة. تبقى استثناءات DNS الخاصة كما هي.")+" "+DesktopText.ResolverFallback:"")+
                 ((x&PcOption.Family)!=0?I18n.T("\n• توجيه DNS العام إلى CleanBrowsing Family. قد تصل أسماء النطاقات دون تشفير."):"")+
                 ((x&PcOption.Safe)!=0?I18n.T("\n• فرض البحث الآمن في Google وBing حيثما يتوفر واستخدام DNS النظام في Brave وChrome وEdge."):"")+
                 ((x&PcOption.Words)!=0?I18n.T("\n• إضافة قواعد الكلمات الناقصة في Brave وChrome وEdge وتحديث قواعد سِتر السابقة."):"")+
@@ -255,7 +255,7 @@ namespace Sitr.Activation
                 }
                 return 0;
             } catch(Exception e) {
-                string message=e is InvalidOperationException && I18n.KnownMessage(e.Message)
+                string message=e is InvalidOperationException && (I18n.KnownMessage(e.Message) || e.Message==DesktopText.BrowserIncomplete)
                     ?e.Message:I18n.T("تعذّر إكمال التغيير. راجع حالة الخدمة والسياسات في صفحة حماية الحاسوب.");
                 MessageBox.Show(message,title,MessageBoxButton.OK,MessageBoxImage.Warning,MessageBoxResult.OK,rtl);
                 return 1;

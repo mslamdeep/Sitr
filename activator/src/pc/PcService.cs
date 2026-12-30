@@ -25,12 +25,15 @@ namespace Sitr.Activation
         private static readonly TimeSpan Wait=TimeSpan.FromSeconds(16);
         private static Stream Payload() {return Assembly.GetExecutingAssembly().GetManifestResourceStream("Sitr.dns");}
         private static readonly Lazy<string> PayloadDigest = new Lazy<string>(() => Hash(Payload()));
-        // VERSIONINFO can signal an older build. Only these published digests
+        // VERSIONINFO can signal an older build. Only these verified digests
         // qualify for replacement after the service and owner checks pass.
         private const string LegacyDigest = "0B23BFD41C592FC3A6C6B0FBC28EA7492B725AECBFB891CFBA1E39AFB9376177";
         private const string Resolver117Digest = "25AFE955F8239F3EAEEC26E3A545557128528F681095F1A841A9761040854155";
+        // 1.20 and the 1.21 preview both carried a service labelled 1.18.0.0.
+        private const string Resolver118Digest = "D78E8AB9F556C4BE0F0042762A7B2F46A75D36FC681A00BF4C8B66B1CF02A3F4";
+        private const string Resolver121Preview = "F57C9B245243F3FA58E3EB80AA3C208CD87A42FABA0DF20119BDE3546DC71DA5";
         internal static bool IsPreviousRelease(string digest) {
-            return digest==LegacyDigest || digest==Resolver117Digest;
+            return digest==LegacyDigest || digest==Resolver117Digest || digest==Resolver118Digest || digest==Resolver121Preview;
         }
         internal static PcEngine InstalledState(bool running, string digest, string expected,
                 string product, string originalName, string fileVersion) {

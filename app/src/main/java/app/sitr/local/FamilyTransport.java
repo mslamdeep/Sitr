@@ -7,7 +7,7 @@ import java.io.DataOutputStream;
 import java.io.IOException;
 
 /**
- * Reachability of a verified CleanBrowsing Family endpoint on one Android Network.
+ * Reachability of a verified family endpoint on one Android Network.
  * This is not evidence that Android or any other app is actually using that path.
  */
 public enum FamilyTransport {
@@ -43,18 +43,22 @@ public enum FamilyTransport {
     }
 
     static byte[] question(NetworkProbe.Test test) throws IOException {
+        return question(test.host, test.type, 0x5300 + test.ordinal());
+    }
+
+    static byte[] question(String host, int type, int id) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream(48);
         DataOutputStream dns = new DataOutputStream(bytes);
-        dns.writeShort(0x5300 + test.ordinal());
+        dns.writeShort(id);
         dns.writeShort(0x0100); // Standard recursive question.
         dns.writeShort(1);
         dns.write(new byte[6]);
-        for (String label : test.host.split("\\.")) {
+        for (String label : host.split("\\.")) {
             dns.writeByte(label.length());
             dns.writeBytes(label);
         }
         dns.writeByte(0);
-        dns.writeShort(test.type);
+        dns.writeShort(type);
         dns.writeShort(1);
         return bytes.toByteArray();
     }

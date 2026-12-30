@@ -1,0 +1,26 @@
+window.sitr, .sitr .canvas, .sitr viewport { background: #f7fbf9; color: #103836; }
+.sitr label { color: #193c39; font-size: 15px; }
+.sitr .toolbar { background: white; border-bottom: 1px solid #dbe9e4; padding: 11px 22px; }
+.sitr .muted { color: #486761; font-size: 14px; }
+.sitr .overline { font-weight: bold; color: #087762; font-size: 14px; }
+.sitr .title { font-size: 29px; font-weight: bold; color: #0b3834; }
+.sitr .sub { font-size: 18px; font-weight: bold; color: #0b5248; }
+.sitr .sheet { border: 1px solid #d4e6df; border-radius: 16px; background: white; padding: 17px 21px; }
+.sitr .sheet separator { background: #e4eeeb; }
+.sitr .note { color: #165747; background: #dcf4e9; border-radius: 10px; padding: 11px 15px; }
+.sitr .warning { color: #79451d; background: #fff2dc; border-radius: 10px; padding: 12px; }
+.sitr .fine { font-size: 13px; color: #496960; }
+.sitr button { font-weight: bold; font-size: 15px; color: #056657; border: 1px solid #b4d5ca; background: white;
+  padding: 8px 15px; min-height: 25px; text-shadow: none; box-shadow: none; border-radius: 10px; }
+.sitr button:hover { border-color: #058571; background: #ecfaf4; }
+.sitr button:focus { outline: 2px solid #da9429; outline-offset: 2px; }
+.sitr button.primary { color: white; background: #00755f; border-color: #00755f; }
+.sitr button.primary:hover { background: #005648; }
+.sitr button:disabled { opacity: 0.55; }
+.sitr button.choice { padding: 12px 16px; }
+.sitr button.primary label { color: white; }
+.sitr button.primary .muted { color: #d6f4e9; }
+.sitr .footer { padding: 11px 24px; background: white; border-top: 1px solid #dbe9e4; }
+.sitr .rail { padding: 12px; background: #e1f6ee; border-radius: 18px; }
+.sitr .rail label { color: #095447; }
+.sitr .step { color: #0c6f5e; font-weight: 700; font-size: 14px; }

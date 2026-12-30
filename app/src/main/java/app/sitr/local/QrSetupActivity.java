@@ -95,7 +95,8 @@ public final class QrSetupActivity extends LocalizedActivity {
         String version = installedVersion();
         ui.text(source, version.isEmpty() ? I18n.t("يلزم تطابق ملف التثبيت بالكامل")
                 : I18n.t("الإصدار المثبّت  \u2066") + version + "\u2069", 14, GREEN, true, 8);
-        ui.text(source, I18n.t("استخدم رابط إصدار سِتر الرسمي على \u2066GitHub\u2069 أو رابط \u2066HTTPS\u2069 مباشرًا لملف \u2066.apk\u2069 نفسه المثبّت هنا، دون تسجيل دخول."), 15, INK, false, 6);
+        ui.text(source, I18n.t("رابط HTTPS مباشر لملف سِتر الموقّع.") + " "
+                + I18n.t("أدخل الرابط وانتظر تأكيد مطابقة ملف التطبيق قبل عرض الرمز."), 15, INK, false, 6);
         ui.text(source, I18n.t("لا يرفع سِتر أي ملف. يرى الرابط كل من يقرأ الرمز، فلا تضع فيه بيانات شخصية أو رموز دخول."), 14, MUTED, false, 7);
         TextView label = ui.text(source, I18n.t("رابط التنزيل المباشر"), 14, INK, true, 14);
         address = new EditText(this);
@@ -121,10 +122,6 @@ public final class QrSetupActivity extends LocalizedActivity {
         address.setImeOptions(EditorInfo.IME_ACTION_DONE | EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING);
         address.setSaveEnabled(false);
         address.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
-        if (trusted && savedInstanceState == null) {
-            boolean debuggable = (getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0;
-            address.setText(QrPayload.publishedApk(version, debuggable));
-        }
         ui.add(source, address, 5);
         int contrast = Color.luminance(GREEN) > 0.179f ? Color.BLACK : Color.WHITE;
         check = ui.button(source, I18n.t("مراجعة الرابط"), GREEN, contrast, this::review);
@@ -244,17 +241,14 @@ public final class QrSetupActivity extends LocalizedActivity {
         details.setPadding(ui.dp(21),ui.dp(19),ui.dp(21),ui.dp(14));
         scroll.addView(details);
         ui.text(details,I18n.t("هل تسمح بتنزيل الملف للتحقّق منه؟"),20,INK,true,0).setAccessibilityHeading(true);
-        boolean github = QrPayload.officialRelease(url);
-        String disclosure = github
-                ? I18n.t("سيتصل سِتر بموقع \u2066github.com\u2069، ويسمح بتحويل واحد فقط إلى \u2066release-assets.githubusercontent.com\u2069. يرى الخادمان عنوان اتصالك ومسار الملف. يقارن سِتر بصمتَي \u2066SHA-256\u2069 دون حفظ الملف أو تثبيته. يحتوي الرمز على رابط الإصدار العام فقط.")
-                : I18n.t("سيتصل سِتر بالخادم \u2066") + url.getHost()
+        String disclosure = I18n.t("سيتصل سِتر بالخادم \u2066") + url.getHost()
                 + I18n.t("\u2069. سيرى الخادم عنوان \u2066IP\u2069 لاتصالك ومسار الملف.")
                 + I18n.t("\n\nيقارن سِتر بصمتَي \u2066SHA-256\u2069 للملفين في الذاكرة دون حفظ الملف أو تثبيته. يرفض سِتر إعادة التوجيه.");
         ui.text(details, disclosure + I18n.t("\n\nتطابق الملفين لا يضمن موافقة \u2066Google\u2069 أو نجاح التسجيل."),
                 15, INK, false, 10);
         confirm = new AlertDialog.Builder(this).setView(scroll)
                 .setNegativeButton(I18n.t("إلغاء"), null)
-                .setPositiveButton(I18n.t("تنزيل وفحص"), (dialog, which) -> startCheck(url, github))
+                .setPositiveButton(I18n.t("تنزيل وفحص"), (dialog, which) -> startCheck(url))
                 .create();
         if (confirm.getWindow() != null) {
             confirm.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
@@ -263,14 +257,14 @@ public final class QrSetupActivity extends LocalizedActivity {
         ui.showDialog(confirm);
     }
 
-    private void startCheck(URI url, boolean githubConsent) {
+    private void startCheck(URI url) {
         if (current != null || isFinishing() || isDestroyed()
                 || !url.toASCIIString().equals(address.getText().toString().trim())) return;
         address.setEnabled(false);
         check.setEnabled(false);
         cancelCheck.setVisibility(View.VISIBLE);
         status.setText(I18n.t("جارٍ فحص التوقيع ومطابقة الملف…"));
-        Download job = new Download(url, githubConsent);
+        Download job = new Download(url);
         current = job;
         main.postDelayed(job.timeout, TIME_LIMIT_MS);
         job.start();
@@ -296,7 +290,6 @@ public final class QrSetupActivity extends LocalizedActivity {
 
     private final class Download extends Thread {
         private final URI url;
-        private final boolean githubConsent;
         private volatile HttpsURLConnection connection;
         private final Runnable timeout = () -> {
             if (current != this) return;
@@ -304,10 +297,9 @@ public final class QrSetupActivity extends LocalizedActivity {
             cancel();
         };
 
-        Download(URI url, boolean githubConsent) {
+        Download(URI url) {
             super("Sitr-APK-verification");
             this.url = url;
-            this.githubConsent = githubConsent;
         }
 
         void cancel() {
@@ -318,7 +310,7 @@ public final class QrSetupActivity extends LocalizedActivity {
 
         private byte[] readRemote(long length, long deadline) throws Exception {
             try {
-                return QrPayload.downloadDigest(url, githubConsent, length, deadline, request -> {
+                return QrPayload.downloadDigest(url, length, deadline, request -> {
                     if (current != this || isInterrupted()) throw new IOException();
                     HttpsURLConnection remote = (HttpsURLConnection) request.toURL().openConnection();
                     connection = remote;

@@ -959,8 +959,8 @@
 959	Arama kurallarının durumu değişti. Kuralları yeniden inceleyin.
 960	Kelime filtresi yalnızca
 961	için kapatıldı.
-962	Sitr alan adlarını CleanBrowsing, Cloudflare Family ve AdGuard Family’ye şifreli olarak gönderir. Sağlayıcılardan birinin açıkça engellemesi alan adını engellemek için yeterlidir. Reklamlar ve izleyiciler de engellenebilir.
-963	DNS yanıtlarını ve Güvenli Arama’yı yine CleanBrowsing sağlar. Ek sağlayıcı gecikirse ana filtre çalışmaya devam eder. Ana filtreye erişilemezse sitelere erişim kesilebilir. Bu seçenek sayfa içindeki görselleri denetlemez.
+962	Sitr, alan adlarını şifreleyerek CleanBrowsing, Cloudflare Family ve AdGuard Family’ye gönderir. CleanBrowsing bağlantısı kesilirse Sitr engellemeyi, Güvenli Arama’yı ve YouTube kısıtlamalarını doğruladıktan sonra AdGuard Family geçici olarak yanıt verir.
+963	Tek bir sağlayıcının açıkça engellemesi yeterlidir. Reklamlar ve izleyiciler de engellenebilir. Doğrulama başarısız olursa internette gezinme durabilir. Bu seçenek sayfaların içindeki görselleri taramaz.
 964	Üçlü denetimi kapat
 965	Bağlantı gizliliği
 966	Bağlantı kurulamazsa

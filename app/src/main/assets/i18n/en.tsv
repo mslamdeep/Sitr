@@ -959,8 +959,8 @@
 959	Search rule status changed. Review the rules again.
 960	We turned off the keyword filter in
 961	only.
-962	Sitr sends encrypted domain names to CleanBrowsing, Cloudflare Family and AdGuard Family. If any provider explicitly blocks a domain, Sitr blocks it. Ads and trackers may also be blocked.
-963	CleanBrowsing still provides DNS answers and SafeSearch. If an additional provider is slow, the main filter keeps working. If the main filter is unavailable, browsing may stop. This option doesn't screen images within pages.
+962	Sitr sends encrypted domain names to CleanBrowsing, Cloudflare Family and AdGuard Family. If the connection to CleanBrowsing fails, AdGuard Family temporarily answers after Sitr verifies blocking, SafeSearch and YouTube restrictions.
+963	An explicit block by any provider is enough. Ads and trackers may also be blocked. Browsing may stop if verification fails. This option does not screen images within pages.
 964	Turn off triple check
 965	Connection privacy
 966	If the connection fails

@@ -143,37 +143,15 @@ h1 em { font-style: normal; color: var(--green); display: block; }
 .links a { color: var(--body); }
 .links > :hover span, .info a:hover span { text-decoration: underline; text-underline-offset: 4px; }
 
-.beta {
-  margin-block-start: 16px;
-  scroll-margin-block-start: 1rem;
-  background: white;
-  border: 1px solid #9bcbbb;
-  border-radius: 13px;
+.platforms { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.get { padding-inline: 14px; gap: 10px; font-size: .95rem; }
+.linux { background: white; color: var(--deep); }
+.linux:hover { background: var(--mint); }
+.install-command { display: block; user-select: all; text-align: left; color: var(--ink);
+  font: 500 .88rem/1.6 ui-monospace,monospace; padding: 12px 15px; background: var(--mint); border-radius: 8px; }
+@media (max-width: 560px) {
+  .platforms { grid-template-columns: minmax(0,1fr); gap: 9px; }
 }
-.beta summary {
-  justify-content: flex-start;
-  padding: 12px 22px;
-  gap: 15px;
-  line-height: 1.55;
-  font-weight: 600;
-  color: var(--deep);
-  border-radius: 12px;
-}
-.beta summary:hover, .beta[open] summary { background: var(--mint); }
-.beta summary .phone { width: 29px; height: 29px; }
-.beta summary .chevron { width: 22px; margin-inline-start: auto; transition: transform .18s; }
-.beta[open] .chevron { transform: rotate(180deg); }
-.beta-body { padding: 16px 20px; display: grid; gap: 12px; }
-.beta p { font-size: .88rem; line-height: 1.8; padding: 0; }
-.beta .beta-warning { color: #574119; border-inline-start: 3px solid #e2a32d; padding-inline-start: 12px; }
-.beta-warning strong { display: block; }
-.beta-actions { display: flex; align-items: center; gap: 15px; }
-.beta-actions > div { flex: 1; }
-.beta-actions .get { min-height: 50px; color: var(--green); font-size: .92rem; padding: 10px 14px; }
-.beta-actions .get:hover { background: var(--mint); }
-.beta-actions .links { margin-top: 6px; font-size: .8rem; }
-.beta-actions figure { margin: 0; text-align: center; width: 147px; font-size: .75rem; color: var(--body); }
-.beta-actions img { display: block; }
 
 .setup { padding-block: 58px 75px; text-align: center; }
 h2 { font-size: clamp(1.75rem, 2.5vw, 2.15rem); font-weight: 700; line-height: 1.5; }
@@ -247,9 +225,6 @@ dialog::backdrop { background: #00282477; }
 dialog input { margin-block: 15px; padding: 8px; border: 1px solid var(--line); width: 100%; font-size: .9rem; }
 dialog button { background: var(--green); color: white; padding: 8px 24px; border-radius: 8px; }
 
-@media (min-width: 971px) {
-  .hero-grid:has(.beta[open]) .art { align-self: start; position: sticky; top: 8vh; margin-block-start: 4vw; }
-}
 @media (max-width: 1150px) {
   .hero-grid { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); column-gap: 2%; }
   nav { margin-inline-start: 1%; }
@@ -296,11 +271,7 @@ dialog button { background: var(--green); color: white; padding: 8px 24px; borde
   .notice { display: block; margin-block: 9px 13px; padding: 10px 12px; font-size: .82rem; line-height: 1.75; }
   .notice strong { font-size: .87rem; margin-inline-start: 32px; }
   .notice .ico { position: absolute; width: 24px; height: 24px; }
-  .get, .beta summary { font-size: .92rem; padding: 10px 16px; gap: 12px; min-height: 66px; }
-  .beta summary .phone { width: 23px; height: 23px; }
-  .beta-body { padding: 14px 16px; }
-  .beta-actions figure { display: none; }
-  .beta-actions .links { justify-content: flex-start; }
+  .get { font-size: .92rem; padding: 10px 16px; gap: 12px; min-height: 66px; }
   .get .ico:first-child { width: 23px; height: 23px; }
   .download-label bdi { font-size: .64rem; }
   .setup { padding-block: 38px 46px; }

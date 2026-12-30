@@ -14,8 +14,8 @@ import java.util.concurrent.*;
 import java.util.regex.Pattern;
 
 /**
- * Secondary providers receive a minimal domain-only A question (also for AAAA
- * and HTTPS lookups). They may veto but never supply routes or override SafeSearch.
+ * Both secondary providers receive a minimal A question for a veto. Only a verified
+ * AdGuard Family session may answer public address lookups during a transport outage.
  */
 final class MultiDns implements Closeable {
     interface Factory { FilterResolver.Session open(String host, String address); }
@@ -24,6 +24,9 @@ final class MultiDns implements Closeable {
     private static long now() { return System.nanoTime()/1_000_000L; }
     private final Factory factory;
     private final Provider cloud, adguard;
+    private final AdGuardFallback backup;
+    private final LinkedHashMap<String,Long> deniedByPrimary=new LinkedHashMap<>();
+    private ScheduledFuture<?> purgeDenials;
     private volatile boolean closed;
     private volatile int generation;
     private final ThreadPoolExecutor pool = new ThreadPoolExecutor(10,10,25,TimeUnit.SECONDS,
@@ -34,12 +37,17 @@ final class MultiDns implements Closeable {
             });
 
     MultiDns(Factory factory) {
+        this(factory,MultiDns::now);
+    }
+
+    MultiDns(Factory factory,java.util.function.LongSupplier leaseClock) {
         this.factory=factory;
         pool.allowCoreThreadTimeOut(true);
         cloud=new Provider("family.cloudflare-dns.com","1.1.1.3","2606:4700:4700::1113",
                 "1.0.0.3","2606:4700:4700::1003");
         adguard=new Provider("family.adguard-dns.com","94.140.14.15","2a10:50c0::bad1:ff",
                 "94.140.15.16","2a10:50c0::bad2:ff");
+        backup=new AdGuardFallback(factory,adguard.host,adguard.addresses,leaseClock);
     }
 
     private static final class Entry {
@@ -154,6 +162,36 @@ final class MultiDns implements Closeable {
         return I18n.t("لم يتأكد اتصال المزوّدين الإضافيين مؤخرًا");
     }
 
+    boolean onBackup() { return backup.active(); }
+
+    void qualifyBackup(long deadline) throws IOException {
+        int token=generation;
+        backup.request(null,deadline,()->!closed && token==generation);
+    }
+
+    private synchronized void rememberBlock(String key,int token) {
+        if(closed || generation!=token)return;
+        if(deniedByPrimary.size()>=384)deniedByPrimary.remove(deniedByPrimary.keySet().iterator().next());
+        deniedByPrimary.put(key,now()+30_000);
+        if(purgeDenials==null)expireDenials(token);
+    }
+
+    // One timer per route, even under load. Drop expired digests when idle too.
+    private synchronized void expireDenials(int token) {
+        if(closed || generation!=token)return;
+        long current=now();
+        deniedByPrimary.values().removeIf(end -> end<=current);
+        purgeDenials=deniedByPrimary.isEmpty()?null:FilterResolver.DEADLINES.schedule(
+                ()->expireDenials(token),java.util.Collections.min(deniedByPrimary.values())-current,
+                TimeUnit.MILLISECONDS);
+    }
+
+    private synchronized boolean recentlyBlocked(String key) {
+        Long expiry=deniedByPrimary.get(key);
+        if(expiry!=null && expiry<=now())deniedByPrimary.remove(key);
+        return expiry!=null && expiry>now();
+    }
+
     private static String digest(byte[] request) {
         try {
             return new String(MessageDigest.getInstance("SHA-256").digest(request),StandardCharsets.ISO_8859_1);
@@ -186,6 +224,7 @@ final class MultiDns implements Closeable {
             "(^|[.])(anti-?porn|quit-?porn|no-?porn|porn-?(addiction|help|recovery|therapy|treatment|free|blocker))[.][a-z]{2,}$");
     private static final Pattern LOCAL_NAME=Pattern.compile(
             "[.](local|localhost|arpa|lan|internal|home|corp|private|test|invalid|onion)$");
+    private static final Pattern PUBLIC_NAME=Pattern.compile("[a-z0-9.-]+[.][a-z][a-z0-9-]+");
 
     private static boolean skipKeywords(String host) {
         // Do not make the live Cloudflare category check pass by blocking it locally.
@@ -268,22 +307,68 @@ final class MultiDns implements Closeable {
         byte[] q=domainQuestion(raw);
         if(q==null)return primary.resolve(raw);
         String domain=host(q);
-        if(LOCAL_NAME.matcher(domain).find())return primary.resolve(raw);
+        if(LOCAL_NAME.matcher(domain).find() || !PUBLIC_NAME.matcher(domain).matches())return primary.resolve(raw);
         if(!skipKeywords(domain) && (EXPLICIT_NAME.matcher(domain).find() ||
                 SearchTerms.blocked(IDN.toUnicode(domain).toLowerCase(Locale.ROOT))))
             return denied(raw,q.length);
         String key=digest(q);
-        long deadline=now()+BUDGET_MS;
+        long start=now(),deadline=start+BUDGET_MS;
         CompletableFuture<FamilyVerdict> a=cloud.ask(key,q,deadline,token);
         CompletableFuture<FamilyVerdict> b=adguard.ask(key,q,deadline,token);
-        byte[] answer=primary.resolve(raw);
-        if(answer==null || answer.length<12)throw new IOException("Primary unavailable");
-        if((answer[3]&15)==3)return answer;
-        return blocks(a,b,deadline) ? denied(raw,q.length) : answer;
+        if(!backup.active()) {
+            backup.discardExpired();
+            try {
+                byte[] answer=primary.resolve(raw);
+                if(answer==null || answer.length<12)throw new IOException("Primary unavailable");
+                int rcode=answer[3]&15;
+                if(rcode==3 || rcode==5 || FamilyVerdict.classify(raw,answer)==FamilyVerdict.BLOCK) {
+                    rememberBlock(key,token);
+                    return answer;
+                }
+                return blocks(a,b,deadline) ? denied(raw,q.length) : answer;
+            } catch(FilterResolver.TransportFailure outage) {
+                // Only an exhausted transport can enter this branch. Never retry
+                // an answer, failed controls or an invalid TLS/DNS response elsewhere.
+            }
+        }
+        if(recentlyBlocked(key) || blocks(a,b,deadline))return denied(raw,q.length);
+        int type=raw[q.length-3]&255;
+        boolean canary=domain.equals("badexample.com");
+        byte[] request=null;
+        if(!canary && (type==1 || type==28)) {
+            request=q.clone();
+            request[q.length-3]=(byte)type;
+        }
+        byte[] answer=backup.request(request,start+5000,()->!closed && token==generation);
+        if(canary || recentlyBlocked(key))return denied(raw,q.length);
+        if(request==null) {
+            // Do not forward HTTPS/SVCB or ANY records with alternative address hints.
+            byte[] empty=denied(raw,q.length);
+            empty[3]&=(byte)0xf0;
+            return empty;
+        }
+        if(FamilyVerdict.classify(request,answer)==FamilyVerdict.BLOCK)return denied(raw,q.length);
+        NetworkProbe.Answer verdict=NetworkProbe.adGuardAnswer(domain,type,answer);
+        if(verdict==NetworkProbe.Answer.ABSENT || verdict==NetworkProbe.Answer.FAMILY_SINK)
+            return denied(raw,q.length);
+        if(verdict==NetworkProbe.Answer.ERROR || verdict==NetworkProbe.Answer.MIXED
+                || (domain.equals("www.google.com") && verdict!=NetworkProbe.Answer.STRICT)
+                || (domain.equals("www.youtube.com") && verdict!=NetworkProbe.Answer.MODERATE)) {
+            backup.reset();
+            throw new IOException("Unsafe fallback response");
+        }
+        byte[] restored=answer.clone();
+        restored[0]=raw[0]; restored[1]=raw[1];
+        System.arraycopy(raw,12,restored,12,q.length-12);
+        return restored;
     }
 
     synchronized void reset() {
         generation++;
+        backup.reset();
+        deniedByPrimary.clear();
+        if(purgeDenials!=null)purgeDenials.cancel(false);
+        purgeDenials=null;
         cloud.clear();
         adguard.clear();
     }

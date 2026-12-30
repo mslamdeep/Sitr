@@ -610,19 +610,23 @@ namespace Sitr.Activation
         {
             const string legacy = "0B23BFD41C592FC3A6C6B0FBC28EA7492B725AECBFB891CFBA1E39AFB9376177";
             const string v117 = "25AFE955F8239F3EAEEC26E3A545557128528F681095F1A841A9761040854155";
+            const string v118 = "D78E8AB9F556C4BE0F0042762A7B2F46A75D36FC681A00BF4C8B66B1CF02A3F4";
+            const string preview = "F57C9B245243F3FA58E3EB80AA3C208CD87A42FABA0DF20119BDE3546DC71DA5";
+            var previous = new[] {legacy,v117,v118,preview};
             string current;
             using(var stream=typeof(PcService).Assembly.GetManifestResourceStream("Sitr.dns"))
             using(var sha=System.Security.Cryptography.SHA256.Create())
                 current=BitConverter.ToString(sha.ComputeHash(stream)).Replace("-","");
-            foreach(var digest in new[]{legacy,v117}) {
+            foreach(var digest in previous) {
                 Check(PcService.IsPreviousRelease(digest) && PcService.IsReleasePair(digest,current) &&
                     PcService.IsReleasePair(current,digest), "upgrade and recovery support each published resolver");
+                Check(!previous.Any(old=>PcService.IsReleasePair(digest,old)),
+                    "a previous release cannot replace another previous release");
                 Check(PcService.InstalledState(true,digest,current,null,null,null)==PcEngine.RunningOlder &&
                     PcService.InstalledState(false,digest,current,null,null,null)==PcEngine.StoppedOlder,
                     "pinned resolver with missing metadata");
             }
-            Check(!PcService.IsReleasePair(legacy,v117) && !PcService.IsReleasePair(v117,legacy) &&
-                !PcService.IsReleasePair(current,current) && !PcService.IsReleasePair("other",current) &&
+            Check(!PcService.IsReleasePair(current,current) && !PcService.IsReleasePair("other",current) &&
                 !PcService.IsReleasePair(current,"other"), "no unpinned or cross-release replacements");
             var state = new PcStatus { Browsers=PcPolicies.Read(new Memory()) };
             Check(!state.FilterUpdate && state.UpdateMessage()=="", "no update on a fresh computer");
@@ -634,15 +638,48 @@ namespace Sitr.Activation
             state.Engine=PcService.InstalledState(true,"other","new","Sitr","SitrFamilyDNS.exe","1.17.0.0");
             Check(state.SiteUpdate && !PcService.IsPreviousRelease("other"),
                 "old version metadata can signal an update but does not authorize replacing a different binary");
-            foreach(string version in new[] { "1.18.0.0", "1.19.0.0", "bad version", null }) {
+            state.Dns=new PcDns {HasRoot=true, Triple=true, TriplePending=true, Exceptions=5};
+            string changed="0"+v118.Substring(1);
+            state.Engine=PcService.InstalledState(true,changed,current,"Sitr","SitrFamilyDNS.exe","1.18.0.0");
+            Check(state.SiteUpdate && !state.CanUpdateSites && !PcService.IsReleasePair(changed,current),
+                "a modified 1.18 resolver cannot be replaced by version metadata");
+            state.Engine=PcService.InstalledState(true,v118,current,"Sitr","SitrFamilyDNS.exe","1.18.0.0");
+            state.VerifiedLegacy=true;
+            Check(state.CanUpdateSites && state.UpdateMessage().Contains(FilterRelease.Revision),
+                "a verified 1.18 service offers the current site update");
+            state.Dns.Conflict=true;
+            Check(!state.CanUpdateSites,"a pinned payload cannot override a changed DNS route");
+            foreach(string version in new[] { "1.22.0.0", "1.23.0.0", "bad version", null }) {
                 state.Engine=PcService.InstalledState(true,"other","new","Sitr","SitrFamilyDNS.exe",version);
                 Check(!state.FilterUpdate && state.Engine==PcEngine.RunningDifferent,
                     "a different build alone does not prove an update exists");
             }
-            state.Engine=PcService.InstalledState(true,"new","new","Sitr","SitrFamilyDNS.exe","1.18.0.0");
+            state.Engine=PcService.InstalledState(true,current,current,"Sitr","SitrFamilyDNS.exe","1.22.0.0");
             Check(!state.FilterUpdate && state.Engine==PcEngine.Running, "current resolver");
             state.Engine=PcEngine.Foreign;
             Check(!state.FilterUpdate,"no offer for unknown service");
+        }
+
+        private static void ResolverNotices()
+        {
+            string language=I18n.Tag;
+            try {
+                foreach(var tag in I18n.Tags) {
+                    Check(I18n.Select(tag,false),"read language "+tag);
+                    string fallback=DesktopText.ResolverFallback;
+                    Check(fallback.Contains("CleanBrowsing") && fallback.Contains("AdGuard Family") &&
+                        !String.IsNullOrWhiteSpace(DesktopText.ResolverRunning) &&
+                        !String.IsNullOrWhiteSpace(DesktopText.ResolverHint) &&
+                        !String.IsNullOrWhiteSpace(DesktopText.BrowserIncomplete),"service notices "+tag);
+                    foreach(var route in new[]{PcOption.Triple,PcOption.UpdateTriple}) {
+                        string text=PcController.Summary(route);
+                        Check(text.Contains(fallback) && text.Contains("Cloudflare Family"),
+                            "disclose encrypted providers and temporary fallback "+tag);
+                    }
+                    foreach(var other in new[]{PcOption.Family,PcController.Browser})
+                        Check(!PcController.Summary(other).Contains(fallback),"no fallback outside triple mode "+tag);
+                }
+            } finally {I18n.Select(language,false);}
         }
 
         private static void UpdateRecentRules(int generation)
@@ -694,6 +731,7 @@ namespace Sitr.Activation
             ProtectionJourney();
             CombinedProtection();
             FilterNotices();
+            ResolverNotices();
             UpdateRecentRules(15);
             UpdateRecentRules(16);
             UpdateRecentRules(17);

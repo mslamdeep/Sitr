@@ -160,7 +160,12 @@ try {
             [Environment]::SetEnvironmentVariable($name,$options[$name])
         }
         if($Test){
-            & $go test -count=1 .
+            # Go 1.25/1.26 default to legacy timers outside modules. synctest requires synchronous timers.
+            $previousDebug=$env:GODEBUG
+            try {
+                $env:GODEBUG='asynctimerchan=0'
+                & $go test -count=1 .
+            } finally { $env:GODEBUG=$previousDebug }
             if($LASTEXITCODE -ne 0){throw 'Windows DNS tests failed'}
         }
         New-SitrVersionObject $resolver $resolverVersion

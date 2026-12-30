@@ -959,8 +959,8 @@
 959	搜索规则状态已变更。请重新查看。
 960	已关闭关键词过滤，适用范围仅限
 961	。
-962	Sitr 将域名加密发送至 CleanBrowsing、Cloudflare Family 和 AdGuard Family。只要一家明确拦截，Sitr 就会拦截该域名。广告和跟踪器也可能被拦截。
-963	DNS 应答和安全搜索仍由 CleanBrowsing 提供。其他服务商响应慢时，主过滤器仍可工作。主过滤器不可用时可能无法浏览。此选项不筛查页面中的图片。
+962	Sitr 会将加密的域名发送给 CleanBrowsing、Cloudflare Family 和 AdGuard Family。如果与 CleanBrowsing 的连接中断，Sitr 会先验证拦截、安全搜索和 YouTube 限制是否生效，再暂时由 AdGuard Family 回答查询。
+963	只要有一家服务商明确拦截，Sitr 就会拦截该域名。广告和跟踪器也可能被拦截。验证失败时，浏览可能会中断。此选项不检查网页中的图片。
 964	关闭三重检查
 965	连接隐私
 966	连接失败时

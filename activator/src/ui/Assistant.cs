@@ -9,7 +9,7 @@ using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("مساعد حماية سِتر")]
 [assembly: System.Reflection.AssemblyProduct("Sitr")]
-[assembly: System.Reflection.AssemblyVersion("1.20.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.22.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace Sitr.Activation
@@ -162,18 +162,8 @@ namespace Sitr.Activation
             Tip(I18n.T("في سامسونج، راجع تنبيه «الحظر التلقائي» إن ظهر. لا تعطّل الحماية تلقائيًا."),false);
             Link(I18n.T("تعريفات USB من الشركات المصنّعة"),delegate { Browse(Drivers); });
             Link(I18n.T("نقل الإدارة من Andoff"),delegate { TransferHelp(false); });
-            Link(I18n.T("تسجيل جهاز جديد برمز QR"),()=>QrHelp(Help));
             footer.Text=I18n.T("إذا كان الجهاز تابعًا للعمل، راجع المسؤول. لا تحذف حساباتك أو المجلد الآمن.");
             ActionButton(I18n.T("فحص الاتصال"),Detect,true); ActionButton(I18n.T("البداية"),Intro,false);
-        }
-        private void QrHelp(Action back) {
-            Page(0,I18n.T("تسجيل جهاز جديد برمز QR"),I18n.T("للأجهزة المؤهّلة في شاشة الترحيب الأولى، دون تصحيح USB."));
-            Tip(I18n.T("لا تُعد ضبط هاتفك الحالي. قد يطلب أندرويد مسح الجهاز الجديد إذا فشل التسجيل."),true);
-            Step(I18n.T("١"),I18n.T("جهّز رابط التطبيق"),I18n.T("رابط HTTPS مباشر لملف سِتر الموقّع."),"download",I18n.T("يجب أن تطابق نسخة APK النسخة المثبّتة على الهاتف الآخر."));
-            Step(I18n.T("٢"),I18n.T("أنشئ الرمز على الهاتف الآخر"),I18n.T("في سِتر افتح «إدارة الجهاز» ثم «إعداد رمز QR لجهاز جديد»."),"qr",I18n.T("أدخل الرابط وانتظر تأكيد مطابقة ملف التطبيق قبل عرض الرمز."));
-            Step(I18n.T("٣"),I18n.T("امسح الرمز بالجهاز الجديد"),I18n.T("اضغط ٦ مرات في موضع واحد على شاشة الترحيب."),"phone",I18n.T("اتصل بالواي فاي إذا طُلب. قد يرفض الجهاز مديرًا غير معتمد. تحقّق من الملكية داخل سِتر بعد التسجيل."));
-            footer.Text=I18n.T("راجع اسم سِتر وصلاحياته قبل الموافقة.");
-            ActionButton(I18n.T("رجوع"),back,true);
         }
         // Open the published notice only when the user requests it.
         private void PrivacyLink() {

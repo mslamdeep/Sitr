@@ -26,7 +26,7 @@ import javax.net.ssl.SSLParameters;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
 
-/** CleanBrowsing supplies the answer. Optional encrypted second opinions can only veto it. */
+/** CleanBrowsing first. An opted-in route can use verified AdGuard only after transport loss. */
 final class FilterResolver implements Closeable {
     interface Protector { boolean protect(Socket socket); }
 
@@ -52,6 +52,7 @@ final class FilterResolver implements Closeable {
 
     private static final String HTTPS_HOST = "doh.cleanbrowsing.org";
     private static final long BUDGET_MS = 4900;
+    private static final long PRIMARY_WITH_BACKUP_MS = 2500;
     private static final long RETRY_DOT_MS = 60_000;
     private static final Endpoint[] ROUTES = Endpoint.values();
     static final ScheduledThreadPoolExecutor DEADLINES = new ScheduledThreadPoolExecutor(1, task -> {
@@ -69,6 +70,16 @@ final class FilterResolver implements Closeable {
         @Override void close();
     }
     interface Factory { Session create(Endpoint endpoint); }
+
+    static final class TransportFailure extends IOException {
+        TransportFailure() { super("Family transport unavailable"); }
+    }
+
+    // Reject protocol errors, broken frames, TLS verification failures and
+    // policy-control failures. Only actual socket loss/timeout can change providers.
+    static boolean connectionFailure(IOException failure) {
+        return failure instanceof java.net.SocketException || failure instanceof SocketTimeoutException;
+    }
 
     private final Factory factory;
     private final MultiDns extra;
@@ -310,9 +321,11 @@ final class FilterResolver implements Closeable {
         boolean current() { return !ended && !closed && route == generation; }
 
         private void check(long deadline) throws IOException {
-            if (!current() || Thread.currentThread().isInterrupted() || now() >= deadline) {
+            if (closed || route!=generation || Thread.currentThread().isInterrupted()) {
                 throw new IOException("Stale DNS route");
             }
+            if (now() >= deadline) throw new SocketTimeoutException("DNS deadline");
+            if (ended) throw new IOException("Closed DNS channel");
         }
 
         private byte[] exchange(byte[] query, long deadline) throws IOException {
@@ -378,10 +391,12 @@ final class FilterResolver implements Closeable {
     }
 
     boolean multiple() { return extra!=null; }
+    boolean onBackup() { return extra!=null && extra.onBackup(); }
     String extraStatus() { return extra==null ? "" : extra.status(); }
 
     private byte[] resolvePrimary(byte[] query) throws IOException {
-        long start = now(), deadline = start + BUDGET_MS;
+        long start = now(), deadline = start + (extra==null ? BUDGET_MS : PRIMARY_WITH_BACKUP_MS);
+        boolean lost=false,invalid=false;
         int route = generation;
         boolean retryDot = prefersHttps() && start >= retryDotAt;
         Channel cached = cachedChannel();
@@ -391,6 +406,7 @@ final class FilterResolver implements Closeable {
                 try {
                     return cached.verifiedExchange(query, deadline);
                 } catch (IOException stale) {
+                    if(connectionFailure(stale))lost=true; else invalid=true;
                     // A carrier change or idle timeout may have ended the TLS session.
                 }
             }
@@ -410,19 +426,24 @@ final class FilterResolver implements Closeable {
                 kept = true;
                 return answer;
             } catch (IOException unavailable) {
+                if(connectionFailure(unavailable))lost=true; else invalid=true;
                 // Never reuse partial control results on a different session.
             } finally {
                 if (!kept) channel.close();
             }
         }
+        if(extra!=null && lost && !invalid && !closed && route==generation && !Thread.currentThread().isInterrupted())
+            throw new TransportFailure();
         throw new IOException("Encrypted family DNS unavailable");
     }
 
     FamilyTransport probeTransport() {
         int route = generation;
         long begin = now();
+        boolean lost=false,invalid=false;
         for (FamilyTransport protocol : new FamilyTransport[]{FamilyTransport.DOT, FamilyTransport.DOH}) {
-            long deadline = Math.min(now() + BUDGET_MS, begin + 2 * BUDGET_MS);
+            long budget=extra==null ? BUDGET_MS : PRIMARY_WITH_BACKUP_MS;
+            long deadline = Math.min(now() + budget, begin + 2 * budget);
             for (Endpoint endpoint : ROUTES) {
                 if (closed || route != generation || Thread.currentThread().isInterrupted()) {
                     return FamilyTransport.UNAVAILABLE;
@@ -433,9 +454,16 @@ final class FilterResolver implements Closeable {
                     channel.verifiedExchange(null, deadline);
                     if (remember(channel)) return protocol;
                 } catch (IOException unavailable) {
+                    if(connectionFailure(unavailable))lost=true; else invalid=true;
                     // Independent verification on the next endpoint.
                 }
             }
+        }
+        if(extra!=null && lost && !invalid && !closed && route==generation && !Thread.currentThread().isInterrupted()) {
+            try {
+                extra.qualifyBackup(now()+PRIMARY_WITH_BACKUP_MS);
+                if(!closed && route==generation && onBackup())return FamilyTransport.DOH;
+            } catch(IOException unavailable) { /* Keep lockdown until a complete route is verified. */ }
         }
         return FamilyTransport.UNAVAILABLE;
     }
@@ -466,11 +494,11 @@ final class FilterResolver implements Closeable {
     }
 
     void networkChanged() {
-        if (extra!=null) extra.reset();
         synchronized (this) {
             generation++;
             preferred = Endpoint.DOT4;
         }
+        if (extra!=null) extra.reset();
         for (Channel channel : channels) if (!channel.current()) channel.close();
     }
 

@@ -1,0 +1,11 @@
+#!/usr/bin/python3 -IB
+import os
+import sys
+
+if os.geteuid() == 0:
+    sys.exit("Run Sitr as a regular user.")
+
+sys.path.insert(0, "/usr/lib/sitr")
+from sitr.ui import main
+
+sys.exit(main(sys.argv[1:]))

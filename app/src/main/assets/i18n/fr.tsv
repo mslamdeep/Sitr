@@ -959,8 +959,8 @@
 959	L’état des règles de recherche a changé. Vérifiez-les à nouveau.
 960	Filtre de mots désactivé dans
 961	uniquement.
-962	Sitr envoie les noms de domaine chiffrés à CleanBrowsing, Cloudflare Family et AdGuard Family. Un refus explicite de l’un d’eux suffit à bloquer le domaine. Des publicités et des traceurs peuvent aussi être bloqués.
-963	CleanBrowsing reste la source des réponses et de la recherche sécurisée. Si un fournisseur supplémentaire tarde à répondre, le filtre principal reste actif. Si ce dernier est indisponible, la navigation peut s’arrêter. Cette option n’analyse pas les images des pages.
+962	Sitr envoie les noms de domaine chiffrés à CleanBrowsing, Cloudflare Family et AdGuard Family. Si la connexion à CleanBrowsing est coupée, AdGuard Family répond temporairement après vérification du blocage, de SafeSearch et des restrictions YouTube.
+963	Un blocage explicite par un seul fournisseur suffit. Les annonces et les traceurs peuvent aussi être bloqués. La navigation peut s’interrompre si la vérification échoue. Cette option ne filtre pas les images dans les pages.
 964	Désactiver la triple vérification
 965	Confidentialité de la connexion
 966	En cas d’échec de la connexion

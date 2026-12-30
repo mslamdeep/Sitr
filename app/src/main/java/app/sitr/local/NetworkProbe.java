@@ -60,7 +60,7 @@ public final class NetworkProbe {
         Test(String host, int type) { this.host = host; this.type = type; }
     }
 
-    enum Answer { ADDRESS, STRICT, MODERATE, MIXED, ABSENT, EMPTY, ERROR }
+    enum Answer { ADDRESS, STRICT, MODERATE, MIXED, ABSENT, EMPTY, ERROR, FAMILY_SINK }
 
     private static final Result CHANGED = new Result(UNKNOWN, "تغيّرت الشبكة أثناء الاختبار. أعد الفحص.");
     private static final Result INCOMPLETE = new Result(UNKNOWN, "لم تصل كل إجابات DNS. تحقّق من اتصالك بالإنترنت وأعد الفحص.");
@@ -303,6 +303,16 @@ public final class NetworkProbe {
     // Parse only the answer chain for the question we actually sent. Never treat
     // a timeout, SERVFAIL, truncated packet, unrelated record or sinkhole as NXDOMAIN.
     static Answer parse(Test test, byte[] wire, int rcode) {
+        return parse(test.host, test.type, wire, rcode, false);
+    }
+
+    // Keep AdGuard's block-page address out of ordinary address and SafeSearch checks.
+    static Answer adGuardAnswer(String host, int type, byte[] wire) {
+        if (wire == null || wire.length < 12) return Answer.ERROR;
+        return parse(host, type, wire, wire[3] & 15, true);
+    }
+
+    private static Answer parse(String host, int expectedType, byte[] wire, int rcode, boolean adGuard) {
         if (wire == null || wire.length < 17 || wire.length > 65535 || (rcode != 0 && rcode != 3)) {
             return Answer.ERROR;
         }
@@ -313,7 +323,7 @@ public final class NetworkProbe {
             if ((flags & 0xfa0f) != (0x8000 | rcode) || reader.word() != 1) return Answer.ERROR;
             int count = reader.word(), other = reader.word() + reader.word();
             if (count + other > 128 || (rcode == 3 && count != 0)) return Answer.ERROR;
-            if (!test.host.equals(reader.name()) || reader.word() != test.type || reader.word() != 1) {
+            if (!host.equals(reader.name()) || reader.word() != expectedType || reader.word() != 1) {
                 return Answer.ERROR;
             }
             Map<String, String> aliases = new HashMap<>();
@@ -327,9 +337,11 @@ public final class NetworkProbe {
                 if (dnsClass == 1 && type == 5) {
                     String target = reader.name();
                     if (reader.position != end || aliases.put(owner, target) != null) return Answer.ERROR;
-                } else if (dnsClass == 1 && type == test.type) {
+                } else if (dnsClass == 1 && type == expectedType) {
                     if (size != (type == 1 ? 4 : 16)) return Answer.ERROR;
-                    Answer address = mapAddress(Arrays.copyOfRange(wire, reader.position, end));
+                    byte[] raw=Arrays.copyOfRange(wire, reader.position, end);
+                    Answer address = adGuard && size==4 && raw[0]==94 && (raw[1]&255)==140
+                            && raw[2]==14 && raw[3]==35 ? Answer.FAMILY_SINK : mapAddress(raw);
                     if (address == Answer.ERROR) return Answer.ERROR;
                     Answer existing = records.put(owner, address);
                     if (existing != null && existing != address) records.put(owner, Answer.MIXED);
@@ -347,7 +359,7 @@ public final class NetworkProbe {
             }
             if (reader.position != wire.length) return Answer.ERROR;
             if (rcode == 3) return Answer.ABSENT;
-            String name = test.host;
+            String name = host;
             for (int n = 0; aliases.containsKey(name); n++) {
                 if (n >= 12 || records.containsKey(name)) return Answer.ERROR;
                 name = aliases.get(name);

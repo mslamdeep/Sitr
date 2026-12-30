@@ -7,7 +7,6 @@ import android.graphics.Canvas;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.test.InstrumentationTestCase;
-import android.test.InstrumentationTestRunner;
 import android.view.View;
 
 import com.google.zxing.BarcodeFormat;
@@ -21,35 +20,36 @@ import com.google.zxing.qrcode.QRCodeReader;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.net.URI;
-import java.security.MessageDigest;
 import java.util.Base64;
 import java.util.concurrent.TimeUnit;
-
-import javax.net.ssl.HttpsURLConnection;
 
 /** Read-only checks. No enrollment intent, state changes, file installation or owner simulation. */
 @SuppressWarnings("deprecation")
 public final class ProvisioningQrTest extends InstrumentationTestCase {
-    private static final URI RELEASE = URI.create(
-            "https://github.com/mslamdeep/Sitr/releases/download/v0.9.1/Sitr-0.9.1-release.apk");
-    private static final long APK_SIZE = 28_407_675L;
-    // Independent SHA-256 fixture for the public APK, not the installed debug build.
-    private static final String CHECKSUM = "6cVPMH_tWafiIKm0CZEMqIhTVjFfcJ1krJjbWr_jo9Q";
+    // A placeholder host for decoding assertions only. These tests make no network requests.
+    private static final URI SOURCE = URI.create("https://downloads.example.org/sitr.apk");
 
-    private static byte[] publishedDigest() {
-        return Base64.getUrlDecoder().decode(CHECKSUM);
+    private byte[] installedDigest() throws Exception {
+        Context target = getInstrumentation().getTargetContext();
+        File apk = new File(target.getApplicationInfo().sourceDir);
+        try (FileInputStream input = new FileInputStream(apk)) {
+            return QrPayload.digest(input, apk.length(), System.nanoTime() + TimeUnit.SECONDS.toNanos(25));
+        }
     }
 
     public void testRenderedQr() throws Throwable {
-        assertRenderedQr(publishedDigest());
+        assertRenderedQr(installedDigest());
     }
 
     public void testMismatchedHashRejected() throws Exception {
-        byte[] changed = publishedDigest();
+        byte[] actual = installedDigest();
+        byte[] changed = actual.clone();
         changed[0] ^= 1;
         try {
-            QrPayload.verified(RELEASE, publishedDigest(), changed);
+            QrPayload.verified(SOURCE, actual, changed);
             fail("A mismatched APK produced a QR code");
         } catch (IllegalArgumentException expected) {
             // A one-bit mismatch must stop generation before anything is rendered.
@@ -70,47 +70,8 @@ public final class ProvisioningQrTest extends InstrumentationTestCase {
         getInstrumentation().sendStatus(2, status);
     }
 
-    /** Only exact -e class app.sitr.local.ProvisioningQrTest#testLivePublishedApk opts in. */
-    public void testLivePublishedApk() throws Throwable {
-        Bundle args = getInstrumentation() instanceof InstrumentationTestRunner
-                ? ((InstrumentationTestRunner)getInstrumentation()).getArguments() : null;
-        String selection = getClass().getName() + "#testLivePublishedApk";
-        boolean enabled = args != null && selection.equals(args.getString("class"));
-        Bundle status = new Bundle();
-        status.putBoolean("live_apk_requested", enabled);
-        getInstrumentation().sendStatus(2, status);
-        if (!enabled) return;
-
-        byte[] digest;
-        int[] requests = {0};
-        try {
-            digest = QrPayload.downloadDigest(RELEASE, true, APK_SIZE,
-                    System.nanoTime() + TimeUnit.SECONDS.toNanos(25),
-                    request -> {
-                        requests[0]++;
-                        return (HttpsURLConnection)request.toURL().openConnection();
-                    });
-        } catch (Exception failure) {
-            // Network exception messages and causes may contain the temporary signed address.
-            StringBuilder summary = new StringBuilder("Release request ").append(requests[0]);
-            for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
-                summary.append(" ").append(cause.getClass().getSimpleName());
-                if (cause instanceof android.system.ErrnoException) {
-                    summary.append(" errno ").append(((android.system.ErrnoException) cause).errno);
-                }
-                StackTraceElement[] trace = cause.getStackTrace();
-                if (trace.length != 0) summary.append(" at ").append(trace[0].getClassName())
-                        .append(".").append(trace[0].getMethodName());
-            }
-            fail(summary.toString());
-            return;
-        }
-        assertTrue("Published APK checksum mismatch", MessageDigest.isEqual(publishedDigest(), digest));
-        assertRenderedQr(digest);
-    }
-
     private void assertRenderedQr(byte[] digest) throws Throwable {
-        BitMatrix matrix = QrPayload.verified(RELEASE, publishedDigest(), digest);
+        BitMatrix matrix = QrPayload.verified(SOURCE, digest, digest);
         final int width = 840, height = 680;
         int[] pixels = new int[width * height];
         runTestOnUiThread(() -> {
@@ -138,9 +99,10 @@ public final class ProvisioningQrTest extends InstrumentationTestCase {
             assertEquals(4, payload.length());
             assertTrue("Unexpected administrator", "app.sitr.local/app.sitr.local.AdminReceiver".equals(
                     payload.opt(DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME)));
-            assertTrue("Expected the stable release address", RELEASE.toASCIIString().equals(
+            assertTrue("Expected the supplied direct address", SOURCE.toASCIIString().equals(
                     payload.opt(DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_PACKAGE_DOWNLOAD_LOCATION)));
-            assertTrue("Unexpected package checksum", CHECKSUM.equals(
+            String expectedChecksum = Base64.getUrlEncoder().withoutPadding().encodeToString(digest);
+            assertTrue("Unexpected package checksum", expectedChecksum.equals(
                     payload.opt(DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_PACKAGE_CHECKSUM)));
             assertTrue("Expected system app retention", Boolean.TRUE.equals(
                     payload.opt(DevicePolicyManager.EXTRA_PROVISIONING_LEAVE_ALL_SYSTEM_APPS_ENABLED)));

@@ -61,6 +61,7 @@ namespace Sitr.Activation
         // Only the known list in the matching browser's journal can identify a
         // previous value. PcPolicies separately verifies each live registry entry.
         private const string Release118 = "EABF79E0B2259853D5DFB7D143FA09B3C3EF63CA30BD7C6118A8719FE43D41C2";
+        private const string Release121 = "217A61EFA4B7590D9C6EA608FEF3101E45D93693C7ACFFD50D90C76591BF9240";
 
         internal static void MatchPublishedJournal(List<PcRule> rules, IDictionary<string,object> journal)
         {
@@ -82,7 +83,8 @@ namespace Sitr.Activation
                 if(!changed || prior.Count!=Limit)continue;
                 byte[] bytes=Encoding.UTF8.GetBytes(String.Join("\n",prior)+"\n");
                 using(var sha=SHA256.Create()) {
-                    if(BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","")!=Release118)continue;
+                    string digest=BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","");
+                    if(digest!=Release118 && digest!=Release121)continue;
                 }
                 int i=0;
                 foreach(var rule in browser) {

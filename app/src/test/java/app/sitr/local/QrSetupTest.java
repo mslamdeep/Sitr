@@ -31,8 +31,6 @@ import org.robolectric.annotation.Implements;
 import org.robolectric.shadows.ShadowAlertDialog;
 
 import java.io.ByteArrayInputStream;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
@@ -51,14 +49,8 @@ import static org.junit.Assert.*;
         instrumentedPackages = {"app.sitr.local.EnrollmentIdentity"})
 public class QrSetupTest {
     private static final String SOURCE = "https://downloads.example.org/app/Sitr-1.2.apk";
-    private static final String RELEASE =
-            "https://github.com/mslamdeep/Sitr/releases/download/v0.8.0/Sitr-0.8.0-release.apk";
-    private static final String WINDOWS = RELEASE.replace("/v0.8.0/", "/windows-v1.16.0/");
-    private static final String CDN = "release-assets.githubusercontent.com";
-    private static final String ASSET = "https://" + CDN + "/github-production-release-asset/1515076100/"
-            + "11111111-2222-3333-4444-555555555555?sig=temporary";
-    // Published Sitr-0.8.0-release.apk, SHA-256 recorded in activator/releases.csv.
-    private static final String CHECKSUM = "g0459UppBkqkBU3EYfAPi5MeMwnKkPEAEgA24cphTnw";
+    private static final String OLD_RELEASE =
+            "https://github.com/mslamdeep/Sitr/releases/download/v0.9.1/Sitr-0.9.1-release.apk";
 
     @Implements(className = "app.sitr.local.EnrollmentIdentity", isInAndroidSdk = false)
     public static class LocalSigner {
@@ -78,10 +70,8 @@ public class QrSetupTest {
         long advertised = 3;
         String location;
         boolean closed;
-        File apk;
 
-        Host() throws IOException { this(SOURCE); }
-        Host(String url) throws IOException { super(URI.create(url).toURL()); }
+        Host() throws IOException { super(URI.create(SOURCE).toURL()); }
         @Override public void connect() { throw new AssertionError("No network"); }
         @Override public void disconnect() { closed = true; }
         @Override public boolean usingProxy() { return false; }
@@ -104,147 +94,77 @@ public class QrSetupTest {
         }
         @Override public InputStream getInputStream() throws IOException {
             reads++;
-            return apk == null ? new ByteArrayInputStream(body) : new FileInputStream(apk);
+            return new ByteArrayInputStream(body);
         }
     }
 
     private static byte[] digestFrom(Host server) throws Exception {
-        return QrPayload.downloadDigest(URI.create(SOURCE), false, 3,
+        return QrPayload.downloadDigest(URI.create(SOURCE), 3,
                 System.nanoTime() + TimeUnit.SECONDS.toNanos(5), request -> server);
     }
 
-    private static Host redirect(String link) throws IOException {
-        Host server = new Host(link);
-        server.status = 302;
-        server.location = ASSET;
-        return server;
-    }
-
     @Test @Config(sdk = 36)
-    public void transientDnsRetriesOnceOnSameHopWithoutRestartingRedirect() throws Exception {
-        Host first = redirect(RELEASE);
-        Host failed = new Host(ASSET);
+    public void transientDnsRetriesOnceOnSameHost() throws Exception {
+        Host failed = new Host();
         failed.status = -1;
-        Host recovered = new Host(ASSET);
+        Host recovered = new Host();
         int[] calls = {0};
-        byte[] result = QrPayload.downloadDigest(URI.create(RELEASE), true, 3,
+        byte[] result = QrPayload.downloadDigest(URI.create(SOURCE), 3,
                 System.nanoTime() + TimeUnit.SECONDS.toNanos(8), request -> {
-                    int i = calls[0]++;
-                    assertEquals(URI.create(i == 0 ? RELEASE : ASSET), request);
-                    return new Host[]{first, failed, recovered}[i];
+                    assertEquals(URI.create(SOURCE), request);
+                    return calls[0]++ == 0 ? failed : recovered;
                 });
-        assertEquals(3, calls[0]);
-        assertTrue(first.closed && failed.closed && recovered.closed);
+        assertEquals(2, calls[0]);
+        assertTrue(failed.closed && recovered.closed);
         assertArrayEquals(MessageDigest.getInstance("SHA-256").digest(recovered.body), result);
 
         calls[0] = 0;
         assertThrows(UnknownHostException.class, () -> QrPayload.downloadDigest(
-                URI.create(SOURCE), false, 3, System.nanoTime() + TimeUnit.SECONDS.toNanos(8),
+                URI.create(SOURCE), 3, System.nanoTime() + TimeUnit.SECONDS.toNanos(8),
                 request -> {
                     assertEquals(URI.create(SOURCE), request);
                     calls[0]++;
-                    Host offline = new Host(SOURCE);
+                    Host offline = new Host();
                     offline.status = -1;
                     return offline;
                 }));
         assertEquals(2, calls[0]);
     }
 
-    private static byte[] viaGitHub(Host release, Host asset) throws Exception {
-        return QrPayload.downloadDigest(release.getURL().toURI(), true, asset.advertised,
-                System.nanoTime() + TimeUnit.SECONDS.toNanos(20), request -> {
-                    if (!release.closed) return release;
-                    assertFalse(asset.closed);
-                    assertEquals(URI.create(ASSET), request);
-                    return asset;
-                });
-    }
-
-    @Test public void releasePrefillAndRedirectPermissionAreNarrowlyScoped() throws Exception {
-        assertEquals(RELEASE, QrPayload.publishedApk("0.8.0", false));
-        assertEquals(RELEASE.replace("0.8.0", "0.8.1"), QrPayload.publishedApk("0.8.1", false));
-        assertEquals("", QrPayload.publishedApk("0.8.1", true));
-        assertEquals("", QrPayload.publishedApk("0.8.0", true));
-        for (String version : new String[] { "0.8.2", "0.8.3", BuildConfig.VERSION_NAME }) {
-            assertEquals(RELEASE.replace("0.8.0", version), QrPayload.publishedApk(version, false));
-            assertEquals("", QrPayload.publishedApk(version, true));
-        }
-        assertEquals("", QrPayload.publishedApk("0.9.0", false)); // private preview
-        assertEquals("", QrPayload.publishedApk("0.9.1-phone-lab", false));
-        assertEquals("", QrPayload.publishedApk(null, false));
-        assertEquals("", QrPayload.publishedApk("9.0.0", false));
-        assertFalse(QrPayload.officialRelease(QrPayload.publicApk(SOURCE)));
-        for (String valid : new String[]{RELEASE, WINDOWS, RELEASE.replace("0.8.0", "1.12.43")}) {
-            assertTrue(QrPayload.officialRelease(QrPayload.publicApk(valid)));
-        }
-        for (String invalid : new String[]{RELEASE.replace("mslamdeep", "someone"),
-                RELEASE.replace("/Sitr/", "/other/"), RELEASE.replace("v0.8.0", "v0.8.1"),
-                RELEASE.replace("download/v0.8.0", "latest/download"), RELEASE + "?token=abc",
-                WINDOWS.replace("1.16.0", "1.17.0"), "https://" + CDN + "/same.apk", ASSET}) {
-            assertThrows(IllegalArgumentException.class, () -> QrPayload.publicApk(invalid));
-        }
-        QrPayload.Connections never = uri -> { throw new AssertionError("Missing consent"); };
-        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
-        assertThrows(IOException.class, () -> QrPayload.downloadDigest(
-                URI.create(RELEASE), false, 3, deadline, never));
-        assertThrows(IOException.class, () -> QrPayload.downloadDigest(
-                URI.create(SOURCE), true, 3, deadline, never));
-        assertThrows(QrPayload.HostingError.class, () -> digestFrom(redirect(SOURCE)));
-    }
-
-    @Test public void githubAllowsOnePinnedHopAndKeepsThePublicLinkInTheQr() throws Exception {
-        for (String link : new String[]{RELEASE, WINDOWS}) {
-            Host release = redirect(link);
-            Host asset = new Host(ASSET);
-            byte[] remote = viaGitHub(release, asset);
-            assertTrue(release.closed && asset.closed);
-            assertEquals(0, release.reads);
-            assertEquals(1, asset.reads);
-            byte[] local = fingerprint(asset.body, asset.body.length);
-            assertDecoded(QrPayload.verified(URI.create(link), local, remote), link, local);
-            remote[0] ^= 1;
-            assertThrows(IllegalArgumentException.class,
-                    () -> QrPayload.verified(URI.create(link), local, remote));
+    @Test public void oldReleaseLinksAreRejectedBeforeAnyRequest() {
+        for (String link : new String[]{OLD_RELEASE, OLD_RELEASE.replace("v0.9.1", "windows-v1.16.0"),
+                "https://release-assets.githubusercontent.com/file.apk", "https://www.github.com/file.apk"}) {
+            assertThrows(IllegalArgumentException.class, () -> QrPayload.publicApk(link));
+            assertThrows(IllegalArgumentException.class, () -> QrPayload.downloadDigest(URI.create(link), 3,
+                    System.nanoTime() + TimeUnit.SECONDS.toNanos(5), uri -> {
+                        throw new AssertionError("Unexpected request");
+                    }));
         }
     }
 
-    @Test public void releaseRedirectsRejectHostAndRepositoryChangesAndExtraHops() throws Exception {
-        for (String target : new String[]{null, WINDOWS, ASSET.replace("https:", "http:"),
-                ASSET.replace(CDN, CDN + ".example.org"), ASSET.replace(CDN, "user@" + CDN),
-                ASSET.replace(CDN, CDN + ":443"), ASSET.replace("1515076100", "1234567890"),
-                ASSET.replace("1515076100", "1515076100/.."), ASSET + "#fragment", ASSET + "%ZZ"}) {
-            Host release = redirect(RELEASE);
-            release.location = target;
-            Host asset = new Host(ASSET);
-            QrPayload.HostingError error = assertThrows(QrPayload.HostingError.class,
-                    () -> viaGitHub(release, asset));
-            assertFalse(error.getMessage().contains("temporary"));
-            assertTrue(release.closed);
-            assertFalse(asset.closed);
-            assertEquals(0, release.reads + asset.reads);
-        }
-        Host secondRedirect = redirect(ASSET);
-        assertThrows(QrPayload.HostingError.class, () -> viaGitHub(redirect(RELEASE), secondRedirect));
-        assertTrue(secondRedirect.closed);
-        assertEquals(0, secondRedirect.reads);
+    @Test public void directLinkCannotRedirectEvenToAnotherValidApk() throws Exception {
+        Host first = new Host();
+        first.status = 302;
+        first.location = "https://downloads.example.org/other.apk";
+        int[] calls = {0};
+        assertThrows(QrPayload.HostingError.class, () -> QrPayload.downloadDigest(URI.create(SOURCE), 3,
+                System.nanoTime() + TimeUnit.SECONDS.toNanos(5), uri -> {
+                    assertEquals(URI.create(SOURCE), uri);
+                    calls[0]++;
+                    return first;
+                }));
+        assertTrue(first.closed);
+        assertEquals(0, first.reads);
+        assertEquals(1, calls[0]);
     }
 
-    @Test public void releasedApkChecksumRoundTripsThroughTheQrReader() throws Exception {
-        byte[] published = Base64.getUrlDecoder().decode(CHECKSUM);
-        byte[] actual = published.clone();
-        // A source-only checkout has no release binaries. When available, stream the real APK
-        // through the same response checks and compare with the independent published digest.
-        File apk = new File("../local/Sitr-0.8.0-release.apk");
-        if (!apk.isFile()) apk = new File("../Sitr-0.8.0-release.apk");
-        if (!apk.isFile()) apk = new File("Sitr-0.8.0-release.apk");
-        if (apk.isFile()) {
-            Host asset = new Host(ASSET);
-            asset.apk = apk;
-            asset.advertised = 27_979_914L;
-            actual = viaGitHub(redirect(RELEASE), asset);
-            assertArrayEquals(published, actual);
-        }
-        assertDecoded(QrPayload.verified(URI.create(RELEASE), actual, published), RELEASE, published);
+    @Test public void directHostChecksumRoundTripsThroughTheQrReader() throws Exception {
+        Host server = new Host();
+        byte[] expected = MessageDigest.getInstance("SHA-256").digest(server.body);
+        byte[] actual = digestFrom(server);
+        assertTrue(server.closed);
+        assertEquals(1, server.reads);
+        assertDecoded(QrPayload.verified(URI.create(SOURCE), expected, actual), SOURCE, expected);
     }
 
     @Test public void redirectsPrivatePagesAndWrongLengthsAreRejectedBeforeReading() throws Exception {
@@ -369,19 +289,18 @@ public class QrSetupTest {
         return false;
     }
 
-    @Test public void releaseConsentNamesBothHostsBeforeAnyDownload() {
+    @Test public void trustedInstallStartsEmptyAndDoesNotSuggestARelease() {
         try (ActivityController<QrSetupActivity> owner = Robolectric.buildActivity(QrSetupActivity.class).setup()) {
             View root = owner.get().findViewById(android.R.id.content);
             EditText field = first(root, EditText.class);
-            field.setText(RELEASE);
+            assertEquals("", field.getText().toString());
+            assertFalse(contains(root, "GitHub"));
+            assertFalse(contains(root, "github.com"));
+            field.setText(OLD_RELEASE);
             assertTrue(first(root, Button.class).performClick());
             AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
-            assertTrue(dialog.isShowing());
-            View consent = dialog.getWindow().getDecorView();
-            assertTrue(contains(consent, "github.com"));
-            assertTrue(contains(consent, CDN));
+            assertTrue(dialog == null || !dialog.isShowing());
             assertTrue(field.isEnabled());
-            dialog.cancel();
             assertEquals(View.GONE, first(root, QrSetupActivity.CodeView.class).getVisibility());
         }
     }
@@ -399,6 +318,9 @@ public class QrSetupTest {
             AlertDialog consent = ShadowAlertDialog.getLatestAlertDialog();
             assertNotNull(consent);
             assertTrue(consent.isShowing());
+            View disclosure = consent.getWindow().getDecorView();
+            assertTrue(contains(disclosure, URI.create(SOURCE).getHost()));
+            assertFalse(contains(disclosure, "github.com"));
             assertTrue(consent.getButton(AlertDialog.BUTTON_POSITIVE).getFilterTouchesWhenObscured());
             assertTrue(field.isEnabled());
             assertTrue(check.isEnabled());

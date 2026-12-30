@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'activator/**'
+      - 'linux/embedded_android.py'
       - 'app/tools/BrowserRules.java'
       - 'app/src/main/java/app/sitr/local/SearchTerms.java'
       - 'site/mark.png'
@@ -70,13 +71,20 @@ jobs:
                       for i, rule in enumerate(rules, 1):
                           winreg.SetValueEx(policy, str(i), 0, winreg.REG_SZ, rule)
                   cases = [("/photos/flowers", False), ("/photos/sexy-hot-girls", True),
-                           ("/?query=nude", True), ("/?q=porno", True), ("/?q=hot+coffee", False)]
-                  for i, (path, blocked) in enumerate(cases):
+                           ("/?query=nude", True), ("/?q=porno", True), ("/?q=hot+coffee", False),
+                           ("/search?format=search&term=hot+girls", True),
+                           ("/search?format=search&term=hot%20girls", True),
+                           ("/search?term=sexy%20hot%20girls&format=search", True),
+                           ("/search?term=hot+coffee", False), ("/search?term=hot%20weather", False)]
+                  runs = [(p, b, private) for private in (False, True) for p, b in cases]
+                  for i, (path, blocked, private) in enumerate(runs):
+                      requests.discard(path)
                       url = f"http://127.0.0.1:{server.server_port}{path}"
                       result = subprocess.run([chrome, "--headless", "--dump-dom", "--no-first-run",
+                          *(["--incognito"] if private else []),
                           "--disable-background-networking", "--no-proxy-server",
                           f"--user-data-dir={root / str(i)}", url], capture_output=True, timeout=45)
-                      print(path, "exit", result.returncode, "requested", path in requests,
+                      print(path, "private" if private else "regular", "exit", result.returncode, "requested", path in requests,
                             "block page", b"ERR_BLOCKED_BY_ADMINISTRATOR" in result.stdout + result.stderr)
                       if blocked:
                           if path in requests or b"ERR_BLOCKED_BY_ADMINISTRATOR" not in result.stdout + result.stderr:
@@ -96,24 +104,8 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - name: Fetch the pinned, signed Android release without a private key
-        shell: powershell
-        run: |
-          $ErrorActionPreference='Stop'
-          $entry=Get-Content -LiteralPath .\activator\releases.csv -Tail 1
-          if ($entry -cnotmatch '^[1-9][0-9]*,([0-9]+\.[0-9]+\.[0-9]+),([A-F0-9]{64})$') {
-            throw 'Invalid Android release registry.'
-          }
-          $version=$Matches[1]
-          $sha=$Matches[2]
-          $name="Sitr-$version-release.apk"
-          $url="https://github.com/mslamdeep/Sitr/releases/download/v$version/$name"
-          $localDir=Join-Path $env:GITHUB_WORKSPACE 'local'
-          [void][IO.Directory]::CreateDirectory($localDir)
-          $apk=Join-Path $localDir $name
-          $client=[Net.WebClient]::new()
-          try { $client.DownloadFile($url,$apk) } finally { $client.Dispose() }
-          if ((Get-FileHash -LiteralPath $apk).Hash -ne $sha) {throw 'Wrong Android package.'}
+      - name: Verify the Android app embedded in the Linux desktop release
+        run: python -I -B linux/embedded_android.py
       - name: Compile and test the DNS service and Windows assistant
         shell: powershell
         run: |

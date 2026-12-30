@@ -959,8 +959,8 @@
 959	O estado das regras de pesquisa mudou. Confira as regras novamente.
 960	Desativamos o filtro de palavras no
 961	apenas.
-962	O Sitr envia nomes de domínio criptografados ao CleanBrowsing, Cloudflare Family e AdGuard Family. Basta que um deles negue explicitamente o acesso para bloquear o domínio. Anúncios e rastreadores também podem ser bloqueados.
-963	O CleanBrowsing continua fornecendo a resposta e a pesquisa segura. Se um provedor adicional demorar, o filtro principal continua ativo. Se o principal falhar, a navegação pode parar. Esta opção não analisa as imagens da página.
+962	O Sitr envia nomes de domínio criptografados ao CleanBrowsing, Cloudflare Family e AdGuard Family. Se a conexão com o CleanBrowsing cair, o AdGuard Family responderá temporariamente após a verificação do bloqueio, do SafeSearch e das restrições do YouTube.
+963	Basta que um provedor bloqueie explicitamente um domínio. Anúncios e rastreadores também podem ser bloqueados. Se a verificação falhar, a navegação pode ser interrompida. Esta opção não verifica imagens nas páginas.
 964	Desativar verificação tripla
 965	Privacidade da conexão
 966	Se a conexão falhar

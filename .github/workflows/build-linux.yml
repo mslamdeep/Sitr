@@ -1,0 +1,80 @@
+name: Test Linux desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'linux/**'
+      - 'index.html'
+      - 'README.md'
+      - 'policies.html'
+      - 'site/page.js'
+      - 'activator/src/ui/Assistant.cs'
+      - 'activator/resolver/**'
+      - 'activator/releases.csv'
+      - 'activator/src/pc/PcController.cs'
+      - 'app/tools/BrowserRules.java'
+      - 'app/src/main/java/app/sitr/local/SearchTerms.java'
+      - 'site/mark.png'
+      - 'site/wordmark.png'
+      - 'site/i18n/**'
+      - 'app/src/main/assets/i18n/**'
+      - 'app/src/main/assets/vision/**'
+      - 'activator/src/ui/I18n.cs'
+      - 'site/devices.svg'
+      - '.github/workflows/build-linux.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ubuntu:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check the Linux service without external DNS requests
+        working-directory: activator/resolver
+        env:
+          GO111MODULE: 'off'
+          # Virtual-clock tests need synchronous timers with module mode off on Go 1.25–1.26.
+          GODEBUG: 'asynctimerchan=0'
+          SITR_LIVE_DOH: '0'
+        run: |
+          go version
+          go vet .
+          go test -count=1 .
+      - name: Verify the Android app embedded in the Linux desktop release
+        run: |
+          (cd linux && python3 -B -m unittest discover -s tests -p test_downloads.py)
+          python3 -I -B linux/embedded_android.py
+      - name: Build and verify the package, rollback and phone assistant
+        working-directory: linux
+        run: |
+          python3 -B build.py
+          python3 -B -m unittest discover -s tests -v
+      - name: Test first run and Chrome rules on a disposable runner
+        env:
+          RUNNER_KIND: ${{ runner.environment }}
+        run: |
+          test "$RUNNER_KIND" = github-hosted
+          test ! -e /usr/lib/sitr
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ./local/sitr_*_amd64.deb \
+            fonts-dejavu-core fonts-noto-core fonts-noto-cjk desktop-file-utils xvfb xauth
+          desktop-file-validate /usr/share/applications/sitr.desktop
+          test "$(systemctl is-active sitr-dns.service || true)" = inactive
+          test "$(systemctl is-enabled sitr-dns.service || true)" = disabled
+          xvfb-run -a /usr/bin/sitr --self-test
+          (cd linux && SITR_GALLERY_GTK_TEST=1 xvfb-run -a /usr/bin/python3 -B -m unittest discover -s tests -p 'test_gallery*.py')
+          sudo /usr/lib/sitr/sitr/admin.py browsers
+          test ! -L /etc/systemd/resolved.conf.d/85-sitr.conf
+          test ! -L /etc/opt/chrome/policies/managed/sitr-dns.json
+          python3 -B linux/tests/browser_check.py
+          sudo dpkg -r sitr
+          test ! -L /etc/opt/chrome/policies/managed/sitr.json
+          test ! -e /usr/bin/sitr

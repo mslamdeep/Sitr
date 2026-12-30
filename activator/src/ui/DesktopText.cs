@@ -18,7 +18,11 @@ namespace Sitr.Activation
                 "هاتفك متصل",
                 "عرض المستخدمين",
                 "إقران الهاتف بالحاسوب",
-                "حجب المواقع فقط"
+                "حجب المواقع فقط",
+                "إذا تعذّر الاتصال بـ CleanBrowsing، يجيب AdGuard Family مؤقتًا.",
+                "خدمة DNS تعمل",
+                "تشغيل الخدمة لا يؤكد استجابة المزوّدين الثلاثة. يختبر سِتر الحجب والبحث الآمن.",
+                "تم إعداد خدمة DNS. تعذّر إكمال إعداد المتصفّحات."
             } },
             { "en", new [] {
                 "Sitr will download and verify the connection tools from Google, then resume setup. By selecting “Accept and download” you agree to the Android SDK terms.",
@@ -32,7 +36,11 @@ namespace Sitr.Activation
                 "Phone connected",
                 "View users",
                 "Pair phone with this PC",
-                "Site blocking only"
+                "Site blocking only",
+                "If CleanBrowsing is unreachable, AdGuard Family provides DNS answers temporarily.",
+                "DNS service running",
+                "A running service does not confirm that all three providers responded. Sitr tests blocking and SafeSearch.",
+                "The DNS service is set up. Browser setup is incomplete."
             } },
             { "es", new [] {
                 "Sitr descarga y verifica las herramientas de Google y continúa la configuración. Al aceptar la descarga, aceptas las condiciones del SDK de Android.",
@@ -46,7 +54,11 @@ namespace Sitr.Activation
                 "Teléfono conectado",
                 "Ver usuarios",
                 "Vincular teléfono y PC",
-                "Solo bloqueo de sitios"
+                "Solo bloqueo de sitios",
+                "Si no hay conexión con CleanBrowsing, AdGuard Family responde temporalmente a las consultas DNS.",
+                "Servicio DNS en ejecución",
+                "Que el servicio esté activo no confirma que los tres proveedores hayan respondido. Sitr comprueba el bloqueo y la búsqueda segura.",
+                "Se configuró el servicio DNS. No se pudo completar la configuración de los navegadores."
             } },
             { "fr", new [] {
                 "Sitr télécharge et vérifie les outils de Google, puis reprend la configuration. En acceptant le téléchargement, vous acceptez les conditions du SDK Android.",
@@ -60,7 +72,11 @@ namespace Sitr.Activation
                 "Téléphone connecté",
                 "Voir les utilisateurs",
                 "Associer le téléphone au PC",
-                "Sites bloqués uniquement"
+                "Sites bloqués uniquement",
+                "Si CleanBrowsing est inaccessible, AdGuard Family répond temporairement aux requêtes DNS.",
+                "Service DNS en cours",
+                "Le fonctionnement du service ne confirme pas que les trois fournisseurs ont répondu. Sitr teste le blocage et la recherche sécurisée.",
+                "Le service DNS est configuré. La configuration des navigateurs reste incomplète."
             } },
             { "pt-BR", new [] {
                 "O Sitr baixa e verifica as ferramentas do Google e continua a configuração. Ao aceitar o download, você concorda com os termos do SDK do Android.",
@@ -74,7 +90,11 @@ namespace Sitr.Activation
                 "Celular conectado",
                 "Ver usuários",
                 "Parear o celular com o PC",
-                "Apenas bloqueio de sites"
+                "Apenas bloqueio de sites",
+                "Se não houver conexão com o CleanBrowsing, o AdGuard Family responderá temporariamente às consultas DNS.",
+                "Serviço DNS em execução",
+                "O serviço em execução não confirma que os três provedores responderam. O Sitr testa o bloqueio e a pesquisa segura.",
+                "O serviço DNS foi configurado. Não foi possível concluir a configuração dos navegadores."
             } },
             { "de", new [] {
                 "Sitr lädt die Google-Tools herunter, prüft sie und setzt die Einrichtung fort. Mit dem Download akzeptieren Sie die Bedingungen des Android SDK.",
@@ -88,7 +108,11 @@ namespace Sitr.Activation
                 "Telefon verbunden",
                 "Nutzer anzeigen",
                 "Telefon mit dem PC koppeln",
-                "Nur Websites blockiert"
+                "Nur Websites blockiert",
+                "Wenn CleanBrowsing nicht erreichbar ist, beantwortet AdGuard Family vorübergehend die DNS-Anfragen.",
+                "DNS-Dienst läuft",
+                "Ein laufender Dienst bestätigt nicht, dass alle drei Anbieter geantwortet haben. Sitr prüft die Sperren und SafeSearch.",
+                "Der DNS-Dienst ist eingerichtet. Die Browsereinrichtung ist unvollständig."
             } },
             { "tr", new [] {
                 "Sitr, Google araçlarını indirip doğrular ve kuruluma devam eder. İndirmeyi onayladığınızda Android SDK şartlarını kabul edersiniz.",
@@ -102,7 +126,11 @@ namespace Sitr.Activation
                 "Telefon bağlı",
                 "Kullanıcıları gör",
                 "Telefonu bilgisayarla eşleştir",
-                "Sadece site engelleme"
+                "Sadece site engelleme",
+                "CleanBrowsing’e ulaşılamazsa DNS sorgularını geçici olarak AdGuard Family yanıtlar.",
+                "DNS hizmeti çalışıyor",
+                "Hizmetin çalışması üç sağlayıcının da yanıt verdiğini doğrulamaz. Sitr engellemeyi ve Güvenli Arama’yı sınar.",
+                "DNS hizmeti yapılandırıldı. Tarayıcı kurulumu tamamlanamadı."
             } },
             { "id", new [] {
                 "Sitr mengunduh dan memverifikasi alat dari Google, lalu melanjutkan penyiapan. Dengan menyetujui unduhan, Anda menerima persyaratan Android SDK.",
@@ -116,7 +144,11 @@ namespace Sitr.Activation
                 "Ponsel terhubung",
                 "Lihat pengguna",
                 "Sandingkan ponsel dengan PC",
-                "Hanya pemblokiran situs"
+                "Hanya pemblokiran situs",
+                "Jika CleanBrowsing tidak dapat dihubungi, AdGuard Family menjawab kueri DNS untuk sementara.",
+                "Layanan DNS berjalan",
+                "Layanan yang berjalan belum memastikan ketiga penyedia merespons. Sitr menguji pemblokiran dan SafeSearch.",
+                "Layanan DNS telah disiapkan. Penyiapan browser belum selesai."
             } },
             { "hi", new [] {
                 "Sitr, Google से कनेक्शन टूल डाउनलोड कर उनकी जाँच करेगा और सेटअप जारी रखेगा। डाउनलोड की सहमति देकर आप Android SDK की शर्तें स्वीकार करते हैं।",
@@ -130,7 +162,11 @@ namespace Sitr.Activation
                 "फ़ोन जुड़ गया",
                 "उपयोगकर्ता देखें",
                 "फ़ोन को कंप्यूटर से जोड़ें",
-                "केवल वेबसाइट रोकना चालू है"
+                "केवल वेबसाइट रोकना चालू है",
+                "CleanBrowsing से कनेक्शन न होने पर AdGuard Family कुछ समय के लिए DNS अनुरोधों का जवाब देता है।",
+                "DNS सेवा चालू है",
+                "सेवा चालू होने से तीनों प्रदाताओं के जवाब की पुष्टि नहीं होती। Sitr साइट ब्लॉक करने और सुरक्षित खोज की जाँच करता है।",
+                "DNS सेवा सेट हो गई है। ब्राउज़र का सेटअप पूरा नहीं हुआ।"
             } },
             { "ur", new [] {
                 "Sitr گوگل سے رابطے کے ٹولز ڈاؤن لوڈ کر کے ان کی تصدیق کرے گا اور سیٹ اپ جاری رکھے گا۔ ڈاؤن لوڈ پر رضامندی سے آپ Android SDK کی شرائط قبول کرتے ہیں۔",
@@ -144,7 +180,11 @@ namespace Sitr.Activation
                 "فون منسلک ہے",
                 "صارفین دیکھیں",
                 "فون کو کمپیوٹر سے جوڑیں",
-                "صرف ویب سائٹس کی روک تھام فعال ہے"
+                "صرف ویب سائٹس کی روک تھام فعال ہے",
+                "اگر CleanBrowsing سے رابطہ نہ ہو سکے تو AdGuard Family عارضی طور پر DNS درخواستوں کا جواب دیتا ہے۔",
+                "DNS سروس چل رہی ہے",
+                "سروس چلنے سے یہ تصدیق نہیں ہوتی کہ تینوں فراہم کنندگان نے جواب دیا ہے۔ Sitr ویب سائٹس کی روک تھام اور محفوظ تلاش کی جانچ کرتا ہے۔",
+                "DNS سروس کی ترتیب مکمل ہو گئی۔ براؤزرز کی ترتیب مکمل نہیں ہو سکی۔"
             } },
             { "zh-Hans", new [] {
                 "Sitr 将从 Google 下载连接工具，验证后继续设置。选择“同意并下载”即表示接受 Android SDK 条款。",
@@ -158,7 +198,11 @@ namespace Sitr.Activation
                 "手机已连接",
                 "查看用户",
                 "将手机与电脑配对",
-                "仅开启了网站拦截"
+                "仅开启了网站拦截",
+                "无法连接 CleanBrowsing 时，AdGuard Family 将临时响应 DNS 查询。",
+                "DNS 服务正在运行",
+                "服务运行中并不代表三家提供商均已响应。Sitr 会测试网站拦截和安全搜索。",
+                "DNS 服务已设置，浏览器设置未完成。"
             } }
         };
 
@@ -169,10 +213,14 @@ namespace Sitr.Activation
         internal static string DownloadError { get { return Labels[I18n.Tag][4]; } }
         internal static string WebSetup { get { return Labels[I18n.Tag][5]; } }
         internal static string UpdateSites { get { return Labels[I18n.Tag][6]; } }
-        internal static string UpdateSitesInfo { get { return Labels[I18n.Tag][7]; } }
+        internal static string UpdateSitesInfo { get { return Labels[I18n.Tag][7]+" "+ResolverFallback; } }
         internal static string PhoneConnected { get { return Labels[I18n.Tag][8]; } }
         internal static string OpenUsers { get { return Labels[I18n.Tag][9]; } }
         internal static string PairPhone { get { return Labels[I18n.Tag][10]; } }
         internal static string SitesOnly { get { return Labels[I18n.Tag][11]; } }
+        internal static string ResolverFallback { get { return Labels[I18n.Tag][12]; } }
+        internal static string ResolverRunning { get { return Labels[I18n.Tag][13]; } }
+        internal static string ResolverHint { get { return Labels[I18n.Tag][14]; } }
+        internal static string BrowserIncomplete { get { return Labels[I18n.Tag][15]; } }
     }
 }

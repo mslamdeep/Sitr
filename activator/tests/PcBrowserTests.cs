@@ -67,6 +67,16 @@ namespace Sitr.Activation
                 unique.Contains("*?query=sexy%20hot%20girls") && unique.Contains("*?search=nude") &&
                 unique.Contains("*/s/photos/hot-girl") && unique.Contains("*/search/hot%20girl") &&
                 !unique.Contains("*") && !unique.Contains("*/photos/"), "narrow image searches only");
+            foreach(string term in new[]{"porno","nude","hot girls","hot girl","sexy hot girls","hot women","عري","صور عارية"}) {
+                string form="*?term="+PcBrowser.Encode(term);
+                Check(unique.Contains(form) && unique.Contains(form.Replace("+","%20")),
+                    "internal search term must cover both space encodings");
+            }
+            foreach(string term in new[]{"flowers","hot coffee","hot weather","hotel","porn addiction help"}) {
+                string form="*?term="+PcBrowser.Encode(term);
+                Check(!unique.Contains(form) && !unique.Contains(form.Replace("+","%20")) &&
+                      !unique.Contains("*?term=hot*"),"neutral internal search blocked");
+            }
             foreach(var url in new[] { "https://www.magnific.com/photos/sexy-hot-girls",
                     "https://example.org/photos/sexy-hot-girls?page=2","https://another.example/tag/nudity",
                     "https://www.example.org/images/nude-portraits" })
@@ -76,7 +86,40 @@ namespace Sitr.Activation
                     "https://example.com/category/sex-education","https://example.org/search/hotel"})
                 Check(!PathBlocked(chrome,url), "neutral path blocked");
             Check(rules.FindAll(rule=>rule.PreviousDirect!=null).Count==63,"historical rule slots can be migrated");
+            Upgrade120(chrome);
             PublishedUpgrade(chrome);
+        }
+
+        private static void Upgrade120(string[] current)
+        {
+            // Reconstruct the exact released 1.18–1.20 journal. The old and new
+            // lists have equal sizes and share the neutral check at slot 1000.
+            var released=(string[])current.Clone();
+            int next=977;
+            foreach(string term in new[]{"nudes","naked","nudity","sexy","nsfw","erotic","xxx"})
+                foreach(string key in new[]{"s","text","keyword"}) released[next++]="*?"+key+"="+term;
+            released[next++]="*?s=hot";
+            Check(next==999,"unexpected prior browser list length");
+            var journal=new Dictionary<string,object>(StringComparer.OrdinalIgnoreCase);
+            foreach(string name in new[]{"Chrome","Edge","Brave"})
+                for(int i=0;i<released.Length;i++)
+                    journal.Add(name+".Url."+(i+1).ToString(CultureInfo.InvariantCulture),released[i]);
+            var rules=PcBrowser.Rules(journal);
+            int migrated=0;
+            foreach(var rule in rules) {
+                if(rule.PreviousPhoto==null)continue;
+                int i=Int32.Parse(rule.Name,CultureInfo.InvariantCulture)-1;
+                if(released[i]==current[i])continue;
+                Check(rule.Previous==released[i] && (string)rule.Value==current[i],"previous owned entry");
+                migrated++;
+            }
+            Check(migrated==3*22,"upgrade all changed terms in all owned browsers");
+            journal["Chrome.Url.1000"]="other.example";
+            journal.Remove("Brave.Url.1");
+            foreach(var rule in PcBrowser.Rules(journal))
+                if(rule.Name=="978")
+                    Check((rule.Previous==released[977])==(rule.Browser=="Edge"),
+                        "never adopt changed or incomplete historical policies");
         }
 
         private static void PublishedUpgrade(string[] installed)
@@ -135,6 +178,8 @@ namespace Sitr.Activation
                 "Hot &amp; Sexy Girls: Brunettes 1-","Hot girls Photos - Download Free High-",
                 "https://www.google.com/search?sca_esv=s&udm=2&hl=ar&q=hot","صور بنات هوت","موديلز هوت","صور بكيني",
                 "https://www.google.com/search?sca_esv=test&udm=2&q=porno&hl=ar",
+                "https://magnific.com/search?format=search&term=hot+girls",
+                "https://example.org/search?format=search&term=hot%20girls",
                 "google.com/search?q=flowers&%71=%2573ex","https://bing.com/images/search?q=nude",
                 "P.0.R.N", "p۰rn", "X_Videos", "Porn+Hub", "s.e.x.", "N U D E",
                 "سِــــكْس", "س • ك • س", "س\u200Dك\u200Cس", "أَفْلامٌ إِبَاحِيَّة", "صُوَر_مُغْرِيه",
@@ -148,6 +193,8 @@ namespace Sitr.Activation
                 "sex education", "biological sex", "nude lipstick", "the naked eye", "sexo biológico",
                 "hot weather","hot chocolate","hotel","hot model railway","HOT - YouTube","HOT – ויקיפדיה",
                 "https://www.google.com/search?oq=porno&q=flowers","google.com/search?q=porn+addiction+help",
+                "https://example.org/search?format=search&term=hot+coffee",
+                "https://example.org/search?term=hot%20weather&format=search",
                 "Essex videos", "Sussex pictures", "Middlesex", "compornament", "hot air balloon",
                 "التثقيف الجنسي", "تحديد جنس الجنين", "أعراض مرض السكري", "معنى كلمة عراة في اللغة العربية",
                 "عِلاج إدمان الإباحية", "حجب المواقع الإباحية", "HOW TO BLOCK PORN?", "porn%20addiction",

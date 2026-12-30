@@ -254,6 +254,7 @@ const (
 	allowed
 	blocked
 	safeSearch
+	moderate
 	mixed
 )
 
@@ -267,6 +268,9 @@ func addressVerdict(raw []byte) decision {
 	}
 	if ip == netip.MustParseAddr("216.239.38.120") || ip == netip.MustParseAddr("2001:4860:4802:32::78") {
 		return safeSearch
+	}
+	if ip == netip.MustParseAddr("216.239.38.119") || ip == netip.MustParseAddr("2001:4860:4802:32::77") {
+		return moderate
 	}
 	if ip.IsPrivate() || !ip.IsGlobalUnicast() {
 		return unknown
@@ -396,7 +400,7 @@ func newDoH(host, path string, ips ...string) exchange {
 					return conn, nil
 				}
 			}
-			return nil, errDNS
+			return nil, errUnreachable
 		},
 		TLSClientConfig:   &tls.Config{ServerName: host, MinVersion: tls.VersionTLS12},
 		ForceAttemptHTTP2: true, DisableCompression: true,
@@ -422,6 +426,10 @@ func newDoH(host, path string, ips ...string) exchange {
 			return nil, unknown, err
 		}
 		defer resp.Body.Close()
+		switch resp.StatusCode {
+		case http.StatusBadGateway, http.StatusServiceUnavailable, http.StatusGatewayTimeout:
+			return nil, unknown, errUnreachable
+		}
 		media, _, err := mime.ParseMediaType(resp.Header.Get("Content-Type"))
 		if resp.StatusCode != 200 || err != nil || media != "application/dns-message" || resp.ContentLength > maxDNSWire {
 			return nil, unknown, errDNS
@@ -494,9 +502,11 @@ func (s *supplemental) lookup(ctx context.Context, q []byte) decision {
 type familyFilter struct {
 	primary exchange
 	extra   [2]supplemental
+	standby *familyStandby
 }
 
 var families = familyFilter{
+	standby: &familyStandby{},
 	primary: newDoH("doh.cleanbrowsing.org", "/doh/family-filter/",
 		"185.228.168.168", "2a0d:2a00:1::", "185.228.169.168", "2a0d:2a00:2::"),
 	extra: [2]supplemental{
@@ -533,7 +543,7 @@ func (f *familyFilter) resolve(ctx context.Context, query []byte) ([]byte, error
 			go func() { votes <- provider.lookup(check, short) }()
 		}
 	}
-	raw, v, err := f.primary(ctx, query)
+	raw, v, err := f.upstream(ctx, q, query)
 	if err != nil {
 		return nil, err
 	}
@@ -562,8 +572,7 @@ func (f *familyFilter) resolve(ctx context.Context, query []byte) ([]byte, error
 	return raw, nil
 }
 
-// Only the explicit pre-activation check calls this. It bypasses the cache and
-// never substitutes a secondary answer for CleanBrowsing's SafeSearch mapping.
+// Explicit health checks always contact all three directly, even during failover.
 func probe(ctx context.Context) bool {
 	return families.probe(ctx)
 }

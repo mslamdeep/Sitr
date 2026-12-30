@@ -20,6 +20,8 @@ public final class DnsVpnService extends VpnService {
     private volatile boolean closed, running;
     private volatile FamilyTransport last = FamilyTransport.UNAVAILABLE;
     private volatile FilterResolver resolver;
+    private FilterResolver candidate;
+    private volatile boolean backup;
     private volatile RouteChecks.Route physical;
     private ConnectivityManager cm;
     private Policy policy;
@@ -40,7 +42,8 @@ public final class DnsVpnService extends VpnService {
         RouteChecks.Route path = service == null ? null : service.physical;
         FamilyTransport mode = transport();
         if (path == null || mode == FamilyTransport.UNAVAILABLE) return I18n.t("جارٍ التحقّق من الفلتر");
-        return path.label() + (mode == FamilyTransport.DOH ? I18n.t(" • احتياطي 443") : I18n.t(" • مشفّر 853"));
+        return path.label() + (mode == FamilyTransport.DOH ? I18n.t(" • احتياطي 443") : I18n.t(" • مشفّر 853"))
+                + (service.backup ? " • AdGuard Family" : "");
     }
     static boolean fullRoutes(LinkProperties links) {
         if (links == null) return false;
@@ -88,7 +91,12 @@ public final class DnsVpnService extends VpnService {
     static void reloadProviders() {
         DnsVpnService live=current;
         if(live!=null)live.main.post(()->{
-            if(current!=live || live.closed || !live.running || live.resolver==null) return;
+            if(current!=live || live.closed || !live.running) return;
+            if(live.resolver==null || live.backup) {
+                live.clearRoute();
+                live.reconsider();
+                return;
+            }
             FilterResolver old=live.resolver;
             if(old.multiple()==live.policy.multiple())return;
             if(live.last==FamilyTransport.UNAVAILABLE || live.physical==null || !live.authorized()) {
@@ -137,8 +145,13 @@ public final class DnsVpnService extends VpnService {
         main.removeCallbacks(recheck);
         main.removeCallbacks(select);
         generation++;
+        if(candidate!=null) {
+            candidate.close();
+            candidate=null;
+        }
         FilterResolver old = resolver;
         resolver = null;
+        backup=false;
         physical = null;
         last = FamilyTransport.UNAVAILABLE;
         if (old != null) selector.execute(old::close);
@@ -154,33 +167,40 @@ public final class DnsVpnService extends VpnService {
         if (route == null) { main.postDelayed(recheck, 10000); return; }
         selecting = true;
         final long token = generation;
+        // Only a previously approved triple route may start on the fallback.
+        // Ordinary VPN and initial enrollment probes remain CleanBrowsing-only.
+        final boolean multiple=policy.multiple();
+        final FilterResolver test=FilterResolver.onNetwork(route.network,FamilyTransport.DOT,this::protect,multiple);
+        candidate=test;
         selector.execute(() -> {
             FamilyTransport answer = FamilyTransport.UNAVAILABLE;
-            try (FilterResolver test = FilterResolver.onNetwork(route.network,FamilyTransport.DOT,this::protect)) {
-                answer = test.probeTransport();
-            } catch (RuntimeException ignored) {}
+            try { answer = test.probeTransport(); } catch (RuntimeException ignored) {}
             final FamilyTransport verified = answer;
             main.post(() -> {
                 selecting = false;
-                if (closed || !running) { repeat = false; return; }
-                if (repeat || token != generation) {
+                if(candidate==test)candidate=null;
+                if (closed || !running) { test.close(); repeat = false; return; }
+                if (repeat || token != generation || policy.multiple()!=multiple) {
+                    test.close();
                     repeat = false;
                     main.removeCallbacks(select);
                     main.post(select);
                     return;
                 }
                 try {
-                    if (!route.matches(FamilyRoute.find(cm,false,blocked))) { reconsider(); return; }
+                    if (!route.matches(FamilyRoute.find(cm,false,blocked))) { test.close(); reconsider(); return; }
                     if (verified != FamilyTransport.UNAVAILABLE && NativeTunnel.active()
                             && isAlwaysOn() && isLockdownEnabled() && policy.compatibilityLockdown()
                             && setUnderlyingNetworks(new Network[]{route.network})) {
-                        resolver = FilterResolver.onNetwork(route.network,verified,this::protect,policy.multiple());
+                        resolver = test;
+                        backup=test.onBackup();
                         last = verified;
                         invalidateChecks();
                         updateNotice();
                         return;
                     }
                 } catch (RuntimeException ignored) {}
+                test.close();
                 main.postDelayed(select,15000);
             });
         });
@@ -316,10 +336,12 @@ public final class DnsVpnService extends VpnService {
             if (failed instanceof InterruptedException) Thread.currentThread().interrupt();
         }
         if (closed || resolver != active) return null;
-        final FamilyTransport mode = answer == null ? FamilyTransport.UNAVAILABLE :
+        final boolean alternate=active.onBackup();
+        final FamilyTransport mode = alternate ? FamilyTransport.DOH : answer == null ? FamilyTransport.UNAVAILABLE :
                 active.prefersHttps() ? FamilyTransport.DOH : FamilyTransport.DOT;
-        if (mode != last) main.post(() -> {
-            if (!closed && resolver == active && mode != last) {
+        if (mode != last || alternate!=backup) main.post(() -> {
+            if (!closed && resolver == active && alternate==active.onBackup() && (mode != last || alternate!=backup)) {
+                backup=alternate;
                 last = mode;
                 main.removeCallbacks(recheck);
                 if (mode == FamilyTransport.UNAVAILABLE) main.postDelayed(recheck,1200);
@@ -339,6 +361,7 @@ public final class DnsVpnService extends VpnService {
         if (cm != null) try { cm.unregisterNetworkCallback(changes); } catch (RuntimeException ignored) {}
         NativeTunnel.release(this);
         workers.shutdownNow();
+        if(candidate!=null)candidate.close();
         if (resolver != null) selector.execute(resolver::close);
         selector.shutdown();
         invalidateChecks();

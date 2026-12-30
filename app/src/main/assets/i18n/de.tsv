@@ -959,8 +959,8 @@
 959	Status der Suchregeln geändert. Prüfen Sie sie erneut.
 960	Der Wortfilter wurde nur in
 961	deaktiviert.
-962	Sitr sendet Domainnamen verschlüsselt an CleanBrowsing, Cloudflare Family und AdGuard Family. Sperrt ein Anbieter eine Domain ausdrücklich, blockiert Sitr sie. Auch Werbung und Tracker können gesperrt werden.
-963	CleanBrowsing liefert weiterhin DNS-Antworten und SafeSearch. Antwortet ein zusätzlicher Anbieter langsam, bleibt der Hauptfilter aktiv. Fällt der Hauptfilter aus, kann das Surfen ausfallen. Diese Option prüft keine Bilder auf Webseiten.
+962	Sitr sendet Domainnamen verschlüsselt an CleanBrowsing, Cloudflare Family und AdGuard Family. Fällt die Verbindung zu CleanBrowsing aus, antwortet AdGuard Family vorübergehend, nachdem Sitr die Sperren, SafeSearch und die YouTube-Einschränkungen geprüft hat.
+963	Eine ausdrückliche Sperre durch einen Anbieter genügt. Auch Werbung und Tracker können blockiert werden. Schlägt die Prüfung fehl, ist das Surfen eventuell nicht möglich. Diese Option prüft keine Bilder auf Webseiten.
 964	Dreifachprüfung deaktivieren
 965	Datenschutz der Verbindung
 966	Bei Verbindungsfehlern

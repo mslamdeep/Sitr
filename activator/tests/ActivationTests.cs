@@ -253,11 +253,14 @@ namespace Sitr.Activation
             Check(latest.ReadStatus(report,true).FilterUpdatePending==!bundled,
                 "follow-up distinguishes bundled filter data from phone rule status");
             if(Activation.VersionCode>=23) {
-                foreach(string hash in new[] {
+                var previous = new List<string> {
                     "834E39F54A69064AA4054DC461F00F8B931E3309CA90F100120036E1CA614E7C",
                     "FF55B69F9D7CCF471C9E707268FE92D69831039B8A99860AF047F62E2145AB4C",
                     "A1ED88220CD0DCFAFD4A9E4BCB95DDA3BB3307E5731510C5B72868F79E96A54B"
-                }) {
+                };
+                if(Activation.VersionCode>=29)
+                    previous.Add("C71C14926D6B6A38D78A194898BE4D48811C7E69F7636B106315D9DDBCD34FFF");
+                foreach(string hash in previous) {
                     var phone=new Fake { Owner=Sitr, Hash=hash };
                     var engine=new Activation(phone);
                     var verified=engine.VersionPreview(phone.Devices()[1]);
@@ -839,14 +842,14 @@ namespace Sitr.Activation
 
         internal static void Run()
         {
-            const string target="href=\"https://github.com/mslamdeep/Sitr/releases/download/windows-v1.20.0/Sitr-Activator.exe\"";
-            Check(AssistantWindow.PublishedAssistant(target)==new Version(1,20,0),"official assistant version");
-            const string android=" data-android=\"0.9.1\"";
-            Check(AssistantWindow.PublishedAndroid(target+android)==new Version(0,9,1),"included Android version");
-            foreach(var badPair in new[] {target,android,target+android+android,target+android.Replace("0.9.1","0.9.1-beta")})
+            const string target="href=\"https://github.com/mslamdeep/Sitr/releases/download/windows-v1.22.0/Sitr-Activator.exe\"";
+            Check(AssistantWindow.PublishedAssistant(target)==new Version(1,22,0),"official assistant version");
+            const string android=" data-android=\"0.9.3\"";
+            Check(AssistantWindow.PublishedAndroid(target+android)==new Version(0,9,3),"included Android version");
+            foreach(var badPair in new[] {target,android,target+android+android,target+android.Replace("0.9.3","0.9.3-beta")})
                 Check(AssistantWindow.PublishedAndroid(badPair)==null,"ambiguous or missing phone version");
             foreach(var bad in new[] {target+target, "empty", target.Replace("mslamdeep","other"),
-                    target.Replace("1.20.0","1.20.0-beta"), target.Replace(".exe",".exe?download=1")})
+                    target.Replace("1.22.0","1.22.0-beta"), target.Replace(".exe",".exe?download=1")})
                 Check(AssistantWindow.PublishedAssistant(bad)==null,"reject ambiguous update sources");
             ReleaseChecks();
             SetupChecks();

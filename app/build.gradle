@@ -45,8 +45,8 @@ android {
         targetSdk 36
         testInstrumentationRunner (dnsLabEnabled ? 'app.sitr.local.DnsOnlyLab' : 'android.test.InstrumentationTestRunner')
         // The opt-in beta occupies version 24. The next standard build must update it.
-        versionCode 28
-        versionName '0.9.1'
+        versionCode 30
+        versionName '0.9.3'
     }
     if (phoneLabEnabled) {
         testBuildType 'phoneLab'

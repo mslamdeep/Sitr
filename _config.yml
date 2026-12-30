@@ -2,6 +2,7 @@ title: Sitr
 baseurl: "/Sitr"
 exclude:
   - local
+  - linux
   - app
   - activator
   - README.md

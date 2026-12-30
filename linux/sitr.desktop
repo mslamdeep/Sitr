@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Sitr
+Name[ar]=سِتر
+Comment=Family protection and Android USB setup
+Comment[ar]=حماية الحاسوب وتجهيز هاتف أندرويد
+Exec=/usr/bin/sitr
+Icon=sitr
+Terminal=false
+Categories=System;Security;
+StartupNotify=true

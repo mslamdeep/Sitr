@@ -18,7 +18,7 @@
     const id = ++request;
     try {
       if (!translations.has(lang)) {
-        const response = await fetch("site/i18n/" + lang + ".json?v=122");
+        const response = await fetch("site/i18n/" + lang + ".json?v=1220");
         if (!response.ok) throw new Error("Translation unavailable");
         const data = await response.json();
         if (!Object.keys(arabic).every(key => typeof data[key] === "string" && data[key].trim())) {
@@ -90,11 +90,15 @@
   updateSection();
 
   function openLinkedDetails() {
-    if (location.hash === "#android-beta" || location.hash === "#windows-help") {
-      $(location.hash).open = true;
+    if (location.hash === "#android-beta") {
+      history.replaceState(null, "", location.pathname + location.search + "#downloads");
+      $("#downloads").scrollIntoView();
     }
+    if (["#linux-help", "#windows-help"].includes(location.hash)) $(location.hash).open = true;
   }
-  $('a[href="#windows-help"]').addEventListener("click", () => { $("#windows-help").open = true; });
+  for (const link of document.querySelectorAll('.links a[href^="#"]')) {
+    link.addEventListener("click", () => { $(link.hash).open = true; });
+  }
   window.addEventListener("hashchange", openLinkedDetails);
   openLinkedDetails();
 
@@ -102,7 +106,10 @@
   const copyLabel = $('#copy [data-t="copy"]');
   let restore;
   $("#copy").addEventListener("click", async () => {
-    const url = $("#windows").href;
+    const target = new URL($('link[rel="canonical"]').href);
+    if (root.lang !== "ar") target.searchParams.set("lang", root.lang);
+    target.hash = "downloads";
+    const url = target.href;
     try {
       await navigator.clipboard.writeText(url);
       clearTimeout(restore);

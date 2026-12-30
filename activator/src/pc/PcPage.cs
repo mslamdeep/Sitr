@@ -28,6 +28,9 @@ namespace Sitr.Activation
         };
         internal static string Complete {get{return Labels[I18n.Tag][0];}}
         internal static string Saved {get{return Labels[I18n.Tag][1];}}
+        internal static string TripleIntro {get{
+            return I18n.T("خدمة تبدأ مع ويندوز وترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تحجب إعلانات أيضًا.")+" "+DesktopText.ResolverFallback;
+        }}
     }
 
     internal sealed partial class AssistantWindow {
@@ -167,7 +170,7 @@ namespace Sitr.Activation
                 result==3?I18n.T("تعذّر الحصول على إذن مسؤول ويندوز. لم يبدأ التثبيت."):
                 result==4?I18n.T("هناك طلب حماية آخر قيد التنفيذ. انتظر اكتماله."):
                 result!=0?(upgrade?I18n.T("لم يكتمل تحديث القواعد. أعد فحص الحماية للتحقّق من الإعدادات."):I18n.T("لم يكتمل التثبيت. راجع الحالة أدناه قبل المحاولة مجددًا.")):
-                triple?I18n.T("نجح اختبار الحجب والبحث الآمن مع الفحص الثلاثي.")+
+                triple?I18n.T("نجح اختبار حجب المواقع والبحث الآمن.")+
                     (browser?"\n"+I18n.T("أعد فتح المتصفّحات لتطبيق القواعد الجديدة، ثم اختبر متصفّحك."):""):
                 browser?I18n.T("أعد فتح المتصفّحات لتطبيق القواعد الجديدة، ثم اختبر متصفّحك."):
                 I18n.T("نجح اختبار حجب المواقع والبحث الآمن.");
@@ -316,11 +319,12 @@ namespace Sitr.Activation
             At(title,Txt(I18n.T("جميع مستخدمي ويندوز"),16,Ink,true),1);
             summary.Children.Add(title);
             frame.Child=summary;main.Children.Add(frame);
-            Row(I18n.T("فلتر المواقع"),s.SiteUpdate?I18n.T("يتوفّر تحديث"):unknown?I18n.T("تعذّر فحص DNS"):review?I18n.T("الفحص الثلاثي يحتاج مراجعة"):triple?I18n.T("الفحص الثلاثي يعمل"):
+            // The service may be answering via its fallback. Running is not a provider health check.
+            Row(I18n.T("فلتر المواقع"),s.SiteUpdate?I18n.T("يتوفّر تحديث"):unknown?I18n.T("تعذّر فحص DNS"):review?I18n.T("الفحص الثلاثي يحتاج مراجعة"):triple?DesktopText.ResolverRunning:
                 dns.TriplePending?I18n.T("الفحص الثلاثي يحتاج مراجعة"):dns.Conflict?I18n.T("سياسة DNS سابقة"):
                 family?(dns.Owned?I18n.T("فلتر سِتر العائلي"):"CleanBrowsing Family"):I18n.T("متاح للتثبيت"),
-                !review && (family || triple),!review && !unknown && !dns.HasRoot && !dns.Conflict,
-                triple?I18n.T("تعمل خدمة الفحص الثلاثي مع ويندوز وتفحص أسماء النطاقات عبر HTTPS."):I18n.T("يفحص DNS أسماء المواقع. اختبر الحجب للتأكّد من استجابة الفلتر على شبكتك."),"shield");
+                !review && family,triple || (!review && !unknown && !dns.HasRoot && !dns.Conflict),
+                triple?DesktopText.ResolverHint:I18n.T("يفحص DNS أسماء المواقع. اختبر الحجب للتأكّد من استجابة الفلتر على شبكتك."),"shield");
             bool anyWords=b.BraveCount+b.ChromeCount+b.EdgeCount>0;
             bool conflict=(b.Conflicts&PcOption.Words)!=0;
             Row(I18n.T("فلتر الكلمات"),s.WordsSaved?I18n.T("القواعد محفوظة"):b.OlderWords?I18n.T("يتوفّر تحديث"):
@@ -339,9 +343,10 @@ namespace Sitr.Activation
                 if((plan&PcOption.YouTube)!=0)names.Add(I18n.T("تقييد يوتيوب"));
                 Line(String.Join("  ·  ",names),16,Ink,true,12);
             }
-            if(s.CanStart)Line(I18n.T("خدمة تبدأ مع ويندوز وترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تحجب إعلانات أيضًا."),15,Muted,false,7);
+            if(s.CanStart)Line(PcLabels.TripleIntro,15,Muted,false,7);
             else if(triple || (different && !unknown && dns.Triple))
-                Line(I18n.T("تُرسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family."),15,Muted,false,7);
+                Line(I18n.T("تُرسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family.")+
+                    (triple?" "+DesktopText.ResolverFallback:""),15,Muted,false,7);
 
             var tests=new WrapPanel();
             var details=PcDetails(s,tests);
@@ -450,7 +455,7 @@ namespace Sitr.Activation
             }
             if(s.CanStart) {
                 Line(I18n.T("الفحص الثلاثي اختياري ومستقل"),17,Ink,true,14);
-                Line(I18n.T("خدمة تبدأ مع ويندوز وترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تحجب إعلانات أيضًا."),15,Muted,false,2);
+                Line(PcLabels.TripleIntro,15,Muted,false,2);
                 ActionButton(I18n.T("تثبيت الفحص الثلاثي"),()=>PcChange(PcOption.Triple),available==PcOption.None);
             }
             if(s.CanUpdateSites)Explain(ActionButton(DesktopText.UpdateSites,()=>PcChange(PcOption.UpdateTriple),available==PcOption.None),

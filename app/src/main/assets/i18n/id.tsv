@@ -959,8 +959,8 @@
 959	Status aturan pencarian berubah. Tinjau lagi.
 960	Filter kata kunci dinonaktifkan di
 961	saja.
-962	Sitr mengirim nama domain terenkripsi ke CleanBrowsing, Cloudflare Family, dan AdGuard Family. Jika salah satu penyedia secara tegas memblokir domain, Sitr akan memblokirnya. Iklan dan pelacak juga mungkin diblokir.
-963	CleanBrowsing tetap menyediakan jawaban DNS dan SafeSearch. Jika penyedia tambahan lambat, filter utama tetap bekerja. Jika filter utama tidak tersedia, penjelajahan bisa terhenti. Opsi ini tidak memeriksa gambar di halaman.
+962	Sitr mengirim nama domain terenkripsi ke CleanBrowsing, Cloudflare Family, dan AdGuard Family. Jika koneksi ke CleanBrowsing terputus, AdGuard Family menjawab sementara setelah Sitr memverifikasi pemblokiran, SafeSearch, dan pembatasan YouTube.
+963	Pemblokiran tegas dari satu penyedia saja sudah cukup. Iklan dan pelacak juga dapat diblokir. Penjelajahan bisa terhenti jika verifikasi gagal. Opsi ini tidak memeriksa gambar di dalam halaman.
 964	Nonaktifkan pemeriksaan tiga penyedia
 965	Privasi koneksi
 966	Jika koneksi gagal

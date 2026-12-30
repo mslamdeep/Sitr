@@ -8,7 +8,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Compile the same URLBlocklist for Android and Windows. No browsing data is used. */
+/** Compile the same URLBlocklist for Android, Windows and Linux. No browsing data is used. */
 public final class BrowserRules {
     private static final int LIMIT = 1000;
     private static final String CONTROL = "google.com?q=sitr-word-check-731";
@@ -69,6 +69,16 @@ public final class BrowserRules {
             for (String slug : List.of("عري", "عراة", "عاريات", "عارية", "نساء-عاريات", "بنات-عاريات",
                     "صور-عارية", "بدون-ملابس", "سكس", "اباحي", "إباحي"))
                 rules.add("*/" + encode(path) + "/" + encode(slug));
+
+        // Stock image sites use ?format=search&term=... as well as q/query/search.
+        // Spend the last 31 slots on exact searches, never a term=hot* prefix.
+        // Keep the most common s/text/keyword rules and the entire original core.
+        for (String term : List.of("porn", "porno", "nude"))
+            for (String key : List.of("s", "text", "keyword")) query(rules, key, term);
+        for (String term : List.of("porn", "porno", "nude", "naked", "nudity", "sexy", "nsfw", "xxx",
+                "hot", "lingerie", "bikini", "عري", "hot girls", "hot girl", "sexy hot girls",
+                "hot women", "صور عارية"))
+            query(rules, "term", term);
         if (rules.size() >= LIMIT) throw new IllegalStateException("Too many required URL filters: " + rules.size());
 
         // Fill remaining slots deterministically. New mandatory entries must never
