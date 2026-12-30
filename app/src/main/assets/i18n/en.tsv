@@ -96,11 +96,11 @@
 96	Set up the connection tool
 97	You'll need to set up Google's tools once on this computer.
 98	Download the Windows tools
-99	Choose SDK Platform-Tools for Windows.
-100	Open Google's website, select “Download SDK Platform-Tools for Windows” and review the terms.
+99	Check for updates
+100	Open Sitr website
 101	Choose the file
 102	Select the ZIP file without extracting it, or select adb.exe.
-103	Look in Downloads for the ZIP file. If you already installed the Android tools, select adb.exe in the platform-tools folder.
+103	Couldn’t verify the published version.
 104	Search this computer again
 105	Open Google's website
 106	Choose file
@@ -143,7 +143,7 @@
 143	Another administrator or work profile
 144	Couldn't verify
 145	Not checked
-146	Up to date ·
+146	Published version
 147	Installed
 148	· Available
 149	Phone version is newer than the assistant's
@@ -231,7 +231,7 @@
 231	Monitoring ended
 232	Connected
 233	Checking
-234	Up to date ·
+234	Matches the assistant’s bundled version ·
 235	Device owner
 236	Protection code
 237	Ready
@@ -289,9 +289,9 @@
 289	Open “Search keyword filter” in Sitr on the phone and review its status.
 290	Preparing to turn off USB debugging.
 291	Open Settings and search for “Developer options”.
-292	Complete the getting started guide if it appears, then
-293	Open Sitr, then
-294	choose “Create protection code”. Write it on paper and confirm it. Don't photograph or share it.
+292	Search rules for available browsers and network alerts with your permission. Images are screened only inside Sitr.
+293	An always-on local VPN locks VPN and DNS settings and prevents uninstalling or stopping Sitr. You can’t use another VPN. If the connection fails, you may lose internet access. Use your code to lift the restrictions.
+294	Advanced settings
 295	Couldn't verify the protection code. Check Sitr on the phone. The computer won't ask for your code.
 296	Tap “Rebuild protection”. Write the new code on paper, then enter the previous and new codes on the phone.
 297	Tap “Rebuild protection” to set up the family filter, then confirm on the phone with the code you wrote down. Your data will be preserved.
@@ -299,7 +299,7 @@
 299	Open “Review device management” in Sitr and use your code to confirm removal of the previous administrator's restriction.
 300	A third-party VPN may bypass blocking. Disconnect it and check again in Sitr on your regular network.
 301	Review the issue in Sitr. Don't rely on blocking until the test passes.
-302	Choose “Turn on website blocking” on the phone and wait for the browsing and blocking tests.
+302	On your phone, choose “Enable protections together” and review the permissions.
 303	Couldn't confirm the filter connection. Check your internet connection and try again. If you can't browse, choose “Review device management”, then “Lift Sitr restrictions with code”.
 304	Sitr is checking the network. Wait for the result.
 305	Open Sitr and tap “Check protection” on your current network.
@@ -309,7 +309,7 @@
 309	Check USB debugging
 310	Opening confirmation on the phone
 311	Review keyword filter
-312	Protection check passed
+312	Only some browsers
 313	Monitoring session ended
 314	Verifying on the phone
 315	Live monitoring stopped
@@ -479,8 +479,8 @@
 479	We won't replace a DNS rule or service whose ownership we can't verify.
 480	Some websites may bypass screening due to DNS exceptions (
 481	Domain names are sent encrypted to CleanBrowsing, Cloudflare Family and AdGuard Family.
-482	Complete protection setup
-483	Review update
+482	Some options weren’t applied. Check the status below.
+483	The triple check passed. Browser setup is incomplete.
 484	Test website blocking
 485	Test websites
 486	We check test domain blocking and SafeSearch over DNS without opening pages. Use the browser button to test keywords.
@@ -1387,3 +1387,7 @@
 1387	App language
 1388	Assistant language
 1389	Sitr will connect to github.com and allow only one redirect to release-assets.githubusercontent.com. Both servers will see your IP address and the file path. Sitr compares the SHA-256 hashes of both files without saving or installing the download. The QR code contains only the public release link.
+1390	Enable protections together
+1391	Apply available options
+1392	Rules saved. Test blocking in each browser.
+1393	Only the listed browsers’ rules will be updated. Network settings will stay the same.

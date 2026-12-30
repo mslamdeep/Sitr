@@ -7,7 +7,7 @@
 - استُخدم JDK 21 وGradle 8.14.3 مع Android Gradle Plugin 8.10.1 وAndroid SDK 36 وBuild Tools 35.0.0.
 - يحتاج المحرك المحلي إلى Android NDK r28c ‏(`28.2.13676358`) وGo 1.27.5 وPython 3. استخدمنا Python 3.13 على Windows.
 - اضبط `JAVA_HOME` و`ANDROID_HOME`. يقرأ البناء NDK من مجلد SDK أو من `ANDROID_NDK_HOME`. اجعل `go` و`gradle` متاحين عبر `PATH`. يمكن ضبط `SITR_PYTHON` على مسار مفسّر Python.
-- تستخدم أول عملية بناء الإنترنت لجلب الحزم. يحافظ `app/buildTunnel.py` على تثبيت إصدارات Go ويتحقق من المجاميع في `go.sum` ويضمّن تراخيص المكتبات في الحزمة.
+- تستخدم أول عملية بناء الإنترنت لجلب الحزم. يحافظ `app/tools/buildTunnel.py` على تثبيت إصدارات Go ويتحقق من المجاميع في `go.sum` ويضمّن تراخيص المكتبات في الحزمة.
 
 ## الاختبارات
 
@@ -20,6 +20,8 @@ go vet -mod=readonly ./...
 Pop-Location
 gradle :app:clean :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
 ```
+
+لاختبار رمز QR استخدم `gradle :app:assembleDebug :app:assembleDebugAndroidTest`. يختار `gradle -PsitrDnsLab=true :app:assembleDebugAndroidTest` مشغّل `DnsOnlyLab` بدل مشغّل الاختبارات العادي، ويُستخدم على محاكي SDK فارغ بملكية النسخة التشخيصية فقط. لا تنشر ملفات الاختبار.
 
 لتشغيل اختبار حي على عنوانَي IPv4 لخدمة CleanBrowsing Family من شبكة تسمح بالمنفذين، استخدم جلسة PowerShell مستقلة. يختبر طلبات A وAAAA وحجب نطاق اختباري آمن والبحث الآمن وتقييد يوتيوب. لا يثبت هذا الاختبار أن الهاتف يستخدم المسار.
 
@@ -35,9 +37,9 @@ gradle :app:testDebugUnitTest --tests "*FamilyTransportTest" --tests "*ResolverT
 
 شغّل `gradle :app:assembleRelease`. يفحص `verifySitrPackage` وجود المكتبات الأربع والتراخيص. في البناء الموقّع على Windows يفحص `activator/build.ps1` شهادة الإصدار ورقم النسخة ويحدّث سجل الإصدارات وأداة التفعيل. أبقِ شهادة الثقة المثبتة في المشروع كما هي. لا تنشر الحزمة قبل اجتياز اختبار الجهاز.
 
-يمكن بناء المساعد على ويندوز من شيفرته مع ملف أندرويد الرسمي الموقّع المطابق لآخر سطر في `activator/releases.csv`. ضع الملف في جذر المشروع باسمه المنشور وشغّل `.\activator\build.ps1 -Test` من Windows PowerShell مع توفّر Go وأدوات Android. لا تحتاج إلى مفتاح أندرويد الخاص لهذا المسار.
+يمكن بناء المساعد على ويندوز من شيفرته مع ملف أندرويد الرسمي الموقّع المطابق لآخر سطر في `activator/releases.csv`. ضع الملف باسمه المنشور في مجلد `local` داخل المشروع وشغّل `.\activator\build.ps1 -Test` من Windows PowerShell مع توفّر Go وأدوات Android. لا تحتاج إلى مفتاح أندرويد الخاص لهذا المسار.
 
-للفحص دون استبدال ملفات الإصدار، شغّل `.\activator\build.ps1 -CheckOnly -BuildToolsVersion 36.0.0` من Windows PowerShell. يستخدم [البناء على GitHub](https://github.com/mslamdeep/Sitr/actions/workflows/build-windows.yml) هذا المسار. يلزم `llvm-windres.exe` من Android NDK أو عبر `PATH` لبناء معلومات إصدار خدمة DNS. يأخذ البناء رقم الإصدار من `AssemblyVersion` في `activator/Assistant.cs` ويتحقّق من اسم المنتج ورقم الإصدار في الملفين.
+للفحص دون استبدال ملفات الإصدار، شغّل `.\activator\build.ps1 -CheckOnly -BuildToolsVersion 36.0.0` من Windows PowerShell. يستخدم [البناء على GitHub](https://github.com/mslamdeep/Sitr/actions/workflows/build-windows.yml) هذا المسار. يلزم `llvm-windres.exe` من Android NDK أو عبر `PATH` لبناء معلومات إصدار خدمة DNS. يأخذ البناء إصدار المساعد من `AssemblyVersion` في `activator/src/ui/Assistant.cs`، وإصدار خدمة DNS المستقل من `FilterRelease.FirstResolver` في `activator/src/pc/PcController.cs`. يتحقّق من اسم كل منتج ورقم إصداره.
 
 لتوقيع خدمة DNS والمساعد محليًا، استخدم `signtool.exe` من Windows SDK واضبط `SITR_WINDOWS_CERT_THUMBPRINT` على بصمة شهادة توقيع برامج موثوقة في مخزن المستخدم الحالي. شغّل `.\activator\build.ps1 -RequireWindowsSignature` لمنع إكمال البناء دون الشهادة. يوقّع البناء الخدمة قبل تضمينها، ثم المساعد، ويتحقّق من الناشر والختم الزمني لكليهما. لا ترفع مفتاحًا خاصًا إلى المستودع.
 

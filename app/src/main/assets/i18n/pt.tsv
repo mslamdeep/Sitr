@@ -96,11 +96,11 @@
 96	Prepare a ferramenta de conexão
 97	Você só precisa configurar as ferramentas do Google uma vez neste computador.
 98	Baixe as ferramentas para Windows
-99	Selecione SDK Platform-Tools para Windows.
-100	Abra o site do Google, selecione “Download SDK Platform-Tools for Windows” e confira os termos.
+99	Verificar atualizações
+100	Abrir o site do Sitr
 101	Escolha o arquivo
 102	Selecione o ZIP sem descompactar ou escolha adb.exe.
-103	O ZIP fica em Downloads. Se já instalou as ferramentas do Android, selecione adb.exe na pasta platform-tools.
+103	Não foi possível verificar a versão publicada.
 104	Buscar novamente no computador
 105	Abrir site do Google
 106	Escolher arquivo
@@ -143,7 +143,7 @@
 143	Outro administrador ou perfil de trabalho
 144	Não foi possível verificar
 145	Não verificada
-146	Versão mais recente ·
+146	Versão publicada
 147	Versão instalada
 148	· Disponível
 149	A versão do celular é mais recente que a do assistente
@@ -231,7 +231,7 @@
 231	Acompanhamento encerrado
 232	Conectado
 233	Verificando
-234	Atualizado ·
+234	Igual à versão incluída no assistente ·
 235	Proprietário do dispositivo
 236	Código de proteção
 237	Pronto
@@ -289,9 +289,9 @@
 289	Abra “Filtro de termos de pesquisa” no Sitr no celular e confira o estado do filtro.
 290	Preparando a desativação da depuração USB.
 291	Abra as Configurações e procure “Opções do desenvolvedor”.
-292	Siga o guia inicial se aparecer e depois
-293	Abra o Sitr e depois
-294	selecione “Criar código de proteção”. Anote o código em um papel e confirme sem tirar fotos nem compartilhá-lo.
+292	Regras de pesquisa para os navegadores disponíveis e alertas de rede com sua permissão. As imagens são analisadas apenas no Sitr.
+293	Uma VPN local sempre ativa bloqueia as configurações de VPN e DNS e impede que o Sitr seja desinstalado ou interrompido. Você não poderá usar outra VPN. Se a conexão falhar, o acesso à internet poderá ser interrompido. Use seu código para remover as restrições.
+294	Configurações avançadas
 295	Não foi possível verificar o código de proteção. Confira o Sitr no celular. O computador não pedirá o código.
 296	Toque em “Restaurar proteção”. Anote o novo código em um papel e digite o anterior e o novo no celular.
 297	Toque em “Restaurar proteção” para configurar o filtro familiar e confirme no celular com o código que anotou. Seus dados serão mantidos.
@@ -299,7 +299,7 @@
 299	Abra “Revisar gerenciamento do dispositivo” no Sitr e confirme com seu código a remoção da restrição do administrador anterior.
 300	A VPN externa pode contornar o bloqueio. Desconecte-a e repita a verificação pelo Sitr na sua rede habitual.
 301	Confira a causa do erro no Sitr. Não conte com o bloqueio até que o teste seja bem-sucedido.
-302	Selecione “Ativar bloqueio de sites” no celular e aguarde a verificação da navegação e do bloqueio.
+302	No celular, escolha “Ativar proteções de uma vez” e confira as permissões.
 303	A conexão do filtro não foi confirmada. Confira a internet e verifique novamente. Se não conseguir navegar, selecione “Revisar gerenciamento do dispositivo” e depois “Remover restrições do Sitr com o código”.
 304	O Sitr está verificando a rede. Aguarde o resultado.
 305	Abra o Sitr e toque em “Verificar proteção” na rede atual.
@@ -309,7 +309,7 @@
 309	Confira a depuração USB
 310	Abrindo a confirmação no celular
 311	Confira o filtro de palavras
-312	Proteção verificada com sucesso
+312	Apenas alguns navegadores
 313	Sessão de acompanhamento encerrada
 314	Verificando no celular
 315	Acompanhamento em tempo real interrompido
@@ -479,8 +479,8 @@
 479	Não substituiremos uma regra de DNS ou um serviço sem confirmar a propriedade.
 480	Alguns sites podem escapar da verificação por causa de exceções de DNS (
 481	Os nomes de domínio são enviados com criptografia ao CleanBrowsing, Cloudflare Family e AdGuard Family.
-482	Completar a proteção
-483	Revisar atualização
+482	Algumas opções não foram aplicadas. Confira o status abaixo.
+483	A verificação tripla foi bem-sucedida. A configuração dos navegadores está incompleta.
 484	Testar bloqueio de sites
 485	Testar sites
 486	Verificamos o bloqueio de um domínio de teste e a pesquisa segura via DNS sem abrir páginas. Para testar palavras, use o botão do navegador.
@@ -1387,3 +1387,7 @@
 1387	Idioma do app
 1388	Idioma do assistente
 1389	O Sitr se conectará a github.com e permitirá um único redirecionamento para release-assets.githubusercontent.com. Os dois servidores verão seu endereço IP e o caminho do arquivo. O Sitr compara os hashes SHA-256 dos dois arquivos sem salvar nem instalar o arquivo baixado. O código QR contém apenas o link público da versão.
+1390	Ativar proteções de uma vez
+1391	Aplicar opções disponíveis
+1392	Regras salvas. Teste o bloqueio em cada navegador.
+1393	Só as regras dos navegadores indicados serão atualizadas. As configurações de rede não serão alteradas.

@@ -73,7 +73,7 @@ def assemble():
     mit = texts[ADB, 'LICENSES/MIT'].replace(
         'Copyright (c) <year> <copyright holders>', 'Copyright (c) 2013 Google Inc.')
     native = '\n\n'.join(path + '\n' + text for (repo, path), text in texts.items() if repo == NATIVE)
-    sitr = (Path(__file__).resolve().parent.parent / 'LICENSE').read_text(encoding='utf-8').strip()
+    sitr = (Path(__file__).resolve().parents[2] / 'LICENSE').read_text(encoding='utf-8').strip()
     return f"""Sitr for Android | Phone beta
 Application code and third-party notices
 

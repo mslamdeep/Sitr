@@ -165,7 +165,11 @@ final class SearchPolicy {
         if(states.containsValue(Status.UPDATE))return "update";
         for(Status status:states.values())
             if(status!=Status.CURRENT)return status.name().toLowerCase(java.util.Locale.ROOT);
-        return states.isEmpty()?"off":"current";
+        if(states.isEmpty())return "off";
+        // Do not identify a browser to the assistant, even when only one is installed.
+        for(Browser browser:Browser.values())
+            if(!states.containsKey(browser) && available(c,browser))return "partial";
+        return "current";
     }
 
     // Read Android's copy, including all entries. A saved preference alone cannot

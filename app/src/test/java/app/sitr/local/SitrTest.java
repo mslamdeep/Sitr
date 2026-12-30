@@ -116,6 +116,8 @@ public class SitrTest {
             assertNotNull(findText(guide,app.getString(R.string.family_copy)));
             assertEquals(View.LAYOUT_DIRECTION_RTL,guide.getLayoutDirection());
             family.dismiss();
+            assertNull(findText(root,"اختبار تجاوز الحجب"));
+            assertTrue(findText(root,"إعدادات متقدّمة").performClick());
             assertTrue(findText(root,"اختبار تجاوز الحجب").performClick());
             AlertDialog consent=ShadowAlertDialog.getLatestAlertDialog();
             assertTrue(consent.isShowing());

@@ -279,7 +279,7 @@ if ($state.Tag -eq 'altered') { throw 'altered' }
 if ($state.Local -eq 'none' -and $state.Effective -eq 'none') {
     $nonce=[Guid]::NewGuid().ToString('D')
     $plan='add|'+$nonce
-} elseif ($state.Local -eq 'family' -and $state.Effective -eq 'family' -and
+} elseif ($state.Tag -eq 'owned' -and $state.Local -eq 'family' -and $state.Effective -eq 'family' -and
           (Test-PlainRoot $state.LocalRoot) -and
           ($state.LocalRoot.NameServers -join ',') -ceq ($state.Root.NameServers -join ',')) {
     $plan='replace|'+$state.LocalRoot.Name+'|'+($state.LocalRoot.NameServers -join ',')+'|'+(Get-LabelHash $state.LocalRoot)

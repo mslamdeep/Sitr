@@ -3,7 +3,7 @@ def assets = layout.buildDirectory.dir('generated/phoneBetaLicenses/assets')
 def python = System.getenv('SITR_PYTHON') ?:
         (System.getProperty('os.name').startsWith('Windows') ? 'python.exe' : 'python3')
 def gen = tasks.register('generatePhoneBetaLicenses', Exec) {
-    inputs.file file('buildPhoneLicenses.py')
+    inputs.file file('tools/buildPhoneLicenses.py')
     inputs.file rootProject.file('LICENSE')
     outputs.dir assets
     workingDir projectDir
@@ -12,7 +12,7 @@ def gen = tasks.register('generatePhoneBetaLicenses', Exec) {
     setEnvironment(System.getenv().findAll { key, value ->
         key.toUpperCase(Locale.ROOT) in ['PATH', 'SYSTEMROOT', 'WINDIR', 'TEMP', 'TMP', 'TMPDIR', 'LANG']
     })
-    commandLine python, '-I', '-B', 'buildPhoneLicenses.py', assets.get().asFile.absolutePath
+    commandLine python, '-I', '-B', 'tools/buildPhoneLicenses.py', assets.get().asFile.absolutePath
 }
 android.sourceSets.phoneBeta.assets.srcDir(assets)
 tasks.matching { it.name in ['prePhoneBetaBuild', 'mergePhoneBetaAssets'] }.configureEach {

@@ -1,7 +1,6 @@
 package app.sitr.local;
 
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.res.AssetManager;
 import android.graphics.Color;
 import android.net.Uri;

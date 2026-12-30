@@ -96,11 +96,11 @@
 96	Verbindungstool einrichten
 97	Richten Sie die Google-Tools einmalig auf diesem PC ein.
 98	Windows-Tools herunterladen
-99	Wählen Sie SDK Platform-Tools für Windows.
-100	Öffnen Sie die Google-Website, wählen Sie „Download SDK Platform-Tools for Windows“ und lesen Sie die Bedingungen.
+99	Nach Updates suchen
+100	Sitr-Website öffnen
 101	Datei auswählen
 102	Wählen Sie die ZIP-Datei ohne Entpacken oder wählen Sie adb.exe.
-103	Die ZIP-Datei liegt unter „Downloads“. Sind die Android-Tools bereits installiert, wählen Sie adb.exe im Ordner platform-tools.
+103	Die veröffentlichte Version konnte nicht überprüft werden.
 104	PC erneut durchsuchen
 105	Google-Website öffnen
 106	Datei wählen
@@ -143,7 +143,7 @@
 143	Andere Verwaltung oder Arbeitsprofil
 144	Nicht verifizierbar
 145	Nicht geprüft
-146	Aktuell ·
+146	Veröffentlichte Version
 147	Installiert
 148	· Verfügbar
 149	Neuere Version auf dem Telefon
@@ -231,7 +231,7 @@
 231	Überwachung beendet
 232	Verbunden
 233	Prüfung läuft
-234	Aktuell ·
+234	Entspricht der mitgelieferten Version ·
 235	Geräteeigentümer
 236	Schutzcode
 237	Bereit
@@ -289,9 +289,9 @@
 289	Öffnen Sie am Telefon in Sitr „Suchwortfilter“ und prüfen Sie den Status.
 290	USB-Debugging wird gleich deaktiviert.
 291	Suchen Sie in den Einstellungen nach „Entwickleroptionen“.
-292	Schließen Sie die Einführung ab, falls sie erscheint, und
-293	Öffnen Sie Sitr und
-294	wählen Sie „Schutzcode erstellen“. Notieren Sie ihn auf Papier und bestätigen Sie ihn. Fotografieren oder teilen Sie ihn nicht.
+292	Suchregeln für verfügbare Browser und mit Ihrer Erlaubnis Netzwerkwarnungen. Bilder werden nur in Sitr geprüft.
+293	Ein dauerhaft aktives lokales VPN sperrt die VPN- und DNS-Einstellungen und verhindert, dass Sitr deinstalliert oder beendet wird. Ein weiteres VPN ist nicht möglich. Bei Verbindungsfehlern kann der Internetzugang ausfallen. Mit Ihrem Code heben Sie die Einschränkungen auf.
+294	Erweiterte Einstellungen
 295	Schutzcode nicht verifiziert. Prüfen Sie Sitr am Telefon. Der PC fragt nie nach Ihrem Code.
 296	Tippen Sie auf „Schutz neu einrichten“. Notieren Sie den neuen Code auf Papier und geben Sie den bisherigen und neuen Code am Telefon ein.
 297	Tippen Sie zum Einrichten des Familienfilters auf „Schutz neu einrichten“ und bestätigen Sie am Telefon mit dem notierten Code. Ihre Daten bleiben erhalten.
@@ -299,7 +299,7 @@
 299	Öffnen Sie in Sitr „Geräteverwaltung prüfen“ und bestätigen Sie mit Ihrem Code, dass die Beschränkung des bisherigen Administrators aufgehoben werden soll.
 300	Ein externes VPN kann die Sperre umgehen. Trennen Sie es und prüfen Sie in Sitr erneut über Ihr normales Netzwerk.
 301	Prüfen Sie die Ursache in Sitr. Verlassen Sie sich erst nach erfolgreichem Test auf die Sperre.
-302	Wählen Sie am Telefon „Website-Sperre aktivieren“ und warten Sie auf die Tests für Surfen und Sperre.
+302	Wählen Sie auf dem Telefon „Schutzfunktionen gemeinsam aktivieren“ und prüfen Sie die Berechtigungen.
 303	Filterverbindung nicht bestätigt. Prüfen Sie die Internetverbindung und versuchen Sie es erneut. Falls Surfen nicht möglich ist, wählen Sie „Geräteverwaltung prüfen“ und dann „Sitr-Beschränkungen mit Code aufheben“.
 304	Sitr prüft das Netzwerk. Warten Sie auf das Ergebnis.
 305	Öffnen Sie Sitr im aktuellen Netzwerk und tippen Sie auf „Schutz prüfen“.
@@ -309,7 +309,7 @@
 309	USB-Debugging prüfen
 310	Bestätigung wird am Telefon geöffnet
 311	Wortfilter prüfen
-312	Schutzprüfung bestanden
+312	Nur einige Browser
 313	Überwachungssitzung beendet
 314	Prüfung am Telefon läuft
 315	Live-Überwachung gestoppt
@@ -479,8 +479,8 @@
 479	DNS-Regeln und Dienste mit unbestätigtem Eigentümer werden nicht ersetzt.
 480	Einige Websites können die Prüfung durch DNS-Ausnahmen umgehen (
 481	Domainnamen werden verschlüsselt an CleanBrowsing, Cloudflare Family und AdGuard Family übertragen.
-482	Schutz vervollständigen
-483	Update prüfen
+482	Einige Optionen wurden nicht angewendet. Prüfen Sie den Status unten.
+483	Dreifachprüfung bestanden. Die Browsereinrichtung ist unvollständig.
 484	Website-Sperre testen
 485	Websites testen
 486	Wir testen die Sperre einer Testdomain und SafeSearch per DNS, ohne Seiten zu öffnen. Nutzen Sie für Wörter die Browser-Schaltfläche.
@@ -1387,3 +1387,7 @@
 1387	App-Sprache
 1388	Sprache des Assistenten
 1389	Sitr verbindet sich mit github.com und erlaubt nur eine Weiterleitung zu release-assets.githubusercontent.com. Beide Server sehen Ihre IP-Adresse und den Dateipfad. Sitr vergleicht die SHA-256-Prüfsummen beider Dateien, ohne die heruntergeladene Datei zu speichern oder zu installieren. Der QR-Code enthält nur den öffentlichen Link zur Version.
+1390	Schutzfunktionen gemeinsam aktivieren
+1391	Verfügbare Optionen anwenden
+1392	Regeln gespeichert. Testen Sie die Sperre in jedem Browser.
+1393	Nur die Regeln der aufgeführten Browser werden aktualisiert. Die Netzwerkeinstellungen bleiben unverändert.

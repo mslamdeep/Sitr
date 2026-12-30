@@ -109,8 +109,28 @@ public final class Policy {
         }
     }
 
-    void setSearchFilter(boolean enabled) {
-        setSearchFilter(enabled, SearchPolicy.Browser.CHROME);
+    // Only update browsers covered by the paper-code prompt. Never opt in a new
+    // browser or change DNS, VPN or notification settings during this action.
+    void updateSearchFilters(java.util.EnumMap<SearchPolicy.Browser,SearchPolicy.Status> approved) {
+        synchronized (MUTEX) {
+            preflight();
+            var targets = new java.util.EnumMap<>(approved);
+            String changed = I18n.t("تغيّرت حالة قواعد البحث. راجعها مجددًا.");
+            require(!targets.isEmpty(), changed);
+            for (var entry : targets.entrySet()) {
+                var browser = entry.getKey();
+                var state = entry.getValue();
+                require((state == SearchPolicy.Status.UPDATE || state == SearchPolicy.Status.MISSING)
+                        && SearchPolicy.recorded(context, browser) && SearchPolicy.available(context, browser)
+                        && SearchPolicy.inspect(context, browser) == state, changed);
+            }
+            for (var browser : targets.keySet()) {
+                require(SearchPolicy.inspect(context, browser) == targets.get(browser), changed);
+                setSearchFilter(true, browser);
+                require(SearchPolicy.inspect(context, browser) == SearchPolicy.Status.CURRENT,
+                        I18n.t("لم يكتمل تحديث القواعد. أعد فحص الحماية للتحقّق من الإعدادات."));
+            }
+        }
     }
 
     void setSearchFilter(boolean enabled, SearchPolicy.Browser browser) {

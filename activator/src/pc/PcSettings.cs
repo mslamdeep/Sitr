@@ -68,7 +68,7 @@ namespace Sitr.Activation
         internal static PcPolicies Read(IPcValues store) {
             var result=new PcPolicies();
             var ours=store.Read(Journal);
-            foreach(var group in PcBrowser.Rules().GroupBy(r=>r.Path)) {
+            foreach(var group in PcBrowser.Rules(ours).GroupBy(r=>r.Path)) {
                 var values=store.Read(group.Key);
                 bool words=group.Key.EndsWith(ListSuffix,StringComparison.Ordinal);
                 bool otherList=false;

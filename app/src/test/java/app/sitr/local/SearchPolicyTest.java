@@ -220,7 +220,7 @@ public class SearchPolicyTest {
         var provider=Robolectric.buildContentProvider(SetupStatus.class).create().get();
         assertEquals("off",words(provider));
         change(true,SearchPolicy.Browser.BRAVE);
-        assertEquals("current",words(provider));
+        assertEquals("partial",words(provider));
         var journal=app.getSharedPreferences("sitr_search_policy_com.brave.browser",Context.MODE_PRIVATE);
         String current=dpm.brave.getString(BLOCK);
         String old=current.replace("*?q=hot+girl\"","google.com?q=old+rule\"");
@@ -235,8 +235,21 @@ public class SearchPolicyTest {
         assertEquals(old,dpm.brave.getString(BLOCK));
         change(true,SearchPolicy.Browser.BRAVE);
         assertEquals(current,dpm.brave.getString(BLOCK));
-        assertEquals("current",words(provider));
+        assertEquals("partial",words(provider));
         assertEquals(2,dpm.writes);
+    }
+
+    @Test public void assistantDistinguishesAvailableBrowsersFromSavedPolicies() throws Exception {
+        var provider=Robolectric.buildContentProvider(SetupStatus.class).create().get();
+        change(true,SearchPolicy.Browser.CHROME);
+        change(true,SearchPolicy.Browser.BRAVE);
+        assertEquals("partial",words(provider));
+        change(true,SearchPolicy.Browser.EDGE);
+        assertEquals("current",words(provider));
+        change(false,SearchPolicy.Browser.EDGE);
+        assertEquals("partial",words(provider));
+        shadowOf(app.getPackageManager()).removePackage(SearchPolicy.Browser.EDGE.pkg);
+        assertEquals("current",words(provider));
     }
 
     @Test public void anUnavailableBrowserDoesNotHideAnotherUpdateOrClaimForeignRules() throws Exception {

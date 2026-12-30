@@ -4,10 +4,14 @@ plugins {
 // Keep the test-device beta, emulator lab and standard distribution separate.
 def phoneLabEnabled = providers.gradleProperty('sitrPhoneLab').orNull == 'true'
 def phoneBetaEnabled = providers.gradleProperty('sitrPhoneBeta').orNull == 'true'
-if (phoneLabEnabled && phoneBetaEnabled) throw new GradleException('Select one test variant')
+// AGP replaces <instrumentation> in the merged test manifest. Pick the SDK lab explicitly.
+def dnsLabEnabled = providers.gradleProperty('sitrDnsLab').orNull == 'true'
+if ([phoneLabEnabled, phoneBetaEnabled, dnsLabEnabled].count(true) > 1)
+    throw new GradleException('Select one test variant')
 android {
     namespace 'app.sitr.local'
     compileSdk 36
+    buildFeatures { buildConfig = true }
     bundle {
         language { enableSplit = false }
     }
@@ -39,10 +43,10 @@ android {
         applicationId 'app.sitr.local'
         minSdk 29
         targetSdk 36
-        testInstrumentationRunner 'android.test.InstrumentationTestRunner'
+        testInstrumentationRunner (dnsLabEnabled ? 'app.sitr.local.DnsOnlyLab' : 'android.test.InstrumentationTestRunner')
         // The opt-in beta occupies version 24. The next standard build must update it.
-        versionCode 26
-        versionName '0.8.3'
+        versionCode 28
+        versionName '0.9.1'
     }
     if (phoneLabEnabled) {
         testBuildType 'phoneLab'
@@ -62,7 +66,7 @@ android {
                 matchingFallbacks = ['release']
                 debuggable false
                 minifyEnabled true
-                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'phoneBeta.pro'
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'tools/phoneBeta.pro'
             }
         }
     }
@@ -74,7 +78,7 @@ android {
 }
 
 if (phoneBetaEnabled) {
-    apply from: 'phoneBetaLicenses.gradle'
+    apply from: 'tools/phoneBetaLicenses.gradle'
     // Robolectric brings the host JVM provider. The Android JNI library is APK-only.
     configurations.matching { it.name == 'phoneBetaUnitTestRuntimeClasspath' }.configureEach {
         exclude group: 'org.conscrypt', module: 'conscrypt-android'
@@ -104,12 +108,12 @@ abstract class SitrTunnelTask extends Exec {
 }
 def tunnel = tasks.register('buildSitrTunnel', SitrTunnelTask) {
     inputs.dir 'src/main/tunnel'
-    inputs.file 'buildTunnel.py'
+    inputs.file 'tools/buildTunnel.py'
     nativeDir.set(layout.buildDirectory.dir('generated/tunnel/jniLibs'))
     assetDir.set(layout.buildDirectory.dir('generated/tunnel/assets'))
     environment.remove('SITR_SIGN_STORE')
     environment.remove('SITR_KEY_PASSWORD')
-    commandLine System.getenv('SITR_PYTHON') ?: (System.getProperty('os.name').startsWith('Windows') ? 'python.exe' : 'python3'), 'buildTunnel.py'
+    commandLine System.getenv('SITR_PYTHON') ?: (System.getProperty('os.name').startsWith('Windows') ? 'python.exe' : 'python3'), 'tools/buildTunnel.py'
 }
 android.sourceSets.main.jniLibs.srcDir(tunnel.flatMap { it.nativeDir })
 android.sourceSets.main.assets.srcDir(tunnel.flatMap { it.assetDir })

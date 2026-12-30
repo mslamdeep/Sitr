@@ -2,7 +2,6 @@ package app.sitr.local;
 
 import static app.sitr.local.SitrViews.*;
 
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;

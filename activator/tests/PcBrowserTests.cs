@@ -49,6 +49,11 @@ namespace Sitr.Activation
             var unique = new HashSet<string>(chrome, StringComparer.Ordinal);
             Check(unique.Count == 1000, "no duplicates");
             Check(unique.Contains("google.com?q="+PcBrowser.TestTerm), "direct neutral image search control");
+            var testUrl=new Uri(PcBrowser.TestUrl);
+            Check(testUrl.GetLeftPart(UriPartial.Path)=="https://www.google.com/search" &&
+                testUrl.Query=="?udm=2&q="+PcBrowser.TestTerm && testUrl.Fragment.Length==0 &&
+                PcBrowser.TestTerm=="sitr-word-check-731" && !terms.Contains(PcBrowser.TestTerm),
+                "open a fixed harmless browser test without any user query or private data");
             foreach(string term in terms)
                 Check(unique.Contains("*?q="+PcBrowser.Encode(term)), "exact dictionary across hosts");
             foreach(string term in new[]{"PORNO","Porno","PORN","Porn","SEX","hot","Hot","HOT","سكس"})
@@ -71,6 +76,37 @@ namespace Sitr.Activation
                     "https://example.com/category/sex-education","https://example.org/search/hotel"})
                 Check(!PathBlocked(chrome,url), "neutral path blocked");
             Check(rules.FindAll(rule=>rule.PreviousDirect!=null).Count==63,"historical rule slots can be migrated");
+            PublishedUpgrade(chrome);
+        }
+
+        private static void PublishedUpgrade(string[] installed)
+        {
+            // Simulate a future update without modifying the embedded release or HKLM.
+            var journal=new Dictionary<string,object>(StringComparer.OrdinalIgnoreCase);
+            foreach(string name in new[]{"Chrome","Edge","Brave"})
+                for(int i=0;i<installed.Length;i++)
+                    journal.Add(name+".Url."+(i+1).ToString(CultureInfo.InvariantCulture),installed[i]);
+            var future=PcBrowser.Rules();
+            foreach(var rule in future)
+                if(rule.Name=="969")rule.Value="*?q=sitr-test-next-list";
+            PcBrowser.MatchPublishedJournal(future,journal);
+            Check(future.FindAll(r=>r.Previous==installed[968]).Count==3,
+                "the released browser list upgrades all three owned policies");
+            Check(future.FindAll(r=>r.Previous==installed[967]).Count==0,
+                "leave unchanged entries alone");
+
+            // One foreign or incomplete claim must invalidate that browser alone,
+            // including when it is not the slot that is about to change.
+            journal["Chrome.Url.2"]="other.example";
+            journal.Remove("Brave.Url.3");
+            var mixed=PcBrowser.Rules();
+            foreach(var rule in mixed)
+                if(rule.Name=="969")rule.Value="*?q=sitr-test-next-list";
+            PcBrowser.MatchPublishedJournal(mixed,journal);
+            foreach(var rule in mixed)
+                if(rule.Name=="969")
+                    Check((rule.Previous==installed[968])==(rule.Browser=="Edge"),
+                        "only the browser with a complete published journal can migrate");
         }
 
         private static bool PathBlocked(string[] rules,string url)

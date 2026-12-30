@@ -1,7 +1,7 @@
 """Build embedded netstack for the release ABIs. Requires Go, Python 3 and Android NDK r28c."""
 import os, subprocess, shutil, pathlib, platform, json, concurrent.futures, tempfile
 
-root = pathlib.Path(__file__).resolve().parent
+root = pathlib.Path(__file__).resolve().parents[1]
 source = root / 'src/main/tunnel'
 out = root / 'build/generated/tunnel'
 windows = os.name == 'nt'

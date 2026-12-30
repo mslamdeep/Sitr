@@ -18,7 +18,7 @@
     const id = ++request;
     try {
       if (!translations.has(lang)) {
-        const response = await fetch("site/i18n/" + lang + ".json?v=121");
+        const response = await fetch("site/i18n/" + lang + ".json?v=122");
         if (!response.ok) throw new Error("Translation unavailable");
         const data = await response.json();
         if (!Object.keys(arabic).every(key => typeof data[key] === "string" && data[key].trim())) {

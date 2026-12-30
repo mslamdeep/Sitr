@@ -2,7 +2,6 @@ package app.sitr.local;
 
 import static app.sitr.local.SitrViews.*;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
@@ -22,6 +21,8 @@ import android.widget.TextView;
 /** Read-only introduction. All permissions and authenticated actions stay in the setup flow. */
 public final class WelcomeActivity extends LocalizedActivity {
     static final int CHECK_NETWORK = RESULT_FIRST_USER;
+    static final String CONNECT = "connect";
+    private boolean quickStart;
     private static final String PREF = "sitr_first_run", FINISHED = "finished", STEP = "step";
     private static final String[] NUMBERS = {"١", "٢", "٣", "٤"};
     private static final int[] TITLES = {
@@ -54,6 +55,9 @@ public final class WelcomeActivity extends LocalizedActivity {
         int savedStep = saved != null ? saved.getInt(STEP) :
                 getSharedPreferences(PREF, MODE_PRIVATE).getInt(STEP, 0);
         step = Math.max(0, Math.min(savedStep, TITLES.length - 1));
+        quickStart = saved != null ? saved.getBoolean(CONNECT) :
+                getIntent().getBooleanExtra(CONNECT, false) && !finished(this)
+                        && !getSharedPreferences(PREF, MODE_PRIVATE).contains(STEP);
         build();
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -63,7 +67,13 @@ public final class WelcomeActivity extends LocalizedActivity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (!isFinishing()) render();
+        if (!isFinishing()) {
+            if (quickStart && EnrollmentIdentity.manager(this) != EnrollmentIdentity.Manager.NO_VISIBLE_OWNER) {
+                quickStart = false;
+                build();
+            }
+            if (!quickStart) render();
+        }
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
@@ -73,6 +83,7 @@ public final class WelcomeActivity extends LocalizedActivity {
 
     @Override protected void onSaveInstanceState(Bundle out) {
         out.putInt(STEP, step);
+        out.putBoolean(CONNECT, quickStart);
         super.onSaveInstanceState(out);
     }
 
@@ -107,11 +118,42 @@ public final class WelcomeActivity extends LocalizedActivity {
         return new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, weight);
     }
 
+    private void connect(boolean wireless) {
+        if (EnrollmentIdentity.manager(this) != EnrollmentIdentity.Manager.NO_VISIBLE_OWNER) {
+            complete(RESULT_OK);
+            return;
+        }
+        ActivationGuideActivity.launch(this, wireless);
+    }
+
+    // Keep the four-page explanation available, but do not require reading it to reach setup.
+    private void connectionChoice(LinearLayout page, ImageView scene) {
+        scene.setImageDrawable(new LayerDrawable(new Drawable[]{
+                getDrawable(R.drawable.guide_backdrop), getDrawable(R.drawable.guide_device)}));
+        ui.text(page, I18n.t("كيف توصل هاتفك بالكمبيوتر؟"), 23, INK, true, 14)
+                .setAccessibilityHeading(true);
+        ui.text(page, getString(R.string.guide_windows_pc), 16, INK, false, 8);
+        ui.button(page, I18n.t("التوصيل بالكابل"), GREEN, Color.WHITE, () -> connect(false));
+        if (ConnectionActivity.supportsWireless(this))
+            ui.button(page, I18n.t("الاتصال لاسلكيًا"), FAINT, GREEN, () -> connect(true));
+        ui.text(page, getString(ActivationGuideActivity.accountHint(this)), 14, MUTED, false, 12);
+        ui.button(page, I18n.t("دليل البداية"), Color.TRANSPARENT, GREEN, () -> {
+            quickStart = false;
+            build();
+            render();
+        });
+        ui.button(page, I18n.t("طرق التفعيل الأخرى"), Color.TRANSPARENT, GREEN,
+                () -> complete(RESULT_OK));
+    }
+
     private void build() {
         LinearLayout page = ui.layout(false);
         page.setGravity(Gravity.TOP | Gravity.START);
         Configuration config = getResources().getConfiguration();
         int h = config.screenHeightDp;
+        if (quickStart && (EnrollmentIdentity.manager(this) != EnrollmentIdentity.Manager.NO_VISIBLE_OWNER
+                || OwnershipWizard.phoneOption(this, "PhoneActivationActivity") != null))
+            quickStart = false;
         boolean compact = h < 740 || config.fontScale > 1.2f;
         boolean scrollEntirePage = h < 440 || config.fontScale > 1.6f;
         int side = Math.max(ui.dp(config.screenWidthDp < 360 ? 16 : 20),
@@ -168,6 +210,12 @@ public final class WelcomeActivity extends LocalizedActivity {
         int compactHeight = config.fontScale > 1.2f || h < 550 ? 96 : 128;
         content.addView(illustration, new LinearLayout.LayoutParams(-1,
                 ui.dp(compact ? compactHeight : Math.min(242, h / 4))));
+        if (quickStart) {
+            progress.setVisibility(View.GONE);
+            connectionChoice(content, illustration);
+            setContentView(scrollEntirePage ? scroll : page);
+            return;
+        }
         heading = ui.text(content, "", compact ? 23 : 27, INK, true, compact ? 10 : 22);
         heading.setAccessibilityHeading(true);
         body = ui.text(content, "", 17, INK, false, 8);

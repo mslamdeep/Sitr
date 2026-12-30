@@ -12,6 +12,24 @@ using System.Windows.Media;
 
 namespace Sitr.Activation
 {
+    internal static class PcLabels {
+        private static readonly Dictionary<string,string[]> Labels=new Dictionary<string,string[]> {
+            {"ar",new[]{"إكمال الحماية","قواعد المتصفّحات محفوظة"}},
+            {"en",new[]{"Finish setup","Browser rules saved"}},
+            {"es",new[]{"Completar la protección","Reglas del navegador guardadas"}},
+            {"fr",new[]{"Terminer la configuration","Règles des navigateurs enregistrées"}},
+            {"pt-BR",new[]{"Concluir a proteção","Regras dos navegadores salvas"}},
+            {"de",new[]{"Schutz einrichten","Browserregeln gespeichert"}},
+            {"tr",new[]{"Korumayı tamamla","Tarayıcı kuralları kaydedildi"}},
+            {"id",new[]{"Lengkapi perlindungan","Aturan browser tersimpan"}},
+            {"hi",new[]{"सुरक्षा सेटअप पूरा करें","ब्राउज़र के नियम सेव हो गए हैं"}},
+            {"ur",new[]{"تحفظ مکمل کریں","براؤزر کے اصول محفوظ ہیں"}},
+            {"zh-Hans",new[]{"完成防护设置","浏览器规则已保存"}}
+        };
+        internal static string Complete {get{return Labels[I18n.Tag][0];}}
+        internal static string Saved {get{return Labels[I18n.Tag][1];}}
+    }
+
     internal sealed partial class AssistantWindow {
         private bool pcPage;
         private Viewbox desktopArt;
@@ -97,11 +115,14 @@ namespace Sitr.Activation
             try {status=await Task.Run(()=>PcStatus.ReadFilters());}
             catch(Exception) { /* OpenPc reports read errors with a retry action. */ }
             if(ending || request!=pickerCheck || !devicePicker.IsVisible)return;
-            bool update=status!=null && status.FilterUpdate;
-            desktopFilterHint.Text=update?status.UpdateLabel():desktopDefaultText;
-            desktopFilterHint.Foreground=BrushOf(update?"#96500B":Muted);
-            desktopFilterHint.FontWeight=update?FontWeights.Bold:FontWeights.Normal;
-            AutomationProperties.SetHelpText(desktopChoice,update?status.UpdateMessage():desktopDefaultText);
+            var card=status==null?PcCard.Review:status.Card;
+            string text=card==PcCard.Update?status.UpdateLabel():
+                card==PcCard.Saved?PcLabels.Saved:card==PcCard.Incomplete?PcLabels.Complete:
+                card==PcCard.Review?I18n.T("راجع حماية الجهاز"):desktopDefaultText;
+            desktopFilterHint.Text=text;
+            desktopFilterHint.Foreground=BrushOf(card==PcCard.Saved?Green:card==PcCard.New?Muted:"#894609");
+            desktopFilterHint.FontWeight=card==PcCard.New?FontWeights.Normal:FontWeights.SemiBold;
+            AutomationProperties.SetHelpText(desktopChoice,card==PcCard.Update?status.UpdateMessage():text);
         }
         private void OpenPc(){ReadPc(null,false);}
         private void PcWait(int step,string title,string detail) {
@@ -111,15 +132,19 @@ namespace Sitr.Activation
             main.Children.Add(new ProgressBar{IsIndeterminate=true,Height=6,Foreground=BrushOf(Green),
                 Background=BrushOf(Soft),Margin=new Thickness(0,24,0,0)});
         }
-        private async void ReadPc(string note,bool warning,bool passed=false) {
+        private async void ReadPc(string note,bool warning,bool passed=false,bool checkCombined=false) {
             bool first=note==null;
             PcWait(first?0:2,first?I18n.T("نفحص حاسوبك"):I18n.T("نراجع حالة الحماية"),
                 I18n.T("نتحقّق من إعدادات ويندوز وقواعد البحث في Brave وChrome وEdge."));
             try {
                 var state=await Task.Run(()=>PcStatus.Read());
                 working=false;
-                if(first)ShowPc(state,null,false);
-                else PcOverview(state,true,note,warning,passed);
+                if(checkCombined && !state.CombinedSettingsSaved) {
+                    note=I18n.T("لم تكتمل كل الخيارات. راجع الحالة أدناه.");
+                    warning=true;
+                    passed=false;
+                }
+                PcOverview(state,note,warning,passed);
             } catch {
                 working=false;
                 PcFrame(first?0:2,I18n.T("تعذّر فحص الحاسوب"));
@@ -129,9 +154,11 @@ namespace Sitr.Activation
                 ActionButton(I18n.T("اختيار الجهاز"),ChooseDevice,false);
             }
         }
-        private async void PcChange(PcOption selected) {
+        private async void PcChange(PcOption selected,bool together=false) {
             if(working || !PcController.Valid(selected))return;
-            bool upgrade=selected==PcOption.UpdateTriple;
+            bool upgrade=(selected&PcOption.UpdateTriple)!=0;
+            bool triple=(selected&(PcOption.Triple|PcOption.UpdateTriple))!=0;
+            bool browser=(selected&PcController.Browser)!=0;
             PcWait(1,upgrade?DesktopText.UpdateSites:I18n.T("تأكيد التثبيت"),I18n.T("راجع طلب ويندوز وتفاصيل الحماية في نافذة سِتر قبل الموافقة."));
             int result;
             try {result=await Task.Run(()=>PcController.Request(selected));}
@@ -140,10 +167,12 @@ namespace Sitr.Activation
                 result==3?I18n.T("تعذّر الحصول على إذن مسؤول ويندوز. لم يبدأ التثبيت."):
                 result==4?I18n.T("هناك طلب حماية آخر قيد التنفيذ. انتظر اكتماله."):
                 result!=0?(upgrade?I18n.T("لم يكتمل تحديث القواعد. أعد فحص الحماية للتحقّق من الإعدادات."):I18n.T("لم يكتمل التثبيت. راجع الحالة أدناه قبل المحاولة مجددًا.")):
-                selected==PcOption.Triple || upgrade?I18n.T("نجح اختبار الحجب والبحث الآمن مع الفحص الثلاثي."):
-                (selected&PcController.Browser)!=0?I18n.T("أعد فتح المتصفّحات لتطبيق القواعد الجديدة، ثم اختبر متصفّحك."):
+                triple?I18n.T("نجح اختبار الحجب والبحث الآمن مع الفحص الثلاثي.")+
+                    (browser?"\n"+I18n.T("أعد فتح المتصفّحات لتطبيق القواعد الجديدة، ثم اختبر متصفّحك."):""):
+                browser?I18n.T("أعد فتح المتصفّحات لتطبيق القواعد الجديدة، ثم اختبر متصفّحك."):
                 I18n.T("نجح اختبار حجب المواقع والبحث الآمن.");
-            ReadPc(note,result!=0 && result!=2,result==0 && (selected&(PcOption.Family|PcOption.Triple|PcOption.UpdateTriple))!=0);
+            ReadPc(note,result!=0 && result!=2,result==0 && (triple || (selected&PcOption.Family)!=0),
+                result==0 && together);
         }
         private async void PcTest() {
             PcWait(2,I18n.T("نختبر حجب المواقع"),I18n.T("نتحقّق من التصفّح والبحث الآمن وحجب نطاق الاختبار دون فتح صفحات."));
@@ -181,27 +210,26 @@ namespace Sitr.Activation
             }
             return null;
         }
-        private bool BrowserRow(string browser,int count,bool older) {
+        private void BrowserCheck(WrapPanel tests,string browser,int count,bool older) {
             string exe=BrowserPath(browser);
-            bool saved=count==1000;
-            Row(I18n.T("كلمات ")+browser,saved?I18n.T("١٠٠٠ قاعدة"):older?I18n.T("يتوفّر تحديث"):count==0?I18n.T("غير مضبوطة"):I18n.T("قائمة ناقصة"),saved);
-            if(!saved || exe==null)return false;
+            if(exe==null)return;
+            bool saved=count==1000 && !older;
+            // Policy readback is not a live browser test. The user observes the result.
+            Row(I18n.T("كلمات ")+browser,saved?I18n.T("محفوظ"):older?I18n.T("يتوفّر تحديث"):count==0?I18n.T("غير مضبوطة"):I18n.T("قائمة ناقصة"),saved,saved);
+            if(!saved)return;
             var test=Btn(I18n.T("اختبار ")+browser,delegate {
                 try {
                     Process.Start(new ProcessStartInfo(exe,PcBrowser.TestUrl){UseShellExecute=false});
                 } catch {
                     MessageBox.Show(this,I18n.T("تعذّر فتح ")+browser+I18n.T(" للاختبار."),I18n.T("سِتر"));
                 }
-            },2);
-            test.MinHeight=32;
-            test.Padding=new Thickness(5,0,5,0);
-            test.Margin=new Thickness(0);
-            test.HorizontalAlignment=HorizontalAlignment.Right;
+            },1);
+            AutomationProperties.SetAutomationId(test,"Sitr.Test."+browser);
+            test.MinHeight=40;
+            test.Padding=new Thickness(12,4,12,4);
+            test.Margin=new Thickness(0,4,8,0);
             Explain(test,I18n.T("اختبار ")+browser,I18n.T("نفتح عبارة اختبار آمنة. ظهور رسالة حظر من المشرف يعني النجاح. إذا ظهرت نتائج، أعد فتح المتصفّح وجرّب مجددًا."));
-            var row=(Grid)summary.Children[summary.Children.Count-1];
-            row.ColumnDefinitions.Add(new ColumnDefinition{Width=GridLength.Auto});
-            At(row,test,2);
-            return true;
+            tests.Children.Add(test);
         }
         private void PcSearch() {
             PcFrame(pcStage,I18n.T("بحث عبر سِتر"),pcComplete);
@@ -246,99 +274,151 @@ namespace Sitr.Activation
             footer.Text=I18n.T("اضغط Enter للبحث عن صور مع الفحص.");
         }
 
-        // Missing browser rules and a missing family resolver are the basic setup.
-        // The separate three-provider service and YouTube restriction stay opt-in.
+        // Keep the individual choices available separately from the combined action.
         private static PcOption PcAvailable(PcStatus s) {
             return s.Browsers.Ready | (s.CanInstall?PcOption.Family:PcOption.None);
         }
-        private static bool PcNeedsSetup(PcStatus s) {
-            return (PcAvailable(s)&~PcOption.YouTube)!=PcOption.None;
-        }
         private void ShowPc(PcStatus s,string message,bool warning) {
-            PcOverview(s,!PcNeedsSetup(s),message,warning,false);
+            PcOverview(s,message,warning,false);
         }
-        private void PcOverview(PcStatus s,bool result,string message,bool warning,bool passed) {
+
+        private static string PcApplyLabel(PcAction action,PcOption plan) {
+            if(action==PcAction.ApplyAvailable)return I18n.T("تطبيق المتاح");
+            if(action==PcAction.Update)
+                return plan==PcOption.UpdateTriple?DesktopText.UpdateSites:
+                    plan==PcOption.Words?I18n.T("تحديث فلتر الكلمات"):I18n.T("تحديث القواعد");
+            if(plan==PcOption.Triple)return I18n.T("تثبيت الفحص الثلاثي");
+            if(plan==PcOption.YouTube)return I18n.T("تثبيت تقييد يوتيوب");
+            if(plan==PcOption.Safe)return I18n.T("تثبيت البحث الآمن");
+            if(plan==PcOption.Words)return I18n.T("تثبيت فلتر الكلمات");
+            return action==PcAction.Activate?I18n.T("تفعيل الحماية معًا"):PcLabels.Complete;
+        }
+
+        private void PcOverview(PcStatus s,string message,bool warning,bool passed) {
             var b=s.Browsers;
             var dns=s.Dns;
-            bool unknown=dns==null, triple=!unknown && dns.Triple && s.Engine==PcEngine.Running;
+            var plan=s.CombinedOptions;
+            var action=s.NextAction;
+            bool unknown=dns==null, triple=s.TripleRunning;
             bool family=!unknown && dns.Family && !dns.Conflict;
-            bool safe=((b.Ready|b.Conflicts)&PcOption.Safe)==0;
-            bool words=b.BraveCount==1000 && b.ChromeCount==1000 && b.EdgeCount==1000;
             bool different=s.Engine==PcEngine.RunningDifferent || s.SiteUpdate;
-            bool complete=passed && !different && (triple || family) && safe && words && !b.HasAllowList && b.Conflicts==0;
-            PcFrame(result?2:0,result?I18n.T("التحقّق من الحماية"):I18n.T("نتيجة فحص الحاسوب"),complete);
+            bool review=!triple && s.Engine!=PcEngine.Absent;
+            bool complete=passed && !warning && s.CombinedSettingsSaved;
+            PcFrame(action==PcAction.Test?2:0,I18n.T("حماية الحاسوب"),complete);
             imageSearchButton.Visibility=Visibility.Visible;
             if(s.FilterUpdate)Tip(s.UpdateMessage(),true,"info").FontWeight=FontWeights.SemiBold;
             if(message!=null)Tip(message,warning,warning?"warning":passed?"check":"info");
+
             var frame=PanelBox("#F5F9F8",15);
-            frame.Margin=new Thickness(0,12,0,3);frame.Padding=new Thickness(15,5,15,6);
+            frame.Margin=new Thickness(0,12,0,3);frame.Padding=new Thickness(15,8,15,8);
             summary=new StackPanel();
             var title=Columns(31);At(title,Glyph("screen",Green,21),0);
             At(title,Txt(I18n.T("جميع مستخدمي ويندوز"),16,Ink,true),1);
             summary.Children.Add(title);
             frame.Child=summary;main.Children.Add(frame);
-            Row(I18n.T("فلتر المواقع"),s.SiteUpdate?I18n.T("يتوفّر تحديث"):unknown?I18n.T("تعذّر فحص DNS"):different?I18n.T("الفحص الثلاثي يحتاج مراجعة"):triple?I18n.T("الفحص الثلاثي يعمل"):
+            Row(I18n.T("فلتر المواقع"),s.SiteUpdate?I18n.T("يتوفّر تحديث"):unknown?I18n.T("تعذّر فحص DNS"):review?I18n.T("الفحص الثلاثي يحتاج مراجعة"):triple?I18n.T("الفحص الثلاثي يعمل"):
                 dns.TriplePending?I18n.T("الفحص الثلاثي يحتاج مراجعة"):dns.Conflict?I18n.T("سياسة DNS سابقة"):
                 family?(dns.Owned?I18n.T("فلتر سِتر العائلي"):"CleanBrowsing Family"):I18n.T("متاح للتثبيت"),
-                !different && (family || triple),!unknown && !dns.HasRoot && !dns.Conflict,
+                !review && (family || triple),!review && !unknown && !dns.HasRoot && !dns.Conflict,
                 triple?I18n.T("تعمل خدمة الفحص الثلاثي مع ويندوز وتفحص أسماء النطاقات عبر HTTPS."):I18n.T("يفحص DNS أسماء المواقع. اختبر الحجب للتأكّد من استجابة الفلتر على شبكتك."),"shield");
-            Row(I18n.T("البحث الآمن"),safe?I18n.T("محفوظ"):(b.Conflicts&PcOption.Safe)!=0?I18n.T("سياسة سابقة مختلفة"):I18n.T("متاح للتثبيت"),safe,!safe,
-                I18n.T("تطبّق المتصفّحات البحث الآمن في Google وBing حيثما يتوفّر."),"search");
-            bool canTestWords=false;
-            if(result) {
-                canTestWords|=BrowserRow("Brave",b.BraveCount,b.OlderBrowsers.Contains("Brave"));
-                canTestWords|=BrowserRow("Chrome",b.ChromeCount,b.OlderBrowsers.Contains("Chrome"));
-                canTestWords|=BrowserRow("Edge",b.EdgeCount,b.OlderBrowsers.Contains("Edge"));
-            } else {
-                Row(I18n.T("فلتر الكلمات"),words?I18n.T("محفوظ"):b.OlderWords?I18n.T("يتوفّر تحديث"):
-                    (b.Conflicts&PcOption.Words)!=0?I18n.T("سياسة سابقة مختلفة"):
-                    b.ChromeCount+b.BraveCount+b.EdgeCount>0?I18n.T("بعض القواعد ناقصة"):I18n.T("متاح للتثبيت"),words,
-                    !words && (b.Conflicts&PcOption.Words)==0 && b.ChromeCount+b.BraveCount+b.EdgeCount==0,
-                    I18n.T("تشمل القواعد روابط البحث المباشرة في Brave وChrome وEdge. قد تمرّ نتائج تتغيّر داخل الصفحة."),"file");
-            }
-            bool video=((b.Ready|b.Conflicts)&PcOption.YouTube)==0;
-            Row(I18n.T("تقييد يوتيوب"),video?I18n.T("محفوظ"):(b.Conflicts&PcOption.YouTube)!=0?I18n.T("سياسة سابقة مختلفة"):I18n.T("اختياري"),video,!video,
-                I18n.T("يفرض التقييد المعتدل في المتصفّحات حتى عند استثناء يوتيوب من فلتر المواقع."),"lock");
+            bool anyWords=b.BraveCount+b.ChromeCount+b.EdgeCount>0;
+            bool conflict=(b.Conflicts&PcOption.Words)!=0;
+            Row(I18n.T("فلتر الكلمات"),s.WordsSaved?I18n.T("القواعد محفوظة"):b.OlderWords?I18n.T("يتوفّر تحديث"):
+                conflict?I18n.T("سياسة سابقة مختلفة"):anyWords?I18n.T("بعض القواعد ناقصة"):I18n.T("متاح للتثبيت"),
+                false,s.WordsSaved || (!conflict && !anyWords && !b.OlderWords),
+                I18n.T("تشمل القواعد روابط البحث المباشرة في Brave وChrome وEdge. قد تمرّ نتائج تتغيّر داخل الصفحة."),"file");
             ArrangeSummary(shell.ActualHeight>0?shell.ActualHeight:Height-39);
 
+            // Keep warnings, consent implications and missing steps visible even when details are folded.
+            PcNotices(s);
+            if(plan!=PcOption.None) {
+                var names=new List<string>();
+                if((plan&(PcOption.Triple|PcOption.UpdateTriple))!=0)names.Add(I18n.T("الفحص الثلاثي"));
+                if((plan&PcOption.Words)!=0)names.Add(I18n.T("فلتر الكلمات"));
+                if((plan&PcOption.Safe)!=0)names.Add(I18n.T("البحث الآمن"));
+                if((plan&PcOption.YouTube)!=0)names.Add(I18n.T("تقييد يوتيوب"));
+                Line(String.Join("  ·  ",names),16,Ink,true,12);
+            }
+            if(s.CanStart)Line(I18n.T("خدمة تبدأ مع ويندوز وترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تحجب إعلانات أيضًا."),15,Muted,false,7);
+            else if(triple || (different && !unknown && dns.Triple))
+                Line(I18n.T("تُرسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family."),15,Muted,false,7);
+
+            var tests=new WrapPanel();
+            var details=PcDetails(s,tests);
+            if(tests.Children.Count>0) {
+                Line(I18n.T("لاختبار الكلمات، اختر متصفّحًا. ظهور رسالة الحظر يعني النجاح."),15,Muted,false,12);
+                main.Children.Add(tests);
+            }
+            main.Children.Add(details);
+            PrivacyLink();
+
+            Button primary;
+            if(action==PcAction.Test) {
+                primary=ActionButton(I18n.T("اختبار حجب المواقع"),PcTest,true);
+                Explain(primary,I18n.T("اختبار المواقع"),I18n.T("نفحص حجب نطاق تجريبي والبحث الآمن عبر DNS دون فتح صفحات. اختبر الكلمات من زر المتصفّح."));
+            } else if(action==PcAction.Recheck)primary=ActionButton(I18n.T("إعادة الفحص"),OpenPc,true);
+            else primary=ActionButton(PcApplyLabel(action,plan),()=>PcChange(plan,true),true);
+            AutomationProperties.SetAutomationId(primary,"Sitr.PcPrimary");
+            ActionButton(I18n.T("اختيار الجهاز"),ChooseDevice,false);
+            footer.Text=plan!=PcOption.None?I18n.T("يلزم إذن المسؤول. لا يمكن إلغاء الحماية من المساعد."):
+                action==PcAction.Test?I18n.T("اختبار المواقع لا يشمل كلمات البحث."):"";
+        }
+
+        private void PcNotices(PcStatus s) {
+            var b=s.Browsers;
+            var dns=s.Dns;
             if(b.Conflicts!=0 || b.HasAllowList)
                 Tip(I18n.T("سنحافظ على سياسات المتصفّحات الأخرى. قد تبقى بعض المواقع مسموحة."),true);
-            if(unknown)Tip(I18n.T("تعذّر فحص DNS. يمكنك ضبط المتصفّحات وحدها."),true);
-            else if(different && !s.CanUpdateSites)Tip(I18n.T("إصدار الخدمة مختلف. راجع مسؤول ويندوز للتحقق من خدمة سِتر."),true);
-            else if(!triple && !s.CanUpdateSites && (dns.TriplePending || s.Engine==PcEngine.Stopped || s.Engine==PcEngine.FileOnly))
+            if(dns==null)Tip(I18n.T("تعذّر فحص DNS. يمكنك ضبط المتصفّحات وحدها."),true);
+            else if((s.Engine==PcEngine.RunningDifferent || s.SiteUpdate) && !s.CanUpdateSites)Tip(I18n.T("إصدار الخدمة مختلف. راجع مسؤول ويندوز للتحقق من خدمة سِتر."),true);
+            else if(!s.TripleRunning && !s.CanUpdateSites && (dns.TriplePending || s.Engine==PcEngine.Stopped || s.Engine==PcEngine.FileOnly || s.Engine==PcEngine.Running))
                 Tip(I18n.T("تعذّر تأكيد عمل الفحص الثلاثي. أعد الفحص، وإذا استمرت المشكلة فراجع مسؤول ويندوز."),true);
             else if(dns.Conflict || s.Engine==PcEngine.Foreign)
                 Tip(I18n.T("لن نستبدل قاعدة DNS أو خدمة لا يمكن التأكّد من ملكيتها."),true);
-            if(!unknown && dns.Exceptions>0)
+            if(dns!=null && dns.Exceptions>0)
                 Line(I18n.T("قد تتجاوز بعض المواقع الفحص بسبب استثناءات DNS (")+dns.Exceptions.ToString(CultureInfo.InvariantCulture)+").",15,Muted,false,7);
-            if(triple || (different && !unknown && dns.Triple))
-                Line(I18n.T("تُرسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family."),15,Muted,false,7);
+        }
 
-            bool needs=PcNeedsSetup(s);
-            bool offers=PcAvailable(s)!=PcOption.None || s.CanStart;
-            if(s.CanUpdateSites)
-                Explain(ActionButton(DesktopText.UpdateSites,()=>PcChange(PcOption.UpdateTriple),true),
-                    DesktopText.UpdateSites,DesktopText.UpdateSitesInfo);
-            if(s.WordUpdate) {
-                ActionButton(I18n.T("تحديث فلتر الكلمات"),()=>PcChange(PcOption.Words),!s.CanUpdateSites);
-                if((PcAvailable(s)&~PcOption.Words)!=0 || s.CanStart)
-                    ActionButton(I18n.T("خيارات إضافية"),()=>PcOptions(s),false);
-            } else if(needs) {
-                string label=result?I18n.T("استكمال الحماية"):I18n.T("اختيار الحماية");
-                ActionButton(label,()=>PcOptions(s),!s.CanUpdateSites);
+        private Expander PcDetails(PcStatus s,WrapPanel tests) {
+            string label=I18n.T("تفاصيل الحماية");
+            var panel=new Expander {
+                Header=Txt(label,17,Green,true), IsExpanded=false,
+                HorizontalContentAlignment=HorizontalAlignment.Stretch,
+                Margin=new Thickness(0,12,0,0), Padding=new Thickness(6,4,6,6)
+            };
+            AutomationProperties.SetName(panel,label);
+            AutomationProperties.SetAutomationId(panel,"Sitr.PcDetails");
+            summary=new StackPanel();
+            panel.Content=summary;
+            var b=s.Browsers;
+            bool safe=((b.Ready|b.Conflicts)&PcOption.Safe)==0;
+            Row(I18n.T("البحث الآمن"),safe?I18n.T("محفوظ"):(b.Conflicts&PcOption.Safe)!=0?I18n.T("سياسة سابقة مختلفة"):I18n.T("متاح للتثبيت"),safe,!safe,
+                I18n.T("تطبّق المتصفّحات البحث الآمن في Google وBing حيثما يتوفّر."),"search");
+            bool video=((b.Ready|b.Conflicts)&PcOption.YouTube)==0;
+            Row(I18n.T("تقييد يوتيوب"),video?I18n.T("محفوظ"):(b.Conflicts&PcOption.YouTube)!=0?I18n.T("سياسة سابقة مختلفة"):I18n.T("متاح للتثبيت"),video,!video,
+                I18n.T("يفرض التقييد المعتدل في المتصفّحات حتى عند استثناء يوتيوب من فلتر المواقع."),"lock");
+            if(b.ChromeCount+b.BraveCount+b.EdgeCount>0 || b.OlderWords) {
+                BrowserCheck(tests,"Brave",b.BraveCount,b.OlderBrowsers.Contains("Brave"));
+                BrowserCheck(tests,"Chrome",b.ChromeCount,b.OlderBrowsers.Contains("Chrome"));
+                BrowserCheck(tests,"Edge",b.EdgeCount,b.OlderBrowsers.Contains("Edge"));
             }
-            Explain(ActionButton(I18n.T("اختبار حجب المواقع"),PcTest,!needs && !s.CanUpdateSites),I18n.T("اختبار المواقع"),I18n.T("نفحص حجب نطاق تجريبي والبحث الآمن عبر DNS دون فتح صفحات. اختبر الكلمات من زر المتصفّح."));
-            if(offers && !needs && !s.WordUpdate)ActionButton(I18n.T("خيارات إضافية"),()=>PcOptions(s),false);
-            if(offers || s.CanUpdateSites)Link(I18n.T("إعادة فحص الإعدادات"),OpenPc);
-            else ActionButton(I18n.T("إعادة الفحص"),OpenPc,false);
-            ActionButton(I18n.T("اختيار الجهاز"),ChooseDevice,false);
-            footer.Text=s.CanUpdateSites?I18n.T("بموافقة مسؤول ويندوز"):canTestWords?I18n.T("لاختبار الكلمات، اختر متصفّحًا. ظهور رسالة الحظر يعني النجاح."):
-                result?I18n.T("اختبار المواقع لا يشمل كلمات البحث."):I18n.T("لم نغيّر إعدادات الحاسوب.");
+            ArrangeSummary(shell.ActualHeight>0?shell.ActualHeight:Height-39);
+            var links=new WrapPanel{ Margin=new Thickness(0,6,0,0) };
+            if(PcAvailable(s)!=PcOption.None || s.CanStart || s.CanUpdateSites)
+                links.Children.Add(Btn(I18n.T("خيارات إضافية"),()=>PcOptions(s),1));
+            if(s.NextAction!=PcAction.Test) {
+                var check=Btn(I18n.T("اختبار حجب المواقع"),PcTest,2);
+                Explain(check,I18n.T("اختبار المواقع"),I18n.T("نفحص حجب نطاق تجريبي والبحث الآمن عبر DNS دون فتح صفحات. اختبر الكلمات من زر المتصفّح."));
+                links.Children.Add(check);
+            }
+            if(s.NextAction!=PcAction.Recheck)links.Children.Add(Btn(I18n.T("إعادة فحص الإعدادات"),OpenPc,2));
+            summary.Children.Add(links);
+            return panel;
         }
 
         private void PcOptions(PcStatus s) {
             var available=PcAvailable(s);
-            if(available==PcOption.None && !s.CanStart) {ShowPc(s,null,false);return;}
+            if(available==PcOption.None && !s.CanStart && !s.CanUpdateSites) {ShowPc(s,null,false);return;}
             PcFrame(1,I18n.T("اختيار الحماية"));
             Line(I18n.T("تسري الإضافات على جميع مستخدمي ويندوز."),16,Muted,false,4);
             PrivacyLink();
@@ -373,6 +453,8 @@ namespace Sitr.Activation
                 Line(I18n.T("خدمة تبدأ مع ويندوز وترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تحجب إعلانات أيضًا."),15,Muted,false,2);
                 ActionButton(I18n.T("تثبيت الفحص الثلاثي"),()=>PcChange(PcOption.Triple),available==PcOption.None);
             }
+            if(s.CanUpdateSites)Explain(ActionButton(DesktopText.UpdateSites,()=>PcChange(PcOption.UpdateTriple),available==PcOption.None),
+                DesktopText.UpdateSites,DesktopText.UpdateSitesInfo);
             if((available&PcController.Browser)!=0)
                 Line(I18n.T("قد لا تنطبق بعض القواعد على ملف Edge المرتبط بحساب Microsoft."),15,Muted,false,8);
             ActionButton(I18n.T("رجوع"),()=>ShowPc(s,null,false),false);

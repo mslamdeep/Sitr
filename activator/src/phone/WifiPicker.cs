@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Security;
@@ -134,7 +133,7 @@ namespace Sitr.Activation
             guide.Children.Add(WifiProfile("screen",I18n.T("هذا الحاسوب"),Environment.MachineName));
             guide.Children.Add(WifiInstruction(I18n.T("١"),I18n.T("افتح التصحيح اللاسلكي"),I18n.T("اضغط على اسمه في خيارات المطوّر."),
                 SetupButton(SetupPage.Wifi,()=>WirelessPicker(true))));
-            guide.Children.Add(WifiInstruction(I18n.T("٢"),I18n.T("اختر «إقران جهاز برمز QR»"),I18n.T("امسح الرمز بماسح الإعدادات فقط.")));
+            guide.Children.Add(WifiInstruction(I18n.T("٢"),I18n.T("اختر «إقران جهاز برمز QR»"),I18n.T("استخدم ماسح التصحيح اللاسلكي. الكاميرا العادية لا تدعم الإقران.")));
             At(row,guide,0);
             var qr=new StackPanel { VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(14,0,0,0) };
             var paper=PanelBox(White,15);paper.Child=image;qr.Children.Add(paper);
@@ -187,7 +186,7 @@ namespace Sitr.Activation
         // Only the open wireless page reads the local service list. A QR scan is the
         // selection, whereas existing connections and six-digit offers need a click.
         private void WirelessPicker(bool qr,bool connectedOnly=false) {
-            Page(0,connectedOnly?I18n.T("الهواتف المقترنة"):I18n.T("الاتصال لاسلكيًا"),null,true);
+            Page(0,connectedOnly?I18n.T("الهواتف المقترنة"):DesktopText.PairPhone,null,true);
             var options=ConnectionOptions(true);
             Line(I18n.T("أبقِ الجهازين على شبكة واي فاي واحدة."),17,Muted,false,0);
             var peers=new StackPanel();

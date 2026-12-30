@@ -78,6 +78,45 @@ foreach($tag in $tags){
         $window.Content.UpdateLayout()
         $bottom=$windowType.GetField('bottom',$instance).GetValue($window)
         if($bottom.Children.Count -ne 3){throw "Missing Android tools options for $tag"}
+        # A clean PC should offer exactly one primary installation action. Do not
+        # click it or probe the real registry, network or installed browsers.
+        if($app.GetName().Version -ge [version]'1.19.0.0') {
+            $state=[Activator]::CreateInstance($app.GetType('Sitr.Activation.PcStatus'),$true)
+            $dns=[Activator]::CreateInstance($app.GetType('Sitr.Activation.PcDns'),$true)
+            $policies=[Activator]::CreateInstance($app.GetType('Sitr.Activation.PcPolicies'),$true)
+            $selected=[Enum]::Parse($app.GetType('Sitr.Activation.PcOption'),'Words,Safe,YouTube')
+            $policies.GetType().GetField('Ready',$instance).SetValue($policies,$selected)
+            $state.GetType().GetField('Dns',$instance).SetValue($state,$dns)
+            $state.GetType().GetField('Browsers',$instance).SetValue($state,$policies)
+            $windowType.GetMethod('ShowPc',$instance).Invoke($window,[object[]]@($state,$null,$false))
+            $window.Content.Measure([Windows.Size]::new(1000,640))
+            $window.Content.Arrange([Windows.Rect]::new(0,0,1000,640))
+            $window.Content.UpdateLayout()
+            $primary=@($bottom.Children|Where-Object {$_.Tag -eq 'primary'})
+            if($primary.Count -ne 1 -or !$primary[0].IsEnabled -or $primary[0].ActualWidth -lt 50 -or
+               $primary[0].ActualHeight -lt 30 -or $primary[0] -ne $bottom.Children[0]) {
+                throw "Missing combined protection action in $tag"
+            }
+            if($app.GetName().Version -ge [version]'1.20.0.0') {
+                $main=$windowType.GetField('main',$instance).GetValue($window)
+                $details=@($main.Children|Where-Object {$_ -is [Windows.Controls.Expander]})
+                if($details.Count -ne 1 -or $details[0].IsExpanded -or
+                   [Windows.Automation.AutomationProperties]::GetAutomationId($details[0]) -ne 'Sitr.PcDetails' -or
+                   [Windows.Automation.AutomationProperties]::GetAutomationId($primary[0]) -ne 'Sitr.PcPrimary') {
+                    throw "Expected a single action and folded PC details in $tag"
+                }
+                foreach($expanded in $true,$false){
+                    $details[0].IsExpanded=$expanded
+                    $window.Content.Measure([Windows.Size]::new(800,540))
+                    $window.Content.Arrange([Windows.Rect]::new(0,0,800,540))
+                    $window.Content.UpdateLayout()
+                    if ($primary[0] -ne $bottom.Children[0] -or !$primary[0].IsEnabled -or
+                        $primary[0].ActualHeight -lt 30 -or $details[0].ActualHeight -lt 16) {
+                        throw "Unreachable PC action or details in $tag"
+                    }
+                }
+            }
+        }
     } finally { $window.Close() }
 }
 if ($tags.Length -ne 11){throw 'Unexpected language count.'}

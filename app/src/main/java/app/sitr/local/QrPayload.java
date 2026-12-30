@@ -41,9 +41,11 @@ final class QrPayload {
         HostingError(String message) { super(message); }
     }
 
-    // Never guess a URL for a development build or a release that is not public yet.
+    // Candidate only. The UI verifies the hosted bytes against the installed APK
+    // before it can generate a QR. Never suggest a debug, lab or arbitrary future build.
     static String publishedApk(String version, boolean debuggable) {
-        if (debuggable || !("0.8.0".equals(version) || "0.8.1".equals(version))) return "";
+        if (debuggable || version == null || !version.matches("[0-9]+\\.[0-9]+\\.[0-9]+")
+                || !(version.equals(BuildConfig.VERSION_NAME) || version.matches("0\\.8\\.[0-3]"))) return "";
         return RELEASES + "v" + version + "/Sitr-" + version + "-release.apk";
     }
 

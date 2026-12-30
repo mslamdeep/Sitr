@@ -1,6 +1,10 @@
 package app.sitr.local;
 
 import android.app.Application;
+import android.app.NotificationManager;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.os.Bundle;
 import android.app.admin.DevicePolicyManager;
 import android.content.ComponentName;
 import android.content.Context;
@@ -57,6 +61,16 @@ public class CompatibilityActivationTest {
     @Implements(DevicePolicyManager.class)
     public static class Admin extends OwnerPolicyTest.FakeDpm {
         boolean denyLock, interrupted;
+        final java.util.Map<String,Bundle> policies=new java.util.HashMap<>();
+        int browserWrites;
+        @Implementation protected Bundle getApplicationRestrictions(ComponentName admin,String pkg) {
+            return new Bundle(policies.getOrDefault(pkg,new Bundle()));
+        }
+        @Implementation protected void setApplicationRestrictions(ComponentName admin,String pkg,Bundle data) {
+            assertTrue(lockdown && ready);
+            browserWrites++;
+            policies.put(pkg,new Bundle(data));
+        }
         @Implementation protected void addUserRestriction(ComponentName admin,String key) {
             if (DISALLOW_CONFIG_VPN.equals(key)) setRestriction(key,true);
             else super.addUserRestriction(admin,key);
@@ -144,6 +158,105 @@ public class CompatibilityActivationTest {
         new Thread(run,"provider-change-test").start();
         try { run.get(8,TimeUnit.SECONDS); }
         catch(ExecutionException failure) { throw (Exception)failure.getCause(); }
+    }
+
+    private void install(SearchPolicy.Browser browser) {
+        PackageInfo info=new PackageInfo();
+        info.packageName=browser.pkg;
+        info.applicationInfo=new ApplicationInfo();
+        info.applicationInfo.packageName=browser.pkg;
+        info.applicationInfo.enabled=true;
+        shadowOf(app.getPackageManager()).installPackage(info);
+    }
+
+    private String together(FullProtection plan) throws Exception {
+        FutureTask<String> task=new FutureTask<>(()->plan.apply(app,policy));
+        new Thread(task,"together-test").start();
+        try {return task.get(10,TimeUnit.SECONDS);}
+        catch(ExecutionException failure){throw (Exception)failure.getCause();}
+    }
+
+    @Test public void refreshOnlyReviewedWordRulesAndRejectChangedBrowserBeforeWriting() throws Exception {
+        enable();
+        for(var browser:SearchPolicy.Browser.values()) install(browser);
+        var chrome=SearchPolicy.Browser.CHROME;
+        var brave=SearchPolicy.Browser.BRAVE;
+        FutureTask<Void> run=new FutureTask<>(()->{
+            policy.setSearchFilter(true,chrome);
+            policy.setSearchFilter(true,brave);
+            admin.policies.get(chrome.pkg).remove("URLBlocklist");
+            app.getSharedPreferences("sitr_search_policy_"+brave.pkg,Context.MODE_PRIVATE)
+                    .edit().putInt("rules_format",0).commit();
+            var expected=SearchPolicy.recordedStates(app);
+            assertEquals(SearchPolicy.Status.MISSING,expected.get(chrome));
+            assertEquals(SearchPolicy.Status.UPDATE,expected.get(brave));
+            Bundle before=new Bundle(admin.policies.get(brave.pkg));
+            admin.policies.get(brave.pkg).putString("URLBlocklist","other policy");
+            assertThrows(IllegalStateException.class,()->policy.updateSearchFilters(expected));
+            assertEquals(2,admin.browserWrites);
+            admin.policies.put(brave.pkg,before);
+            policy.updateSearchFilters(expected);
+            assertEquals(SearchPolicy.Status.CURRENT,SearchPolicy.inspect(app,chrome));
+            assertEquals(SearchPolicy.Status.CURRENT,SearchPolicy.inspect(app,brave));
+            assertFalse(SearchPolicy.recorded(app,SearchPolicy.Browser.EDGE));
+            assertThrows(IllegalStateException.class,()->policy.updateSearchFilters(expected));
+            return null;
+        });
+        new Thread(run,"browser-refresh-test").start();
+        run.get(10,TimeUnit.SECONDS);
+        assertEquals(4,admin.browserWrites);
+        assertEquals(1,admin.vpnWrites);
+        assertTrue(policy.isEnforced());
+        assertFalse(policy.multiple());
+    }
+
+    @Test public void togetherAppliesAllReviewedBrowsersOnlyAfterLockAndDoesNotRewriteThem() throws Exception {
+        shadowOf(app.getSystemService(NotificationManager.class)).setNotificationsEnabled(true);
+        for(var browser:SearchPolicy.Browser.values()) install(browser);
+        var plan=new FullProtection(app,policy);
+        assertTrue(plan.triple);
+        assertEquals("Chrome / Brave / Edge",plan.names());
+        assertFalse(policy.isManaged() || WatchService.requested(app));
+        assertEquals("",together(plan));
+        assertTrue(policy.isEnforced() && policy.multiple() && WatchService.requested(app));
+        assertEquals(3,admin.browserWrites);
+        for(var browser:SearchPolicy.Browser.values()) {
+            assertTrue(SearchPolicy.enabled(app,browser));
+            assertTrue(admin.policies.get(browser.pkg).getBoolean("ForceGoogleSafeSearch"));
+        }
+        assertEquals("",together(new FullProtection(app,policy)));
+        assertEquals(3,admin.browserWrites);
+        assertEquals(1,admin.vpnWrites);
+    }
+
+    @Test public void togetherReportsForeignRulesAndDeniedNotificationsAndSkipsNewBrowser() throws Exception {
+        strict();
+        shadowOf(app.getSystemService(NotificationManager.class)).setNotificationsEnabled(false);
+        install(SearchPolicy.Browser.CHROME);
+        install(SearchPolicy.Browser.BRAVE);
+        Bundle external=new Bundle();
+        external.putString("URLBlocklist","other");
+        admin.policies.put(SearchPolicy.Browser.CHROME.pkg,external);
+        var plan=new FullProtection(app,policy);
+        install(SearchPolicy.Browser.EDGE);
+        String result=together(plan);
+        assertTrue(result.contains("Chrome") && result.contains(I18n.t("لم تبدأ المراقبة. راجع إذن الإشعارات.")));
+        assertTrue(policy.isEnforced() && policy.multiple() && SearchPolicy.enabled(app,SearchPolicy.Browser.BRAVE));
+        assertEquals(1,admin.browserWrites);
+        assertEquals("other",admin.policies.get(SearchPolicy.Browser.CHROME.pkg).getString("URLBlocklist"));
+        assertFalse(SearchPolicy.enabled(app,SearchPolicy.Browser.EDGE) || WatchService.requested(app));
+    }
+
+    @Test public void togetherRejectsChangedSettingsAndDoesNotStartExtrasAfterFailedValidation() {
+        install(SearchPolicy.Browser.CHROME);
+        var plan=new FullProtection(app,policy);
+        strict();
+        assertThrows(IllegalStateException.class,()->together(plan));
+        working=false;
+        assertThrows(IllegalStateException.class,()->together(new FullProtection(app,policy)));
+        assertEquals(0,admin.vpnWrites+admin.dnsWrites+admin.browserWrites);
+        assertTrue(policy.isEnforced() && policy.isDnsOnly());
+        assertFalse(policy.multiple() || WatchService.requested(app));
     }
 
     @Test public void extraProvidersRequireTheirOwnApprovalAndExistingLocalLock() throws Exception {

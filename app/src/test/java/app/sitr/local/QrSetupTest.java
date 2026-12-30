@@ -165,6 +165,13 @@ public class QrSetupTest {
         assertEquals(RELEASE.replace("0.8.0", "0.8.1"), QrPayload.publishedApk("0.8.1", false));
         assertEquals("", QrPayload.publishedApk("0.8.1", true));
         assertEquals("", QrPayload.publishedApk("0.8.0", true));
+        for (String version : new String[] { "0.8.2", "0.8.3", BuildConfig.VERSION_NAME }) {
+            assertEquals(RELEASE.replace("0.8.0", version), QrPayload.publishedApk(version, false));
+            assertEquals("", QrPayload.publishedApk(version, true));
+        }
+        assertEquals("", QrPayload.publishedApk("0.9.0", false)); // private preview
+        assertEquals("", QrPayload.publishedApk("0.9.1-phone-lab", false));
+        assertEquals("", QrPayload.publishedApk(null, false));
         assertEquals("", QrPayload.publishedApk("9.0.0", false));
         assertFalse(QrPayload.officialRelease(QrPayload.publicApk(SOURCE)));
         for (String valid : new String[]{RELEASE, WINDOWS, RELEASE.replace("0.8.0", "1.12.43")}) {
@@ -227,7 +234,8 @@ public class QrSetupTest {
         byte[] actual = published.clone();
         // A source-only checkout has no release binaries. When available, stream the real APK
         // through the same response checks and compare with the independent published digest.
-        File apk = new File("../Sitr-0.8.0-release.apk");
+        File apk = new File("../local/Sitr-0.8.0-release.apk");
+        if (!apk.isFile()) apk = new File("../Sitr-0.8.0-release.apk");
         if (!apk.isFile()) apk = new File("Sitr-0.8.0-release.apk");
         if (apk.isFile()) {
             Host asset = new Host(ASSET);

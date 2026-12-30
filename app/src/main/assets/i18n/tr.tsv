@@ -96,11 +96,11 @@
 96	Bağlantı aracını hazırlayın
 97	Bu bilgisayara Google araçlarını bir kez kurmanız gerekir.
 98	Windows araçlarını indirin
-99	Windows için SDK Platform-Tools’u seçin.
-100	Google’ın sitesini açın, “Download SDK Platform-Tools for Windows”u seçip koşulları inceleyin.
+99	Güncellemeleri denetle
+100	Sitr sitesini aç
 101	Dosyayı seçin
 102	ZIP dosyasını açmadan seçin veya adb.exe dosyasını seçin.
-103	ZIP dosyasını İndirilenler’de bulabilirsiniz. Android araçları zaten yüklüyse platform-tools klasöründen adb.exe dosyasını seçin.
+103	Yayımlanan sürüm doğrulanamadı.
 104	Bilgisayarda yeniden ara
 105	Google’ın sitesini aç
 106	Dosya seç
@@ -143,7 +143,7 @@
 143	Başka bir yönetici veya iş profili
 144	Doğrulanamadı
 145	Kontrol edilmedi
-146	Güncel ·
+146	Yayımlanan sürüm
 147	Yüklü sürüm
 148	· Mevcut sürüm
 149	Telefondaki sürüm yardımcıdakinden daha yeni
@@ -231,7 +231,7 @@
 231	Takip sona erdi
 232	Bağlı
 233	Kontrol ediliyor
-234	Güncel ·
+234	Yardımcıyla gelen sürümle aynı ·
 235	Cihaz sahibi
 236	Koruma kodu
 237	Hazır
@@ -289,9 +289,9 @@
 289	Telefonda Sitr’in “Arama kelimeleri filtresi” bölümünü açıp durumunu inceleyin.
 290	USB hata ayıklama kapatılmaya hazırlanıyor.
 291	Ayarlar’ı açıp “Geliştirici seçenekleri”ni arayın.
-292	Başlangıç kılavuzu görünürse tamamlayın, ardından
-293	Sitr’i açın, ardından
-294	“Koruma kodu oluştur”u seçin. Kodu kâğıda yazıp onaylayın. Fotoğrafını çekmeyin ve paylaşmayın.
+292	Mevcut tarayıcılar için arama kuralları ve izninizle ağ uyarıları. Görseller yalnızca Sitr içinde denetlenir.
+293	Her zaman açık olan yerel VPN, VPN ve DNS ayarlarını kilitler ve Sitr’in kaldırılmasını veya durdurulmasını engeller. Başka bir VPN kullanamazsınız. Bağlantı başarısız olursa internet erişimi kesilebilir. Kısıtlamaları kodunuzla kaldırın.
+294	Gelişmiş ayarlar
 295	Koruma kodu doğrulanamadı. Telefonda Sitr’i kontrol edin. Bilgisayar kodunuzu istemez.
 296	“Korumayı yeniden kur”a dokunun. Yeni kodu kâğıda yazın, ardından eski ve yeni kodu telefona girin.
 297	Aile filtresini ayarlamak için “Korumayı yeniden kur”a dokunun ve telefonda kâğıttaki kodla onaylayın. Verileriniz korunur.
@@ -299,7 +299,7 @@
 299	Sitr’de “Cihaz yönetimini incele”yi açıp önceki yöneticinin kısıtlamasının kaldırılmasını kodunuzla onaylayın.
 300	Harici VPN engellemeyi aşabilir. Bağlantıyı kesip normal ağınızda Sitr’den yeniden kontrol edin.
 301	Sorunun nedenini Sitr’de inceleyin. Test başarılı olana kadar engellemeye güvenmeyin.
-302	Telefonda “Site engellemeyi aç”ı seçip gezinme ve engelleme testlerini bekleyin.
+302	Telefonda “Korumaları birlikte etkinleştir” seçeneğine dokunun ve izinleri inceleyin.
 303	Filtre bağlantısı doğrulanamadı. İnternet bağlantınızı kontrol edip yeniden deneyin. Sitelere erişemiyorsanız “Cihaz yönetimini incele”yi, ardından “Sitr kısıtlamalarını kodla kaldır”ı seçin.
 304	Sitr ağı kontrol ediyor. Sonucu bekleyin.
 305	Mevcut ağınızdayken Sitr’i açıp “Korumayı kontrol et”e dokunun.
@@ -309,7 +309,7 @@
 309	USB hata ayıklamayı kontrol edin
 310	Telefonda onay ekranı açılıyor
 311	Kelime filtresini inceleyin
-312	Koruma kontrolü başarılı
+312	Yalnızca bazı tarayıcılar
 313	Takip oturumu sona erdi
 314	Telefonda doğrulanıyor
 315	Canlı takip durdu
@@ -479,8 +479,8 @@
 479	Sahibi doğrulanamayan DNS kuralları veya hizmetler değiştirilmeyecek.
 480	DNS istisnaları nedeniyle bazı siteler denetimi aşabilir (
 481	Alan adları CleanBrowsing, Cloudflare Family ve AdGuard Family’ye şifreli olarak gönderilir.
-482	Koruma kurulumunu tamamla
-483	Güncellemeyi incele
+482	Bazı seçenekler uygulanamadı. Aşağıdaki durumu kontrol edin.
+483	Üçlü denetim başarılı. Tarayıcı kurulumu tamamlanamadı.
 484	Site engellemeyi test et
 485	Siteleri test et
 486	Sayfa açmadan DNS üzerinden test alan adının engellenmesini ve Güvenli Arama’yı kontrol ederiz. Kelimeleri test etmek için tarayıcı düğmesini kullanın.
@@ -1387,3 +1387,7 @@
 1387	Uygulama dili
 1388	Yardımcı dili
 1389	Sitr, github.com adresine bağlanacak ve yalnızca bir kez release-assets.githubusercontent.com adresine yönlendirmeye izin verecek. Her iki sunucu da IP adresinizi ve dosya yolunu görecek. Sitr, indirilen dosyayı kaydetmeden veya yüklemeden iki dosyanın SHA-256 özetlerini karşılaştırır. QR kodu yalnızca sürümün herkese açık bağlantısını içerir.
+1390	Korumaları birlikte etkinleştir
+1391	Mevcut seçenekleri uygula
+1392	Kurallar kaydedildi. Engellemeyi her tarayıcıda test edin.
+1393	Yalnızca listelenen tarayıcıların kuralları güncellenir. Ağ ayarları değişmez.

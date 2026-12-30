@@ -170,13 +170,13 @@ namespace Sitr.Activation
         {
             for (int i = -1; i < 256; i++)
             {
-                bool valid = (i > 0 && i <= 16) || i == 128;
+                bool valid = (i > 0 && i <= 15) || (i%2==0 && ((i>=16 && i<=30) || (i>=128 && i<=142)));
                 Check(PcController.Valid((PcOption)i) == valid, "combination " + i);
             }
             var machine = new Machine();
             var values = new Memory();
             var controller = new PcController(machine, values);
-            foreach (int code in new[] { Int32.MinValue, -1, 0, 17, 32, 33, 48, 64, 68, 80, 96, 129, 132, 144, Int32.MaxValue })
+            foreach (int code in new[] { Int32.MinValue, -1, 0, 17, 31, 32, 33, 48, 64, 68, 80, 96, 129, 143, 144, 158, Int32.MaxValue })
                 RejectCode(controller, code);
             Check(values.Count == 0 && machine.Calls.Count == 0, "invalid options must not mutate");
             var status = new PcStatus { Dns=machine.Dns, Browsers=PcPolicies.Read(values) };
@@ -381,13 +381,13 @@ namespace Sitr.Activation
                     fault == "on" ? "start,on,off,remove" : "start,remove");
                 Check(!broken.Dns.TriplePending && broken.Service == PcEngine.Absent, "abort recovery");
             }
-            foreach (bool owned in new[] { false, true }) {
-                var prior = new PcDns { HasRoot=true, Family=true, Owned=owned, Exceptions=5 };
+            {
+                var prior = new PcDns { HasRoot=true, Family=true, Owned=true, Exceptions=5 };
                 var failed = new Machine { Dns=prior, Abort="test" };
                 var api = new PcController(failed, new Memory());
                 Reject(() => api.Change(PcOption.Triple), "unsuccessful switch from family DNS");
                 failed.Sequence("start,on,test,off,remove");
-                Check(failed.Dns == prior && failed.Dns.Family && failed.Dns.Owned == owned &&
+                Check(failed.Dns == prior && failed.Dns.Family && failed.Dns.Owned &&
                     failed.Dns.Exceptions == 5, "preserve earlier family DNS and exceptions");
             }
             foreach (string fault in new[] { "off", "concurrent" }) {
@@ -475,11 +475,135 @@ namespace Sitr.Activation
             }
             machine.Dns = new PcDns { HasRoot=true, Family=true };
             Reject(() => controller.Change(PcOption.Family), "existing family rule");
+            Reject(() => controller.Change(PcOption.Triple), "unowned family rule");
             machine.Service = PcEngine.Foreign;
             Reject(() => controller.Change(PcOption.Triple), "unowned service");
             Check(machine.Service == PcEngine.Foreign && machine.Dns.Family && values.Count == 0,
                 "foreign settings untouched");
             machine.Sequence("");
+        }
+
+        private static PcStatus Inspect(Machine machine,Memory values) {
+            return new PcStatus { Dns=machine.Dns, Engine=machine.Service, Browsers=PcPolicies.Read(values) };
+        }
+
+        private static void ProtectionJourney()
+        {
+            var b=new PcPolicies { Ready=PcController.Browser };
+            var s=new PcStatus { Browsers=b,Dns=new PcDns() };
+            Check(s.Card==PcCard.New && s.NextAction==PcAction.Activate,"fresh machine offers activation");
+
+            s.Engine=PcEngine.Running;
+            s.Dns=new PcDns { HasRoot=true,Triple=true,TriplePending=true };
+            Check(s.Card==PcCard.Incomplete && s.NextAction==PcAction.Complete &&
+                s.CombinedOptions==PcController.Browser,"resume without reinstalling DNS");
+            b.Ready=PcOption.Words;
+            b.OlderBrowsers.Add("Chrome");
+            b.BraveCount=b.EdgeCount=1000;
+            Check(s.Card==PcCard.Update && s.NextAction==PcAction.Update &&
+                s.CombinedOptions==PcOption.Words && !s.WordsSaved,"only browser rules need an update");
+            b.Ready|=PcOption.YouTube;
+            Check(s.NextAction==PcAction.Complete,"new restrictions cannot be presented as only a rules update");
+
+            b.OlderBrowsers.Clear();
+            b.Ready=PcOption.None;
+            b.ChromeCount=1000;
+            Check(s.Card==PcCard.Saved && s.NextAction==PcAction.Test && s.CombinedSettingsSaved,
+                "saved settings still need live testing");
+            s.Dns=null;
+            Check(s.Card==PcCard.Saved && !s.CombinedSettingsSaved && s.NextAction==PcAction.Recheck,
+                "browser readback cannot claim working DNS");
+            b.HasAllowList=true;
+            b.Ready=PcOption.Safe;
+            Check(s.Card==PcCard.Review && s.NextAction==PcAction.ApplyAvailable &&
+                s.CombinedOptions==PcOption.Safe,"only compatible changes when DNS is unknown");
+
+            b.HasAllowList=false;
+            b.Ready=PcOption.None;
+            s.Dns=new PcDns { HasRoot=true,Triple=true,TriplePending=true };
+            s.Engine=PcEngine.RunningOlder;
+            Check(s.Card==PcCard.Update && s.NextAction==PcAction.Recheck && s.CombinedOptions==PcOption.None,
+                "show older filter but never replace an unverified service");
+            s.VerifiedLegacy=true;
+            Check(s.NextAction==PcAction.Update && s.CombinedOptions==PcOption.UpdateTriple,
+                "only verified service needs an update");
+        }
+
+        private static void CombinedProtection()
+        {
+            const PcOption all=PcController.Browser|PcOption.Triple;
+            var machine=new Machine();
+            var values=new Memory();
+            var controller=new PcController(machine,values);
+            var plan=Inspect(machine,values).CombinedOptions;
+            Check(plan==all && (plan&PcOption.Family)==0,"one route and all browser options");
+            string notice=PcController.Summary(plan);
+            Check(notice.Contains("CleanBrowsing") && notice.Contains("Cloudflare Family") && notice.Contains("AdGuard Family") &&
+                notice.Contains("جميع مستخدمي") && notice.Contains("الكلمات") && notice.Contains("البحث الآمن") &&
+                notice.Contains("ليوتيوب") && notice.Contains("لا يتيح"),"disclose every combined change");
+            controller.Change(plan);
+            machine.Sequence("start,on,test");
+            var saved=Inspect(machine,values);
+            Check(saved.CombinedSettingsSaved && saved.CombinedOptions==PcOption.None && values.Writes==3010,
+                "no duplicate changes once full settings are saved");
+
+            // An owned family rule may be converted, but existing safe-search settings
+            // must not be requested twice and more specific DNS exceptions must stay.
+            machine=new Machine();
+            values=new Memory();
+            controller=new PcController(machine,values);
+            controller.Change(PcOption.Family|PcOption.Safe);
+            machine.Sequence("family,test");
+            plan=Inspect(machine,values).CombinedOptions;
+            Check(plan==(PcOption.Triple|PcOption.Words|PcOption.YouTube),"only missing protection on owned family DNS");
+            controller.Change(plan);
+            machine.Sequence("start,on,test");
+            Check(Inspect(machine,values).CombinedSettingsSaved && values.Writes==3010 &&
+                machine.Dns.Exceptions==3,"combined upgrade preserves family exceptions and policies");
+
+            // DNS failure must restore the original route before any browser writes.
+            machine=new Machine{Abort="test"};
+            values=new Memory();
+            controller=new PcController(machine,values);
+            Reject(()=>controller.Change(all),"combined DNS failure");
+            machine.Sequence("start,on,test,off,remove");
+            Check(values.Writes==0 && !machine.Dns.HasRoot,"do not apply browser policies on an unverified new route");
+            machine.Abort=null;
+            values.FailAt=40;
+            Reject(()=>controller.Change(all),"combined browser failure");
+            machine.Sequence("start,on,test");
+            var retry=Inspect(machine,values);
+            Check(retry.TripleRunning && !retry.CombinedSettingsSaved && retry.CombinedOptions==PcController.Browser &&
+                values.Count==0,"retry only browser writes after their transaction fails");
+            controller.Change(retry.CombinedOptions);
+            machine.Sequence("");
+            Check(Inspect(machine,values).CombinedSettingsSaved,"retry completes previously partial setup");
+
+            machine=new Machine{Dns=new PcDns{HasRoot=true,Family=true,Owned=false}};
+            values=new Memory();
+            controller=new PcController(machine,values);
+            values.Key(Chrome+ListKey)["1"]="another.example";
+            plan=Inspect(machine,values).CombinedOptions;
+            Check(plan==PcController.Browser,"skip third-party DNS while offering compatible browser rules");
+            Reject(()=>controller.Change(all),"new third-party DNS between check and approval");
+            Check(values.Writes==0,"no writes on stale combined approval");
+            controller.Change(plan);
+            var partial=Inspect(machine,values);
+            machine.Sequence("");
+            Check(!partial.CombinedSettingsSaved && partial.CombinedOptions==PcOption.None &&
+                partial.Browsers.EdgeCount==1000 && partial.Browsers.BraveCount==1000 &&
+                values.Key(Chrome+ListKey).Count==1 && (string)values.Key(Chrome+ListKey)["1"]=="another.example",
+                "do not take ownership of unrelated policies or signal complete coverage");
+
+            machine=new Machine{Service=PcEngine.RunningOlder,Dns=new PcDns{Triple=true,HasRoot=true,TriplePending=true}};
+            values=new Memory();
+            var older=Inspect(machine,values);
+            Check(older.CombinedOptions==PcController.Browser,"do not offer an unverified DNS update");
+            older.VerifiedLegacy=true;
+            Check(older.CombinedOptions==(PcController.Browser|PcOption.UpdateTriple),"merge a verified DNS update");
+            new PcController(machine,values).Change(older.CombinedOptions);
+            machine.Sequence("update,test");
+            Check(Inspect(machine,values).CombinedSettingsSaved,"update without installing a second resolver");
         }
 
         private static void FilterNotices()
@@ -567,6 +691,8 @@ namespace Sitr.Activation
         internal static void Run()
         {
             Flags();
+            ProtectionJourney();
+            CombinedProtection();
             FilterNotices();
             UpdateRecentRules(15);
             UpdateRecentRules(16);

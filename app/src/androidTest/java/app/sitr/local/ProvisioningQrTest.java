@@ -32,10 +32,10 @@ import javax.net.ssl.HttpsURLConnection;
 @SuppressWarnings("deprecation")
 public final class ProvisioningQrTest extends InstrumentationTestCase {
     private static final URI RELEASE = URI.create(
-            "https://github.com/mslamdeep/Sitr/releases/download/v0.8.0/Sitr-0.8.0-release.apk");
-    private static final long APK_SIZE = 27_979_914L;
+            "https://github.com/mslamdeep/Sitr/releases/download/v0.9.1/Sitr-0.9.1-release.apk");
+    private static final long APK_SIZE = 28_407_675L;
     // Independent SHA-256 fixture for the public APK, not the installed debug build.
-    private static final String CHECKSUM = "g0459UppBkqkBU3EYfAPi5MeMwnKkPEAEgA24cphTnw";
+    private static final String CHECKSUM = "6cVPMH_tWafiIKm0CZEMqIhTVjFfcJ1krJjbWr_jo9Q";
 
     private static byte[] publishedDigest() {
         return Base64.getUrlDecoder().decode(CHECKSUM);

@@ -29,6 +29,14 @@ namespace Sitr.Activation
         } }
         // Search policies are optional. An incomplete upgrade is not an intentional opt-out.
         internal bool ReadyToFinish { get { return Protected && (Words=="current" || Words=="off"); } }
+        // A safe USB disconnect is separate from the displayed coverage of the browser rules.
+        internal bool SitesAndRulesReady { get { return Protected && Words=="current" && !FilterUpdatePending; } }
+        internal string CoverageTitle(bool usbConfirmed) {
+            if(!Protected)return I18n.T("أكمل الإعداد على الهاتف");
+            if(Words=="off")return DesktopText.SitesOnly;
+            if(!SitesAndRulesReady)return I18n.T("راجع فلتر الكلمات");
+            return usbConfirmed?I18n.T("اكتمل إعداد الهاتف"):I18n.T("حجب المواقع مفعّل");
+        }
         internal bool CanRebuild { get {
             return Connected && Installed && Owner && (Pin=="ready" || Pin=="legacy") &&
                 (Policy=="locked" || Policy=="partial" || Policy=="repair" ||
@@ -108,7 +116,7 @@ namespace Sitr.Activation
                 try {
                     var response=adb.Send(t,QueryWords,4000);
                     if(response.Ok) {
-                        var choice=Regex.Match(response.Text,@"\ARow:[ \t]*0[ \t]+words=(off|missing|update|current|conflict|unknown)\z");
+                        var choice=Regex.Match(response.Text,@"\ARow:[ \t]*0[ \t]+words=(off|missing|update|current|partial|conflict|unknown)\z");
                         if(choice.Success)reading.Words=choice.Groups[1].Value;
                     }
                 } catch(InvalidOperationException) { /* Optional word policy check. */ }
@@ -188,8 +196,10 @@ namespace Sitr.Activation
         private TimeSpan rebuildHintUntil;
         private CheckBox manual;
         private SetupReading latest;
+        private Expander phoneDetails;
+        private StackPanel phoneDetailRows;
         private DateTime readAt;
-        private bool phoneOpened, settingsFallback, previousPass, ending;
+        private bool settingsFallback, previousPass, ending;
         private UsbFinish usbFinish;
         private bool UsbEnded { get { return usbFinish==UsbFinish.Confirmed || usbFinish==UsbFinish.VerifyOnPhone; } }
         private Task finishSession=Task.FromResult(false);
@@ -230,11 +240,12 @@ namespace Sitr.Activation
             }
             Close();
         }
-        private void FollowUp(Inspection f,bool opened) {
+        private void FollowUp(Inspection f) {
             Remember(4);
             Page(3,I18n.T("أكمل الإعداد على الهاتف"),null);
             monitor=new Activation(bridge);
-            following=f;phoneOpened=opened;manualStage=settingsFallback=previousPass=false;
+            following=f;
+            manualStage=settingsFallback=previousPass=false;
             usbFinish=!WirelessActive && !f.Device.Virtual && f.FollowConfirmed ? UsbFinish.Waiting : UsbFinish.Manual;
             readAt=DateTime.UtcNow;
             generation++;elapsed.Restart();
@@ -260,6 +271,14 @@ namespace Sitr.Activation
             manual.Unchecked+=(s,e)=>DisplayStatus();
             main.Children.Add(manual);
             BeginSummary(f);
+            phoneDetailRows=new StackPanel();
+            var detailsLabel=I18n.T("تفاصيل الحماية");
+            phoneDetails=new Expander {
+                Header=Txt(detailsLabel,16,Green,true), Content=phoneDetailRows,
+                HorizontalContentAlignment=HorizontalAlignment.Stretch,
+                Margin=new Thickness(0,9,0,0), Visibility=Visibility.Collapsed };
+            AutomationProperties.SetName(phoneDetails,detailsLabel);
+            main.Children.Add(phoneDetails);
             rebuild=ActionButton(I18n.T("إعادة بناء الحماية"),RequestRebuild,true);
             Explain(rebuild,I18n.T("إعادة بناء الحماية"),I18n.T("يفتح طلب تأكيد في سِتر لضبط الفلتر من جديد. أدخل الرمز على الهاتف فقط."));
             openDeveloper=ActionButton(I18n.T("خيارات المطوّر"),OpenDeveloper,false);
@@ -402,9 +421,9 @@ namespace Sitr.Activation
             bool got=s.Received && s.Owner;
             bool locked=got && s.Policy=="locked";
             bool verified=s.Protected;
-            if(verified)Remember(0);
             bool off=manual.IsChecked==true;
-            PhoneComplete(verified && (confirmed || off));
+            if(s.ReadyToFinish && (confirmed || off))Remember(0);
+            PhoneComplete(s.SitesAndRulesReady && (confirmed || off));
             bool preparing=got && s.Policy=="busy";
             bool needsRepair=got && (s.Policy=="legacy" || s.Policy=="oldvpn" ||
                 s.Policy=="repair" || s.Policy=="partial");
@@ -416,7 +435,7 @@ namespace Sitr.Activation
             bool reconnect=!checking && !UsbEnded && !off && (ended || !poll.IsEnabled);
             while(summary.Children.Count>1) summary.Children.RemoveAt(1);
             Row(I18n.T("اتصال الهاتف"),UsbEnded?I18n.T("انتهت المتابعة"):s.Connected?I18n.T("متصل"):displayInitial?I18n.T("جارٍ الفحص"):I18n.T("غير مؤكّد"),s.Connected,!s.Connected);
-            Row(I18n.T("تطبيق سِتر"),s.Installed?(s.FilterUpdatePending?I18n.T("المثبّت "):I18n.T("محدّث · "))+
+            Row(I18n.T("تطبيق سِتر"),s.Installed?I18n.T("المثبّت ")+
                 (s.InstalledVersion ?? Activation.Version):I18n.T("غير مؤكّد"),s.Installed && !s.FilterUpdatePending,!s.Connected);
             if(s.FilterUpdatePending) Row(I18n.T("تحديث سِتر"),PhoneFilterLabel(false),false);
             Row(I18n.T("مالك الجهاز"),s.Owner?I18n.T("سِتر"):I18n.T("غير مؤكّد"),s.Owner,!s.Installed);
@@ -429,13 +448,14 @@ namespace Sitr.Activation
                 externalVpn?I18n.T("اتصال VPN خارجي"):locked?(s.Route=="dns"?I18n.T("الإعداد مقفل"):I18n.T("مقفل دون اتصال مؤكّد")):I18n.T("بانتظار التفعيل"),
                 verified,!got || preparing || (s.Policy=="off" && !externalVpn),
                 I18n.T("يقفل سِتر إعدادات الفلتر على الهاتف. راجع نتيجة فحص المواقع للتأكّد من عمل الحجب على شبكتك."));
+            int detailEnd=summary.Children.Count;
             Row(I18n.T("فلترة المواقع"),!got?I18n.T("غير مؤكّد"):s.Probe=="bypass"?I18n.T("رُصد تجاوز"):s.Probe=="fail"?I18n.T("فشل الاختبار"):
                 s.Probe=="testing"?I18n.T("جارٍ الفحص"):verified?I18n.T("نجح على الشبكة الحالية"):I18n.T("لا نتيجة مؤكّدة"),
                 verified,!got || s.Probe=="testing" || s.Probe=="unknown");
-            if(got && s.Words!=null)Row(I18n.T("فلتر الكلمات"),s.Words=="off"?I18n.T("غير مفعّل"):
-                s.Words=="current"?I18n.T("القواعد محفوظة"):s.Words=="update"?I18n.T("حدّث القواعد برمزك"):
+            if(got && (s.Words!=null || verified))Row(I18n.T("فلتر الكلمات"),s.Words=="off"?I18n.T("غير مفعّل"):
+                s.Words=="partial"?I18n.T("بعض المتصفّحات فقط"):s.Words=="current"?I18n.T("القواعد محفوظة"):s.Words=="update"?I18n.T("حدّث القواعد برمزك"):
                 s.Words=="missing"?I18n.T("راجع القواعد على الهاتف"):s.Words=="conflict"?I18n.T("سياسة حجب أخرى"):I18n.T("تعذّر الفحص"),
-                s.Words=="current",s.Words=="off" || s.Words=="unknown",
+                s.Words=="current",s.Words=="off" || s.Words=="unknown" || s.Words==null,
                 I18n.T("ميزة اختيارية. افتح «فلتر كلمات البحث» في سِتر على الهاتف لتفعيلها برمزك أو مراجعة المتصفّحات. حفظ القواعد في أندرويد لا يضمن تطبيقها في كل متصفّح."));
             bool automatic=usbFinish==UsbFinish.Waiting && !ended;
             Row(WirelessActive?I18n.T("التصحيح اللاسلكي"):I18n.T("تصحيح USB"),
@@ -443,6 +463,18 @@ namespace Sitr.Activation
                 verifyUsb?I18n.T("تحقّق على الهاتف"):automatic?I18n.T("إيقاف تلقائي بعد النجاح"):I18n.T("إيقاف يدوي عند الانتهاء"),
                 confirmed,!confirmed && !verifyUsb);
             ArrangeSummary(shell.ActualHeight>0?shell.ActualHeight:Height-39);
+            // On a verified phone, show the site test, browser coverage and debugging state
+            // up front. Keep ownership, PIN and package details accessible for troubleshooting.
+            phoneDetailRows.Children.Clear();
+            bool compactResult=verified && !s.FilterUpdatePending && requestedPolicy==null && !openingRebuild;
+            phoneDetails.Visibility=compactResult?Visibility.Visible:Visibility.Collapsed;
+            if(compactResult) {
+                for(int i=1;i<detailEnd;i++) {
+                    var row=summary.Children[1];
+                    summary.Children.RemoveAt(1);
+                    phoneDetailRows.Children.Add(row);
+                }
+            }
             string guide;
             if(checking) guide=I18n.T("أبقِ الكابل موصولًا حتى نتحقّق من الحماية ونوقف تصحيح USB.");
             else if(confirmed) guide=I18n.T("أكّد أندرويد إيقاف تصحيح USB. افصل الكابل الآن.");
@@ -460,8 +492,8 @@ namespace Sitr.Activation
             else if(verified && automatic) guide=!s.ReadyToFinish?I18n.T("افتح «فلتر كلمات البحث» في سِتر على الهاتف وراجع حالته."):I18n.T("نستعد لإيقاف تصحيح USB.");
             else if(verified) guide=manualStage && settingsFallback?
                 I18n.T("افتح الضبط وابحث عن «خيارات المطوّر». ")+DisconnectTip:DisconnectTip;
-            else if(s.Pin=="none") guide=(phoneOpened?I18n.T("أكمل دليل البداية إن ظهر، ثم "):I18n.T("افتح سِتر ثم "))+
-                I18n.T("اختر «إنشاء رمز الحماية». اكتبه على ورقة وأكّده دون تصويره أو مشاركته.");
+            else if(s.Pin=="none") guide=I18n.T("اختر «تفعيل الحماية معًا» على الهاتف وراجع الأذونات.")+
+                "\n"+I18n.T("اكتب الرمز على ورقة أولًا، ثم أكّد حفظه في مكان آمن.");
             else if(s.Pin=="unknown") guide=I18n.T("تعذّر التحقّق من رمز الحماية. راجع سِتر على الهاتف. لن يطلب الكمبيوتر الرمز.");
             else if(needsRepair) guide=s.Pin=="legacy"?
                 I18n.T("اضغط «إعادة بناء الحماية». اكتب الرمز الجديد على ورقة، ثم أدخل الرمز السابق والجديد على الهاتف."):
@@ -470,7 +502,7 @@ namespace Sitr.Activation
             else if(s.Policy=="inherited") guide=I18n.T("افتح «مراجعة إدارة الجهاز» في سِتر وأكّد رفع قيد المدير السابق برمزك.");
             else if(externalVpn) guide=I18n.T("قد يتجاوز VPN الخارجي الحجب. افصله ثم أعد الفحص من سِتر على شبكتك العادية.");
             else if(s.Probe=="bypass" || s.Probe=="fail") guide=I18n.T("راجع سبب الخلل في سِتر. لا تعتمد على الحجب حتى ينجح الفحص.");
-            else if(!locked) guide=I18n.T("اختر «تفعيل حجب المواقع» على الهاتف وانتظر فحص التصفّح والحجب.");
+            else if(!locked) guide=I18n.T("اختر «تفعيل الحماية معًا» على الهاتف وراجع الأذونات.");
             else if(s.Route!="dns") guide=I18n.T("لم يتأكّد اتصال الفلتر. تحقّق من الإنترنت وأعد الفحص. إن تعذّر التصفّح، اختر «مراجعة إدارة الجهاز» ثم «رفع قيود سِتر بالرمز».");
             else guide=s.Probe=="testing"?I18n.T("يفحص سِتر الشبكة. انتظر النتيجة."):I18n.T("افتح سِتر واضغط «فحص الحماية» على الشبكة الحالية.");
             if(off) guide=I18n.T("سجّلنا تأكيدك لهذه الجلسة فقط. راجع حالة الحجب في سِتر بعد فصل الاتصال.");
@@ -480,8 +512,12 @@ namespace Sitr.Activation
                 string update=I18n.T("حدّث فلتر الكلمات برمزك على الهاتف.");
                 guide=verified && automatic && !off ? update : guide+"\n"+update;
             }
+            if(verified && !checking && s.Words=="off")
+                guide+="\n"+I18n.T("فلتر الكلمات غير مفعّل");
+            if(verified && !checking && s.Words=="partial")
+                guide+="\n"+I18n.T("فلتر الكلمات")+" · "+I18n.T("بعض المتصفّحات فقط");
             if(nextInstruction.Text!=guide) {
-                bool caution=s.WordUpdatePending || (!off && (verifyUsb || missing || ended || needsRepair || externalVpn ||
+                bool caution=s.WordUpdatePending || (verified && !s.ReadyToFinish) || (!off && (verifyUsb || missing || ended || needsRepair || externalVpn ||
                     s.Probe=="bypass" || s.Probe=="fail" || (verified && automatic && !s.ReadyToFinish)));
                 followNote.Background=BrushOf(caution?"#FFF4E1":Soft);
                 followIcon.Content=Glyph(caution?"warning":confirmed?"check":checking?"plug":"info",caution?"#94510E":Green,21);
@@ -489,9 +525,9 @@ namespace Sitr.Activation
                 nextInstruction.Text=guide;
                 if(UsbEnded || checking)scroll.ScrollToTop();
             }
-            header.Text=checking?I18n.T("نُنهي إعداد الهاتف"):confirmed?I18n.T("اكتمل إعداد الهاتف"):
+            header.Text=checking?I18n.T("نُنهي إعداد الهاتف"):
                 verifyUsb && !off?I18n.T("تحقّق من تصحيح USB"):openingRebuild?I18n.T("نفتح التأكيد على الهاتف"):
-                verified && (s.WordUpdatePending || (automatic && !s.ReadyToFinish))?I18n.T("راجع فلتر الكلمات"):verified?I18n.T("نجح فحص الحماية"):
+                verified?s.CoverageTitle(confirmed):
                 ended?I18n.T("انتهت جلسة المتابعة"):preparing?I18n.T("جارٍ التحقّق على الهاتف"):
                 missing?I18n.T("توقّفت المتابعة المباشرة"):needsRepair?I18n.T("راجع إعدادات الحماية"):I18n.T("أكمل الإعداد على الهاتف");
             footer.Text=confirmed || checking?"":off?I18n.T("حالة التصحيح بتأكيدك، دون تحقّق آلي."):

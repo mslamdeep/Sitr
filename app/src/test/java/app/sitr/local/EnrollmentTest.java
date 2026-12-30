@@ -215,6 +215,29 @@ public class EnrollmentTest {
         assertNoPolicyApplied();
     }
 
+    @Test public void firstConnectionGoesStraightToInstructionsAndKeepsTheFullGuide() {
+        app.getSharedPreferences("sitr_first_run", Context.MODE_PRIVATE).edit().clear().commit();
+        Intent first = new Intent(app, WelcomeActivity.class).putExtra(WelcomeActivity.CONNECT, true);
+        try (var pages = Robolectric.buildActivity(WelcomeActivity.class, first).setup()) {
+            org.junit.Assume.assumeTrue(OwnershipWizard.phoneOption(pages.get(), "PhoneActivationActivity") == null);
+            View home = pages.get().findViewById(android.R.id.content);
+            assertTrue(exact(home, "التوصيل بالكابل").performClick());
+            Intent choice = shadowOf(pages.get()).getNextStartedActivity();
+            assertEquals(new ComponentName(app, ActivationGuideActivity.class), choice.getComponent());
+            try (var steps = Robolectric.buildActivity(ActivationGuideActivity.class, choice).setup()) {
+                View page = steps.get().findViewById(android.R.id.content);
+                assertNotNull(exact(page, "فتح «حول الهاتف»"));
+                assertNull(exact(page, "التوصيل بالكابل"));
+                assertNull(shadowOf(steps.get()).getNextStartedActivity());
+                assertTrue(exact(page, "السابق").performClick());
+                assertTrue(steps.get().isFinishing());
+            }
+            assertTrue(exact(home, "دليل البداية").performClick());
+            assertNotNull(exact(pages.get().findViewById(android.R.id.content), "التالي"));
+        }
+        assertNoPolicyApplied();
+    }
+
     @Test public void windowsGuideRechecksManagerWithoutGrantingPrivileges() {
         Settings.Global.putInt(app.getContentResolver(),Settings.Global.DEVELOPMENT_SETTINGS_ENABLED,0);
         int debugging = Settings.Global.getInt(app.getContentResolver(),Settings.Global.ADB_ENABLED,0);
@@ -670,6 +693,31 @@ public class EnrollmentTest {
             auth.cancel();
             assertEquals(0, PrivateDns.writes);
             assertEquals(DevicePolicyManager.PRIVATE_DNS_MODE_OFF, PrivateDns.mode);
+            assertNoPolicyApplied();
+        }
+    }
+
+    @Test @Config(sdk=36,shadows=PrivateDns.class)
+    public void togetherShowsConsentBeforeOnePaperPromptAndCancelDoesNotChangeSettings() {
+        shadowOf(dpm).setDeviceOwner(target);
+        PrivateDns.mode=DevicePolicyManager.PRIVATE_DNS_MODE_OPPORTUNISTIC;
+        PrivateDns.writes=0;
+        try(var controller=Robolectric.buildActivity(MainActivity.class).setup()) {
+            var host=controller.get();
+            View consent=wizard(host,"تفعيل الحماية معًا");
+            assertNotNull(exact(consent,"الفحص الثلاثي"));
+            assertNotNull(exact(consent,"تفعيل تنبيهات الشبكة"));
+            assertNotNull(exact(consent,"فلتر الكلمات غير مفعّل (Chrome / Brave / Edge)"));
+            assertNotNull(exact(consent,"قفل الإعدادات"));
+            assertFalse(new PinStore(app).exists());
+            assertNoPolicyApplied();
+            ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            shadowOf(Looper.getMainLooper()).idle();
+            AlertDialog auth=ShadowAlertDialog.getLatestAlertDialog();
+            assertNotNull(exact(auth.getWindow().getDecorView(),"إخفاء الرمز والمتابعة"));
+            auth.cancel();
+            assertFalse(new PinStore(app).exists() || WatchService.requested(app));
+            assertEquals(0,PrivateDns.writes);
             assertNoPolicyApplied();
         }
     }

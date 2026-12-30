@@ -45,6 +45,12 @@ public final class ActivationGuideActivity extends LocalizedActivity {
         host.startActivityForResult(new Intent(host, ActivationGuideActivity.class), REQUEST);
     }
 
+    // Private first-run shortcut. It only preselects an instruction page.
+    static void launch(Activity host, boolean wireless) {
+        host.startActivityForResult(new Intent(host, ActivationGuideActivity.class)
+                .putExtra("wireless", wireless), REQUEST);
+    }
+
     static boolean resumeIfPending(Activity host) {
         SharedPreferences state = host.getSharedPreferences(PREFS, MODE_PRIVATE);
         if (!state.getBoolean("pending", false)) return false;
@@ -64,6 +70,10 @@ public final class ActivationGuideActivity extends LocalizedActivity {
         progress = getSharedPreferences(PREFS, MODE_PRIVATE);
         step = Math.max(CHOOSE, Math.min(VERIFY, progress.getInt("step", CHOOSE)));
         wireless = progress.getBoolean("wireless", false);
+        if (saved == null && getIntent().hasExtra("wireless")) {
+            wireless = getIntent().getBooleanExtra("wireless", false);
+            step = ABOUT;
+        }
         if (wireless && !supportsWireless()) {
             wireless = false;
             step = CHOOSE;
@@ -96,7 +106,7 @@ public final class ActivationGuideActivity extends LocalizedActivity {
     @Override public void onBackPressed() { back(); }
 
     private void back() {
-        if (step == CHOOSE || blocker() != 0) leave(false);
+        if (step == CHOOSE || blocker() != 0 || (step == ABOUT && getIntent().hasExtra("wireless"))) leave(false);
         else navigate(step - 1);
     }
 
@@ -159,8 +169,8 @@ public final class ActivationGuideActivity extends LocalizedActivity {
         return ConnectionActivity.blocker(this);
     }
 
-    private int accountHint() {
-        UserManager users = getSystemService(UserManager.class);
+    static int accountHint(Activity host) {
+        UserManager users = host.getSystemService(UserManager.class);
         try {
             if (users != null && users.getUserProfiles().size() > 1) return R.string.guide_windows_profiles;
         } catch (SecurityException ignored) { }
@@ -216,7 +226,7 @@ public final class ActivationGuideActivity extends LocalizedActivity {
             wireless = true;
             navigate(ABOUT);
         });
-        note(accountHint());
+        note(accountHint(this));
         action(I18n.t("طرق التفعيل الأخرى"), false, () -> leave(true));
     }
 

@@ -2,7 +2,6 @@ package app.sitr.local;
 
 import static app.sitr.local.SitrViews.*;
 import android.Manifest;
-import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -17,7 +16,6 @@ import android.os.SystemClock;
 import android.provider.Settings;
 import android.view.Gravity;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.*;
 import app.sitr.local.SearchPolicy.Browser;
 import java.util.concurrent.ExecutorService;
@@ -27,12 +25,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public final class MainActivity extends LocalizedActivity implements RouteChecks.Listener {
     static final String REBUILD="app.sitr.local.REBUILD";
     private static final String REBUILD_LABEL="إعادة بناء الحماية";
+    private static final String TOGETHER="تفعيل الحماية معًا";
     private static java.lang.ref.WeakReference<AlertDialog> confirmation=new java.lang.ref.WeakReference<>(null);
     static boolean promptOpen() {
         AlertDialog prompt=confirmation.get();
         return (prompt!=null && prompt.isShowing()) || PinDialog.showing();
     }
-    private static final int ASK_NOTICE=42, SHOW_GUIDE=43;
+    private static final int ASK_NOTICE=42, SHOW_GUIDE=43, NOTICE_SETTINGS=44;
     private static final AtomicBoolean WORKING = new AtomicBoolean();
     static boolean operationInProgress() { return WORKING.get(); }
     private static final ExecutorService WORK = Executors.newSingleThreadExecutor();
@@ -44,14 +43,21 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
     private ScrollView scroll;
     private TextView badge, state, summary, network, explanation, alert, owner, dns, dnsSetting, controls, monitoring;
     private Button setup, check, passcode, primary, release, diagnosis, notify, guide, rebuild;
-    private Button compatibility, multiple, wordFilter, wordUpdate, safeSearch, connection;
+    private Button compatibility, multiple, wordFilter, safeSearch, connection, details;
+    private Button dnsOnly, more;
+    private LinearLayout browserPanel, browserRows, networkDetails;
+    private boolean detailsOpen;
+    private boolean missingBrowser, hasBrowser;
     private int wordCheck;
-    private Browser updateTarget;
-    private TextView wifiIssue, providers;
+    private final java.util.EnumMap<Browser,SearchPolicy.Status> wordUpdates =
+            new java.util.EnumMap<>(Browser.class);
+    private TextView wifiIssue, providers, searchHint;
     private boolean visible, subscribed, awaitingManager, requestedCheck;
     private boolean rebuildRequested, recheckingUpdate, installedWithPolicy;
     private boolean approvedRebuild;
     private Policy.DnsPlan approvedDns;
+    private FullProtection approvedTogether;
+    private long noticeUntil;
     private long authorizedUntil;
     private final Runnable update = new Runnable() {
         @Override public void run() {
@@ -76,7 +82,7 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
                 && getIntent().hasCategory(Intent.CATEGORY_LAUNCHER)
                 && !policy.isManaged() && !policy.hasInheritedDnsRestriction() && !Enrollment.pending(this)) {
             if (!Enrollment.verifiedOwner(this) && ActivationGuideActivity.resumeIfPending(this)) return;
-            if (!WelcomeActivity.finished(this) && !Enrollment.verifiedOwner(this)) openGuide();
+            if (!WelcomeActivity.finished(this) && !Enrollment.verifiedOwner(this)) openGuide(true);
         }
     }
     private void acceptRequest(Intent intent) {
@@ -95,9 +101,11 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
             if (SetupStatus.assistantActive() && !awaitingManager) requestRebuild();
         }
     }
-    private void openGuide(){
+    private void openGuide(){ openGuide(false); }
+    private void openGuide(boolean firstRun){
         if(!WORKING.get() && !awaitingManager)
-            startActivityForResult(new Intent(this,WelcomeActivity.class),SHOW_GUIDE);
+            startActivityForResult(new Intent(this,WelcomeActivity.class)
+                    .putExtra(WelcomeActivity.CONNECT, firstRun),SHOW_GUIDE);
     }
     @Override protected void onSaveInstanceState(Bundle out) {
         // Never resume an authenticated action after activity recreation.
@@ -115,7 +123,8 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
     @Override protected void onPause(){
         visible=false;
         wordCheck++;
-        wordUpdate.setVisibility(View.GONE);
+        wordUpdates.clear();
+        missingBrowser=false;
         main.removeCallbacks(update);
         if (subscribed) {subscribed=false; checks.unsubscribe(this);}
         super.onPause();
@@ -210,10 +219,6 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         explanation=ui.text(hero,"",14,SAND,false,6);
         setupProgress=ui.text(hero,"",13,MINT,true,9);
         primary=ui.button(hero,"",MINT,INK,this::performNextStep);
-        wordUpdate=ui.button(hero,I18n.t("تحديث فلتر كلمات البحث"),SAND,INK,
-                ()->inspectWords(updateTarget));
-        wordUpdate.setVisibility(View.GONE);
-        wordUpdate.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         alert=ui.text(body,"",15,0xff854320,true,10);
         alert.setBackground(ui.shape(ui.night?0xff392c23:0xfffff1df,14));
         alert.setPadding(ui.dp(15),ui.dp(10),ui.dp(15),ui.dp(10));
@@ -225,10 +230,26 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         wifiIssue.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         wifiIssue.setVisibility(View.GONE);
 
+        browserPanel=ui.card(body,SURFACE);
+        safeSearch=menu(browserPanel,I18n.t("بحث عبر سِتر • فحص الصور"),R.drawable.ic_scan,this::search);
+        searchHint=ui.text(browserPanel,I18n.t("يفحص سِتر الصور داخل المعرض فقط. قد يخطئ الفحص."),14,MUTED,false,2);
+        ui.divider(browserPanel,12);
+        ui.text(browserPanel,I18n.t("فلتر كلمات البحث"),17,INK,true,12).setAccessibilityHeading(true);
+        browserRows=ui.layout(false);
+        ui.add(browserPanel,browserRows,0);
+        wordFilter=ui.button(browserPanel,I18n.t("فلتر كلمات البحث"),FAINT,GREEN,this::openWordSettings);
+
         LinearLayout status=ui.card(body,SURFACE);
         status.setPadding(ui.dp(16),ui.dp(13),ui.dp(16),ui.dp(6));
         statusTitle=ui.text(status,I18n.t("تفاصيل الحماية"),17,INK,true,0);
         statusTitle.setAccessibilityHeading(true);
+        details=menu(status,I18n.t("تفاصيل الحماية"),R.drawable.ic_info,()->{
+            detailsOpen=!detailsOpen;
+            render();
+        });
+        networkDetails=ui.layout(false);
+        ui.add(status,networkDetails,0);
+        status=networkDetails;
         ui.divider(status,10);
         owner=row(status,I18n.t("إدارة الجهاز"),R.drawable.ic_device);
         dns=row(status,I18n.t("فلترة المواقع"),R.drawable.ic_globe);
@@ -241,23 +262,32 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         LinearLayout actions=ui.card(body,SURFACE);
         actions.setPadding(ui.dp(15),ui.dp(5),ui.dp(15),ui.dp(5));
         check=menu(actions,I18n.t("فحص الحماية"),R.drawable.ic_refresh,this::checkRoute);
-        wordFilter=ui.button(status,I18n.t("فلتر كلمات البحث"),FAINT,GREEN,this::openWordSettings);
-        safeSearch=menu(actions,I18n.t("بحث عبر سِتر • فحص الصور"),R.drawable.ic_scan,this::search);
+        LinearLayout shortcuts=actions;
+        LinearLayout advanced=ui.layout(false);
+        more=menu(actions,I18n.t("إعدادات متقدّمة"),R.drawable.ic_tune,()->{
+            boolean open=advanced.getVisibility()!=View.VISIBLE;
+            advanced.setVisibility(open?View.VISIBLE:View.GONE);
+            more.setText(open?I18n.t("إغلاق"):I18n.t("إعدادات متقدّمة"));
+        });
+        ui.add(actions,advanced,0);
+        advanced.setVisibility(View.GONE);
+        actions=advanced;
+        dnsOnly=menu(actions,"",R.drawable.ic_globe,this::startSetup);
         multiple=menu(actions,I18n.t("الفحص الثلاثي"),R.drawable.ic_shield,this::requestMultiple);
         compatibility=menu(actions,I18n.t("الاتصال الاحتياطي"),R.drawable.ic_wireless,this::requestCompatibility);
         rebuild=menu(actions,I18n.t(REBUILD_LABEL),R.drawable.ic_tune,this::requestRebuild);
         setup=menu(actions,I18n.t("مراجعة إدارة الجهاز"),R.drawable.ic_tune,this::enroll);
-        passcode=menu(actions,"",R.drawable.ic_key,()->{
+        passcode=menu(shortcuts,"",R.drawable.ic_key,()->{
             if (!pin.exists()) create(false);
             else PinDialog.show(this,PinDialog.Mode.CHANGE,()->{message(I18n.t("تم تغيير رمز الحماية."));refresh();});
         });
         diagnosis=menu(actions,I18n.t("اختبار تجاوز الحجب"),R.drawable.ic_scan,this::diagnose);
         notify=menu(actions,I18n.t("تفعيل تنبيهات الشبكة"),R.drawable.ic_alert,this::allowNotifications);
         ui.divider(actions,1);
-        guide=menu(actions,I18n.t("دليل البداية"),R.drawable.ic_guide,this::openGuide);
+        guide=menu(shortcuts,I18n.t("دليل البداية"),R.drawable.ic_guide,this::openGuide);
         connection=menu(actions,getString(R.string.connection_shortcut),R.drawable.ic_device,
                 () -> startActivity(new Intent(this,ConnectionActivity.class).setAction(Intent.ACTION_MAIN)));
-        menu(actions,I18n.t("الخصوصية وحدود الحماية"),R.drawable.ic_info,this::privacy);
+        menu(shortcuts,I18n.t("الخصوصية وحدود الحماية"),R.drawable.ic_info,this::privacy);
         release=menu(actions,I18n.t("إنهاء إدارة سِتر"),R.drawable.ic_leave,this::releaseOwner);
 
         String version="";
@@ -268,11 +298,13 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         setContentView(scroll);
     }
 
-    private enum NextStep { ENROLL, PIN, REVIEW, ENABLE, REBUILD, TEST }
+    private enum NextStep { ENROLL, PIN, REVIEW, ENABLE, REBUILD, TEST, TOGETHER, UPDATE_WORDS }
     private NextStep nextStep;
     private void performNextStep(){
         if(WORKING.get())return;
         switch(nextStep){
+            case TOGETHER: requestTogether();break;
+            case UPDATE_WORDS: updateSavedWords();break;
             case REVIEW:
             case ENROLL: enroll();break;
             case PIN: if(!pin.exists())startSetup(); break;
@@ -387,6 +419,11 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         explanation.setVisibility(note.isEmpty()?View.GONE:View.VISIBLE);
 
         statusTitle.setText(managed?I18n.t("تفاصيل الحماية"):I18n.t("حالة الجهاز"));
+        // Only hide the technical rows after a successful check on this network.
+        statusTitle.setVisibility(complete?View.GONE:View.VISIBLE);
+        details.setVisibility(complete?View.VISIBLE:View.GONE);
+        details.setText(detailsOpen?I18n.t("إغلاق"):I18n.t("تفاصيل الحماية"));
+        networkDetails.setVisibility(!complete || detailsOpen?View.VISIBLE:View.GONE);
         showValue(owner,isOwner ? status.trusted ? I18n.t("سِتر") : I18n.t("الهوية غير مؤكّدة") :
                 policy.isAdmin()?I18n.t("صلاحية محدودة"):I18n.t("لم تُفعّل"),status.trusted);
         showValue(dns,bypass ? I18n.t("احتمال تجاوز") : complete ? I18n.t("نجح الفحص") :
@@ -398,10 +435,19 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         boolean watching=WatchService.running && WatchService.notificationsAllowed(this);
         showValue(monitoring,watching ? I18n.t("في الخلفية") : active ? I18n.t("عند فتح سِتر") : I18n.t("عند الطلب"),watching);
 
-        NextStep step=!isOwner ? NextStep.ENROLL : !status.trusted ? NextStep.REVIEW : !havePin ? NextStep.PIN :
+        boolean triple=policy.multiple(), words=SearchPolicy.enabled(this);
+        boolean optional=status.trusted && active && status.enforced && "ready".equals(status.pin);
+        boolean canBundle=status.trusted && !legacy && !mustReview && !needsRebuild
+                && (!managed || optional) && (missingBrowser ||
+                (!triple && offerCompatibility && FullProtection.supportsTriple(policy.dnsPlan())));
+        NextStep step=!isOwner ? NextStep.ENROLL : !status.trusted ? NextStep.REVIEW :
+                optional && !needsRebuild && !mustReview && !wordUpdates.isEmpty() ? NextStep.UPDATE_WORDS :
+                canBundle ? NextStep.TOGETHER : !havePin ? NextStep.PIN :
                 mustReview ? NextStep.REVIEW : needsRebuild ? NextStep.REBUILD :
                 !active ? NextStep.ENABLE : NextStep.TEST;
         switch(step){
+            case TOGETHER: next(step,I18n.t(TOGETHER),!busy);break;
+            case UPDATE_WORDS: next(step,I18n.t("تحديث فلتر كلمات البحث"),!busy);break;
             case ENROLL: next(step,I18n.t("ابدأ تفعيل الحماية"),!busy);break;
             case PIN: next(step,I18n.t("إنشاء رمز الحماية"),!busy);break;
             case ENABLE: next(step,I18n.t("تفعيل حجب المواقع"),!busy);break;
@@ -415,18 +461,18 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
                 !havePin ? I18n.t("٢ من ٤   •   رمز الحماية   •   تبقّت خطوتان") :
                 !active ? I18n.t("٣ من ٤   •   تشغيل الحماية   •   تبقّت خطوة") :
                 I18n.t("٤ من ٤   •   التحقّق من الحماية"));
-        rebuild.setVisibility(available && step!=NextStep.REBUILD?View.VISIBLE:View.GONE);
+        dnsOnly.setText(canBundle && !managed?I18n.t("تفعيل حجب المواقع"):"");
+        dnsOnly.setVisibility(canBundle && !managed?View.VISIBLE:View.GONE);
+        rebuild.setVisibility(available && !status.compatible && step!=NextStep.REBUILD?View.VISIBLE:View.GONE);
         setup.setVisibility(isOwner && step!=NextStep.REVIEW?View.VISIBLE:View.GONE);
         passcode.setText(havePin?I18n.t("تغيير رمز الحماية"):I18n.t("إنشاء رمز الحماية"));
-        passcode.setVisibility(step==NextStep.PIN?View.GONE:View.VISIBLE);
-        check.setText(testing?I18n.t("جارٍ فحص الشبكة…"):I18n.t("فحص الشبكة فقط"));
+        passcode.setVisibility(step==NextStep.PIN || (canBundle && !havePin)?View.GONE:View.VISIBLE);
+        check.setText(testing?I18n.t("جارٍ فحص الشبكة…"):active?I18n.t("فحص الحماية"):I18n.t("فحص الشبكة فقط"));
         check.setEnabled(!busy && !testing);
         check.setVisibility(step==NextStep.TEST?View.GONE:View.VISIBLE);
-        compatibility.setVisibility(offerCompatibility ? View.VISIBLE:View.GONE);
+        compatibility.setVisibility(offerCompatibility && step!=NextStep.REBUILD ? View.VISIBLE:View.GONE);
         compatibility.setText(status.compatible ? I18n.t("إدارة الاتصال الاحتياطي") : I18n.t("الاتصال الاحتياطي"));
         compatibility.setEnabled(!busy);
-        boolean triple=policy.multiple(), words=SearchPolicy.enabled(this);
-        boolean optional=status.trusted && active && status.enforced && "ready".equals(status.pin);
         multiple.setVisibility(triple || (optional && offerCompatibility)?View.VISIBLE:View.GONE);
         multiple.setText(triple?I18n.t("إدارة الفحص الثلاثي"):I18n.t("تفعيل الفحص الثلاثي"));
         multiple.setEnabled(!busy);
@@ -434,15 +480,18 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         if(triple)providers.setText(getString(R.string.triple_status,DnsVpnService.providerStatus()));
         boolean recorded=words;
         for(Browser browser:Browser.values())if(SearchPolicy.recorded(this,browser))recorded=true;
-        wordUpdate.setEnabled(!busy && status.trusted && "ready".equals(status.pin));
-        wordFilter.setVisibility(optional || recorded?View.VISIBLE:View.GONE);
+        browserPanel.setVisibility(optional || recorded?View.VISIBLE:View.GONE);
+        for(int i=0;i<browserRows.getChildCount();i++)
+            browserRows.getChildAt(i).setEnabled(!busy);
+        wordFilter.setVisibility(hasBrowser || recorded?View.VISIBLE:View.GONE);
         wordFilter.setText(recorded?I18n.t("إدارة فلتر كلمات البحث"):I18n.t("تفعيل فلتر كلمات البحث"));
         wordFilter.setEnabled(!busy);
         safeSearch.setVisibility(optional || words?View.VISIBLE:View.GONE);
+        searchHint.setVisibility(safeSearch.getVisibility());
         safeSearch.setEnabled(!busy);
         release.setVisibility(isOwner?View.VISIBLE:View.GONE);
         notify.setVisibility(active && !watching?View.VISIBLE:View.GONE);
-        for(Button button:new Button[]{setup,diagnosis,passcode,notify,release,guide,rebuild,connection})button.setEnabled(!busy);
+        for(Button button:new Button[]{setup,diagnosis,passcode,notify,release,guide,rebuild,connection,dnsOnly})button.setEnabled(!busy);
     }
     private void message(String text){
         alert.setText(text);alert.setVisibility(text.isEmpty()?View.GONE:View.VISIBLE);
@@ -563,18 +612,55 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         var app=getApplicationContext();
         WORK.execute(()->{
             var states=SearchPolicy.recordedStates(app);
+            var installed=java.util.EnumSet.noneOf(Browser.class);
+            for(Browser browser:Browser.values()) {
+                if(!SearchPolicy.available(app,browser))continue;
+                installed.add(browser);
+                // An unrecorded browser can already have another administrator’s rules.
+                if(!states.containsKey(browser))states.put(browser,SearchPolicy.inspect(app,browser));
+            }
             main.post(()->{
                 if(generation!=wordCheck || !visible || isFinishing() || isDestroyed())return;
-                var pending=new java.util.ArrayList<String>();
+                browserRows.removeAllViews();
+                hasBrowser=!installed.isEmpty();
+                missingBrowser=false;
+                wordUpdates.clear();
                 for(Browser browser:Browser.values()) {
-                    if(states.get(browser)!=SearchPolicy.Status.UPDATE)continue;
-                    pending.add(browser.label);
-                    updateTarget=pending.size()==1?browser:null;
+                    var state=states.getOrDefault(browser,SearchPolicy.Status.OFF);
+                    if(!installed.contains(browser) && !states.containsKey(browser))continue;
+                    if(installed.contains(browser) && state==SearchPolicy.Status.CURRENT) {
+                        menu(browserRows,browser.label+"  ·  "+I18n.t("القواعد محفوظة")+"  ·  "+I18n.t("اختبار"),
+                                R.drawable.ic_scan,()->{
+                            if(canChangeOptions() && SearchPolicy.available(this,browser))
+                                SitrSearch.test(this,browser);
+                        });
+                    } else {
+                        String label=installed.contains(browser)?filterState(state):
+                                I18n.t("قواعد محفوظة والمتصفّح غير متاح");
+                        ui.text(browserRows,browser.label+"  ·  "+label,14,MUTED,false,10);
+                    }
+                    if(!installed.contains(browser))continue;
+                    if(state==SearchPolicy.Status.OFF)missingBrowser=true;
+                    if(state==SearchPolicy.Status.UPDATE || state==SearchPolicy.Status.MISSING)
+                        wordUpdates.put(browser,state);
                 }
-                if(!pending.isEmpty())wordUpdate.setText(I18n.t("تحديث فلتر كلمات البحث")
-                        +"  •  "+String.join(" / ",pending));
-                wordUpdate.setVisibility(pending.isEmpty()?View.GONE:View.VISIBLE);
+                if(browserRows.getChildCount()==0)
+                    ui.text(browserRows,I18n.t("المتصفّح غير متاح. ثبّته أو فعّله ثم أعد الفحص.")+" (Chrome / Brave / Edge)",14,MUTED,false,10);
+                render();
             });
+        });
+    }
+
+    private void updateSavedWords() {
+        if(!canChangeOptions() || wordUpdates.isEmpty())return;
+        var expected=new java.util.EnumMap<>(wordUpdates);
+        var names=new java.util.ArrayList<String>();
+        for(Browser browser:expected.keySet())names.add(browser.label);
+        String title=I18n.t("تحديث فلتر كلمات البحث")+"  ·  "+String.join(" / ",names);
+        PinDialog.show(this,PinDialog.Mode.VERIFY,title,
+                I18n.t("تُحدَّث قواعد المتصفّحات المذكورة فقط. لا تتغيّر إعدادات الشبكة."),()->{
+            if(!canChangeOptions())return;
+            work(()->policy.updateSearchFilters(expected),()->message(I18n.t("حُفظت القواعد. اختبر الحجب في كل متصفّح.")));
         });
     }
 
@@ -703,6 +789,36 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
     private static final String MULTI_INFO="يرسل سِتر أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. يكفي منع صريح من أحدهم لحجب النطاق. قد تُحجب إعلانات ومتتبّعات أيضًا.";
     private static final String MULTI_LIMIT="يبقى CleanBrowsing مصدر الإجابة والبحث الآمن. إذا تأخّر مزوّد إضافي يستمر الفلتر الأساسي. إذا تعذّر الأساسي قد يتوقف التصفّح. لا يفحص هذا الخيار الصور داخل الصفحة.";
 
+    private void requestTogether() {
+        if(!visible || WORKING.get() || promptOpen() || approvedDns!=null || isFinishing() || isDestroyed())return;
+        FullProtection plan=new FullProtection(this,policy);
+        if(!plan.applies(this,policy)){message(I18n.t("تغيّرت حالة الحماية. أعد الفحص والطلب."));return;}
+        String network=plan.triple?I18n.t(MULTI_INFO):
+                I18n.t("يضبط سِتر DNS الخاص على فلتر CleanBrowsing العائلي. تصله أسماء المواقع مشفّرة. ");
+        String locks=plan.triple?I18n.t("يعمل VPN محلي دائم ويقفل إعدادات VPN وDNS وحذف سِتر وإيقافه. لا يمكن تشغيل VPN آخر وقد ينقطع الإنترنت عند تعذّر الاتصال. ارفع القيود برمزك."):
+                (Build.VERSION.SDK_INT<30?I18n.t("بعد نجاح الفحص يقفل سِتر إعدادات DNS ويمنع حذفه. لا يضمن أندرويد 10 منع إيقافه أو مسح بياناته."):
+                        I18n.t("بعد نجاح الفحص يقفل سِتر إعدادات DNS ويمنع حذفه وإيقافه إجباريًا ومسح بياناته."));
+        if(!plan.triple && !plan.managed)locks+=" "+dnsChange(plan.dns)+I18n.t("قد يتوقف التصفّح إذا منعت شبكة جديدة الاتصال بالخادم. غيّر الشبكة أو ارفع القيود برمزك. يمكن لسِتر تنبيهك إذا سمحت بالإشعارات.");
+        String browsers=plan.names();
+        AlertDialog prompt=guidance(I18n.t(TOGETHER),new String[][]{
+                {plan.triple?I18n.t("الفحص الثلاثي"):I18n.t("حجب المواقع"),network+" "+getString(R.string.family_search)},
+                {browsers.isEmpty()?I18n.t("تفعيل تنبيهات الشبكة"):browsers,
+                    browsers.isEmpty()?I18n.t("فلتر الكلمات غير مفعّل")+" (Chrome / Brave / Edge)":
+                    I18n.t("قواعد البحث للمتصفّحات المتاحة وتنبيهات الشبكة بإذنك. فحص الصور داخل سِتر فقط.")},
+                {I18n.t("قفل الإعدادات"),locks}
+        },I18n.t("أوافق وأتابع بالرمز"),()->{
+            if(!visible || WORKING.get() || !plan.applies(this,policy)){refresh();return;}
+            PinDialog.show(this,PinDialog.Mode.MAX,I18n.t(TOGETHER),"",()->{
+                if(!visible || WORKING.get() || !pin.readyForSetup() || !plan.applies(this,policy)){
+                    message(I18n.t("تغيّرت حالة التفعيل. أعد المحاولة."));return;
+                }
+                approvedTogether=plan;
+                approveNetwork(plan.dns,false);
+            });
+        });
+        confirmation=new java.lang.ref.WeakReference<>(prompt);
+    }
+
     private void requestMultiple() {
         if(!canChangeOptions())return;
         if(!policy.isCompatibility()) { requestCompatibility(true);return; }
@@ -784,10 +900,7 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
             confirmation=new java.lang.ref.WeakReference<>(prompt);
             return;
         }
-        String change=dns.mode==Policy.DnsSetup.OTHER_HOST
-                ? I18n.t("سيُحفظ خادمك السابق على الهاتف لاستعادته عند فك القفل. ")
-                : dns.mode==Policy.DnsSetup.OFF || dns.mode==Policy.DnsSetup.UNSET || policy.fromDisabled()
-                ? I18n.t("عند رفع القفل أو تعذّر إكمال الضبط سيُستخدم الوضع التلقائي بدل الإيقاف. ") : "";
+        String change=dnsChange(dns);
         guidance(I18n.t("قبل تفعيل حجب المواقع"),new String[][]{
             {I18n.t("شبكتك العادية"),I18n.t("سيعمل هاتفك على شبكة الواي فاي أو بيانات الهاتف مباشرة، دون نفق أو تغيير عنوانك.")},
             {I18n.t("حجب المواقع"),change+I18n.t("يضبط سِتر DNS الخاص على فلتر CleanBrowsing العائلي. تصله أسماء المواقع مشفّرة. ")+getString(R.string.family_search)+I18n.t(" قد تتجاوزه تطبيقات تستخدم VPN أو DNS مستقلًا.")},
@@ -798,27 +911,44 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         },
             I18n.t("أوافق وأتابع"),()->authorizePlan(dns,false));
     }
+    private String dnsChange(Policy.DnsPlan dns) {
+        return dns.mode==Policy.DnsSetup.OTHER_HOST
+                ? I18n.t("سيُحفظ خادمك السابق على الهاتف لاستعادته عند فك القفل. ")
+                : dns.mode==Policy.DnsSetup.OFF || dns.mode==Policy.DnsSetup.UNSET || policy.fromDisabled()
+                ? I18n.t("عند رفع القفل أو تعذّر إكمال الضبط سيُستخدم الوضع التلقائي بدل الإيقاف. ") : "";
+    }
     private void authorizePlan(Policy.DnsPlan dns,boolean repairing){
         if (WORKING.get() || policy.isManaged()!=repairing || !Enrollment.verifiedOwner(this)
                 || (repairing && !pin.exists())){refresh();return;}
         PinDialog.show(this,PinDialog.Mode.MAX,repairing?I18n.t("تأكيد إعادة بناء الحماية"):I18n.t("تأكيد حجب المواقع"),"",()->{
             if(!Enrollment.verifiedOwner(this) || policy.isManaged()!=repairing
                     || !pin.readyForSetup()){message(I18n.t("تغيّرت حالة التفعيل. أعد المحاولة."));return;}
-            approvedDns=dns;
-            approvedRebuild=repairing;
-            authorizedUntil=SystemClock.elapsedRealtime()+120000;
-            if(!repairing && Build.VERSION.SDK_INT>=33
-                    && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
-                requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},ASK_NOTICE);
-            } else applyDnsOnly();
+            approveNetwork(dns,repairing);
         });
+    }
+    private void approveNetwork(Policy.DnsPlan dns,boolean repairing){
+        approvedDns=dns;
+        approvedRebuild=repairing;
+        authorizedUntil=SystemClock.elapsedRealtime()+120000;
+        if(!repairing && Build.VERSION.SDK_INT>=33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)!=PackageManager.PERMISSION_GRANTED){
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},ASK_NOTICE);
+        } else applyApproved();
     }
     @Override public void onRequestPermissionsResult(int code,String[] names,int[] results){
         super.onRequestPermissionsResult(code,names,results);
-        if(code==ASK_NOTICE && approvedDns!=null)applyDnsOnly();
+        if(code==ASK_NOTICE && approvedDns!=null)applyApproved();
     }
     @Override protected void onActivityResult(int request,int result,Intent data){
         super.onActivityResult(request,result,data);
+        if(request==NOTICE_SETTINGS) {
+            long expiry=noticeUntil;
+            noticeUntil=0;
+            if(expiry>SystemClock.elapsedRealtime() && !WORKING.get() && Enrollment.verifiedOwner(this)
+                    && pin.readyForSetup() && policy.hasFilter() && WatchService.notificationsAllowed(this)
+                    && !WatchService.optIn(this))message(I18n.t("لم تبدأ المراقبة. راجع إذن الإشعارات."));
+            return;
+        }
         if(request==ActivationGuideActivity.REQUEST) {
             if(result==RESULT_OK)enroll();
             return;
@@ -829,8 +959,10 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
             return;
         }
     }
-    private void applyDnsOnly(){
+    private void applyApproved(){
         Policy.DnsPlan plan=approvedDns;
+        FullProtection together=approvedTogether;
+        approvedTogether=null;
         boolean repairing=approvedRebuild;
         boolean valid=plan!=null && authorizedUntil>SystemClock.elapsedRealtime() && pin.exists()
                 && !pin.needsUpgrade() && Enrollment.verifiedOwner(this);
@@ -838,6 +970,16 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         approvedRebuild=false;
         authorizedUntil=0;
         if(!valid){message(I18n.t("انتهت مهلة الإذن. أعد التفعيل بالرمز."));return;}
+        if(together!=null) {
+            message(I18n.t("أبقِ سِتر مفتوحًا ريثما نتحقّق من الإعدادات."));
+            checks.discardResult();
+            String[] note={""};
+            work(()->{
+                try { note[0]=together.apply(getApplicationContext(),policy); }
+                finally { main.post(checks::discardResult); }
+            },()->{checkRoute();message(note[0]);});
+            return;
+        }
         message(repairing ? I18n.t("نراجع القيود ونفحص التصفّح والحجب. أبقِ سِتر مفتوحًا.") :
                 I18n.t("نختبر التصفّح والحجب قبل قفل إعدادات DNS. أبقِ سِتر مفتوحًا."));
         checks.discardResult();
@@ -866,9 +1008,10 @@ public final class MainActivity extends LocalizedActivity implements RouteChecks
         PinDialog.show(this,PinDialog.Mode.VERIFY,()->{
             if(!policy.hasFilter())return;
             if(!WatchService.notificationsAllowed(this)){
-                try{startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName()));}
-                catch(RuntimeException ignored){message(I18n.t("افتح إشعارات سِتر من إعدادات أندرويد."));}
+                noticeUntil=SystemClock.elapsedRealtime()+120000;
+                try{startActivityForResult(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(Settings.EXTRA_APP_PACKAGE,getPackageName()),NOTICE_SETTINGS);}
+                catch(RuntimeException ignored){noticeUntil=0;message(I18n.t("افتح إشعارات سِتر من إعدادات أندرويد."));}
                 return;
             }
             if(!WatchService.optIn(this))message(I18n.t("لم تبدأ المراقبة. راجع إذن الإشعارات."));

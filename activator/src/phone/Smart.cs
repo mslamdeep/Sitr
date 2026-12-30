@@ -4,7 +4,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Automation;
 using System.Windows.Threading;
 using System.Diagnostics;
 using System.IO;
@@ -13,6 +12,7 @@ using System.Runtime.InteropServices;
 namespace Sitr.Activation
 {
     internal enum PhonePanel { Accounts, Users, Vpn }
+    internal enum PhoneRecovery { Rescan, UpdateAssistant, Users, Accounts }
     internal sealed partial class Activation
     {
         // A scan may notify an existing setup guide. This isn't a follow-up session,
@@ -61,17 +61,31 @@ namespace Sitr.Activation
             catch(DllNotFoundException) { return false; }
             catch(EntryPointNotFoundException) { return false; }
         }
-        private void WatchConnectedVersion(TextBlock notice) {
+        internal static bool WaitingForUsbPermission(Target t) {
+            return !t.Virtual && !t.Ambiguous && !t.Serial.Contains(":") &&
+                !t.Serial.Contains("_adb-tls-") && (t.State=="unauthorized" || t.State=="authorizing");
+        }
+        internal static PhoneRecovery BlockedAction(Inspection f) {
+            if(f.Route!=Plan.Blocked || !f.EligibleUser)return PhoneRecovery.Rescan;
+            if(f.Package==PackageState.Newer || f.Package==PackageState.Unrecognized ||
+                    (f.FilterUpdatePending && !f.FilterUpdateBundled))return PhoneRecovery.UpdateAssistant;
+            if(!f.Admin || f.Owner!=OwnerKind.None || f.Package==PackageState.NotChecked)return PhoneRecovery.Rescan;
+            if(f.Users>1)return PhoneRecovery.Users;
+            return f.Users==1 && f.CanOpenAccounts?PhoneRecovery.Accounts:PhoneRecovery.Rescan;
+        }
+        private void WatchConnectedVersion(TextBlock notice,Action<Inspection> preview) {
             string initial=notice.Text, path=toolsPath;
-            var start=ActionButton(I18n.T("فحص الهاتف"),StartSmart,true);
             Bridge usb=null;
             Activation reader=null;
             Target offered=null;
-            var update=ActionButton(I18n.T("تحديث سِتر ")+Activation.Version,()=>{
-                if(offered==null)return;
+            Action check=()=>{
+                if(offered==null){StartSmart();return;}
+                Remember(2);
                 toolsPath=path;bridge=usb;
                 Scan(offered);
-            },true);
+            };
+            var start=ActionButton(I18n.T("فحص الهاتف"),check,true);
+            var update=ActionButton(I18n.T("تحديث سِتر ")+Activation.Version,check,true);
             update.Visibility=Visibility.Collapsed;
             footer.Text=I18n.T("التصحيح يمنح صلاحيات واسعة. اسمح لحاسوب تثق به فقط.");
             // Preview only one already-authorized USB phone. A full scan and fresh
@@ -90,9 +104,11 @@ namespace Sitr.Activation
                     return reader.VersionPreview(single);
                 } catch(Exception) { return null; }
             },phone=>{
-                offered=phone!=null && phone.Package==PackageState.Older ? phone.Device : null;
-                start.Visibility=offered==null?Visibility.Visible:Visibility.Collapsed;
-                update.Visibility=offered==null?Visibility.Collapsed:Visibility.Visible;
+                offered=phone==null?null:phone.Device;
+                bool older=phone!=null && phone.Package==PackageState.Older;
+                start.Visibility=older?Visibility.Collapsed:Visibility.Visible;
+                update.Visibility=older?Visibility.Visible:Visibility.Collapsed;
+                preview(phone);
                 string message=phone==null ? initial : phone.Device.Label+"   •   "+PackageLabel(phone,false);
                 if(notice.Text!=message)notice.Text=message;
                 bool pending=phone!=null && phone.FilterUpdatePending;
@@ -112,15 +128,19 @@ namespace Sitr.Activation
         private static string ProgressPath() {
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Sitr","activation.stage");
         }
-        private static string StartHint() {
+        private static int LastPhoneStage() {
             try {
                 var info=new FileInfo(ProgressPath());
                 if(info.Exists && info.Length==1 && info.LastWriteTimeUtc>=DateTime.UtcNow.AddDays(-7)) {
                     string value=File.ReadAllText(info.FullName);
-                    if(value=="2" || value=="3" || value=="4")
-                        return I18n.T("آخر خطوة «")+Stages[int.Parse(value)-1]+I18n.T("». مرّر على الأيقونات للشرح.");
+                    if(value=="2" || value=="3" || value=="4")return value[0]-'0';
                 }
             } catch(IOException) { } catch(UnauthorizedAccessException) { }
+            return 0;
+        }
+        private static string StartHint() {
+            int last=LastPhoneStage();
+            if(last!=0)return I18n.T("آخر خطوة «")+Stages[last-1]+I18n.T("». مرّر على الأيقونات للشرح.");
             return I18n.T("ابدأ من ضبط الهاتف. مرّر على الأيقونات أو اضغطها للشرح.");
         }
         private int lastStage;

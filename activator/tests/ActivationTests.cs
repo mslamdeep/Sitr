@@ -496,8 +496,33 @@ namespace Sitr.Activation
                 "read-only monitoring cannot transfer approval or start a session");
         }
 
+        private static void GuidanceChecks() {
+            foreach(var state in new[]{"unauthorized","authorizing","offline","device","connecting"}) {
+                var phone=Target.Parse("PHONE "+state+" model:Test transport_id:17")[0];
+                Check(AssistantWindow.WaitingForUsbPermission(phone)==(state=="unauthorized" || state=="authorizing"),
+                    "only genuine pending USB requests prompt for permission");
+                phone.Ambiguous=true;
+                Check(!AssistantWindow.WaitingForUsbPermission(phone),"no permission prompt for ambiguous transport");
+            }
+            Check(!AssistantWindow.WaitingForUsbPermission(Target.Parse("emulator-5576 unauthorized transport_id:1")[0]),
+                "no USB prompt for an emulator");
+            var issue=new Inspection { Primary=true, Api=35, Admin=true, Owner=OwnerKind.None,
+                Package=PackageState.Missing, Accounts=1, Users=1 };
+            issue.Decide();
+            Check(AssistantWindow.BlockedAction(issue)==PhoneRecovery.Accounts,"show account review before retry");
+            issue.Users=2;issue.Decide();
+            Check(AssistantWindow.BlockedAction(issue)==PhoneRecovery.Users,"review extra users without removing profiles");
+            issue.Owner=OwnerKind.Other;issue.Decide();
+            Check(AssistantWindow.BlockedAction(issue)==PhoneRecovery.Rescan,"never steer managed phones to change accounts");
+            issue.Owner=OwnerKind.None;issue.Package=PackageState.Newer;issue.Decide();
+            Check(AssistantWindow.BlockedAction(issue)==PhoneRecovery.UpdateAssistant,"newer APK leads to the Windows site");
+            issue.Primary=false;issue.Decide();
+            Check(AssistantWindow.BlockedAction(issue)==PhoneRecovery.Rescan,"no update or account prompts outside main user");
+        }
+
         private static void ReviewNetworkAndEligibility()
         {
+            GuidanceChecks();
             var targets = Target.Parse("A1123 device model:Test__Model transport_id:4\n" +
                 "B1123 device model:test_model transport_id:5\nC1123 device model:Other transport_id:6\n" +
                 "D1124 device model:Test_Model transport_id:7");
@@ -600,6 +625,8 @@ namespace Sitr.Activation
             int baseline=fake.HashReads;
             var first=monitor.ReadStatus(approved,false);
             Check(first.Protected && first.Words=="off" && !first.WordUpdatePending,"DNS can work while word filtering is off");
+            Check(first.ReadyToFinish && !first.SitesAndRulesReady && first.CoverageTitle(true)==DesktopText.SitesOnly,
+                "closing USB for site blocking alone must never imply word filtering");
             Check(monitor.ReadStatus(approved,false).SameStatus(first) && fake.HashReads==baseline+1,
                 "unchanged status needs no redraw or repeated hash");
             fake.WordStatus="Row: 0 words=update";
@@ -610,6 +637,17 @@ namespace Sitr.Activation
             var saved=monitor.ReadStatus(approved,false);
             Check(!saved.WordUpdatePending && saved.ReadyToFinish && !saved.SameStatus(updated),
                 "saved browser rules clear the update independently");
+            Check(saved.SitesAndRulesReady && saved.CoverageTitle(true)==I18n.T("اكتمل إعداد الهاتف") &&
+                saved.CoverageTitle(false)!=saved.CoverageTitle(true),"complete title requires confirmed USB state");
+            saved.FilterUpdatePending=true;
+            Check(!saved.SitesAndRulesReady,"a stale filter is not complete");
+            saved.FilterUpdatePending=false;
+            fake.WordStatus="Row: 0 words=partial";
+            var partial=monitor.ReadStatus(approved,false);
+            Check(partial.Protected && partial.Words=="partial" && !partial.ReadyToFinish &&
+                !partial.SameStatus(saved),"partial browser coverage needs review");
+            Check(!partial.SitesAndRulesReady && partial.CoverageTitle(true)==I18n.T("راجع فلتر الكلمات"),
+                "partial word status needs attention even if a cable is unplugged");
             fake.WordStatus="Row: 0 words=current unexpected";
             Check(monitor.ReadStatus(approved,false).Words==null,"unknown status must not be displayed");
             fake.Status="Row: 0 progress=unavailable";
@@ -732,7 +770,7 @@ namespace Sitr.Activation
             UsbCase(f=>f.ReconnectAfterRead=true,UsbFinish.Manual,0,0,"lost device during fresh hash");
             UsbCase(f=>f.Hash=new string('0',64),UsbFinish.Waiting,0,0,"untrusted package");
             UsbCase(f=>f.Owner=Andoff,UsbFinish.Waiting,0,0,"owner changed");
-            foreach(string pending in new[]{"update","missing","conflict","unknown","invalid"})
+            foreach(string pending in new[]{"update","missing","partial","conflict","unknown","invalid"})
                 UsbCase(f=>f.WordStatus="Row: 0 words="+pending,UsbFinish.Waiting,0,0,"pending word policy");
             foreach(string pending in new[]{"v2_ready_busy_down_testing","v2_ready_locked_dns_testing",
                     "v2_ready_partial_dns_pass","v2_ready_locked_dns_fail","unavailable"})
@@ -801,6 +839,15 @@ namespace Sitr.Activation
 
         internal static void Run()
         {
+            const string target="href=\"https://github.com/mslamdeep/Sitr/releases/download/windows-v1.20.0/Sitr-Activator.exe\"";
+            Check(AssistantWindow.PublishedAssistant(target)==new Version(1,20,0),"official assistant version");
+            const string android=" data-android=\"0.9.1\"";
+            Check(AssistantWindow.PublishedAndroid(target+android)==new Version(0,9,1),"included Android version");
+            foreach(var badPair in new[] {target,android,target+android+android,target+android.Replace("0.9.1","0.9.1-beta")})
+                Check(AssistantWindow.PublishedAndroid(badPair)==null,"ambiguous or missing phone version");
+            foreach(var bad in new[] {target+target, "empty", target.Replace("mslamdeep","other"),
+                    target.Replace("1.20.0","1.20.0-beta"), target.Replace(".exe",".exe?download=1")})
+                Check(AssistantWindow.PublishedAssistant(bad)==null,"reject ambiguous update sources");
             ReleaseChecks();
             SetupChecks();
             BackgroundVersionChecks();

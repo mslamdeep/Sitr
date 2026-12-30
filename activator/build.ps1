@@ -5,6 +5,14 @@ param(
 )
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
+$sourceDir=Join-Path $PSScriptRoot 'src'
+$localDir=Join-Path $root 'local'
+if (Test-Path -LiteralPath $localDir) {
+    $folder=Get-Item -LiteralPath $localDir -Force
+    if (!$folder.PSIsContainer -or ($folder.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'Expected a local project directory without redirection.'
+    }
+}
 . (Join-Path $PSScriptRoot 'WindowsSigning.ps1')
 $publisher=$env:SITR_WINDOWS_CERT_THUMBPRINT
 if ($RequireWindowsSignature -or $publisher) {
@@ -20,11 +28,13 @@ if ($CheckOnly) {
 }
 $apk=Join-Path $root 'app\build\outputs\apk\release\app-release.apk'
 $catalog=Join-Path $PSScriptRoot 'releases.csv'
-# After a clean, the signed release in the project folder is the only APK.
+# Prefer the preserved signed APK after a clean. Older checkouts used the project root.
 if (!(Test-Path -LiteralPath $apk -PathType Leaf)) {
     $published=Get-Content -LiteralPath $catalog -Tail 1
     if ($published -cnotmatch '^[1-9][0-9]*,([0-9]+\.[0-9]+\.[0-9]+),([0-9A-F]{64})$') {throw 'Invalid release history.'}
-    $apk=Join-Path $root "Sitr-$($Matches[1])-release.apk"
+    $filename="Sitr-$($Matches[1])-release.apk"
+    $apk=Join-Path $localDir $filename
+    if (!(Test-Path -LiteralPath $apk)) { $apk=Join-Path $root $filename }
     if ((Get-FileHash -LiteralPath $apk -Algorithm SHA256).Hash -cne $Matches[2]) {throw 'Published APK mismatch.'}
 }
 $certificate='05377d48040a5310cedb7809524579f13f014f27f2e0108d66fec574ce51de18'
@@ -106,9 +116,15 @@ function Assert-SitrVersion([string]$Path,[string]$Version,[string]$Filename) {
         throw "Incorrect Windows product metadata on $Filename."
     }
 }
-$assistantSource=[IO.File]::ReadAllText((Join-Path $PSScriptRoot 'Assistant.cs'))
+$assistantSource=[IO.File]::ReadAllText((Join-Path $sourceDir 'ui\Assistant.cs'))
 if ($assistantSource -cnotmatch 'AssemblyVersion\("(\d+\.\d+\.\d+\.\d+)"\)') {throw 'Missing Windows version.'}
 $windowsVersion=$Matches[1]
+# Keep the service byte-identical for assistant-only upgrades. Take its own
+# version from the filter generation used by the installed-service check.
+$controller=[IO.File]::ReadAllText((Join-Path $sourceDir 'pc\PcController.cs'))
+if ($controller -cnotmatch 'FirstResolver\s*=\s*new Version\(([\d, ]+)\)') {throw 'Missing resolver version.'}
+$resolverVersion=($Matches[1] -replace ' ','').Replace(',','.')
+if ($resolverVersion -notmatch '^\d+\.\d+\.\d+\.\d+$' -or [version]$resolverVersion -gt [version]$windowsVersion) {throw 'Invalid resolver version.'}
 $dictionary=[IO.Path]::GetTempFileName()
 $resolver=Join-Path ([IO.Path]::GetTempPath()) ("sitr-dns-"+[guid]::NewGuid().ToString('N')+".exe")
 try {
@@ -147,7 +163,7 @@ try {
             & $go test -count=1 .
             if($LASTEXITCODE -ne 0){throw 'Windows DNS tests failed'}
         }
-        New-SitrVersionObject $resolver $windowsVersion
+        New-SitrVersionObject $resolver $resolverVersion
         # Go's pack step opens .syso objects on disk even when an overlay is set.
         $versionObject=Join-Path $PSScriptRoot 'resolver\version_windows_amd64.syso'
         [IO.File]::Copy("$resolver.syso",$versionObject,$false)
@@ -155,7 +171,7 @@ try {
             & $go build -trimpath -buildvcs=false -ldflags '-s -w' -o $resolver .
             if($LASTEXITCODE -ne 0){throw 'Windows DNS service compilation failed'}
         } finally { [IO.File]::Delete($versionObject) }
-        Assert-SitrVersion $resolver $windowsVersion 'SitrFamilyDNS.exe'
+        Assert-SitrVersion $resolver $resolverVersion 'SitrFamilyDNS.exe'
         if ($publisher) { Protect-SitrWindowsBinary $resolver $publisher $signTool }
     } finally {
         foreach($name in $oldGo.Keys){[Environment]::SetEnvironmentVariable($name,$oldGo[$name])}
@@ -205,9 +221,14 @@ function Get-SitrWebViewSdk {
         return $sdk
     } finally {$algorithm.Dispose()}
 }
-$sourceNames='Assistant.cs','Layout.cs','FollowUp.cs','GoogleTools.cs','Activation.cs','AndroidFacts.cs','Smart.cs','Wireless.cs','WifiPicker.cs','PairingQr.cs','SettingsLinks.cs','PcBrowser.cs','PcSettings.cs','PcNetwork.cs','PcService.cs','PcController.cs','PcPage.cs','PcImages.cs','PcImageResults.cs'
-$sourceNames+='I18n.cs','DesktopText.cs'
-$files=@($sourceNames | ForEach-Object { Join-Path $PSScriptRoot $_ })
+$sourceNames=@(
+    'ui\Assistant.cs','ui\Layout.cs','ui\I18n.cs','ui\DesktopText.cs'
+    'phone\FollowUp.cs','phone\GoogleTools.cs','phone\Activation.cs','phone\AndroidFacts.cs'
+    'phone\Smart.cs','phone\Wireless.cs','phone\WifiPicker.cs','phone\PairingQr.cs','phone\SettingsLinks.cs'
+    'pc\PcBrowser.cs','pc\PcSettings.cs','pc\PcNetwork.cs','pc\PcService.cs'
+    'pc\PcController.cs','pc\PcPage.cs','pc\PcImages.cs','pc\PcImageResults.cs'
+)
+$files=@($sourceNames | ForEach-Object { Join-Path $sourceDir $_ })
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase,System.Xaml,System.IO.Compression
 function Get-SitrFrameworkRefs {
     # Compile against the Windows 10 API surface, even on machines with .NET 4.8.1.
@@ -273,8 +294,9 @@ $webResources+="/resource:$wordmark,Sitr.wordmark"
 $lib=@(Get-SitrFrameworkRefs)
 $lib+=@($webSdk.Core,$webSdk.Wpf)
 if ($Test) {
-    $testInputs=@($files)+@((Join-Path $PSScriptRoot 'ActivationTests.cs'),(Join-Path $PSScriptRoot 'AndroidFactsTests.cs'),(Join-Path $PSScriptRoot 'WirelessTests.cs'))
-    $testInputs+=@('PcBrowserTests','PcNetworkTests','PcControllerTests','PcImageResultsTests' | ForEach-Object { Join-Path $PSScriptRoot ($_.ToString()+'.cs') })
+    $testDir=Join-Path $PSScriptRoot 'tests'
+    $suites='AndroidFactsTests','ActivationTests','WirelessTests','PcBrowserTests','PcNetworkTests','PcControllerTests','PcImageResultsTests'
+    $testInputs=$files+@($suites | ForEach-Object { Join-Path $testDir "$_.cs" })
     $cp=New-Object System.CodeDom.Compiler.CompilerParameters
     $cp.GenerateInMemory=$true
     $cp.CompilerOptions='/nostdlib+ /codepage:65001 /resource:"'+$apk+'",Sitr.apk /resource:"'+$catalog+'",Sitr.releases /resource:"'+$dictionary+'",Sitr.terms /resource:"'+$resolver+'",Sitr.dns'
@@ -287,16 +309,17 @@ if ($Test) {
     if ($ut.Errors.HasErrors) { $ut.Errors | ForEach-Object { $_.ToString() };throw "Test compilation failed" }
     # Tests also assert the original Arabic copy. Never write the user's preference.
     [void]$ut.CompiledAssembly.GetType('Sitr.Activation.I18n').GetMethod('Select',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,@('ar',$false))
-    foreach($suite in 'AndroidFactsTests','ActivationTests','WirelessTests','PcBrowserTests','PcNetworkTests','PcControllerTests','PcImageResultsTests'){
+    foreach($suite in $suites){
         $ut.CompiledAssembly.GetType("Sitr.Activation.$suite").GetMethod('Run',[Reflection.BindingFlags]'Static,NonPublic').Invoke($null,$null)
         Write-Output "$suite passed"
     }
 }
-$assistant=Join-Path $root 'Sitr-Activator.exe'
+$assistant=Join-Path $localDir 'Sitr-Activator.exe'
 if(!$OutputFile){$OutputFile=$assistant;$SyncDesktop=!$CheckOnly}
 $OutputFile=[IO.Path]::GetFullPath($OutputFile)
 if([IO.Path]::GetExtension($OutputFile) -ine '.exe'){throw 'An .exe output path is required.'}
-[void][IO.Directory]::CreateDirectory((Split-Path -Parent $OutputFile))
+if (!$CheckOnly) { [void][IO.Directory]::CreateDirectory((Split-Path -Parent $OutputFile)) }
+if ($SyncDesktop -and $OutputFile -ne $assistant) { [void][IO.Directory]::CreateDirectory($localDir) }
 $targets=@()
 if (!$CheckOnly) { $targets+=$OutputFile }
 # Keep both user-facing files in the same folder, even on future signed builds.
@@ -309,7 +332,7 @@ if($assistant -in $targets -and (Test-Path -LiteralPath $assistant)){
         throw 'Project target is not a regular Sitr Activator executable.'
     }
 }
-$release=Join-Path $root "Sitr-$version-release.apk"
+$release=Join-Path $localDir "Sitr-$version-release.apk"
 if($SyncDesktop -and (Test-Path -LiteralPath $release)){
     if(((Get-Item -LiteralPath $release).Attributes -band [IO.FileAttributes]::ReparsePoint) -or
        (Get-FileHash -LiteralPath $release -Algorithm SHA256).Hash -ne $hash){
@@ -319,7 +342,8 @@ if($SyncDesktop -and (Test-Path -LiteralPath $release)){
 foreach($item in @(Get-Process -Name Sitr-Activator -ErrorAction SilentlyContinue)){
     if($item.Path -in $targets){throw 'Close the running Sitr Activator and rebuild to refresh its embedded Android app.'}
 }
-$buildDir=Join-Path (Split-Path -Parent $OutputFile) ("sitr-compile-"+[guid]::NewGuid().ToString('N'))
+$stageParent=if ($CheckOnly) { [IO.Path]::GetTempPath() } else { Split-Path -Parent $OutputFile }
+$buildDir=Join-Path $stageParent ("sitr-compile-"+[guid]::NewGuid().ToString('N'))
 $stage=Join-Path $buildDir 'Sitr-Activator.exe'
 $icon=Join-Path ([IO.Path]::GetTempPath()) ("sitr-icon-"+[guid]::NewGuid().ToString('N')+".ico")
 try {
@@ -369,7 +393,7 @@ try {
     & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /noconfig /nostdlib+ /target:winexe /codepage:65001 /optimize+ /platform:anycpu "/win32manifest:$manifest" "/win32icon:$icon" "/resource:$icon,Sitr.icon" "/resource:$apk,Sitr.apk" "/resource:$catalog,Sitr.releases" "/resource:$dictionary,Sitr.terms" "/resource:$resolver,Sitr.dns" "/out:$stage" @webResources @refs @files
     if ($LASTEXITCODE -ne 0){throw 'Windows build failed'}
     Assert-SitrVersion $stage $windowsVersion 'Sitr-Activator.exe'
-    Write-Output "Validated product Sitr $windowsVersion on Windows assistant and DNS service."
+    Write-Output "Validated Sitr Windows assistant $windowsVersion and DNS service $resolverVersion."
     if ($publisher) { Protect-SitrWindowsBinary $stage $publisher $signTool }
     $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($stage))
     $resources=@{'Sitr.terms'=$dictionary;'Sitr.dns'=$resolver;'Sitr.icon'=$icon;'Sitr.releases'=$catalog}

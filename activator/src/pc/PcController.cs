@@ -59,6 +59,9 @@ namespace Sitr.Activation
         internal static readonly Version FirstResolver=new Version(1,18,0,0);
     }
 
+    internal enum PcCard { New, Incomplete, Saved, Update, Review }
+    internal enum PcAction { Activate, Complete, Update, ApplyAvailable, Test, Recheck }
+
     internal sealed class PcStatus {
         internal PcDns Dns;
         internal PcEngine Engine;
@@ -82,8 +85,46 @@ namespace Sitr.Activation
             return I18n.T("يتوفّر تحديث")+"  •  "+FilterRelease.Revision+"\n"+
                 words+(WordUpdate && SiteUpdate?"\n":"")+sites;
         }
-        internal bool CanStart {get{return Dns!=null && !Dns.Conflict && !Dns.Triple && !Dns.TriplePending && Engine==PcEngine.Absent;}}
+        internal bool CanStart {get{return Dns!=null && !Dns.Conflict && !Dns.Triple && !Dns.TriplePending &&
+            (!Dns.HasRoot || (Dns.Family && Dns.Owned)) && Engine==PcEngine.Absent;}}
         internal bool CanInstall {get{return Dns!=null && !Dns.Conflict && !Dns.HasRoot && !Dns.Triple && !Dns.TriplePending;}}
+        // Pass this precise selection through UAC. A later state change must not broaden consent.
+        internal PcOption CombinedOptions {get{
+            return (Browsers.Ready & PcController.Browser) |
+                (CanUpdateSites ? PcOption.UpdateTriple : CanStart ? PcOption.Triple : PcOption.None);
+        }}
+        internal bool TripleRunning {get{return ActiveTriple(Dns) && Engine==PcEngine.Running;}}
+        internal bool WordsSaved {get{
+            return Browsers.ChromeCount==1000 && Browsers.EdgeCount==1000 && Browsers.BraveCount==1000 &&
+                ((Browsers.Ready|Browsers.Conflicts)&PcOption.Words)==0 && !WordUpdate;
+        }}
+        private bool BrowserSettingsSaved {get{
+            return WordsSaved && Browsers.Ready==0 && Browsers.Conflicts==0 && !Browsers.HasAllowList;
+        }}
+        internal bool CombinedSettingsSaved {get{return TripleRunning && BrowserSettingsSaved;}}
+
+        // The picker has not read DNS or tested connectivity. "Saved" only describes browser rules.
+        internal PcCard Card {get{
+            if(FilterUpdate)return PcCard.Update;
+            if(Browsers.Conflicts!=0 || Browsers.HasAllowList ||
+               (Engine!=PcEngine.Absent && Engine!=PcEngine.Running))return PcCard.Review;
+            if(BrowserSettingsSaved)return PcCard.Saved;
+            if(Engine!=PcEngine.Absent || Browsers.Ready!=PcController.Browser ||
+               Browsers.ChromeCount+Browsers.EdgeCount+Browsers.BraveCount>0)return PcCard.Incomplete;
+            return PcCard.New;
+        }}
+
+        // Never present new features under a button that promises only a rules update.
+        internal PcAction NextAction {get{
+            var plan=CombinedOptions;
+            if(plan==PcOption.None)
+                return TripleRunning || (Dns!=null && Dns.Family && !Dns.Conflict) ? PcAction.Test : PcAction.Recheck;
+            if((!TripleRunning && !CanStart && !CanUpdateSites) || Browsers.Conflicts!=0 || Browsers.HasAllowList)
+                return PcAction.ApplyAvailable;
+            var updates=(WordUpdate?PcOption.Words:PcOption.None) | (CanUpdateSites?PcOption.UpdateTriple:PcOption.None);
+            if(plan==updates)return PcAction.Update;
+            return Card==PcCard.New && !Dns.HasRoot ? PcAction.Activate : PcAction.Complete;
+        }}
         // The picker reads only existing Sitr policies and service metadata.
         // Network probes, asking for elevation and device discovery require a selection.
         internal static PcStatus ReadFilters() {
@@ -105,8 +146,9 @@ namespace Sitr.Activation
         internal PcController(PcHost host,IPcValues store){this.host=host;this.store=store;}
         internal const PcOption Browser=PcOption.Safe|PcOption.Words|PcOption.YouTube;
         internal static bool Valid(PcOption x) {
-            return x==PcOption.Triple || x==PcOption.UpdateTriple ||
-                (x!=PcOption.None && (x&~(Browser|PcOption.Family))==0);
+            var route=x&~Browser;
+            return x!=PcOption.None && (route==PcOption.None || route==PcOption.Family ||
+                route==PcOption.Triple || route==PcOption.UpdateTriple);
         }
         // Only an unsuccessful first installation may be removed. An update
         // preserves both the existing service registration and the DNS route.
@@ -120,8 +162,8 @@ namespace Sitr.Activation
             if(engine!=PcEngine.Foreign && engine!=PcEngine.Absent)host.Remove();
         }
         private void Enable() {
-            var dns=host.Read();
-            if(dns.Triple || dns.TriplePending || dns.Conflict || host.Engine()!=PcEngine.Absent)
+            var state=new PcStatus { Dns=host.Read(), Engine=host.Engine() };
+            if(!state.CanStart)
                 throw new InvalidOperationException(I18n.T("تغيّرت إعدادات الخدمة. أعد الفحص أولًا."));
             bool attemptedSwitch=false;
             try {
@@ -129,7 +171,7 @@ namespace Sitr.Activation
                 if(host.Engine()!=PcEngine.Running)throw new InvalidOperationException(I18n.T("لم تبدأ خدمة سِتر المحلية."));
                 attemptedSwitch=true;
                 host.SwitchOn();
-                if(!host.Read().Triple || !host.Test() || host.Engine()!=PcEngine.Running || !host.Read().Triple)
+                if(!PcStatus.ActiveTriple(host.Read()) || !host.Test() || host.Engine()!=PcEngine.Running || !PcStatus.ActiveTriple(host.Read()))
                     throw new InvalidOperationException(I18n.T("لم ينجح اختبار الحجب والبحث الآمن. تراجعنا عن الفحص الثلاثي."));
             } catch {
                 RollbackNewService(attemptedSwitch);
@@ -139,15 +181,13 @@ namespace Sitr.Activation
 
         internal void Change(PcOption x) {
             if(!Valid(x))throw new ArgumentException();
-            if(x==PcOption.UpdateTriple) {
+            if((x&PcOption.UpdateTriple)!=0) {
                 var state=new PcStatus { Dns=host.Read(), Engine=host.Engine() };
                 if(!state.SiteUpdate || !PcStatus.ActiveTriple(state.Dns))
                     throw new InvalidOperationException(I18n.T("تغيّرت إعدادات الخدمة. أعد الفحص أولًا."));
                 host.UpdateService(()=>host.Engine()==PcEngine.Running && PcStatus.ActiveTriple(host.Read()) &&
                     host.Test() && host.Engine()==PcEngine.Running && PcStatus.ActiveTriple(host.Read()));
-                return;
-            }
-            if(x==PcOption.Triple){Enable();return;}
+            } else if((x&PcOption.Triple)!=0)Enable();
             bool dns=(x&PcOption.Family)!=0;
             if(dns) {
                 var before=host.Read();
@@ -162,6 +202,10 @@ namespace Sitr.Activation
                 if((x&Browser)!=0)PcPolicies.Apply(store,x&Browser);
             } catch {
                 if(dns && host.Read().Owned)host.Restore();
+                // The service has passed its controls. A browser failure rolls back only
+                // the policy writes, never a verified resolver or an earlier installation.
+                if((x&(PcOption.Triple|PcOption.UpdateTriple))!=0)
+                    throw new InvalidOperationException(I18n.T("نجح الفحص الثلاثي. تعذّر إكمال إعداد المتصفّحات."));
                 throw;
             }
         }
@@ -169,10 +213,9 @@ namespace Sitr.Activation
         internal static string Summary(PcOption x) {
             if(!Valid(x))throw new ArgumentException();
             string notice=I18n.T("تبقى الحماية بعد إغلاق المساعد. لا يتيح سِتر إلغاءها من التطبيق.");
-            if(x==PcOption.UpdateTriple)return DesktopText.UpdateSitesInfo+"\n\n"+notice;
-            if(x==PcOption.Triple)
-                return I18n.T("تثبيت خدمة SitrFamilyDNS وتشغيلها مع ويندوز وتحويل DNS العام إليها. ترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تُحجب إعلانات ومتتبّعات وقد ينقطع التصفّح إذا توقفت الخدمة. تبقى استثناءات DNS الخاصة كما هي.\n\n")+notice;
             return I18n.T("سيثبّت سِتر الحماية المحدّدة لجميع مستخدمي هذا الحاسوب مع الحفاظ على سياسات المسؤول الأخرى.")+
+                ((x&PcOption.UpdateTriple)!=0?"\n\n"+DesktopText.UpdateSitesInfo:"")+
+                ((x&PcOption.Triple)!=0?"\n\n"+I18n.T("تثبيت خدمة SitrFamilyDNS وتشغيلها مع ويندوز وتحويل DNS العام إليها. ترسل أسماء النطاقات مشفّرة إلى CleanBrowsing وCloudflare Family وAdGuard Family. قد تُحجب إعلانات ومتتبّعات وقد ينقطع التصفّح إذا توقفت الخدمة. تبقى استثناءات DNS الخاصة كما هي."):"")+
                 ((x&PcOption.Family)!=0?I18n.T("\n• توجيه DNS العام إلى CleanBrowsing Family. قد تصل أسماء النطاقات دون تشفير."):"")+
                 ((x&PcOption.Safe)!=0?I18n.T("\n• فرض البحث الآمن في Google وBing حيثما يتوفر واستخدام DNS النظام في Brave وChrome وEdge."):"")+
                 ((x&PcOption.Words)!=0?I18n.T("\n• إضافة قواعد الكلمات الناقصة في Brave وChrome وEdge وتحديث قواعد سِتر السابقة."):"")+

@@ -21,7 +21,7 @@
   <link rel="preload" href="site/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="site/fonts/face.css">
   <link rel="stylesheet" href="site/style.css?v=119">
-  <script src="site/page.js?v=121" defer></script>
+  <script src="site/page.js?v=122" defer></script>
 </head>
 <body id="download">
   <a class="skip" href="#downloads"><span data-t="skip">انتقل إلى التنزيل</span></a>
@@ -55,7 +55,7 @@
       </nav>
       <div class="actions">
         <label class="locale">
-          <svg class="ico globe" aria-hidden="true"><use href="#i-globe"/></svg><span id="locale-name">العربية</span><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+          <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span id="locale-name">العربية</span><svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
           <select id="language" data-label="language" aria-label="اللغة">
             <option lang="ar" dir="auto" value="ar">العربية</option>
             <option lang="en" dir="auto" value="en">English</option>
@@ -71,7 +71,7 @@
           </select>
         </label>
         <a class="github" href="https://github.com/mslamdeep/Sitr" aria-label="GitHub" dir="ltr"><svg class="ico git" aria-hidden="true"><use href="#i-git"/></svg><span>GitHub</span></a>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation" data-label="menu" aria-label="القائمة"><svg class="ico menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="navigation" data-label="menu" aria-label="القائمة"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
       </div>
     </div>
   </header>
@@ -91,21 +91,21 @@
         </div>
         <div class="choices" id="downloads">
           <div class="notice" id="requirement" role="note">
-            <svg class="ico devices" aria-hidden="true"><use href="#i-devices"/></svg>
+            <svg class="ico" aria-hidden="true"><use href="#i-devices"/></svg>
             <div>
               <strong data-t="notice">نوصي بمساعد ويندوز للتفعيل الأول</strong>
               <p data-t="note">هاتف جديد؟ فعّل سِتر قبل إضافة الحسابات.</p>
             </div>
           </div>
-          <a class="get windows" href="https://github.com/mslamdeep/Sitr/releases/download/windows-v1.18.0/Sitr-Activator.exe" id="windows" aria-describedby="included">
-            <svg class="ico win" aria-hidden="true"><use href="#i-win"/></svg>
-            <span class="download-label"><span data-t="windows">تحميل مساعد سِتر لويندوز</span><bdi dir="ltr">1.18.0 · Windows 10/11 x64 · 37.2 MiB</bdi></span>
+          <a class="get windows" href="https://github.com/mslamdeep/Sitr/releases/download/windows-v1.20.0/Sitr-Activator.exe" id="windows" data-android="0.9.1" aria-describedby="included">
+            <svg class="ico" aria-hidden="true"><use href="#i-win"/></svg>
+            <span class="download-label"><span data-t="windows">تحميل مساعد سِتر لويندوز</span><bdi dir="ltr">1.20.0 · Windows 10/11 x64 · 37.2 MiB</bdi></span>
             <svg class="ico down" aria-hidden="true"><use href="#i-down"/></svg>
           </a>
-          <p class="included" id="included"><svg class="ico check" aria-hidden="true"><use href="#i-check"/></svg><span data-t="included">يشمل حماية الحاسوب وتطبيق أندرويد 0.8.3 في ملف واحد.</span></p>
+          <p class="included" id="included"><svg class="ico check" aria-hidden="true"><use href="#i-check"/></svg><span data-t="included">يشمل حماية الحاسوب وتطبيق أندرويد 0.9.1 في ملف واحد.</span></p>
           <div class="links">
-            <button type="button" id="copy"><svg class="ico link" aria-hidden="true"><use href="#i-link"/></svg><span data-t="copy">نسخ رابط المساعد</span></button>
-            <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.18.0"><span data-t="release">إصدار تجريبي</span><svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
+            <button type="button" id="copy"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span data-t="copy">نسخ رابط المساعد</span></button>
+            <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.20.0"><span data-t="release">إصدار تجريبي</span><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg></a>
             <a href="#windows-help"><span data-t="openHelp">لم يفتح؟</span></a>
           </div>
           <span class="sr" role="status" id="feedback"></span>
@@ -129,7 +129,7 @@
                     <svg class="ico down" aria-hidden="true"><use href="#i-down"/></svg>
                   </a>
                   <div class="links">
-                    <a href="https://github.com/mslamdeep/Sitr/releases/tag/v0.8.1"><span data-t="details">تفاصيل الإصدار وبصمات الملفات</span><svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
+                    <a href="https://github.com/mslamdeep/Sitr/releases/tag/v0.8.1"><span data-t="details">تفاصيل الإصدار وبصمات الملفات</span><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg></a>
                   </div>
                 </div>
                 <figure>
@@ -146,19 +146,19 @@
       <h2 id="how"><span data-t="setup">كيف تفعّل سِتر بمساعد ويندوز؟</span></h2>
       <div class="toggle" role="group" aria-labelledby="how">
         <button id="phone-tab" type="button" aria-pressed="true" aria-controls="phone-steps"><svg class="ico phone" aria-hidden="true"><use href="#i-phone"/></svg><span data-t="phoneTab">حماية الهاتف</span></button>
-        <button id="pc-tab" type="button" aria-pressed="false" aria-controls="pc-steps"><svg class="ico pc" aria-hidden="true"><use href="#i-pc"/></svg><span data-t="pcTab">حماية الحاسوب</span></button>
+        <button id="pc-tab" type="button" aria-pressed="false" aria-controls="pc-steps"><svg class="ico" aria-hidden="true"><use href="#i-pc"/></svg><span data-t="pcTab">حماية الحاسوب</span></button>
       </div>
-      <div class="guides">
+      <div>
         <noscript><h3>حماية الهاتف</h3></noscript>
         <ol class="steps" id="phone-steps" aria-labelledby="phone-tab">
           <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#start"/></svg></div><h3><b aria-hidden="true">1</b><span data-t="phone1">افتح المساعد</span></h3><p><span data-t="phone1body">افتح Sitr-Activator.exe واختر «حماية الهاتف». تطبيق أندرويد مضمّن. إذا احتجت إلى أدوات الاتصال، ينزّلها سِتر من Google مرة واحدة عبر الإنترنت بموافقتك.</span></p></li>
           <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#connect"/></svg></div><h3><b aria-hidden="true">2</b><span data-t="phone2">وصّل هاتفك</span></h3><p><span data-t="phone2body">استخدم كابل USB للبيانات أو شبكة واي فاي. اتبع التعليمات وتحقّق من هاتفك، وامنح الإذن فقط لحاسوب تثق به.</span></p></li>
-          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#code"/></svg></div><h3><b aria-hidden="true">3</b><span data-t="phone3">احفظ رمز الحماية</span></h3><p><span data-t="phone3body">اكتب الرمز على ورقة واحفظها بأمان بعيدًا عن هاتفك. أكمل التفعيل، وافحص الحماية وتأكد من إيقاف التصحيح.</span></p></li>
+          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#code"/></svg></div><h3><b aria-hidden="true">3</b><span data-t="phone3">احفظ رمز الحماية</span></h3><p><span data-t="phone3body">أكمل التفعيل على الهاتف. اكتب الرمز على ورقة وأبعدها عن هاتفك. راجع الحجب وفلتر الكلمات وتأكد من إيقاف التصحيح.</span></p></li>
         </ol>
         <noscript><h3>حماية الحاسوب</h3></noscript>
         <ol class="steps" id="pc-steps" aria-labelledby="pc-tab">
           <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#start"/></svg></div><h3><b aria-hidden="true">1</b><span data-t="pc1">افتح المساعد</span></h3><p><span data-t="pc1body">شغّل Sitr-Activator.exe على ويندوز، ثم اختر «حماية الحاسوب» لفحص إعداداتك الحالية.</span></p></li>
-          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#settings"/></svg></div><h3><b aria-hidden="true">2</b><span data-t="pc2">اختر الحماية</span></h3><p><span data-t="pc2body">اختر فلتر المواقع أو كلمات البحث أو البحث الآمن. راجع التغييرات قبل منح صلاحيات المسؤول.</span></p></li>
+          <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#settings"/></svg></div><h3><b aria-hidden="true">2</b><span data-t="pc2">فعّل الحماية</span></h3><p><span data-t="pc2body">راجع ما سيطبّقه سِتر. فعّل الخيارات المتاحة معًا أو اختر ما يناسبك من الخيارات الإضافية، ثم وافق على طلب ويندوز.</span></p></li>
           <li><div class="sketch"><svg aria-hidden="true" viewBox="0 0 180 100"><use href="site/steps.svg#test"/></svg></div><h3><b aria-hidden="true">3</b><span data-t="pc3">اختبر الحجب</span></h3><p><span data-t="pc3body">أعد فتح المتصفّحات، ثم اختبر حجب المواقع وكلمات البحث من المساعد.</span></p></li>
         </ol>
       </div>
@@ -170,8 +170,8 @@
           <a href="policies.html#privacy-ar" data-policy="privacy" hreflang="ar"><span data-t="privacy">سياسة الخصوصية</span></a>
           <a href="policies.html#code-signing-ar" data-policy="code-signing" hreflang="ar"><span data-t="signing">سياسة توقيع الشيفرة</span><small lang="en" dir="ltr">Code signing policy</small></a>
           <a href="policies.html#uninstall-ar" data-policy="uninstall" hreflang="ar"><span data-t="remove">تعليمات الإزالة</span></a>
-          <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.18.0"><span data-t="details">تفاصيل الإصدار وبصمات الملفات</span><svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
-          <a href="https://github.com/mslamdeep/Sitr/issues"><span data-t="report">الإبلاغ عن مشكلة</span><svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
+          <a href="https://github.com/mslamdeep/Sitr/releases/tag/windows-v1.20.0"><span data-t="details">تفاصيل الإصدار وبصمات الملفات</span><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg></a>
+          <a href="https://github.com/mslamdeep/Sitr/issues"><span data-t="report">الإبلاغ عن مشكلة</span><svg class="ico" aria-hidden="true"><use href="#i-open"/></svg></a>
         </div>
         <div class="answers">
           <details><summary><span data-t="q1">ما الأجهزة التي يدعمها سِتر؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a1">يعمل المساعد على ويندوز 10 من الإصدار 1903 أو ويندوز 11 بمعمارية x64 مع ‎.NET Framework 4.8‎ فأحدث. يحتاج الهاتف إلى أندرويد 10 فأحدث، والإقران اللاسلكي إلى أندرويد 11 فأحدث وشبكة واي فاي خاصة مشتركة. لا تتوفر نسخة لآيفون أو ماك حاليًا.</span></p></details>
@@ -179,7 +179,7 @@
           <details><summary><span data-t="q3">كيف أغيّر إعدادات الحماية لاحقًا؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a3">احتفظ برمز الهاتف في مكان آمن يمكنك الوصول إليه عند الحاجة، فلا يوجد رمز استرداد عام. على ويندوز تنطبق إعدادات الحماية على جميع المستخدمين، ولا يتوفر زر لإلغاء الحجب في المساعد.</span></p></details>
           <details><summary><span data-t="q4">ما الذي يحجبه سِتر؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a4">يفحص فلتر DNS المحلي أسماء النطاقات. في Chrome وBrave وEdge، تستهدف قواعد الكلمات الاختيارية روابط البحث والصور والفيديو والوسوم عبر مواقع مختلفة. يفحص سِتر الصور وأوصافها داخل معرضه فقط. لا يقرأ نصوص الصفحات الخارجية، وقد يفوته بعض المحتوى.</span></p></details>
           <details><summary><span data-t="q5">أين تذهب بياناتي؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a5">يرسل فلتر العائلة أسماء النطاقات إلى CleanBrowsing. يضيف الفحص الثلاثي الاختياري Cloudflare Family وAdGuard Family. يتلقّى محرك البحث عبارات البحث المسموح بها، ويفحص سِتر الصور المصغّرة على جهازك.</span></p></details>
-          <details id="windows-help"><summary><span data-t="q6">ماذا أفعل إذا لم يفتح سِتر أو ظهر تحذير من ويندوز؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a6">إذا لم تفتح النسخة 1.15.0، نزّل النسخة 1.18.0 من هذه الصفحة وتأكد من توفر ‎.NET Framework 4.8‎ أو أحدث. أبقِ حماية ويندوز مفعّلة. ملف ويندوز التجريبي غير موقّع بشهادة ناشر، وتطبيق أندرويد موقّع. طابق بصمة SHA-256 مع صفحة الإصدار قبل تشغيل الملف.</span></p><p data-t="runtime">افتح سِتر بشكل عادي، وراجع طلب المسؤول عند تطبيق الحماية. إذا احتاج المعرض إلى Microsoft WebView2 فسيعرض تنزيله عبر الإنترنت بموافقتك.</p></details>
+          <details id="windows-help"><summary><span data-t="q6">ماذا أفعل إذا لم يفتح سِتر أو ظهر تحذير من ويندوز؟</span><svg class="ico plus" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><span data-t="a6">إذا لم تفتح النسخة 1.15.0، نزّل النسخة 1.20.0 من هذه الصفحة وتأكد من توفر ‎.NET Framework 4.8‎ أو أحدث. أبقِ حماية ويندوز مفعّلة. ملف ويندوز التجريبي غير موقّع بشهادة ناشر، وتطبيق أندرويد موقّع. طابق بصمة SHA-256 مع صفحة الإصدار قبل تشغيل الملف.</span></p><p data-t="runtime">افتح سِتر بشكل عادي، وراجع طلب المسؤول عند تطبيق الحماية. إذا احتاج المعرض إلى Microsoft WebView2 فسيعرض تنزيله عبر الإنترنت بموافقتك.</p></details>
         </div>
       </div>
     </section>
@@ -191,7 +191,7 @@
       </a>
       <a href="https://github.com/mslamdeep/Sitr"><span data-t="source">الشيفرة المصدرية</span></a>
       <a href="https://github.com/mslamdeep/Sitr/blob/main/LICENSE"><span data-t="license">رخصة MIT</span></a>
-      <a href="#download" class="top"><span data-t="top">العودة إلى الأعلى</span><svg class="ico up" aria-hidden="true"><use href="#i-up"/></svg></a>
+      <a href="#download" class="top"><span data-t="top">العودة إلى الأعلى</span><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></a>
     </div>
   </footer>
   <dialog id="share" aria-labelledby="copy-instruction">

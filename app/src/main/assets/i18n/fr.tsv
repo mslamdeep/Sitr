@@ -96,11 +96,11 @@
 96	Préparez l’outil de connexion
 97	Les outils Google ne doivent être installés qu’une fois sur cet ordinateur.
 98	Téléchargez les outils pour Windows
-99	Sélectionnez SDK Platform-Tools pour Windows.
-100	Ouvrez le site de Google, sélectionnez « Download SDK Platform-Tools for Windows » et consultez les conditions.
+99	Rechercher des mises à jour
+100	Ouvrir le site de Sitr
 101	Sélectionnez le fichier
 102	Sélectionnez le fichier ZIP sans le décompresser ou choisissez adb.exe.
-103	Le fichier ZIP se trouve dans les téléchargements. Si les outils Android sont déjà installés, choisissez adb.exe dans le dossier platform-tools.
+103	Impossible de vérifier la version publiée.
 104	Relancer la recherche sur l’ordinateur
 105	Ouvrir le site de Google
 106	Choisir le fichier
@@ -143,7 +143,7 @@
 143	Autre gestion ou profil professionnel
 144	Vérification impossible
 145	Non vérifiée
-146	Dernière version disponible installée ·
+146	Version publiée
 147	Version installée
 148	· Disponible
 149	Version du téléphone plus récente que celle de l’assistant
@@ -231,7 +231,7 @@
 231	Suivi terminé
 232	Connecté
 233	Vérification en cours
-234	À jour ·
+234	Identique à la version fournie par l’assistant ·
 235	Propriétaire de l’appareil
 236	Code de protection
 237	Prêt
@@ -289,9 +289,9 @@
 289	Ouvrez « Filtre des termes de recherche » dans Sitr sur le téléphone et vérifiez son état.
 290	Préparation de la désactivation du débogage USB.
 291	Ouvrez les paramètres et recherchez « Options pour les développeurs ».
-292	Suivez le guide de démarrage s’il apparaît, puis
-293	Ouvrez Sitr, puis
-294	choisissez « Créer le code de protection ». Notez-le sur papier et confirmez-le sans le photographier ni le partager.
+292	Règles de recherche pour les navigateurs disponibles et alertes réseau avec votre accord. Les images ne sont analysées que dans Sitr.
+293	Un VPN local toujours actif verrouille les paramètres VPN et DNS et empêche de désinstaller ou d’arrêter Sitr. Vous ne pouvez pas utiliser un autre VPN. Si la connexion échoue, l’accès à Internet peut être interrompu. Levez les restrictions avec votre code.
+294	Paramètres avancés
 295	Impossible de vérifier le code de protection. Consultez Sitr sur le téléphone. L’ordinateur ne vous demandera pas le code.
 296	Appuyez sur « Rétablir la protection ». Notez le nouveau code sur papier, puis saisissez l’ancien et le nouveau code sur le téléphone.
 297	Appuyez sur « Rétablir la protection » pour configurer le filtre familial, puis confirmez sur le téléphone avec le code noté sur papier. Vos données seront conservées.
@@ -299,7 +299,7 @@
 299	Ouvrez « Vérifier la gestion de l’appareil » dans Sitr et confirmez avec votre code la levée de la restriction de l’ancien administrateur.
 300	Le VPN externe pourrait contourner le blocage. Déconnectez-le et relancez la vérification dans Sitr sur votre réseau habituel.
 301	Consultez la cause du problème dans Sitr. Ne comptez pas sur le blocage tant que le test n’a pas réussi.
-302	Choisissez « Activer le blocage des sites » sur le téléphone et attendez le test de navigation et de blocage.
+302	Sur le téléphone, choisissez « Activer les protections ensemble » et vérifiez les autorisations.
 303	Connexion au filtre non confirmée. Vérifiez votre accès Internet et relancez le test. Si la navigation est impossible, choisissez « Vérifier la gestion de l’appareil », puis « Lever les restrictions de Sitr avec le code ».
 304	Sitr vérifie le réseau. Attendez le résultat.
 305	Ouvrez Sitr et appuyez sur « Vérifier la protection » sur le réseau actuel.
@@ -309,7 +309,7 @@
 309	Vérifiez le débogage USB
 310	Ouverture de la confirmation sur le téléphone
 311	Vérifiez le filtre de mots
-312	Protection vérifiée avec succès
+312	Certains navigateurs uniquement
 313	Session de suivi terminée
 314	Vérification en cours sur le téléphone
 315	Suivi en direct interrompu
@@ -479,8 +479,8 @@
 479	Aucune règle DNS ni aucun service ne sera remplacé si son propriétaire ne peut pas être vérifié.
 480	Certains sites pourraient échapper au contrôle à cause des exceptions DNS (
 481	Les noms de domaine sont transmis sous forme chiffrée à CleanBrowsing, Cloudflare Family et AdGuard Family.
-482	Compléter la protection
-483	Examiner la mise à jour
+482	Certaines options n’ont pas été appliquées. Vérifiez l’état ci-dessous.
+483	Triple vérification réussie. La configuration des navigateurs reste incomplète.
 484	Tester le blocage des sites
 485	Tester les sites
 486	Vérification du blocage d’un domaine de test et de la recherche sécurisée via DNS sans ouvrir de pages. Testez les mots avec le bouton du navigateur.
@@ -1387,3 +1387,7 @@
 1387	Langue de l’application
 1388	Langue de l’assistant
 1389	Sitr se connectera à github.com et n’autorisera qu’une seule redirection vers release-assets.githubusercontent.com. Les deux serveurs verront votre adresse IP et le chemin du fichier. Sitr compare les empreintes SHA-256 des deux fichiers sans enregistrer ni installer le fichier téléchargé. Le code QR contient uniquement le lien public vers la version.
+1390	Activer les protections ensemble
+1391	Appliquer les options disponibles
+1392	Règles enregistrées. Testez le blocage dans chaque navigateur.
+1393	Seules les règles des navigateurs indiqués seront mises à jour. Les paramètres réseau resteront inchangés.

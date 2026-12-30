@@ -5,12 +5,11 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Automation;
-using System.Windows.Media;
 using Microsoft.Win32;
 
 [assembly: System.Reflection.AssemblyTitle("مساعد حماية سِتر")]
 [assembly: System.Reflection.AssemblyProduct("Sitr")]
-[assembly: System.Reflection.AssemblyVersion("1.18.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.20.0.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace Sitr.Activation
@@ -64,6 +63,68 @@ namespace Sitr.Activation
         private const string Download = "https://developer.android.com/tools/releases/platform-tools";
         private const string Drivers = "https://developer.android.com/studio/run/oem-usb";
 
+        internal const string PublicSite="https://mslamdeep.github.io/Sitr/";
+        // Only compare the version in the official site's download link. No device data,
+        // downloaded executables or links supplied by the remote page are used.
+        internal static Version PublishedAssistant(string html) {
+            var links=System.Text.RegularExpressions.Regex.Matches(html,
+                @"href=""https://github\.com/mslamdeep/Sitr/releases/download/windows-v([0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5})/Sitr-Activator\.exe""");
+            Version result;
+            return links.Count==1 && Version.TryParse(links[0].Groups[1].Value,out result)?result:null;
+        }
+        internal static Version PublishedAndroid(string html) {
+            // Read only the Android version attached to the one Windows download.
+            if(String.IsNullOrEmpty(html) || PublishedAssistant(html)==null)return null;
+            var matches=System.Text.RegularExpressions.Regex.Matches(html,
+                @"\bdata-android=""([0-9]{1,5}\.[0-9]{1,5}\.[0-9]{1,5})""");
+            Version value;
+            return matches.Count==1 && Version.TryParse(matches[0].Groups[1].Value,out value)?value:null;
+        }
+        private static string FetchPublishedAssistant() {
+            var request=(System.Net.HttpWebRequest)System.Net.WebRequest.Create(PublicSite);
+            request.AllowAutoRedirect=false;
+            request.UserAgent="Sitr-Release-Check";
+            request.Timeout=request.ReadWriteTimeout=7000;
+            request.CachePolicy=new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
+            using(var response=(System.Net.HttpWebResponse)request.GetResponse()) {
+                const int limit=256*1024;
+                if(response.StatusCode!=System.Net.HttpStatusCode.OK || response.ContentLength>limit)return null;
+                using(var stream=response.GetResponseStream()) {
+                    var bytes=new byte[limit+1];
+                    int used=0,n;
+                    while((n=stream.Read(bytes,used,bytes.Length-used))>0) {
+                        used+=n;
+                        if(used>limit)return null;
+                    }
+                    return System.Text.Encoding.UTF8.GetString(bytes,0,used);
+                }
+            }
+        }
+        private async void CheckPublishedAssistant(Button button) {
+            if(!button.IsEnabled || ending)return;
+            button.IsEnabled=false;
+            string page=null;
+            try { page=await Task.Run(new Func<string>(FetchPublishedAssistant)); }
+            catch(Exception) { /* Offline or unavailable. Do not infer that this copy is current. */ }
+            finally { button.IsEnabled=true; }
+            if(ending || !button.IsVisible || !IsActive)return;
+            var local=new Version(typeof(AssistantWindow).Assembly.GetName().Version.ToString(3));
+            Version published=String.IsNullOrEmpty(page)?null:PublishedAssistant(page);
+            Version phone=published==null?null:PublishedAndroid(page);
+            bool update=published!=null && (published>local ||
+                (phone!=null && published==local && phone>new Version(Activation.Version)));
+            string title=update?I18n.T("يتوفّر تحديث"):I18n.T("التحقّق من التحديثات");
+            string body=I18n.T("نسخة المساعد")+"  "+local+"    ·    Android "+Activation.Version+"\n"+
+                (published==null?I18n.T("تعذّر التحقّق من الإصدار المنشور."):
+                    I18n.T("الإصدار المنشور")+"  "+published+(phone==null?"":"    ·    Android "+phone));
+            if(published!=null && !update) {
+                MessageBox.Show(this,body,title,MessageBoxButton.OK,MessageBoxImage.Information);
+                return;
+            }
+            if(MessageBox.Show(this,body+"\n\n"+I18n.T("فتح موقع سِتر")+"?",title,MessageBoxButton.YesNo,
+                MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes)Browse(PublicSite);
+        }
+
         private void Intro() {
             ResumeTools=null;
             StopFollowUp();
@@ -72,12 +133,25 @@ namespace Sitr.Activation
             Page(0,I18n.T("جهّز هاتف أندرويد"),null);
             var notice=Tip(I18n.T("سِتر ")+Activation.Version+I18n.T(" جاهز للتثبيت أو التحديث."),false,"shield");
             ConnectionOptions(false);
+            int guideStart=main.Children.Count;
             Line(StartHint(),17,Muted,false,8);
             SetupStep(I18n.T("١"),I18n.T("اضغط «رقم الإصدار» ٧ مرات"),I18n.T("مكانه في «حول الهاتف»"),"code",SetupPage.About,Intro);
             SetupStep(I18n.T("٢"),I18n.T("فعّل تصحيح USB"),I18n.T("مكانه في «خيارات المطوّر»"),"toggle",SetupPage.Usb,Intro);
             Step(I18n.T("٣"),I18n.T("وصّل كابل البيانات"),I18n.T("افتح قفل الهاتف واضغط «سماح»."),"plug",
                 I18n.T("استخدم كابلًا يدعم نقل الملفات. إذا لم يظهر طلب السماح، افتح إشعار USB واختر «نقل الملفات» ثم أعد التوصيل."));
-            WatchConnectedVersion(notice);
+            // Include the separators and settings shortcuts in the same visibility change.
+            var instructions=main.Children.Cast<UIElement>().Skip(guideStart).ToArray();
+            var matched=Line("",18,Ink,true,14);
+            matched.Visibility=Visibility.Collapsed;
+            AutomationProperties.SetLiveSetting(notice,AutomationLiveSetting.Polite);
+            WatchConnectedVersion(notice,phone=>{
+                foreach(var item in instructions)item.Visibility=phone==null?Visibility.Visible:Visibility.Collapsed;
+                matched.Visibility=phone==null?Visibility.Collapsed:Visibility.Visible;
+                if(phone!=null)matched.Text=phone.Package==PackageState.NotChecked
+                    ? I18n.T("انتقل إلى المستخدم الرئيسي ثم أعد الفحص.")
+                    : I18n.T("طابق الطراز وآخر ٤ خانات من الرقم التسلسلي.");
+                header.Text=phone==null?I18n.T("جهّز هاتف أندرويد"):DesktopText.PhoneConnected;
+            });
             ActionButton(I18n.T("مساعدة"),Help,false);
         }
         private void Help() {
@@ -93,7 +167,7 @@ namespace Sitr.Activation
             ActionButton(I18n.T("فحص الاتصال"),Detect,true); ActionButton(I18n.T("البداية"),Intro,false);
         }
         private void QrHelp(Action back) {
-            Page(0,I18n.T("تسجيل جهاز جديد"),I18n.T("للأجهزة المؤهّلة في شاشة الترحيب الأولى، دون تصحيح USB."));
+            Page(0,I18n.T("تسجيل جهاز جديد برمز QR"),I18n.T("للأجهزة المؤهّلة في شاشة الترحيب الأولى، دون تصحيح USB."));
             Tip(I18n.T("لا تُعد ضبط هاتفك الحالي. قد يطلب أندرويد مسح الجهاز الجديد إذا فشل التسجيل."),true);
             Step(I18n.T("١"),I18n.T("جهّز رابط التطبيق"),I18n.T("رابط HTTPS مباشر لملف سِتر الموقّع."),"download",I18n.T("يجب أن تطابق نسخة APK النسخة المثبّتة على الهاتف الآخر."));
             Step(I18n.T("٢"),I18n.T("أنشئ الرمز على الهاتف الآخر"),I18n.T("في سِتر افتح «إدارة الجهاز» ثم «إعداد رمز QR لجهاز جديد»."),"qr",I18n.T("أدخل الرابط وانتظر تأكيد مطابقة ملف التطبيق قبل عرض الرمز."));
@@ -172,6 +246,16 @@ namespace Sitr.Activation
                 ActionButton(I18n.T("إعادة الفحص"),Detect,true); ActionButton(I18n.T("مساعدة"),Help,false); ActionButton(I18n.T("البداية"),Intro,false);
                 return;
             }
+            if (devices.Count==1 && WaitingForUsbPermission(devices[0])) {
+                Page(1,I18n.T("تابع على هاتفك"),devices[0].Label);
+                Tip(I18n.T("على الهاتف  ←  السماح بتصحيح USB  ←  سماح. ننتظر موافقتك."),false,"phone");
+                Line(I18n.T("نراجع الاتصال تلقائيًا كل ٣ ثوانٍ."),17,Muted,false,12);
+                footer.Text=I18n.T("التصحيح يمنح صلاحيات واسعة. اسمح لحاسوب تثق به فقط.");
+                ActionButton(I18n.T("إعادة الفحص"),RefreshDevices,false);
+                ActionButton(I18n.T("مساعدة"),Help,false);
+                ActionButton(I18n.T("البداية"),Intro,false);
+                return;
+            }
             Page(1,I18n.T("اختر جهازك"),I18n.T("نفحص النظام والإدارة وعدد الحسابات والمستخدمين دون عرض أسماء الحسابات."));
             foreach (Target item in devices.OrderBy(d=>d.Virtual)) {
                 Target t = item;
@@ -241,7 +325,7 @@ namespace Sitr.Activation
         private static string AppLabel(Inspection phone, bool blocked) {
             switch(phone.Package) {
                 case PackageState.NotChecked:return I18n.T("لم تُفحص");
-                case PackageState.Current:return (phone.FilterUpdatePending?I18n.T("المثبّت "):I18n.T("محدّث إلى آخر إصدار متاح · "))+(phone.InstalledVersion ?? Activation.Version);
+                case PackageState.Current:return (phone.FilterUpdatePending?I18n.T("المثبّت "):I18n.T("يطابق نسخة المساعد · "))+(phone.InstalledVersion ?? Activation.Version);
                 case PackageState.Older:return I18n.T("المثبّت ")+phone.InstalledVersion+I18n.T(" · متاح ")+Activation.Version;
                 case PackageState.Newer:return I18n.T("الهاتف أحدث من المساعد");
                 case PackageState.Missing:return blocked?I18n.T("غير مثبّت"):I18n.T("جاهز للتثبيت · ")+Activation.Version;
@@ -288,11 +372,19 @@ namespace Sitr.Activation
             WatchVersion(f);
             if (blocked) {
                 if(f.Problems.Count>0) Tip(String.Join("\n",f.Problems),true);
-                Link(I18n.T("تسجيل جهاز جديد برمز QR"),()=>QrHelp(()=>Review(f)));
                 footer.Text=I18n.T("لم نغيّر هاتفك. لا تُعد ضبطه.");
-                ActionButton(I18n.T("إعادة الفحص"),()=>Scan(f.Device),true);
-                if(f.CanOpenAccounts)ActionButton(I18n.T("عرض الحسابات"),()=>InspectPanel(f,PhonePanel.Accounts),false);
-                if(f.Users>1) Link(I18n.T("مراجعة الملفات والمستخدمين"),()=>InspectPanel(f,PhonePanel.Users));
+                var next=BlockedAction(f);
+                if(next==PhoneRecovery.UpdateAssistant)
+                    ActionButton(I18n.T("فتح موقع سِتر"),()=>Browse(PublicSite),true);
+                if(next==PhoneRecovery.Accounts)
+                    ActionButton(I18n.T("عرض الحسابات"),()=>InspectPanel(f,PhonePanel.Accounts),true);
+                if(next==PhoneRecovery.Users)
+                    ActionButton(DesktopText.OpenUsers,()=>InspectPanel(f,PhonePanel.Users),true);
+                ActionButton(I18n.T("إعادة الفحص"),()=>Scan(f.Device),next==PhoneRecovery.Rescan);
+                if(f.CanOpenAccounts && next!=PhoneRecovery.Accounts)
+                    Link(I18n.T("عرض الحسابات"),()=>InspectPanel(f,PhonePanel.Accounts));
+                if(f.Users>1 && next!=PhoneRecovery.Users)
+                    Link(I18n.T("مراجعة الملفات والمستخدمين"),()=>InspectPanel(f,PhonePanel.Users));
                 ActionButton(I18n.T("البداية"),Intro,false);return;
             }
             string install = f.Package==PackageState.Missing?I18n.T("تثبيت سِتر"):f.Package==PackageState.Older?I18n.T("تحديث سِتر"):I18n.T("فتح سِتر");
@@ -329,7 +421,7 @@ namespace Sitr.Activation
                     Tip(message,true);
                     Line(I18n.T("قد يكون سِتر مثبّتًا. أعد الفحص ولا تحذف المدير أو بياناته."),17,Ink,false,17);
                     EndNotice();
-                    if(!WirelessActive)Link(I18n.T("تسجيل جهاز جديد برمز QR"),()=>QrHelp(Intro));
+                    if(!WirelessActive)Link(I18n.T("مساعدة الاتصال"),Help);
                     ActionButton(I18n.T("فحص الجهاز مجددًا"),RetryLink,true);ActionButton(I18n.T("البداية"),Intro,false);
                 });
         }
@@ -339,7 +431,7 @@ namespace Sitr.Activation
         private void Finish(Inspection f,Outcome result) {
             if (result.Route==Plan.Transfer) { TransferHelp(true);return; }
             if (!result.Verified) { ConnectionFailure(I18n.T("لم يتم التحقق من المالك.")); return; }
-            FollowUp(f,result.Opened);
+            FollowUp(f);
         }
         private void TransferHelp(bool connected) {
             Page(connected?3:0,I18n.T("نقل الإدارة من Andoff"),connected?I18n.T("المدير الحالي وحده يستطيع بدء النقل."):I18n.T("إذا كان Andoff هو المالك ويدعم النقل، يكفي تثبيت سِتر دون تصحيح USB."));

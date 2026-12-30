@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
+using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -55,7 +57,42 @@ namespace Sitr.Activation
             return rules;
         }
 
-        internal static List<PcRule> Rules()
+        // Fingerprints of released browser.rules files (UTF-8, one LF per slot).
+        // Only the known list in the matching browser's journal can identify a
+        // previous value. PcPolicies separately verifies each live registry entry.
+        private const string Release118 = "EABF79E0B2259853D5DFB7D143FA09B3C3EF63CA30BD7C6118A8719FE43D41C2";
+
+        internal static void MatchPublishedJournal(List<PcRule> rules, IDictionary<string,object> journal)
+        {
+            foreach(var browser in rules.Where(r=>r.PreviousPhoto!=null).GroupBy(r=>r.Browser)) {
+                var prior=new List<string>(Limit);
+                int length=0;
+                bool changed=false;
+                string prefix=browser.Key+".Url.";
+                foreach(var rule in browser) {
+                    object claim;
+                    if(!journal.TryGetValue(prefix+rule.Name,out claim))break;
+                    string value=claim as string;
+                    if(String.IsNullOrEmpty(value) || value.Length>=512*1024-length ||
+                       value.Contains("\n") || value.Contains("\r"))break;
+                    length+=value.Length+1;
+                    prior.Add(value);
+                    changed|=!Object.Equals(value,rule.Value);
+                }
+                if(!changed || prior.Count!=Limit)continue;
+                byte[] bytes=Encoding.UTF8.GetBytes(String.Join("\n",prior)+"\n");
+                using(var sha=SHA256.Create()) {
+                    if(BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","")!=Release118)continue;
+                }
+                int i=0;
+                foreach(var rule in browser) {
+                    string old=prior[i++];
+                    if(!Object.Equals(old,rule.Value))rule.Previous=old;
+                }
+            }
+        }
+
+        internal static List<PcRule> Rules(IDictionary<string,object> journal = null)
         {
             var urls = Patterns();
             var previous = urls.ConvertAll(value => value.Replace("?q=", "/search?q="));
@@ -84,6 +121,7 @@ namespace Sitr.Activation
             AddBrowser(result, "Chrome", @"SOFTWARE\Policies\Google\Chrome", urls,previous,direct);
             AddBrowser(result, "Edge", @"SOFTWARE\Policies\Microsoft\Edge", urls,previous,direct);
             AddBrowser(result, "Brave", @"SOFTWARE\Policies\BraveSoftware\Brave", urls,null,direct);
+            if(journal!=null && journal.Count!=0)MatchPublishedJournal(result,journal);
             return result;
         }
 

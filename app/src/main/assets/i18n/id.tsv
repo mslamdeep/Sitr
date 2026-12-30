@@ -96,11 +96,11 @@
 96	Siapkan alat koneksi
 97	Anda hanya perlu menyiapkan alat dari Google sekali di komputer ini.
 98	Unduh alat untuk Windows
-99	Pilih SDK Platform-Tools untuk Windows.
-100	Buka situs Google, pilih “Download SDK Platform-Tools for Windows”, lalu tinjau persyaratannya.
+99	Periksa pembaruan
+100	Buka situs Sitr
 101	Pilih file
 102	Pilih file ZIP tanpa mengekstraknya atau pilih adb.exe.
-103	Cari file ZIP di folder Unduhan. Jika alat Android sudah terpasang, pilih adb.exe di folder platform-tools.
+103	Versi yang dirilis tidak dapat diverifikasi.
 104	Cari lagi di komputer ini
 105	Buka situs Google
 106	Pilih file
@@ -143,7 +143,7 @@
 143	Administrator lain atau profil kerja
 144	Tidak dapat diverifikasi
 145	Belum diperiksa
-146	Versi terbaru ·
+146	Versi yang dirilis
 147	Terpasang
 148	· Tersedia
 149	Versi ponsel lebih baru dari versi asisten
@@ -231,7 +231,7 @@
 231	Pemantauan berakhir
 232	Terhubung
 233	Memeriksa
-234	Versi terbaru ·
+234	Sama dengan versi bawaan asisten ·
 235	Pemilik perangkat
 236	Kode perlindungan
 237	Siap
@@ -289,9 +289,9 @@
 289	Buka “Filter kata kunci pencarian” di Sitr pada ponsel dan tinjau statusnya.
 290	Bersiap menonaktifkan proses debug USB.
 291	Buka Setelan dan cari “Opsi developer”.
-292	Selesaikan panduan awal jika muncul, lalu
-293	Buka Sitr, lalu
-294	pilih “Buat kode perlindungan”. Tulis di kertas dan konfirmasi. Jangan foto atau bagikan kode.
+292	Aturan pencarian untuk browser yang tersedia dan peringatan jaringan dengan izin Anda. Gambar hanya diperiksa di dalam Sitr.
+293	VPN lokal yang selalu aktif mengunci setelan VPN dan DNS serta mencegah Sitr dihapus atau dihentikan. Anda tidak dapat memakai VPN lain. Jika koneksi gagal, akses internet dapat terputus. Gunakan kode Anda untuk mencabut pembatasan.
+294	Setelan lanjutan
 295	Kode perlindungan tidak dapat diverifikasi. Periksa Sitr di ponsel. Komputer tidak akan meminta kode Anda.
 296	Ketuk “Pulihkan perlindungan”. Tulis kode baru di kertas, lalu masukkan kode lama dan baru di ponsel.
 297	Ketuk “Pulihkan perlindungan” untuk menyiapkan filter keluarga, lalu konfirmasi di ponsel dengan kode yang Anda catat. Data Anda tetap tersimpan.
@@ -299,7 +299,7 @@
 299	Buka “Tinjau pengelolaan perangkat” di Sitr dan konfirmasi pencabutan pembatasan administrator sebelumnya dengan kode Anda.
 300	VPN pihak ketiga mungkin melewati pemblokiran. Putuskan sambungannya dan periksa lagi di Sitr pada jaringan biasa.
 301	Tinjau penyebab masalah di Sitr. Jangan mengandalkan pemblokiran hingga pengujian berhasil.
-302	Pilih “Aktifkan pemblokiran situs” di ponsel dan tunggu uji penjelajahan dan pemblokiran.
+302	Di ponsel, pilih “Aktifkan perlindungan sekaligus” dan tinjau izin.
 303	Koneksi filter belum dapat dipastikan. Periksa koneksi internet dan coba lagi. Jika tidak bisa menjelajah, pilih “Tinjau pengelolaan perangkat”, lalu “Cabut pembatasan Sitr dengan kode”.
 304	Sitr sedang memeriksa jaringan. Tunggu hasilnya.
 305	Buka Sitr dan ketuk “Periksa perlindungan” di jaringan saat ini.
@@ -309,7 +309,7 @@
 309	Periksa proses debug USB
 310	Membuka konfirmasi di ponsel
 311	Tinjau filter kata kunci
-312	Pemeriksaan perlindungan berhasil
+312	Hanya beberapa browser
 313	Sesi pemantauan berakhir
 314	Memverifikasi di ponsel
 315	Pemantauan langsung dihentikan
@@ -479,8 +479,8 @@
 479	Kami tidak akan mengganti aturan DNS atau layanan yang kepemilikannya tidak dapat diverifikasi.
 480	Beberapa situs mungkin lolos dari pemeriksaan karena pengecualian DNS (
 481	Nama domain dikirim dalam bentuk terenkripsi ke CleanBrowsing, Cloudflare Family, dan AdGuard Family.
-482	Lengkapi perlindungan
-483	Tinjau pembaruan
+482	Beberapa opsi belum diterapkan. Periksa status di bawah.
+483	Pemeriksaan tiga penyedia berhasil. Penyiapan browser belum selesai.
 484	Uji pemblokiran situs
 485	Uji situs
 486	Kami memeriksa pemblokiran domain uji dan SafeSearch lewat DNS tanpa membuka halaman. Gunakan tombol browser untuk menguji kata kunci.
@@ -1387,3 +1387,7 @@
 1387	Bahasa aplikasi
 1388	Bahasa asisten
 1389	Sitr akan terhubung ke github.com dan hanya mengizinkan satu pengalihan ke release-assets.githubusercontent.com. Kedua server akan melihat alamat IP Anda dan jalur file. Sitr membandingkan hash SHA-256 kedua file tanpa menyimpan atau menginstal file yang diunduh. Kode QR hanya berisi tautan publik ke rilis tersebut.
+1390	Aktifkan perlindungan sekaligus
+1391	Terapkan opsi yang tersedia
+1392	Aturan disimpan. Uji pemblokiran di setiap browser.
+1393	Hanya aturan browser yang tercantum yang akan diperbarui. Setelan jaringan tidak akan berubah.

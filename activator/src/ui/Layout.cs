@@ -36,7 +36,21 @@ namespace Sitr.Activation
         private readonly Button deviceButton, imageSearchButton;
         private Grid devicePicker;
         private Button phoneChoice, desktopChoice;
-        private TextBlock pickerTitle;
+        private TextBlock pickerTitle, phoneHint;
+        private string phoneDefaultHint;
+
+        // The selector only observes the local USB interface, never an ADB session.
+        private void UpdatePhoneHint() {
+            if (!devicePicker.IsVisible || !IsActive) return;
+            int last=LastPhoneStage();
+            bool usb=HasAndroidInterface();
+            string text=last>0?I18n.T("متابعة الإعداد")+"  ·  "+Stages[last-1]:
+                usb?"USB  ·  "+I18n.T("فحص الهاتف"):phoneDefaultHint;
+            if (phoneHint.Text==text)return;
+            phoneHint.Text=text;
+            phoneHint.Foreground=BrushOf(last>0 || usb?Green:Muted);
+            AutomationProperties.SetHelpText(phoneChoice,text);
+        }
         private bool phoneCompleted, wirelessScreen;
         private readonly Grid work = Rows(0,1,0);
         private readonly Border rail = PanelBox(Pine,22);
@@ -317,7 +331,7 @@ namespace Sitr.Activation
         private Button DeviceChoice(bool phone,ControlTemplate template,Action select) {
             string title=phone?I18n.T("حماية الهاتف"):I18n.T("حماية الحاسوب");
             string description=phone?I18n.T("تثبيت سِتر أو تحديثه على أندرويد"):I18n.T("تفعيل فلتر سِتر على ويندوز");
-            string count=phone?I18n.T("٤ خطوات"):I18n.T("٣ خطوات");
+            string platform=phone?"Android":"Windows";
             var button=new Button {Template=template,Cursor=Cursors.Hand,FocusVisualStyle=null,
                 HorizontalContentAlignment=HorizontalAlignment.Stretch,VerticalContentAlignment=VerticalAlignment.Stretch};
             AutomationProperties.SetName(button,title);
@@ -333,11 +347,12 @@ namespace Sitr.Activation
             art.Margin=new Thickness(18,16,18,6);
             art.HorizontalAlignment=HorizontalAlignment.Center;
             illustration.Children.Add(art);
-            var steps=Txt(count,15,"#CEFAE8",true);
-            steps.HorizontalAlignment=HorizontalAlignment.Left;
-            steps.VerticalAlignment=VerticalAlignment.Top;
-            steps.Margin=new Thickness(19,12,19,0);
-            illustration.Children.Add(steps);
+            var system=Txt(platform,15,"#CEFAE8",true);
+            system.FlowDirection=FlowDirection.LeftToRight;
+            system.HorizontalAlignment=HorizontalAlignment.Left;
+            system.VerticalAlignment=VerticalAlignment.Top;
+            system.Margin=new Thickness(19,12,19,0);
+            illustration.Children.Add(system);
             At(layout,sky,0);
             var info=Columns(0);
             info.ColumnDefinitions[0].Width=new GridLength(1,GridUnitType.Star);
@@ -347,7 +362,11 @@ namespace Sitr.Activation
             labels.Children.Add(Txt(title,26,Ink,true));
             var detail=Txt(description,16,Muted,false);
             labels.Children.Add(detail);
-            if(!phone) {
+            AutomationProperties.SetAutomationId(button,phone?"Sitr.Phone":"Sitr.Computer");
+            if(phone) {
+                phoneHint=detail;
+                phoneDefaultHint=description;
+            } else {
                 desktopFilterHint=detail;
                 desktopDefaultText=description;
             }
@@ -369,10 +388,15 @@ namespace Sitr.Activation
             var edition=Txt(I18n.T("نسخة المساعد  ")+typeof(AssistantWindow).Assembly.GetName().Version.ToString(3),15,Muted,false);
             var controls=new StackPanel { Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right };
             controls.Children.Add(edition);
+            Button updates=null;
+            updates=Btn(I18n.T("التحقّق من التحديثات"),()=>CheckPublishedAssistant(updates),2);
+            updates.FontSize=14;
+            updates.ToolTip="mslamdeep.github.io/Sitr/";
+            controls.Children.Add(updates);
             languageButton=LanguageButton();
             controls.Children.Add(languageButton);
             At(bar,controls,1);
-            bar.SizeChanged+=(s,e)=>edition.Visibility=e.NewSize.Width<680?Visibility.Collapsed:Visibility.Visible;
+            bar.SizeChanged+=(s,e)=>edition.Visibility=e.NewSize.Width<925?Visibility.Collapsed:Visibility.Visible;
             At(page,bar,0);
             pickerTitle=Txt(I18n.T("أيّ جهاز تريد حمايته؟"),40,Ink,true);
             pickerTitle.TextAlignment=TextAlignment.Center;
@@ -654,10 +678,19 @@ namespace Sitr.Activation
             var surface=new Grid();
             surface.Children.Add(shell);
             devicePicker=BuildPicker();
-            devicePicker.IsVisibleChanged+=(s,e)=>{
-                if(devicePicker.IsVisible)RefreshDesktopFilterHint();
+            var hints=new System.Windows.Threading.DispatcherTimer { Interval=TimeSpan.FromSeconds(3) };
+            hints.Tick+=(s,e)=>UpdatePhoneHint();
+            Action updatePicker=()=>{
+                bool visible=devicePicker.IsVisible && IsActive && !ending;
+                hints.IsEnabled=visible;
+                if(!visible)return;
+                UpdatePhoneHint();
+                RefreshDesktopFilterHint();
             };
-            Activated+=(s,e)=>{if(devicePicker.IsVisible)RefreshDesktopFilterHint();};
+            devicePicker.IsVisibleChanged+=(s,e)=>updatePicker();
+            Activated+=(s,e)=>updatePicker();
+            Deactivated+=(s,e)=>hints.Stop();
+            Closed+=(s,e)=>hints.Stop();
             surface.Children.Add(devicePicker);
             surface.SizeChanged+=(s,e)=>{
                 bool small=e.NewSize.Width<820 || e.NewSize.Height<550;
@@ -861,7 +894,7 @@ namespace Sitr.Activation
                 Margin=new Thickness(0,2,link?0:6,0) };
             AutomationProperties.SetName(b,text);
             string glyph = text==I18n.T("اختيار الجهاز")?"devices":text==I18n.T("الاتصال لاسلكيًا")?"wifi":text==I18n.T("بحث الصور عبر سِتر")?"search":text==I18n.T("إعادة بناء الحماية")?"shield":text.Contains(I18n.T("مساعدة"))?"help":
-                text==I18n.T("خيارات المطوّر")?"code":text==DesktopText.UpdateSites || text==I18n.T("تحديث فلتر الكلمات") || text.Contains(I18n.T("إعادة"))?"refresh":
+                text==I18n.T("خيارات المطوّر")?"code":text==DesktopText.UpdateSites || text==I18n.T("التحقّق من التحديثات") || text==I18n.T("تحديث فلتر الكلمات") || text.Contains(I18n.T("إعادة"))?"refresh":
                 text.Contains(I18n.T("رجوع")) || text.Contains(I18n.T("البداية")) || text.Contains(I18n.T("العودة"))?"back":text.Contains("Google")||text.Contains(I18n.T("تعريفات"))?"external":
                 text.Contains("Andoff")?"transfer":text.Contains("QR") || text==I18n.T("إظهار رمز الإقران")?"qr":
                 text==I18n.T("رمز من ٦ أرقام")?"code":text==I18n.T("هاتفي مقترن")?"phone":text==I18n.T("اختيار الملف")?"file":
